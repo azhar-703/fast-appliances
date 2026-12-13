@@ -43,9 +43,9 @@ export function SeoPageLayout({
   return (
     <div className="min-h-screen bg-background text-foreground antialiased">
       <header className="sticky top-0 z-50 border-b border-border/60 bg-background/80 backdrop-blur-xl">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
+        <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-2.5">
           <a href="/" className="flex items-center">
-            <img src={logo} alt="Fast Appliances Repair 4U" className="h-9 w-auto md:h-11" />
+            <img src={logo} alt="Fast Appliances Repair 4U" width={520} height={276} className="h-14 w-auto sm:h-16 md:h-20" />
           </a>
           <nav className="hidden items-center gap-8 text-sm text-muted-foreground md:flex">
             <a href="/#services" className="transition-colors hover:text-foreground">Services</a>
@@ -93,7 +93,7 @@ export function SeoPageLayout({
               </a>
             </div>
             <ul className="mt-8 grid gap-3 text-sm sm:grid-cols-3">
-              <li className="flex items-center gap-2"><Clock className="h-4 w-4 text-accent" /> Same-day before 6pm</li>
+              <li className="flex items-center gap-2"><Clock className="h-4 w-4 text-accent" /> Same-day visits available</li>
               <li className="flex items-center gap-2"><PoundSterling className="h-4 w-4 text-accent" /> From £75 fixed repair price</li>
               <li className="flex items-center gap-2"><ShieldCheck className="h-4 w-4 text-accent" /> 90-day warranty</li>
             </ul>
@@ -162,7 +162,12 @@ export function LinkGrid({ title, links }: { title: string; links: { href: strin
 export function SiteFooter() {
   return (
     <footer className="border-t border-border">
-      <div className="mx-auto grid max-w-7xl gap-8 px-6 pt-10 text-xs text-muted-foreground sm:grid-cols-2">
+      <div className="mx-auto max-w-7xl px-6 pt-10">
+        <a href="/" className="inline-block">
+          <img src={logo} alt="Fast Appliances Repair 4U" width={520} height={276} loading="lazy" className="h-20 w-auto" />
+        </a>
+      </div>
+      <div className="mx-auto grid max-w-7xl gap-8 px-6 pt-8 text-xs text-muted-foreground sm:grid-cols-2">
         <div>
           <h2 className="text-sm font-semibold text-foreground">Appliance repairs</h2>
           <ul className="mt-3 space-y-1.5">
