@@ -1,0 +1,104 @@
+import { createFileRoute, notFound } from "@tanstack/react-router";
+import { CheckCircle2 } from "lucide-react";
+import { SeoPageLayout, LinkGrid } from "@/components/SeoPageLayout";
+import { AREAS, SERVICES, SITE_URL, findService } from "@/lib/seo-pages";
+
+export const Route = createFileRoute("/$service")({
+  loader: ({ params }) => {
+    const page = findService(params.service);
+    if (!page) throw notFound();
+    return page;
+  },
+  head: ({ loaderData }) => {
+    if (!loaderData) return {};
+    const url = `${SITE_URL}/${loaderData.slug}`;
+    return {
+      meta: [
+        { title: loaderData.title },
+        { name: "description", content: loaderData.description },
+        { property: "og:title", content: loaderData.title },
+        { property: "og:description", content: loaderData.description },
+        { property: "og:url", content: url },
+      ],
+      links: [{ rel: "canonical", href: url }],
+    };
+  },
+  component: ServicePageView,
+});
+
+function ServicePageView() {
+  const page = Route.useLoaderData();
+  const serviceLd = {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: `${page.name} repair`,
+    serviceType: `${page.name} repair`,
+    url: `${SITE_URL}/${page.slug}`,
+    provider: { "@type": "HomeAndConstructionBusiness", name: "Fast Appliances Repair 4U", telephone: "+447827045534", url: `${SITE_URL}/` },
+    areaServed: AREAS.map((a) => a.name),
+    offers: page.prices.map((p) => ({ "@type": "Offer", name: p.label, price: String(p.price), priceCurrency: "GBP" })),
+  };
+  return (
+    <SeoPageLayout
+      h1={page.h1}
+      lead={page.intro[0]}
+      crumbs={[{ name: `${page.name} repair`, href: `/${page.slug}` }]}
+      faqs={page.faqs}
+      jsonLd={[serviceLd]}
+    >
+      {page.intro.slice(1).map((p) => (
+        <p key={p} className="text-lg leading-relaxed text-foreground/90">{p}</p>
+      ))}
+
+      <section className="mt-12">
+        <h2 className="text-2xl font-semibold tracking-tight">{page.name} repair prices</h2>
+        <div className="mt-5 grid gap-3 sm:grid-cols-3">
+          {page.prices.map((p) => (
+            <div key={p.label} className="rounded-2xl border border-border bg-card p-6">
+              <p className="text-3xl font-semibold">£{p.price}</p>
+              <p className="mt-1 text-sm text-muted-foreground">{p.label}</p>
+            </div>
+          ))}
+        </div>
+        <p className="mt-3 text-sm text-muted-foreground">
+          Fixed repair price. If a part is needed, we tell you the cost before fitting it. 90-day warranty on parts and labour.
+        </p>
+      </section>
+
+      <section className="mt-12">
+        <h2 className="text-2xl font-semibold tracking-tight">Common {page.name.toLowerCase()} faults we fix</h2>
+        <div className="mt-5 grid gap-4 sm:grid-cols-2">
+          {page.faults.map((f) => (
+            <div key={f.name} className="rounded-2xl border border-border bg-card p-6">
+              <h3 className="flex items-center gap-2 font-semibold">
+                <CheckCircle2 className="h-4 w-4 text-accent" /> {f.name}
+              </h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{f.detail}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="mt-12">
+        <h2 className="text-2xl font-semibold tracking-tight">Brands we repair</h2>
+        <p className="mt-3 leading-relaxed text-muted-foreground">
+          We repair {page.name.toLowerCase()}s from all major brands, including {page.brands.join(", ")}.
+        </p>
+      </section>
+
+      <section className="mt-12 rounded-2xl border border-accent/30 bg-accent/5 p-6">
+        <h2 className="text-xl font-semibold tracking-tight">{page.tips.heading}</h2>
+        <p className="mt-2 leading-relaxed text-muted-foreground">{page.tips.body}</p>
+      </section>
+
+      <LinkGrid
+        title={`${page.name} repair near you`}
+        links={AREAS.map((a) => ({ href: `/areas/${a.slug}`, label: `${page.name} repair ${a.short}` }))}
+      />
+      <LinkGrid
+        title="Other appliances we repair"
+        links={SERVICES.filter((s) => s.slug !== page.slug).map((s) => ({ href: `/${s.slug}`, label: `${s.name} repair` }))}
+      />
+    </SeoPageLayout>
+  );
+}

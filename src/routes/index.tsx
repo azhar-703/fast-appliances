@@ -27,6 +27,8 @@ import {
 import { ApplianceLoop } from "@/components/ApplianceLoop";
 import logo from "@/assets/logo.png";
 import { CoverageChecker } from "@/components/CoverageChecker";
+import { SiteFooter } from "@/components/SeoPageLayout";
+import { AREAS as AREA_PAGES, SERVICES as SERVICE_PAGES } from "@/lib/seo-pages";
 import {
   Dialog,
   DialogContent,
@@ -72,7 +74,7 @@ const localBusinessJsonLd = {
     addressRegion: "Surrey",
     addressCountry: "GB",
   },
-  areaServed: AREAS.map((name) => ({ "@type": "City", name })),
+  areaServed: [...new Set([...AREAS, ...AREA_PAGES.map((a) => a.name)])].map((name) => ({ "@type": "Place", name })),
   makesOffer: [
     { name: "Freestanding appliance repair", price: "75" },
     { name: "Integrated appliance repair", price: "90" },
@@ -186,7 +188,7 @@ function Index() {
             <a href="#how" className="transition-colors hover:text-foreground">How it works</a>
             <a href="#reviews" className="transition-colors hover:text-foreground">Reviews</a>
             <a href="#why-us" className="transition-colors hover:text-foreground">Why us</a>
-            <a href="#coverage" className="transition-colors hover:text-foreground">Coverage</a>
+            <a href="/areas" className="transition-colors hover:text-foreground">Areas</a>
             <a href="#contact" className="transition-colors hover:text-foreground">Contact</a>
           </nav>
         </div>
@@ -303,6 +305,15 @@ function Index() {
                 </button>
               );
             })}
+          </div>
+          <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
+            <span className="text-muted-foreground">More about:</span>
+            {SERVICE_PAGES.map((s) => (
+              <a key={s.slug} href={`/${s.slug}`} className="font-medium text-accent hover:underline">
+                {s.name} repair
+              </a>
+            ))}
+            <a href="/areas" className="font-medium text-accent hover:underline">Areas we cover</a>
           </div>
         </div>
       </section>
@@ -514,27 +525,11 @@ function Index() {
           </div>
         </div>
       </section>
-      <footer className="border-t border-border">
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessJsonLd) }}
-        />
-        <div className="mx-auto max-w-7xl px-6 pt-10 text-xs text-muted-foreground">
-          <h2 className="text-sm font-semibold text-foreground">Areas we cover</h2>
-          <p className="mt-2 leading-relaxed">
-            Appliance repair in {AREAS.join(", ")} and surrounding areas, up to 40 miles from
-            our Stanwell base.
-          </p>
-        </div>
-        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-6 py-8 text-xs text-muted-foreground sm:flex-row">
-          <p>
-            © {new Date().getFullYear()} Fast Appliances Repair 4U Ltd. Registered in England and
-            Wales, company no. 14722203. Registered office: Suite 203 Crown House, North Circular
-            Road, London, NW10 7NP.
-          </p>
-          <p>Same-day local appliance repair · 4.8★ on Google</p>
-        </div>
-      </footer>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessJsonLd) }}
+      />
+      <SiteFooter />
       <BookingDialog
         service={activeService}
         onClose={() => setActiveService(null)}
