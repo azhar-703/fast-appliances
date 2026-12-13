@@ -147,6 +147,13 @@ const services: Service[] = [
     pricing: { Freestanding: 75, Integrated: 90 },
   },
 ];
+const BOOK_SLUG_TO_SERVICE: Record<string, string> = {
+  "washing-machine-repair": "Washing Machines",
+  "fridge-freezer-repair": "Fridges & Freezers",
+  "oven-cooker-repair": "Ovens",
+  "dishwasher-repair": "Dryers & Dishwashers",
+  "tumble-dryer-repair": "Dryers & Dishwashers",
+};
 const steps = [
   { n: "01", title: "Call or book online", desc: "Tell us the appliance and the symptom in under a minute." },
   { n: "02", title: "Same-day or next-day visit", desc: "Engineer arrives in a clear time window. Same-day slots close at 6pm." },
@@ -176,34 +183,48 @@ const reviews = [
 ];
 function Index() {
   const [activeService, setActiveService] = useState<Service | null>(null);
+  // Other pages link to /?book=<page-slug> to open the booking form directly.
+  useEffect(() => {
+    const slug = new URLSearchParams(window.location.search).get("book");
+    if (!slug) return;
+    const title = BOOK_SLUG_TO_SERVICE[slug];
+    const match = title ? services.find((s) => s.title === title) : undefined;
+    if (match) setActiveService(match);
+    else document.getElementById("services")?.scrollIntoView({ behavior: "smooth" });
+  }, []);
   return (
     <div className="min-h-screen bg-background text-foreground antialiased">
-      <header className="sticky top-0 z-50 border-b border-border/60 bg-background/80 backdrop-blur-xl">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-2.5">
-          <a href="#top" className="flex items-center">
-            <img src={logo} alt="Fast Appliances Repair 4U" width={520} height={276} className="h-16 w-auto sm:h-20 md:h-24" />
+      <header className="sticky top-0 z-50 border-b border-border bg-background/95 shadow-sm backdrop-blur-xl">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-2 sm:px-6">
+          <a href="#top" className="flex shrink-0 items-center" aria-label="Fast Appliances Repair 4U, home">
+            <img src={logo} alt="Fast Appliances Repair 4U" width={520} height={276} className="h-14 w-auto sm:h-16 lg:h-20" />
           </a>
-          <nav className="hidden items-center gap-8 text-sm text-muted-foreground md:flex">
+          <nav className="hidden items-center gap-7 text-sm font-medium text-muted-foreground lg:flex">
             <a href="#services" className="transition-colors hover:text-foreground">Services</a>
             <a href="#how" className="transition-colors hover:text-foreground">How it works</a>
             <a href="#reviews" className="transition-colors hover:text-foreground">Reviews</a>
-            <a href="#why-us" className="transition-colors hover:text-foreground">Why us</a>
             <a href="/areas" className="transition-colors hover:text-foreground">Areas</a>
             <a href="#contact" className="transition-colors hover:text-foreground">Contact</a>
           </nav>
+          <div className="flex items-center gap-2">
+            <a
+              href={PHONE_TEL}
+              className="hidden items-center gap-2 rounded-full border border-border bg-card px-4 py-2.5 text-sm font-semibold text-foreground hover:bg-muted sm:inline-flex"
+            >
+              <Phone className="h-4 w-4" /> {PHONE_DISPLAY}
+            </a>
+            <a
+              href="#services"
+              className="inline-flex items-center gap-2 rounded-full bg-accent px-4 py-2.5 text-sm font-semibold text-accent-foreground shadow-sm transition-transform hover:scale-[1.02]"
+            >
+              Book online
+            </a>
+          </div>
         </div>
       </header>
       <section id="top" className="relative overflow-hidden">
         <div className="mx-auto grid max-w-7xl gap-12 px-6 pt-16 pb-24 lg:grid-cols-[1.1fr_1fr] lg:items-center lg:pt-24 lg:pb-32">
           <div className="relative z-10">
-            <img
-              src={logo}
-              alt=""
-              aria-hidden="true"
-              width={520}
-              height={276}
-              className="mb-8 h-28 w-auto sm:h-36 lg:h-40"
-            />
             <div className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-3 py-1.5 text-xs text-muted-foreground shadow-sm">
               <span className="relative flex h-2 w-2">
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-75" />
@@ -231,7 +252,7 @@ function Index() {
                 href="#services"
                 className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-6 py-3.5 text-sm font-medium text-foreground transition-colors hover:bg-muted"
               >
-                See services <ArrowRight className="h-4 w-4" />
+                Book online <ArrowRight className="h-4 w-4" />
               </a>
             </div>
             <div className="mt-10 flex flex-wrap items-center gap-6 text-sm">
@@ -645,8 +666,12 @@ function BookingDialog({
     if (!canNext || !service || submitting) return;
     setSubmitting(true);
     setError(null);
+    // Also try to record the booking in the database, but never let a
+    // database problem stop the customer: the booking reaches the business
+    // by WhatsApp or text on the next screen.
     try {
-      const result = await createBooking({
+      const result = await Promise.race([
+        createBooking({
         data: {
           serviceTitle: service.title,
           manufacturer: data.manufacturer.trim(),
@@ -658,8 +683,10 @@ function BookingDialog({
           bookingDate: selectedDate,
           bookingTime: `${data.time}:00`,
         },
-      });
-      if (result.error === "slot_taken") {
+        }),
+        new Promise<null>((resolve) => setTimeout(() => resolve(null), 5000)),
+      ]);
+      if (result && result.error === "slot_taken") {
         setSubmitting(false);
         setError(
           "Sorry — that slot was just booked by someone else. Please pick another time.",
@@ -669,20 +696,28 @@ function BookingDialog({
         update("time", "");
         return;
       }
-      if (!result.ok) {
-        setSubmitting(false);
-        setError("Couldn't save the booking. Please try again or call us.");
-        return;
-      }
-      setSubmitting(false);
-      setDone(true);
     } catch {
-      setSubmitting(false);
-      setError(
-        "Couldn't save the booking. Please try again or call us to book by phone.",
-      );
+      // Database not available: carry on, the message below still reaches us.
     }
+    setSubmitting(false);
+    setDone(true);
   };
+  const slotLabel = TIME_SLOTS.find((s) => s.value === data.time)?.label ?? data.time;
+  const dayLabel = data.day === "today" ? "Today" : "Tomorrow";
+  const bookingMessage = service
+    ? [
+        "New booking request (website)",
+        `Appliance: ${service.title} (${data.installType})`,
+        `Brand: ${data.manufacturer.trim()}`,
+        `When: ${dayLabel} ${selectedDate}, around ${slotLabel}`,
+        `Name: ${data.name.trim()}`,
+        `Phone: ${data.phone.trim()}`,
+        `Email: ${data.email.trim()}`,
+        `Postcode: ${data.postcode.trim().toUpperCase()}`,
+      ].join("\n")
+    : "";
+  const whatsappHref = `https://wa.me/447827045534?text=${encodeURIComponent(bookingMessage)}`;
+  const smsHref = `sms:+447827045534?&body=${encodeURIComponent(bookingMessage)}`;
   return (
     <Dialog
       open={!!service}
@@ -924,7 +959,7 @@ function BookingDialog({
                     disabled={!canNext || submitting}
                     className="inline-flex items-center gap-1 rounded-full bg-accent px-5 py-2.5 text-sm font-medium text-accent-foreground transition-transform hover:scale-[1.02] disabled:cursor-not-allowed disabled:opacity-40  disabled:hover:scale-100"
                   >
-                    {submitting ? "Booking…" : "Confirm booking"}
+                    {submitting ? "Preparing…" : "Continue to send booking"}
                   </button>
                 )}
               </div>
@@ -937,18 +972,44 @@ function BookingDialog({
               <CheckCircle2 className="h-7 w-7" />
             </div>
             <DialogTitle className="mt-5 text-2xl tracking-tight">
-              Booking confirmed
+              Last step: send us your booking
             </DialogTitle>
             <DialogDescription className="mt-2">
-              We've received your booking request for {data.phone}. An engineer will
-              arrive around{" "}
-              {TIME_SLOTS.find((s) => s.value === data.time)?.label}.
+              Tap below to send your booking details to our engineers. Your message is
+              already written; just press Send. We'll reply to confirm your{" "}
+              {dayLabel.toLowerCase()} {slotLabel} slot.
             </DialogDescription>
+            <pre className="mx-auto mt-5 max-w-sm whitespace-pre-wrap rounded-xl border border-border bg-muted/50 p-4 text-left font-sans text-xs leading-relaxed text-foreground">
+              {bookingMessage}
+            </pre>
+            <div className="mt-6 flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
+              <a
+                href={whatsappHref}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-6 py-3 text-sm font-semibold text-white transition-transform hover:scale-[1.02]"
+              >
+                <WhatsAppIcon className="h-4 w-4" /> Send on WhatsApp
+              </a>
+              <a
+                href={smsHref}
+                className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-6 py-3 text-sm font-semibold text-foreground hover:bg-muted"
+              >
+                <MessageSquare className="h-4 w-4" /> Send by text
+              </a>
+            </div>
+            <p className="mt-5 text-xs text-muted-foreground">
+              Prefer to talk? Call{" "}
+              <a href={PHONE_TEL} className="font-semibold text-foreground underline">
+                {PHONE_DISPLAY}
+              </a>
+              .
+            </p>
             <button
               onClick={close}
-              className="mt-6 inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground transition-transform hover:scale-[1.02]"
+              className="mt-4 text-xs font-medium text-muted-foreground underline hover:text-foreground"
             >
-              Done
+              Close
             </button>
           </div>
         )}

@@ -1,6 +1,7 @@
 // Content for the appliance (service) pages and the town (area) pages.
 // Each page has its own wording so search engines treat it as a real page,
 // not a copy of the homepage with a different town name.
+import { EXTRA_AREAS } from "./seo-areas-extra";
 
 export const SITE_URL = "https://www.fastappliancesrepair.co.uk";
 export const PHONE_DISPLAY = "07827 045534";
@@ -244,7 +245,7 @@ export const AREAS: AreaPage[] = [
       body: "Many of the newer apartment blocks around Staines have integrated appliances behind kitchen doors. We repair integrated washing machines, dishwashers and fridge freezers in place for a £90 fixed repair price, and we work with landlords and letting agents who need a repair done quickly between tenants.",
     },
     faqs: [
-      { q: "Do you cover all of TW18?", a: "Yes, all of Staines-upon-Thames and Laleham are well within our 40-mile service area." },
+      { q: "Do you cover all of TW18?", a: "Yes, all of Staines-upon-Thames and Laleham are well within our 50-mile service area." },
       { q: "How quickly can you get to Staines?", a: "Staines is a short drive from our base, so if you call before 6pm we can usually reach you the same day." },
       { q: "Can you work with my landlord or agent?", a: "Yes. We can invoice a landlord or letting agent directly; just let us know when you book." },
     ],
@@ -294,7 +295,7 @@ export const AREAS: AreaPage[] = [
       body: "Being based in Stanwell means short travel times, so we can often fit in an urgent visit between other jobs. You get the same fixed price, the same genuine parts and the same 90-day warranty, from engineers who live and work locally.",
     },
     faqs: [
-      { q: "Where are you based?", a: "Our engineers are based in Stanwell, TW19, and cover up to 40 miles around." },
+      { q: "Where are you based?", a: "Our engineers are based in Stanwell, TW19, and cover up to 50 miles around." },
       { q: "Can you come within a few hours?", a: "In Stanwell we often can. Call before 6pm and we'll give you a time window." },
       { q: "Do you repair appliances in Stanwell Moor?", a: "Yes, Stanwell Moor and the whole of TW19 are covered." },
     ],
@@ -635,7 +636,7 @@ export const AREAS: AreaPage[] = [
     postcodes: ["RG1", "RG2", "RG4", "RG5", "RG6", "RG30", "RG31"],
     distance: "about 28 miles from our Stanwell base, straight down the M4",
     intro: [
-      "Reading is a straight run down the M4 from our Stanwell base and well inside our 40-mile service area. We cover the town centre and the surrounding suburbs for same-day and next-day appliance repairs.",
+      "Reading is a straight run down the M4 from our Stanwell base and well inside our 50-mile service area. We cover the town centre and the surrounding suburbs for same-day and next-day appliance repairs.",
       "We repair washing machines, fridge freezers (including American-style), ovens and cookers, dishwashers and tumble dryers in houses, new-build flats and student lets across Reading, with the price agreed before any work.",
     ],
     neighbourhoods: ["Reading town centre", "Caversham", "Earley", "Woodley", "Tilehurst", "Whitley", "Southcote", "Lower Earley", "Emmer Green"],
@@ -726,6 +727,7 @@ export const AREAS: AreaPage[] = [
       { q: "How can I help the repair go faster?", a: "Send us a photo of the appliance's model label and describe the fault. The engineer can then bring the most likely parts." },
     ],
   },
+  ...EXTRA_AREAS,
 ];
 
 export const findService = (slug: string) => SERVICES.find((s) => s.slug === slug);

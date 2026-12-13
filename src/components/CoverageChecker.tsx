@@ -2,7 +2,7 @@ import { useState, type FormEvent } from "react";
 import { MapPin, CheckCircle2, XCircle, Loader2 } from "lucide-react";
 // Stanwell, Staines-upon-Thames (approx)
 const CENTER = { lat: 51.4569, lng: -0.4675 };
-const RADIUS_MILES = 40;
+const RADIUS_MILES = 50;
 // Haversine distance in miles
 function distanceMiles(lat: number, lng: number) {
   const toRad = (v: number) => (v * Math.PI) / 180;
@@ -17,7 +17,7 @@ function distanceMiles(lat: number, lng: number) {
 type Result =
   | { kind: "ok"; postcode: string; distance: number; eligible: boolean }
   | { kind: "error"; message: string };
-// Rough bounding box for 40 miles around Stanwell → OSM embed bbox
+// Rough bounding box for 50 miles around Stanwell → OSM embed bbox
 // 1 deg lat ≈ 69mi, 1 deg lng ≈ 43mi at 51.5°N
 const dLat = RADIUS_MILES / 69;
 const dLng = RADIUS_MILES / 43;
@@ -74,7 +74,7 @@ export function CoverageChecker() {
             Are we in your area?
           </h2>
           <p className="mt-4 text-muted-foreground">
-            We cover a <strong>40-mile radius</strong> around Stanwell, Staines-upon-Thames.
+            We cover a <strong>50-mile radius</strong> around Stanwell, Staines-upon-Thames.
             Pop in your postcode to check.
           </p>
         </div>
@@ -93,7 +93,7 @@ export function CoverageChecker() {
               <div className="h-64 w-64 rounded-full border-2 border-accent/70 bg-accent/10 sm:h-80 sm:w-80" />
             </div>
             <div className="pointer-events-none absolute bottom-3 left-3 rounded-full bg-background/90 px-3 py-1 text-xs text-muted-foreground shadow">
-              Approx. 40-mile radius from Stanwell
+              Approx. 50-mile radius from Stanwell
             </div>
           </div>
           <div className="flex flex-col justify-center rounded-3xl border border-border bg-card p-8 shadow-sm">
@@ -149,7 +149,7 @@ export function CoverageChecker() {
                     <p className="mt-1 text-sm text-muted-foreground">
                       {result.postcode} is about{" "}
                       <strong>{result.distance.toFixed(1)} miles</strong> from Stanwell —
-                      beyond our 40-mile service radius. Give us a call, we may still be
+                      beyond our 50-mile service radius. Give us a call, we may still be
                       able to help.
                     </p>
                   </div>

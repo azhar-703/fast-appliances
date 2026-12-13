@@ -45,6 +45,7 @@ function ServicePageView() {
       crumbs={[{ name: `${page.name} repair`, href: `/${page.slug}` }]}
       faqs={page.faqs}
       jsonLd={[serviceLd]}
+      bookHref={`/?book=${page.slug}`}
     >
       {page.intro.slice(1).map((p) => (
         <p key={p} className="text-lg leading-relaxed text-foreground/90">{p}</p>

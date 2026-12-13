@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { Phone, ShieldCheck, Clock, PoundSterling, ArrowRight, MessageCircle, MapPin } from "lucide-react";
+import { CalendarCheck, Phone, ShieldCheck, Clock, PoundSterling, ArrowRight, MessageCircle, MapPin } from "lucide-react";
 import logo from "@/assets/logo.png";
 import { AREAS, SERVICES, PHONE_DISPLAY, PHONE_TEL, WHATSAPP_URL, SITE_URL, type Faq } from "@/lib/seo-pages";
 
@@ -12,6 +12,7 @@ export function SeoPageLayout({
   children,
   faqs,
   jsonLd,
+  bookHref = "/?book=1",
 }: {
   h1: string;
   lead: string;
@@ -19,6 +20,7 @@ export function SeoPageLayout({
   children: ReactNode;
   faqs: Faq[];
   jsonLd: object[];
+  bookHref?: string;
 }) {
   const breadcrumb = {
     "@context": "https://schema.org",
@@ -42,23 +44,31 @@ export function SeoPageLayout({
 
   return (
     <div className="min-h-screen bg-background text-foreground antialiased">
-      <header className="sticky top-0 z-50 border-b border-border/60 bg-background/80 backdrop-blur-xl">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-2.5">
-          <a href="/" className="flex items-center">
-            <img src={logo} alt="Fast Appliances Repair 4U" width={520} height={276} className="h-16 w-auto sm:h-20 md:h-24" />
+      <header className="sticky top-0 z-50 border-b border-border bg-background/95 shadow-sm backdrop-blur-xl">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-2 sm:px-6">
+          <a href="/" className="flex shrink-0 items-center" aria-label="Fast Appliances Repair 4U, home">
+            <img src={logo} alt="Fast Appliances Repair 4U" width={520} height={276} className="h-14 w-auto sm:h-16 lg:h-20" />
           </a>
-          <nav className="hidden items-center gap-8 text-sm text-muted-foreground md:flex">
+          <nav className="hidden items-center gap-7 text-sm font-medium text-muted-foreground lg:flex">
             <a href="/#services" className="transition-colors hover:text-foreground">Services</a>
             <a href="/areas" className="transition-colors hover:text-foreground">Areas</a>
             <a href="/#reviews" className="transition-colors hover:text-foreground">Reviews</a>
             <a href="/#contact" className="transition-colors hover:text-foreground">Contact</a>
           </nav>
-          <a
-            href={PHONE_TEL}
-            className="inline-flex items-center gap-2 rounded-full bg-primary px-4 py-2 text-sm font-medium text-primary-foreground"
-          >
-            <Phone className="h-4 w-4" /> {PHONE_DISPLAY}
-          </a>
+          <div className="flex items-center gap-2">
+            <a
+              href={PHONE_TEL}
+              className="hidden items-center gap-2 rounded-full border border-border bg-card px-4 py-2.5 text-sm font-semibold text-foreground hover:bg-muted sm:inline-flex"
+            >
+              <Phone className="h-4 w-4" /> {PHONE_DISPLAY}
+            </a>
+            <a
+              href={bookHref}
+              className="inline-flex items-center gap-2 rounded-full bg-accent px-4 py-2.5 text-sm font-semibold text-accent-foreground shadow-sm"
+            >
+              Book online
+            </a>
+          </div>
         </div>
       </header>
 
@@ -77,6 +87,12 @@ export function SeoPageLayout({
             <h1 className="mt-6 text-4xl font-semibold leading-tight tracking-tight sm:text-5xl">{h1}</h1>
             <p className="mt-5 max-w-2xl text-lg text-muted-foreground">{lead}</p>
             <div className="mt-8 flex flex-wrap gap-3">
+              <a
+                href={bookHref}
+                className="inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3.5 text-sm font-semibold text-accent-foreground shadow-[var(--shadow-elegant)]"
+              >
+                <CalendarCheck className="h-4 w-4" /> Book online
+              </a>
               <a
                 href={PHONE_TEL}
                 className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3.5 text-sm font-medium text-primary-foreground shadow-[var(--shadow-elegant)]"

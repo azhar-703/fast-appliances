@@ -4,7 +4,7 @@ import { AREAS, SERVICES, SITE_URL } from "@/lib/seo-pages";
 
 const TITLE = "Areas We Cover | Appliance Repair Staines, West London & Reading";
 const DESCRIPTION =
-  "Fast Appliances Repair covers Staines, Ashford, Hayes, Hounslow, Richmond, Kingston, Harrow, Slough, Reading and more, up to 40 miles from Stanwell. Same-day repairs from £75.";
+  "Fast Appliances Repair covers Staines, Ashford, Hayes, Hounslow, Richmond, Kingston, Harrow, Slough, Reading, Guildford, Watford, Luton and more, up to 50 miles from Stanwell. Same-day repairs from £75.";
 
 export const Route = createFileRoute("/areas/")({
   head: () => ({
@@ -24,10 +24,10 @@ function AreasIndex() {
   return (
     <SeoPageLayout
       h1="Areas we cover"
-      lead="Our engineers are based in Stanwell, near Staines and Heathrow, and repair appliances up to 40 miles away: across West London, Surrey, Berkshire and Buckinghamshire, out to Reading."
+      lead="Our engineers are based in Stanwell, near Staines and Heathrow, and repair appliances up to 50 miles away: across West London, Surrey, Berkshire and Buckinghamshire, from Reading to Luton, Guildford to Harlow."
       crumbs={[{ name: "Areas", href: "/areas" }]}
       faqs={[
-        { q: "How far do you travel?", a: "Up to 40 miles from our Stanwell base. Use the postcode checker on our homepage or call us to confirm." },
+        { q: "How far do you travel?", a: "Up to 50 miles from our Stanwell base. Use the postcode checker on our homepage or call us to confirm." },
         { q: "Do prices change by area?", a: "No. Our fixed repair price is the same everywhere we cover: £75 freestanding, £90 integrated and £110 American-style fridge freezers." },
         { q: "My town isn't listed. Do you still cover it?", a: "Very likely. These are the main towns, but we cover everywhere in between. Call 07827 045534 to check." },
       ]}
