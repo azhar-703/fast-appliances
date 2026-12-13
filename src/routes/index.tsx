@@ -718,6 +718,9 @@ function BookingDialog({
     : "";
   const whatsappHref = `https://wa.me/447827045534?text=${encodeURIComponent(bookingMessage)}`;
   const smsHref = `sms:+447827045534?&body=${encodeURIComponent(bookingMessage)}`;
+  const emailHref = `mailto:fastappliancesrepair4u@gmail.com?subject=${encodeURIComponent(
+    `Booking request: ${service?.title ?? "appliance"} – ${dayLabel} ${slotLabel} – ${data.postcode.trim().toUpperCase()}`,
+  )}&body=${encodeURIComponent(bookingMessage)}`;
   return (
     <Dialog
       open={!!service}
@@ -975,8 +978,8 @@ function BookingDialog({
               Last step: send us your booking
             </DialogTitle>
             <DialogDescription className="mt-2">
-              Tap below to send your booking details to our engineers. Your message is
-              already written; just press Send. We'll reply to confirm your{" "}
+              Choose WhatsApp, text or email to send your booking details to our
+              engineers. Your message is already written; just press Send. We'll reply to confirm your{" "}
               {dayLabel.toLowerCase()} {slotLabel} slot.
             </DialogDescription>
             <pre className="mx-auto mt-5 max-w-sm whitespace-pre-wrap rounded-xl border border-border bg-muted/50 p-4 text-left font-sans text-xs leading-relaxed text-foreground">
@@ -996,6 +999,12 @@ function BookingDialog({
                 className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-6 py-3 text-sm font-semibold text-foreground hover:bg-muted"
               >
                 <MessageSquare className="h-4 w-4" /> Send by text
+              </a>
+              <a
+                href={emailHref}
+                className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-6 py-3 text-sm font-semibold text-foreground hover:bg-muted"
+              >
+                <Mail className="h-4 w-4" /> Send by email
               </a>
             </div>
             <p className="mt-5 text-xs text-muted-foreground">
