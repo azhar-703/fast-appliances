@@ -181,7 +181,7 @@ function Index() {
       <header className="sticky top-0 z-50 border-b border-border/60 bg-background/80 backdrop-blur-xl">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-2.5">
           <a href="#top" className="flex items-center">
-            <img src={logo} alt="Fast Appliances Repair 4U" width={520} height={276} className="h-14 w-auto sm:h-16 md:h-20" />
+            <img src={logo} alt="Fast Appliances Repair 4U" width={520} height={276} className="h-16 w-auto sm:h-20 md:h-24" />
           </a>
           <nav className="hidden items-center gap-8 text-sm text-muted-foreground md:flex">
             <a href="#services" className="transition-colors hover:text-foreground">Services</a>
@@ -196,6 +196,14 @@ function Index() {
       <section id="top" className="relative overflow-hidden">
         <div className="mx-auto grid max-w-7xl gap-12 px-6 pt-16 pb-24 lg:grid-cols-[1.1fr_1fr] lg:items-center lg:pt-24 lg:pb-32">
           <div className="relative z-10">
+            <img
+              src={logo}
+              alt=""
+              aria-hidden="true"
+              width={520}
+              height={276}
+              className="mb-8 h-28 w-auto sm:h-36 lg:h-40"
+            />
             <div className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-3 py-1.5 text-xs text-muted-foreground shadow-sm">
               <span className="relative flex h-2 w-2">
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-75" />
