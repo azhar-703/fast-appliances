@@ -700,6 +700,32 @@ export const AREAS: AreaPage[] = [
       { q: "Can you come today?", a: "Call before 6pm and we aim to reach you the same day." },
     ],
   },
+  {
+    slug: "harlow",
+    name: "Harlow",
+    short: "Harlow",
+    title: "Appliance Repair Harlow (CM17–CM20) | Washing Machine, Fridge, Oven",
+    description:
+      "Appliance repair in Harlow, Old Harlow, Church Langley and Potter Street. Washing machines, fridge freezers, ovens and dishwashers. £75 fixed price, 90-day warranty.",
+    h1: "Appliance repair in Harlow",
+    postcodes: ["CM17", "CM18", "CM19", "CM20"],
+    distance: "at the far edge of our area, reached round the M25 and M11",
+    intro: [
+      "We cover Harlow and its neighbourhoods for washing machine, fridge freezer, oven, dishwasher and tumble dryer repairs. Harlow is at the far edge of our service area, so we plan Harlow visits in advance and group them together.",
+      "Call or WhatsApp us with the appliance and the fault, and we'll book you the earliest slot. You pay the same fixed repair price as everywhere else we cover, with parts quoted before fitting and a 90-day warranty on the work.",
+    ],
+    neighbourhoods: ["Harlow town centre", "Old Harlow", "Church Langley", "Newhall", "Potter Street", "Great Parndon", "Harlow Mill", "The Stow"],
+    local: {
+      heading: "Booking a repair in Harlow",
+      body: "Because Harlow is further from our Stanwell base, same-day visits aren't always possible. Most Harlow repairs are booked for the next day or a set day in the week. Send us the make, model and fault when you book, and the engineer can bring the likely parts so the repair is finished in one visit.",
+    },
+    faqs: [
+      { q: "Do you really cover Harlow?", a: "Yes. Harlow is at the edge of our area, so we schedule visits in advance rather than promising same-day. Call 07827 045534 to book." },
+      { q: "Is there a travel charge for Harlow?", a: "No. The fixed repair price is the same: £75 freestanding, £90 integrated and £110 American-style fridge freezers." },
+      { q: "Do you cover Old Harlow, Church Langley and Newhall?", a: "Yes, along with Potter Street, Great Parndon, Harlow Mill and the rest of CM17 to CM20." },
+      { q: "How can I help the repair go faster?", a: "Send us a photo of the appliance's model label and describe the fault. The engineer can then bring the most likely parts." },
+    ],
+  },
 ];
 
 export const findService = (slug: string) => SERVICES.find((s) => s.slug === slug);
