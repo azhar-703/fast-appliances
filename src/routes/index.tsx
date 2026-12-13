@@ -3,7 +3,6 @@ import { useState, useEffect, type FormEvent } from "react";
 import { createBooking, getBookedSlots } from "@/lib/api/checkout.functions";
 import {
   Phone,
-  Wrench,
   ShieldCheck,
   Clock,
   Star,
@@ -26,6 +25,7 @@ import {
   Check,
 } from "lucide-react";
 import { ApplianceLoop } from "@/components/ApplianceLoop";
+import logo from "@/assets/logo.png";
 import { CoverageChecker } from "@/components/CoverageChecker";
 import {
   Dialog,
@@ -39,17 +39,17 @@ const PHONE_TEL = "tel:+447827045534";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Appliance Repair — Same-Day 4.7★ Local Engineers" },
+      { title: "Appliance Repair — Same-Day 4.8★ Local Engineers" },
       {
         name: "description",
         content:
-          "Same-day & next-day appliance repair by trusted local engineers. Washing machines, fridges, ovens, dishwashers andmore. 4.7★ across 224 reviews.",
+          "Same-day & next-day appliance repair by trusted local engineers. Washing machines, fridges, ovens, dishwashers andmore. 4.8★ across 289 reviews.",
       },
-      { property: "og:title", content: "Appliance Repair — Same-Day 4.7★ Local Engineers" },
+      { property: "og:title", content: "Appliance Repair — Same-Day 4.8★ Local Engineers" },
       {
         property: "og:description",
         content:
-          "Same-day & next-day appliance repair by trusted local engineers. 4.7★ across 224 reviews. Book today.",
+          "Same-day & next-day appliance repair by trusted local engineers. 4.8★ across 289 reviews. Book today.",
       },
     ],
   }),
@@ -133,11 +133,8 @@ function Index() {
     <div className="min-h-screen bg-background text-foreground antialiased">
       <header className="sticky top-0 z-50 border-b border-border/60 bg-background/80 backdrop-blur-xl">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
-          <a href="#top" className="flex items-center gap-2">
-            <div className="grid h-9 w-9 place-items-center rounded-xl bg-primary text-primary-foreground">
-              <Wrench className="h-4 w-4" />
-            </div>
-            <span className="text-sm font-semibold tracking-tight">Fast Appliances Repair</span>
+          <a href="#top" className="flex items-center">
+            <img src={logo} alt="Fast Appliances Repair 4U" className="h-9 w-auto md:h-11" />
           </a>
           <nav className="hidden items-center gap-8 text-sm text-muted-foreground md:flex">
             <a href="#services" className="transition-colors hover:text-foreground">Services</a>
@@ -187,8 +184,8 @@ function Index() {
                     <Star key={i} className="h-4 w-4 fill-accent text-accent" />
                   ))}
                 </div>
-                <span className="font-semibold">4.7</span>
-                <span className="text-muted-foreground">· 224 Google reviews</span>
+                <span className="font-semibold">4.8</span>
+                <span className="text-muted-foreground">· 289 Google reviews</span>
               </div>
               <div className="h-4 w-px bg-border" />
               <div className="flex items-center gap-2 text-muted-foreground">
@@ -284,8 +281,8 @@ function Index() {
       <section className="border-y border-border bg-primary text-primary-foreground">
         <div className="mx-auto grid max-w-7xl gap-10 px-6 py-16 sm:grid-cols-2 lg:grid-cols-4">
           {[
-            { k: "4.7★", v: "Google rating" },
-            { k: "224+", v: "Verified reviews" },
+            { k: "4.8★", v: "Google rating" },
+            { k: "289", v: "Google reviews" },
             { k: "<3h", v: "Average response" },
             { k: "90 days", v: "Repair warranty" },
           ].map((s) => (
@@ -311,7 +308,7 @@ function Index() {
                   <Star key={i} className="h-4 w-4 fill-accent text-accent" />
                 ))}
               </div>
-              <span className="text-sm text-muted-foreground">4.7 from 224 Google reviews</span>
+              <span className="text-sm text-muted-foreground">4.8 from 289 Google reviews</span>
             </div>
           </div>
           <div className="mt-14 grid gap-4 md:grid-cols-3">
@@ -347,7 +344,7 @@ function Index() {
               Why customers choose Fast Appliances Repair.
             </h2>
             <p className="mt-4 text-muted-foreground">
-              Local engineers, honest pricing and repairs that last — that's why 224+ customers rate us 4.7★.
+              Local engineers, honest pricing and repairs that last — that's why 289 customers rate us 4.8★.
             </p>
           </div>
           <div className="mt-16 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -379,8 +376,8 @@ function Index() {
               },
               {
                 icon: Award,
-                title: "4.7★ rated service",
-                desc: "224+ verified Google reviews and counting. Customers mention our speed, honesty and tidy workmanship most often.",
+                title: "4.8★ rated service",
+                desc: "289 Google reviews and counting. Customers mention our speed, honesty and tidy workmanship most often.",
               },
             ].map((item) => {
               const Icon = item.icon;
@@ -473,7 +470,7 @@ function Index() {
       <footer className="border-t border-border">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-6 py-8 text-xs text-muted-foreground sm:flex-row">
           <p>© {new Date().getFullYear()} Fast Appliances Repair. All rights reserved.</p>
-          <p>Same-day local appliance repair · 4.7★ on Google</p>
+          <p>Same-day local appliance repair · 4.8★ on Google</p>
         </div>
       </footer>
       <BookingDialog
