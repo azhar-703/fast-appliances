@@ -31,6 +31,15 @@ async function normalizeCatastrophicSsrResponse(response: Response): Promise<Res
 }
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
+    // Send the bare domain to the www address so Google sees one copy of the site.
+    const url = new URL(request.url);
+    const host = (request.headers.get("x-forwarded-host") ?? request.headers.get("host") ?? url.host)
+      .split(",")[0]
+      .trim()
+      .toLowerCase();
+    if (host === "fastappliancesrepair.co.uk" || host === "fastappliancesrepair.co.uk:443") {
+      return Response.redirect(`https://www.fastappliancesrepair.co.uk${url.pathname}${url.search}`, 301);
+    }
     try {
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);

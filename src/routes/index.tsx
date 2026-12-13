@@ -36,22 +36,67 @@ import {
 } from "@/components/ui/dialog";
 const PHONE_DISPLAY = "07827 045534";
 const PHONE_TEL = "tel:+447827045534";
+const SITE_URL = "https://www.fastappliancesrepair.co.uk/";
+const AREAS = [
+  "Staines-upon-Thames",
+  "Ashford",
+  "Stanwell",
+  "Feltham",
+  "Hounslow",
+  "Hayes",
+  "Southall",
+  "Uxbridge",
+  "West Drayton",
+  "Sunbury-on-Thames",
+  "Shepperton",
+  "Egham",
+  "Windsor",
+  "Slough",
+];
+const localBusinessJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "HomeAndConstructionBusiness",
+  name: "Fast Appliances Repair 4U",
+  legalName: "Fast Appliances Repair 4U Ltd",
+  url: SITE_URL,
+  logo: `${SITE_URL}logo.png`,
+  image: `${SITE_URL}logo.png`,
+  telephone: "+447827045534",
+  email: "fastappliancesrepair4u@gmail.com",
+  priceRange: "££",
+  description:
+    "Same-day domestic appliance repair for washing machines, fridges, freezers, ovens, dishwashers, tumble dryers and microwaves across Staines, Ashford and West London.",
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Stanwell",
+    addressRegion: "Surrey",
+    addressCountry: "GB",
+  },
+  areaServed: AREAS.map((name) => ({ "@type": "City", name })),
+  makesOffer: [
+    { name: "Freestanding appliance repair", price: "75" },
+    { name: "Integrated appliance repair", price: "90" },
+    { name: "American-style fridge freezer repair", price: "110" },
+  ].map((o) => ({ "@type": "Offer", name: o.name, price: o.price, priceCurrency: "GBP" })),
+};
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Appliance Repair — Same-Day 4.8★ Local Engineers" },
+      { title: "Appliance Repair Staines, Ashford & Hayes | Same-Day | Fast Appliances" },
       {
         name: "description",
         content:
-          "Same-day & next-day appliance repair by trusted local engineers. Washing machines, fridges, ovens, dishwashers andmore. 4.8★ across 289 reviews.",
+          "Same-day appliance repair in Staines, Ashford, Stanwell, Hayes & West London. Washing machines, fridges, ovens, dishwashers and more. £75 fixed price, 90-day warranty.",
       },
-      { property: "og:title", content: "Appliance Repair — Same-Day 4.8★ Local Engineers" },
+      { property: "og:title", content: "Appliance Repair Staines, Ashford & Hayes | Same-Day | Fast Appliances" },
       {
         property: "og:description",
         content:
-          "Same-day & next-day appliance repair by trusted local engineers. 4.8★ across 289 reviews. Book today.",
+          "Same-day appliance repair in Staines, Ashford, Stanwell, Hayes & West London. £75 fixed price, 90-day warranty. Call 07827 045534.",
       },
+      { property: "og:url", content: SITE_URL },
     ],
+    links: [{ rel: "canonical", href: SITE_URL }],
   }),
   component: Index,
 });
@@ -157,10 +202,12 @@ function Index() {
               Same-day before 6pm · next-day available
             </div>
             <h1 className="mt-6 text-5xl font-semibold leading-[1.05] tracking-tight sm:text-6xl lg:text-7xl">
-              Broken appliance? <span className="italic text-muted-foreground">Fixed today or tomorrow.</span>
+              Appliance repair in Staines &amp; Ashford.{" "}
+              <span className="italic text-muted-foreground">Fixed today or tomorrow.</span>
             </h1>
             <p className="mt-6 max-w-xl text-lg text-muted-foreground">
-              Trusted local engineers for washing machines, fridges and ovens.
+              Broken appliance? Trusted local engineers for washing machines, fridges, ovens and
+              dishwashers across Staines, Ashford, Stanwell, Hayes and West London.
               Transparent pricing and a 90-day repair warranty.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-3">
@@ -372,7 +419,7 @@ function Index() {
               {
                 icon: Sparkles,
                 title: "Genuine parts",
-                desc: "We fit manufacturer-approved parts where possible, so your appliance performs like it should and lastslonger.",
+                desc: "We fit manufacturer-approved parts where possible, so your appliance performs like it should and lasts longer.",
               },
               {
                 icon: Award,
@@ -468,8 +515,23 @@ function Index() {
         </div>
       </section>
       <footer className="border-t border-border">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessJsonLd) }}
+        />
+        <div className="mx-auto max-w-7xl px-6 pt-10 text-xs text-muted-foreground">
+          <h2 className="text-sm font-semibold text-foreground">Areas we cover</h2>
+          <p className="mt-2 leading-relaxed">
+            Appliance repair in {AREAS.join(", ")} and surrounding areas, up to 40 miles from
+            our Stanwell base.
+          </p>
+        </div>
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-6 py-8 text-xs text-muted-foreground sm:flex-row">
-          <p>© {new Date().getFullYear()} Fast Appliances Repair. All rights reserved.</p>
+          <p>
+            © {new Date().getFullYear()} Fast Appliances Repair 4U Ltd. Registered in England and
+            Wales, company no. 14722203. Registered office: Suite 203 Crown House, North Circular
+            Road, London, NW10 7NP.
+          </p>
           <p>Same-day local appliance repair · 4.8★ on Google</p>
         </div>
       </footer>

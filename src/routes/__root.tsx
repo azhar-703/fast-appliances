@@ -72,14 +72,18 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Lovable App" },
-      { name: "description", content: "Lovable Generated Project" },
-      { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Lovable App" },
-      { property: "og:description", content: "Lovable Generated Project" },
+      { title: "Fast Appliances Repair 4U | Appliance Repair Staines & West London" },
+      {
+        name: "description",
+        content:
+          "Same-day appliance repair in Staines, Ashford, Stanwell, Hayes & West London. £75 fixed price, 90-day warranty. Call 07827 045534.",
+      },
+      { name: "author", content: "Fast Appliances Repair 4U Ltd" },
+      { property: "og:site_name", content: "Fast Appliances Repair 4U" },
+      { property: "og:locale", content: "en_GB" },
       { property: "og:type", content: "website" },
+      { property: "og:image", content: "https://www.fastappliancesrepair.co.uk/logo.png" },
       { name: "twitter:card", content: "summary" },
-      { name: "twitter:site", content: "@Lovable" },
     ],
     links: [
       {
@@ -95,7 +99,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 });
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en-GB">
       <head>
         <HeadContent />
       </head>
