@@ -2,9 +2,9 @@ import { createFileRoute } from "@tanstack/react-router";
 import { SeoPageLayout, LinkGrid } from "@/components/SeoPageLayout";
 import { AREAS, SERVICES, SITE_URL } from "@/lib/seo-pages";
 
-const TITLE = "Areas We Cover | Appliance Repair Staines, West London & Reading";
+const TITLE = "Areas We Cover | Appliance Repair Staines & West London";
 const DESCRIPTION =
-  "Fast Appliances Repair covers Staines, Ashford, Hayes, Hounslow, Richmond, Kingston, Harrow, Slough, Reading, Guildford, Watford, Luton and more, up to 50 miles from Stanwell. Same-day repairs from £75.";
+  "Appliance repair across Staines, West London, Surrey, Berkshire and Bucks. Find your town for local prices, postcodes and same-day slots. Call 07827 045534.";
 
 export const Route = createFileRoute("/areas/")({
   head: () => ({

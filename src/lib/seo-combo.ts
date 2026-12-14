@@ -1,0 +1,101 @@
+// Service + town pages, e.g. /washing-machine-repair/staines-upon-thames.
+// Built from the service data and the town data so each page combines the
+// appliance's faults and prices with the town's postcodes, streets and housing.
+import {
+  AREAS,
+  SERVICES,
+  CORE_AREA_SLUGS,
+  isComboPage,
+  type AreaPage,
+  type Faq,
+  type ServicePage,
+} from "./seo-pages";
+
+export type ComboPage = {
+  service: ServicePage;
+  area: AreaPage;
+  title: string;
+  description: string;
+  h1: string;
+  lead: string;
+  coverage: string;
+  faqs: Faq[];
+};
+
+const titleCase = (s: string) =>
+  s
+    .replace(" and ", " & ")
+    .split(" ")
+    .map((w) => (w === "&" ? w : w[0].toUpperCase() + w.slice(1)))
+    .join(" ");
+
+const listJoin = (items: string[]) =>
+  items.length <= 1 ? items.join("") : `${items.slice(0, -1).join(", ")} and ${items[items.length - 1]}`;
+
+function pickTitle(service: ServicePage, area: AreaPage) {
+  const name = titleCase(service.name);
+  const from = Math.min(...service.prices.map((p) => p.price));
+  const pc = area.postcodes.length <= 2 ? ` (${area.postcodes.join(", ")})` : "";
+  const options = [
+    `${name} Repair ${area.short}${pc} | Same-Day | £${from}`,
+    `${name} Repair ${area.short} | Same-Day | £${from}`,
+    `${name} Repair ${area.short} | Same-Day`,
+    `${name} Repair ${area.short}`,
+  ];
+  return options.find((t) => t.length <= 60) ?? options[options.length - 1];
+}
+
+function pickDescription(service: ServicePage, area: AreaPage) {
+  const lower = service.name.toLowerCase();
+  const from = Math.min(...service.prices.map((p) => p.price));
+  const options = [
+    `${service.name} repair in ${area.name} (${area.postcodes.join(", ")}) by local engineers. Same-day visits, £${from} fixed price, 90-day warranty.`,
+    `Local ${lower} repair in ${area.short} (${area.postcodes.join(", ")}). Same-day visits from our Stanwell base, £${from} fixed price, 90-day warranty.`,
+    `Local ${lower} repair in ${area.short}. Same-day visits, £${from} fixed price, 90-day warranty.`,
+  ];
+  return options.find((d) => d.length <= 160) ?? options[options.length - 1];
+}
+
+export function buildCombo(serviceSlug: string, areaSlug: string): ComboPage | undefined {
+  if (!isComboPage(serviceSlug, areaSlug)) return undefined;
+  const service = SERVICES.find((s) => s.slug === serviceSlug);
+  const area = AREAS.find((a) => a.slug === areaSlug);
+  if (!service || !area) return undefined;
+
+  const lower = service.name.toLowerCase();
+  const prices = service.prices.map((p) => `£${p.price} (${p.label.toLowerCase()})`);
+  const isBase = area.slug === "stanwell";
+
+  return {
+    service,
+    area,
+    title: pickTitle(service, area),
+    description: pickDescription(service, area),
+    h1: `${service.name} repair in ${area.name}`,
+    lead: isBase
+      ? `Our engineers are based in Stanwell, so ${lower} repairs in ${area.postcodes.join(", ")} are among the quickest we do. Call before 6pm for a same-day visit.`
+      : `Local ${lower} repair across ${area.postcodes.join(", ")}, ${area.distance}. Call before 6pm and we aim to be with you the same day.`,
+    coverage: `We repair ${lower}s in homes, flats and rented properties across ${listJoin(area.neighbourhoods)}. Our fixed repair price is ${listJoin(prices)}, with any parts quoted before we fit them and a 90-day warranty on parts and labour.`,
+    faqs: [
+      {
+        q: `How much is a ${lower} repair in ${area.short}?`,
+        a: `The same fixed price as everywhere we cover: ${listJoin(prices)}. There is no extra travel charge for ${area.short}, and parts are quoted before fitting.`,
+      },
+      {
+        q: `Can you come to ${area.short} today?`,
+        a: isBase
+          ? "Yes, in most cases. We're based in Stanwell, so call before 6pm and we can usually reach you the same day. Next-day slots are always available."
+          : `${area.short} is ${area.distance}. Call before 6pm and we aim to reach you the same day; next-day slots are always available.`,
+      },
+      ...service.faqs.slice(0, 2),
+      {
+        q: "Can you work with my landlord or letting agent?",
+        a: "Yes. We can invoice a landlord or letting agent directly; just tell us when you book.",
+      },
+    ],
+  };
+}
+
+export const ALL_COMBOS = CORE_AREA_SLUGS.flatMap((a) =>
+  SERVICES.filter((s) => isComboPage(s.slug, a)).map((s) => ({ service: s.slug, area: a })),
+);

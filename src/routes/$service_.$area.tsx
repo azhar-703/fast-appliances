@@ -1,0 +1,142 @@
+import { createFileRoute, notFound } from "@tanstack/react-router";
+import { CheckCircle2, MapPin } from "lucide-react";
+import { SeoPageLayout, LinkGrid } from "@/components/SeoPageLayout";
+import { AREAS, CORE_AREA_SLUGS, PROVIDER_REF, SERVICES, SITE_URL, comboHref, isComboPage } from "@/lib/seo-pages";
+import { buildCombo } from "@/lib/seo-combo";
+
+// /$service/$area, e.g. /washing-machine-repair/staines-upon-thames.
+// The trailing underscore keeps this page separate from the /$service page layout.
+export const Route = createFileRoute("/$service_/$area")({
+  loader: ({ params }) => {
+    const page = buildCombo(params.service, params.area);
+    if (!page) throw notFound();
+    return { serviceSlug: params.service, areaSlug: params.area, title: page.title, description: page.description };
+  },
+  head: ({ loaderData }) => {
+    if (!loaderData) return {};
+    const url = `${SITE_URL}${comboHref(loaderData.serviceSlug, loaderData.areaSlug)}`;
+    return {
+      meta: [
+        { title: loaderData.title },
+        { name: "description", content: loaderData.description },
+        { property: "og:title", content: loaderData.title },
+        { property: "og:description", content: loaderData.description },
+        { property: "og:url", content: url },
+      ],
+      links: [{ rel: "canonical", href: url }],
+    };
+  },
+  component: ComboPageView,
+});
+
+function ComboPageView() {
+  const { serviceSlug, areaSlug } = Route.useLoaderData();
+  const page = buildCombo(serviceSlug, areaSlug)!;
+  const { service, area } = page;
+  const url = `${SITE_URL}${comboHref(service.slug, area.slug)}`;
+  const serviceLd = {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: page.h1,
+    serviceType: `${service.name} repair`,
+    url,
+    provider: PROVIDER_REF,
+    areaServed: { "@type": "Place", name: area.name },
+    offers: service.prices.map((p) => ({ "@type": "Offer", name: p.label, price: String(p.price), priceCurrency: "GBP" })),
+  };
+
+  return (
+    <SeoPageLayout
+      h1={page.h1}
+      lead={page.lead}
+      crumbs={[
+        { name: `${service.name} repair`, href: `/${service.slug}` },
+        { name: area.name, href: comboHref(service.slug, area.slug) },
+      ]}
+      faqs={page.faqs}
+      jsonLd={[serviceLd]}
+      bookHref={`/?book=${service.slug}`}
+    >
+      <p className="text-lg leading-relaxed text-foreground/90">{page.coverage}</p>
+
+      <section className="mt-10 grid gap-4 sm:grid-cols-2">
+        <div className="rounded-2xl border border-border bg-card p-6">
+          <h2 className="flex items-center gap-2 font-semibold">
+            <MapPin className="h-4 w-4 text-accent" /> Postcodes covered
+          </h2>
+          <p className="mt-2 text-sm text-muted-foreground">
+            {area.postcodes.join(", ")}: {area.distance}.
+          </p>
+        </div>
+        <div className="rounded-2xl border border-border bg-card p-6">
+          <h2 className="font-semibold">Neighbourhoods</h2>
+          <p className="mt-2 text-sm text-muted-foreground">{area.neighbourhoods.join(", ")}.</p>
+        </div>
+      </section>
+
+      <section className="mt-12">
+        <h2 className="text-2xl font-semibold tracking-tight">
+          {service.name} repair prices in {area.short}
+        </h2>
+        <div className="mt-5 grid gap-3 sm:grid-cols-3">
+          {service.prices.map((p) => (
+            <div key={p.label} className="rounded-2xl border border-border bg-card p-6">
+              <p className="text-3xl font-semibold">£{p.price}</p>
+              <p className="mt-1 text-sm text-muted-foreground">{p.label}</p>
+            </div>
+          ))}
+        </div>
+        <p className="mt-3 text-sm text-muted-foreground">
+          Fixed repair price with no extra travel charge. Parts quoted before fitting. 90-day warranty on parts and labour.
+        </p>
+      </section>
+
+      <section className="mt-12">
+        <h2 className="text-2xl font-semibold tracking-tight">
+          {service.name} faults we fix in {area.short}
+        </h2>
+        <div className="mt-5 grid gap-4 sm:grid-cols-2">
+          {service.faults.map((f) => (
+            <div key={f.name} className="rounded-2xl border border-border bg-card p-6">
+              <h3 className="flex items-center gap-2 font-semibold">
+                <CheckCircle2 className="h-4 w-4 text-accent" /> {f.name}
+              </h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{f.detail}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="mt-12">
+        <h2 className="text-2xl font-semibold tracking-tight">{area.local.heading}</h2>
+        <p className="mt-3 leading-relaxed text-muted-foreground">{area.local.body}</p>
+      </section>
+
+      <section className="mt-12 rounded-2xl border border-accent/30 bg-accent/5 p-6">
+        <h2 className="text-xl font-semibold tracking-tight">{service.tips.heading}</h2>
+        <p className="mt-2 leading-relaxed text-muted-foreground">{service.tips.body}</p>
+      </section>
+
+      <LinkGrid
+        title={`Other repairs in ${area.short}`}
+        links={[
+          ...SERVICES.filter((s) => s.slug !== service.slug).map((s) => ({
+            href: isComboPage(s.slug, area.slug) ? comboHref(s.slug, area.slug) : `/${s.slug}`,
+            label: `${s.name} repair ${area.short}`,
+          })),
+          { href: `/areas/${area.slug}`, label: `All appliance repairs in ${area.short}` },
+        ]}
+      />
+      <LinkGrid
+        title={`${service.name} repair nearby`}
+        links={[
+          ...CORE_AREA_SLUGS.filter((a) => a !== area.slug).map((a) => {
+            const other = AREAS.find((x) => x.slug === a)!;
+            return { href: comboHref(service.slug, a), label: `${service.name} repair ${other.short}` };
+          }),
+          { href: `/${service.slug}`, label: `${service.name} repair: all areas` },
+        ]}
+      />
+    </SeoPageLayout>
+  );
+}

@@ -28,7 +28,7 @@ import { ApplianceLoop } from "@/components/ApplianceLoop";
 import logo from "@/assets/logo.png";
 import { CoverageChecker } from "@/components/CoverageChecker";
 import { SiteFooter } from "@/components/SeoPageLayout";
-import { AREAS as AREA_PAGES, SERVICES as SERVICE_PAGES } from "@/lib/seo-pages";
+import { BUSINESS_ID, SERVICES as SERVICE_PAGES } from "@/lib/seo-pages";
 import {
   Dialog,
   DialogContent,
@@ -55,9 +55,12 @@ const AREAS = [
   "Windsor",
   "Slough",
 ];
+// Central Stanwell, where the engineers are based.
+const BASE_GEO = { "@type": "GeoCoordinates", latitude: 51.457, longitude: -0.473 };
 const localBusinessJsonLd = {
   "@context": "https://schema.org",
   "@type": "HomeAndConstructionBusiness",
+  "@id": BUSINESS_ID,
   name: "Fast Appliances Repair 4U",
   legalName: "Fast Appliances Repair 4U Ltd",
   url: SITE_URL,
@@ -65,16 +68,23 @@ const localBusinessJsonLd = {
   image: `${SITE_URL}logo.png`,
   telephone: "+447827045534",
   email: "fastappliancesrepair4u@gmail.com",
-  priceRange: "££",
+  priceRange: "£75-£110",
   description:
     "Same-day domestic appliance repair for washing machines, fridges, freezers, ovens, dishwashers, tumble dryers and microwaves across Staines, Ashford and West London.",
   address: {
     "@type": "PostalAddress",
     addressLocality: "Stanwell",
     addressRegion: "Surrey",
+    postalCode: "TW19",
     addressCountry: "GB",
   },
-  areaServed: [...new Set([...AREAS, ...AREA_PAGES.map((a) => a.name)])].map((name) => ({ "@type": "Place", name })),
+  geo: BASE_GEO,
+  // Service area: about 50 miles around Stanwell, plus the core towns by name.
+  areaServed: [
+    { "@type": "GeoCircle", geoMidpoint: BASE_GEO, geoRadius: "80000" },
+    ...AREAS.map((name) => ({ "@type": "Place", name })),
+  ],
+  sameAs: ["https://find-and-update.company-information.service.gov.uk/company/14722203"],
   makesOffer: [
     { name: "Freestanding appliance repair", price: "75" },
     { name: "Integrated appliance repair", price: "90" },
@@ -84,13 +94,13 @@ const localBusinessJsonLd = {
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Appliance Repair Staines, Ashford & Hayes | Same-Day | Fast Appliances" },
+      { title: "Appliance Repair Staines & Ashford | Same-Day | Fast Appliances" },
       {
         name: "description",
         content:
-          "Same-day appliance repair in Staines, Ashford, Stanwell, Hayes & West London. Washing machines, fridges, ovens, dishwashers and more. £75 fixed price, 90-day warranty.",
+          "Same-day appliance repair in Staines, Ashford, Stanwell, Hayes and West London. Washers, fridges, ovens, dishwashers. £75 fixed price, 90-day warranty.",
       },
-      { property: "og:title", content: "Appliance Repair Staines, Ashford & Hayes | Same-Day | Fast Appliances" },
+      { property: "og:title", content: "Appliance Repair Staines & Ashford | Same-Day | Fast Appliances" },
       {
         property: "og:description",
         content:
@@ -109,6 +119,7 @@ type Service = {
   desc: string;
   installOptions: InstallOption[];
   pricing: Partial<Record<InstallOption, number>>;
+  pages: { href: string; label: string }[];
 };
 const services: Service[] = [
   {
@@ -117,6 +128,7 @@ const services: Service[] = [
     desc: "Drum, motor, pump and electronic faults — repaired on-site.",
     installOptions: ["Freestanding", "Integrated"],
     pricing: { Freestanding: 75, Integrated: 90 },
+    pages: [{ href: "/washing-machine-repair", label: "Washing machine repair" }],
   },
   {
     icon: Refrigerator,
@@ -124,6 +136,7 @@ const services: Service[] = [
     desc: "Cooling, compressor, thermostat and seal repairs.",
     installOptions: ["Freestanding", "Integrated", "American style"],
     pricing: { Freestanding: 75, Integrated: 90, "American style": 110 },
+    pages: [{ href: "/fridge-freezer-repair", label: "Fridge freezer repair" }],
   },
   {
     icon: ChefHat,
@@ -131,6 +144,7 @@ const services: Service[] = [
     desc: "Heating element, thermostat, fan and door seal repairs.",
     installOptions: ["Freestanding", "Integrated"],
     pricing: { Freestanding: 75, Integrated: 90 },
+    pages: [{ href: "/oven-cooker-repair", label: "Oven and cooker repair" }],
   },
   {
     icon: Snowflake,
@@ -138,6 +152,10 @@ const services: Service[] = [
     desc: "Drainage, heating and sensor diagnostics.",
     installOptions: ["Freestanding", "Integrated"],
     pricing: { Freestanding: 75, Integrated: 90 },
+    pages: [
+      { href: "/tumble-dryer-repair", label: "Tumble dryer repair" },
+      { href: "/dishwasher-repair", label: "Dishwasher repair" },
+    ],
   },
   {
     icon: Microwave,
@@ -145,6 +163,7 @@ const services: Service[] = [
     desc: "Magnetron, door switch and turntable repairs.",
     installOptions: ["Freestanding", "Integrated"],
     pricing: { Freestanding: 75, Integrated: 90 },
+    pages: [{ href: "/microwave-repair", label: "Microwave repair" }],
   },
 ];
 const BOOK_SLUG_TO_SERVICE: Record<string, string> = {
@@ -153,6 +172,7 @@ const BOOK_SLUG_TO_SERVICE: Record<string, string> = {
   "oven-cooker-repair": "Ovens",
   "dishwasher-repair": "Dryers & Dishwashers",
   "tumble-dryer-repair": "Dryers & Dishwashers",
+  "microwave-repair": "Microwaves",
 };
 const steps = [
   { n: "01", title: "Call or book online", desc: "Tell us the appliance and the symptom in under a minute." },
@@ -317,21 +337,32 @@ function Index() {
             {services.map((service) => {
               const Icon = service.icon;
               return (
-                <button
+                <div
                   key={service.title}
-                  type="button"
-                  onClick={() => setActiveService(service)}
-                  className="group relative overflow-hidden rounded-2xl border border-border bg-card p-7 text-left transition-all hover:-translate-y-1 hover:border-accent/40 hover:shadow-[var(--shadow-elegant)] focus:outline-none  focus:ring-2 focus:ring-accent"
+                  className="group relative flex flex-col overflow-hidden rounded-2xl border border-border bg-card transition-all hover:-translate-y-1 hover:border-accent/40 hover:shadow-[var(--shadow-elegant)]"
                 >
-                  <div className="grid h-12 w-12 place-items-center rounded-xl bg-primary text-primary-foreground transition-colors group-hover:bg-accent group-hover:text-accent-foreground">
-                    <Icon className="h-5 w-5" />
+                  <button
+                    type="button"
+                    onClick={() => setActiveService(service)}
+                    className="flex-1 rounded-2xl p-7 pb-4 text-left focus:outline-none focus:ring-2 focus:ring-accent"
+                  >
+                    <div className="grid h-12 w-12 place-items-center rounded-xl bg-primary text-primary-foreground transition-colors group-hover:bg-accent group-hover:text-accent-foreground">
+                      <Icon className="h-5 w-5" />
+                    </div>
+                    <h3 className="mt-6 text-lg font-semibold tracking-tight">{service.title}</h3>
+                    <p className="mt-2 text-sm text-muted-foreground">{service.desc}</p>
+                    <span className="mt-5 inline-flex items-center gap-1 text-xs font-medium text-accent">
+                      View pricing & book <ArrowRight className="h-3 w-3" />
+                    </span>
+                  </button>
+                  <div className="flex flex-wrap gap-x-4 gap-y-1 px-7 pb-6 text-xs">
+                    {service.pages.map((p) => (
+                      <a key={p.href} href={p.href} className="text-muted-foreground underline-offset-2 hover:text-foreground hover:underline">
+                        {p.label} →
+                      </a>
+                    ))}
                   </div>
-                  <h3 className="mt-6 text-lg font-semibold tracking-tight">{service.title}</h3>
-                  <p className="mt-2 text-sm text-muted-foreground">{service.desc}</p>
-                  <span className="mt-5 inline-flex items-center gap-1 text-xs font-medium text-accent">
-                    View pricing & book <ArrowRight className="h-3 w-3" />
-                  </span>
-                </button>
+                </div>
               );
             })}
           </div>

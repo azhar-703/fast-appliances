@@ -1,7 +1,7 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
 import { CheckCircle2 } from "lucide-react";
 import { SeoPageLayout, LinkGrid } from "@/components/SeoPageLayout";
-import { AREAS, SERVICES, SITE_URL, findService } from "@/lib/seo-pages";
+import { AREAS, PROVIDER_REF, SERVICES, SITE_URL, comboHref, findService, isComboPage } from "@/lib/seo-pages";
 
 export const Route = createFileRoute("/$service")({
   loader: ({ params }) => {
@@ -34,7 +34,7 @@ function ServicePageView() {
     name: `${page.name} repair`,
     serviceType: `${page.name} repair`,
     url: `${SITE_URL}/${page.slug}`,
-    provider: { "@type": "HomeAndConstructionBusiness", name: "Fast Appliances Repair 4U", telephone: "+447827045534", url: `${SITE_URL}/` },
+    provider: PROVIDER_REF,
     areaServed: AREAS.map((a) => a.name),
     offers: page.prices.map((p) => ({ "@type": "Offer", name: p.label, price: String(p.price), priceCurrency: "GBP" })),
   };
@@ -94,7 +94,10 @@ function ServicePageView() {
 
       <LinkGrid
         title={`${page.name} repair near you`}
-        links={AREAS.map((a) => ({ href: `/areas/${a.slug}`, label: `${page.name} repair ${a.short}` }))}
+        links={AREAS.map((a) => ({
+          href: isComboPage(page.slug, a.slug) ? comboHref(page.slug, a.slug) : `/areas/${a.slug}`,
+          label: `${page.name} repair ${a.short}`,
+        }))}
       />
       <LinkGrid
         title="Other appliances we repair"

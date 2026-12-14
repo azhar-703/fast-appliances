@@ -12,7 +12,7 @@ export const EXTRA_AREAS: AreaPage[] = [
     slug: "walton-weybridge",
     name: "Walton-on-Thames & Weybridge",
     short: "Walton & Weybridge",
-    title: "Appliance Repair Walton-on-Thames & Weybridge (KT12, KT13) | £75",
+    title: "Appliance Repair Walton & Weybridge (KT12, KT13) | £75 Fixed",
     description:
       "Same-day appliance repair in Walton-on-Thames, Weybridge, Hersham and Addlestone. Washing machines, fridges, ovens and dishwashers. £75 fixed price, 90-day warranty.",
     h1: "Appliance repair in Walton-on-Thames and Weybridge",
@@ -37,7 +37,7 @@ export const EXTRA_AREAS: AreaPage[] = [
     slug: "woking",
     name: "Woking",
     short: "Woking",
-    title: "Appliance Repair Woking (GU21, GU22) | Same-Day | £75 Fixed Price",
+    title: "Appliance Repair Woking (GU21, GU22) | Same-Day | £75",
     description:
       "Appliance repair in Woking, Byfleet, West Byfleet, Knaphill and Horsell. Washing machines, fridges, ovens, dishwashers and dryers. £75 fixed price, 90-day warranty.",
     h1: "Appliance repair in Woking",
@@ -62,7 +62,7 @@ export const EXTRA_AREAS: AreaPage[] = [
     slug: "guildford",
     name: "Guildford",
     short: "Guildford",
-    title: "Appliance Repair Guildford (GU1, GU2, GU4) | Washing Machine, Fridge, Oven",
+    title: "Appliance Repair Guildford (GU1, GU2, GU4) | Same-Day | £75",
     description:
       "Appliance repair in Guildford, Merrow, Burpham and Stoughton. Washing machine, fridge freezer, oven and dishwasher repairs. £75 fixed price, 90-day warranty.",
     h1: "Appliance repair in Guildford",
@@ -112,7 +112,7 @@ export const EXTRA_AREAS: AreaPage[] = [
     slug: "wimbledon",
     name: "Wimbledon",
     short: "Wimbledon",
-    title: "Appliance Repair Wimbledon (SW19, SW20) | Same-Day | £75 Fixed Price",
+    title: "Appliance Repair Wimbledon (SW19, SW20) | Same-Day | £75",
     description:
       "Same-day appliance repair in Wimbledon, Raynes Park and Morden. Washing machine, fridge, oven and dishwasher repairs. £75 fixed price, 90-day warranty.",
     h1: "Appliance repair in Wimbledon",
@@ -137,7 +137,7 @@ export const EXTRA_AREAS: AreaPage[] = [
     slug: "croydon-sutton",
     name: "Croydon & Sutton",
     short: "Croydon & Sutton",
-    title: "Appliance Repair Croydon & Sutton (CR0, SM1–SM3) | £75 Fixed Price",
+    title: "Appliance Repair Croydon & Sutton | Same-Day | £75 Fixed",
     description:
       "Appliance repair in Croydon, Sutton, Cheam, Carshalton and Purley. Washing machines, fridge freezers, ovens and dishwashers. £75 fixed price, 90-day warranty.",
     h1: "Appliance repair in Croydon and Sutton",
@@ -187,7 +187,7 @@ export const EXTRA_AREAS: AreaPage[] = [
     slug: "gerrards-cross-beaconsfield",
     name: "Gerrards Cross & Beaconsfield",
     short: "Gerrards Cross & Beaconsfield",
-    title: "Appliance Repair Gerrards Cross, Beaconsfield & Iver | £75 Fixed Price",
+    title: "Appliance Repair Gerrards Cross & Beaconsfield | £75 Fixed",
     description:
       "Appliance repair in Gerrards Cross, Beaconsfield, Iver, Denham and Chalfont St Peter. Washing machines, fridges, ovens and dishwashers. 90-day warranty.",
     h1: "Appliance repair in Gerrards Cross and Beaconsfield",
@@ -287,7 +287,7 @@ export const EXTRA_AREAS: AreaPage[] = [
     slug: "camberley-farnborough",
     name: "Camberley, Farnborough & Bagshot",
     short: "Camberley & Farnborough",
-    title: "Appliance Repair Camberley, Farnborough & Bagshot (GU14–GU19) | £75",
+    title: "Appliance Repair Camberley & Farnborough | Same-Day | £75",
     description:
       "Appliance repair in Camberley, Farnborough, Bagshot, Frimley, Lightwater and Aldershot. Washing machines, fridges, ovens and dishwashers. 90-day warranty.",
     h1: "Appliance repair in Camberley and Farnborough",
@@ -312,7 +312,7 @@ export const EXTRA_AREAS: AreaPage[] = [
     slug: "ascot-sunningdale",
     name: "Ascot, Sunningdale & Virginia Water",
     short: "Ascot & Sunningdale",
-    title: "Appliance Repair Ascot & Sunningdale (SL5, GU25) | Same-Day | £75",
+    title: "Appliance Repair Ascot & Sunningdale | Same-Day | £75",
     description:
       "Same-day appliance repair in Ascot, Sunningdale, Sunninghill, Virginia Water and Chertsey. Washing machines, fridges, ovens and dishwashers. 90-day warranty.",
     h1: "Appliance repair in Ascot and Sunningdale",
@@ -337,7 +337,7 @@ export const EXTRA_AREAS: AreaPage[] = [
     slug: "henley-on-thames",
     name: "Henley-on-Thames",
     short: "Henley",
-    title: "Appliance Repair Henley-on-Thames (RG9) | Washing Machine, Fridge, Oven",
+    title: "Appliance Repair Henley-on-Thames (RG9) | Same-Day | £75",
     description:
       "Appliance repair in Henley-on-Thames, Wargrave and Shiplake. Washing machines, fridge freezers, ovens, dishwashers and dryers. £75 fixed price, 90-day warranty.",
     h1: "Appliance repair in Henley-on-Thames",
@@ -362,7 +362,7 @@ export const EXTRA_AREAS: AreaPage[] = [
     slug: "basingstoke",
     name: "Basingstoke",
     short: "Basingstoke",
-    title: "Appliance Repair Basingstoke (RG21–RG24) | Washing Machine, Fridge, Oven",
+    title: "Appliance Repair Basingstoke (RG21-RG24) | Same-Day | £75",
     description:
       "Appliance repair in Basingstoke, Chineham, Hatch Warren, Brighton Hill and Hook. Washing machines, fridges, ovens and dishwashers. £75 fixed price, 90-day warranty.",
     h1: "Appliance repair in Basingstoke",
@@ -412,7 +412,7 @@ export const EXTRA_AREAS: AreaPage[] = [
     slug: "crawley-reigate",
     name: "Crawley, Reigate & Redhill",
     short: "Crawley & Reigate",
-    title: "Appliance Repair Crawley, Reigate & Redhill (RH1, RH2, RH10, RH11)",
+    title: "Appliance Repair Crawley, Reigate & Redhill | Same-Day | £75",
     description:
       "Appliance repair in Crawley, Reigate, Redhill, Horley and Dorking. Washing machines, fridges, ovens and dishwashers. £75 fixed price, 90-day warranty.",
     h1: "Appliance repair in Crawley, Reigate and Redhill",
@@ -437,7 +437,7 @@ export const EXTRA_AREAS: AreaPage[] = [
     slug: "aylesbury",
     name: "Aylesbury & Amersham",
     short: "Aylesbury & Amersham",
-    title: "Appliance Repair Aylesbury, Amersham & Chesham (HP5–HP7, HP19–HP22)",
+    title: "Appliance Repair Aylesbury & Amersham | Same-Day | £75",
     description:
       "Appliance repair in Aylesbury, Amersham, Chesham and Great Missenden. Washing machines, fridges, ovens and dishwashers. £75 fixed price, 90-day warranty.",
     h1: "Appliance repair in Aylesbury and Amersham",
@@ -462,7 +462,7 @@ export const EXTRA_AREAS: AreaPage[] = [
     slug: "luton-dunstable",
     name: "Luton & Dunstable",
     short: "Luton & Dunstable",
-    title: "Appliance Repair Luton & Dunstable (LU1–LU6) | Washing Machine, Fridge",
+    title: "Appliance Repair Luton & Dunstable (LU1-LU6) | £75 Fixed",
     description:
       "Appliance repair in Luton, Dunstable and Houghton Regis. Washing machines, fridge freezers, ovens and dishwashers. £75 fixed price, 90-day warranty.",
     h1: "Appliance repair in Luton and Dunstable",

@@ -10,6 +10,10 @@ export const WHATSAPP_URL = "https://wa.me/447827045534";
 
 export type Faq = { q: string; a: string };
 
+// One business entity, referenced by every page's schema.
+export const BUSINESS_ID = `${SITE_URL}/#business`;
+export const PROVIDER_REF = { "@id": BUSINESS_ID };
+
 export type ServicePage = {
   slug: string;
   name: string; // "Washing machine"
@@ -222,6 +226,40 @@ export const SERVICES: ServicePage[] = [
       { q: "Do you repair washer dryers too?", a: "Yes, see our washing machine repair page. We fix the washing and the drying side." },
     ],
   },
+  {
+    slug: "microwave-repair",
+    name: "Microwave",
+    title: "Microwave Repair Staines & West London | From £75",
+    description:
+      "Microwave not heating, sparking or turntable stopped? Microwave repair in Staines, Ashford, Hayes & West London. Built-in and freestanding, from £75, 90-day warranty.",
+    h1: "Microwave repair in Staines & West London",
+    intro: [
+      "Built-in microwaves and combination microwave ovens are often worth repairing, especially when they sit in a matching bank of kitchen appliances and a replacement would mean refitting the housing. Our engineers repair built-in and freestanding microwaves across Staines, Ashford, Stanwell, Hayes and nearby towns.",
+      "Call before 6pm and we aim to visit the same day. The repair price is fixed and agreed before we start, parts are quoted before fitting, and the work carries a 90-day warranty on parts and labour.",
+    ],
+    prices: [
+      { label: "Freestanding microwave", price: 75 },
+      { label: "Built-in or combination microwave", price: 90 },
+    ],
+    faults: [
+      { name: "Runs but doesn't heat", detail: "Usually a failed magnetron, high-voltage diode or capacitor. These parts hold a dangerous charge even when unplugged, so this is a job for an engineer." },
+      { name: "Sparking inside", detail: "Often a burnt waveguide cover, damaged interior paint or metal left inside. Stop using it until it has been checked." },
+      { name: "Turntable not turning", detail: "A worn turntable motor, coupler or roller ring." },
+      { name: "Won't start or door won't close", detail: "Faulty door interlock switches, a worn door latch or a failed control board." },
+      { name: "Light or fan stays on", detail: "A stuck door switch or relay on the control board." },
+      { name: "Combination oven not grilling or baking", detail: "Failed grill element, convection fan or thermostat in combination microwave ovens." },
+    ],
+    brands: ["Panasonic", "Samsung", "LG", "Sharp", "Bosch", "Neff", "Siemens", "AEG", "Miele", "Hotpoint", "Whirlpool", "Smeg", "Russell Hobbs", "Daewoo"],
+    tips: {
+      heading: "Safety first",
+      body: "Never remove a microwave's outer case: the high-voltage capacitor inside can stay charged after the plug is pulled. If it is sparking, smoking or the door is damaged, unplug it and leave it for the engineer.",
+    },
+    faqs: [
+      { q: "Is it worth repairing a microwave?", a: "Built-in and combination microwaves usually are, because a replacement often means refitting the housing. For a cheap freestanding microwave, our engineer will tell you honestly if replacing it makes more sense." },
+      { q: "How much does a microwave repair cost?", a: "Our fixed repair price is £75 for a freestanding microwave and £90 for a built-in or combination model, with any parts quoted before fitting." },
+      { q: "Can you come today?", a: "If you call before 6pm we aim to visit the same day. Next-day appointments are always available." },
+    ],
+  },
 ];
 
 export const AREAS: AreaPage[] = [
@@ -304,7 +342,7 @@ export const AREAS: AreaPage[] = [
     slug: "feltham-hounslow",
     name: "Feltham & Hounslow",
     short: "Feltham & Hounslow",
-    title: "Appliance Repair Feltham & Hounslow | Same-Day | £75 Fixed Price",
+    title: "Appliance Repair Feltham & Hounslow | Same-Day | £75 Fixed",
     description:
       "Same-day appliance repair in Feltham, Bedfont and Hounslow (TW13, TW14, TW3, TW4, TW5). Washing machines, fridges, ovens and dishwashers. 90-day warranty.",
     h1: "Appliance repair in Feltham and Hounslow",
@@ -329,7 +367,7 @@ export const AREAS: AreaPage[] = [
     slug: "hayes-southall",
     name: "Hayes & Southall",
     short: "Hayes & Southall",
-    title: "Appliance Repair Hayes & Southall (UB3, UB4, UB1, UB2) | Same-Day",
+    title: "Appliance Repair Hayes & Southall (UB1-UB4) | Same-Day | £75",
     description:
       "Same-day appliance repair in Hayes and Southall. Washing machine, fridge freezer, oven and dishwasher repairs by local engineers. £75 fixed price, 90-day warranty.",
     h1: "Appliance repair in Hayes and Southall",
@@ -354,7 +392,7 @@ export const AREAS: AreaPage[] = [
     slug: "uxbridge-west-drayton",
     name: "Uxbridge & West Drayton",
     short: "Uxbridge & West Drayton",
-    title: "Appliance Repair Uxbridge & West Drayton (UB7, UB8, UB10) | Same-Day",
+    title: "Appliance Repair Uxbridge & West Drayton | Same-Day | £75",
     description:
       "Appliance repair in Uxbridge, West Drayton, Yiewsley and Hillingdon. Same-day washing machine, fridge, oven and dishwasher repairs. £75 fixed price, 90-day warranty.",
     h1: "Appliance repair in Uxbridge and West Drayton",
@@ -406,7 +444,7 @@ export const AREAS: AreaPage[] = [
     short: "Egham, Windsor & Slough",
     title: "Appliance Repair Egham, Windsor & Slough | Same-Day | £75",
     description:
-      "Appliance repair in Egham, Englefield Green, Windsor, Datchet and Slough. Same-day washing machine, fridge, oven and dishwasher repairs. £75 fixed price, 90-day warranty.",
+      "Same-day appliance repair in Egham, Windsor and Slough. Washers, fridges, ovens and dishwashers. £75 fixed price, 90-day warranty.",
     h1: "Appliance repair in Egham, Windsor and Slough",
     postcodes: ["TW20", "SL4", "SL3", "SL1", "SL2"],
     distance: "about 4 to 8 miles from our Stanwell base",
@@ -504,7 +542,7 @@ export const AREAS: AreaPage[] = [
     slug: "richmond",
     name: "Richmond",
     short: "Richmond",
-    title: "Appliance Repair Richmond (TW9, TW10) | Same-Day | £75 Fixed Price",
+    title: "Appliance Repair Richmond (TW9, TW10) | Same-Day | £75",
     description:
       "Same-day appliance repair in Richmond, Kew and Ham (TW9, TW10). Washing machine, fridge, oven and dishwasher repairs by local engineers. 90-day warranty.",
     h1: "Appliance repair in Richmond",
@@ -705,7 +743,7 @@ export const AREAS: AreaPage[] = [
     slug: "harlow",
     name: "Harlow",
     short: "Harlow",
-    title: "Appliance Repair Harlow (CM17–CM20) | Washing Machine, Fridge, Oven",
+    title: "Appliance Repair Harlow (CM17-CM20) | Same-Day | £75",
     description:
       "Appliance repair in Harlow, Old Harlow, Church Langley and Potter Street. Washing machines, fridge freezers, ovens and dishwashers. £75 fixed price, 90-day warranty.",
     h1: "Appliance repair in Harlow",
@@ -732,3 +770,24 @@ export const AREAS: AreaPage[] = [
 
 export const findService = (slug: string) => SERVICES.find((s) => s.slug === slug);
 export const findArea = (slug: string) => AREAS.find((a) => a.slug === slug);
+
+// Service + town pages ("Washing machine repair in Staines") are built for the
+// core towns closest to the Stanwell base, where same-day visits are most likely.
+export const CORE_AREA_SLUGS = [
+  "staines-upon-thames",
+  "ashford",
+  "stanwell",
+  "feltham-hounslow",
+  "hayes-southall",
+  "uxbridge-west-drayton",
+];
+export const COMBO_SERVICE_SLUGS = [
+  "washing-machine-repair",
+  "fridge-freezer-repair",
+  "oven-cooker-repair",
+  "dishwasher-repair",
+  "tumble-dryer-repair",
+];
+export const isComboPage = (serviceSlug: string, areaSlug: string) =>
+  COMBO_SERVICE_SLUGS.includes(serviceSlug) && CORE_AREA_SLUGS.includes(areaSlug);
+export const comboHref = (serviceSlug: string, areaSlug: string) => `/${serviceSlug}/${areaSlug}`;

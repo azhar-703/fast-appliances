@@ -53,7 +53,7 @@ export function SeoPageLayout({
             <a href="/#services" className="transition-colors hover:text-foreground">Services</a>
             <a href="/areas" className="transition-colors hover:text-foreground">Areas</a>
             <a href="/#reviews" className="transition-colors hover:text-foreground">Reviews</a>
-            <a href="/#contact" className="transition-colors hover:text-foreground">Contact</a>
+            <a href="/contact" className="transition-colors hover:text-foreground">Contact</a>
           </nav>
           <div className="flex items-center gap-2">
             <a
@@ -118,6 +118,7 @@ export function SeoPageLayout({
 
         <div className="mx-auto max-w-5xl px-6 py-14">{children}</div>
 
+        {faqs.length > 0 && (
         <section className="border-t border-border bg-muted/30">
           <div className="mx-auto max-w-5xl px-6 py-14">
             <h2 className="text-2xl font-semibold tracking-tight">Frequently asked questions</h2>
@@ -131,6 +132,7 @@ export function SeoPageLayout({
             </div>
           </div>
         </section>
+        )}
 
         <section className="px-6 py-14">
           <div className="mx-auto max-w-5xl rounded-3xl bg-primary p-10 text-primary-foreground">
@@ -149,7 +151,7 @@ export function SeoPageLayout({
       </main>
 
       <SiteFooter />
-      {[breadcrumb, faqLd, ...jsonLd].map((ld, i) => (
+      {[breadcrumb, ...(faqs.length > 0 ? [faqLd] : []), ...jsonLd].map((ld, i) => (
         <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
       ))}
     </div>
@@ -183,7 +185,7 @@ export function SiteFooter() {
           <img src={logo} alt="Fast Appliances Repair 4U" width={520} height={276} loading="lazy" className="h-20 w-auto" />
         </a>
       </div>
-      <div className="mx-auto grid max-w-7xl gap-8 px-6 pt-8 text-xs text-muted-foreground sm:grid-cols-2">
+      <div className="mx-auto grid max-w-7xl gap-8 px-6 pt-8 text-xs text-muted-foreground sm:grid-cols-[1fr_2fr_1fr]">
         <div>
           <h2 className="text-sm font-semibold text-foreground">Appliance repairs</h2>
           <ul className="mt-3 space-y-1.5">
@@ -205,6 +207,15 @@ export function SiteFooter() {
                 <a href={`/areas/${a.slug}`} className="hover:text-foreground">{a.name}</a>
               </li>
             ))}
+          </ul>
+        </div>
+        <div>
+          <h2 className="text-sm font-semibold text-foreground">Company</h2>
+          <ul className="mt-3 space-y-1.5">
+            <li><a href="/about" className="hover:text-foreground">About us</a></li>
+            <li><a href="/contact" className="hover:text-foreground">Contact</a></li>
+            <li><a href="/areas" className="hover:text-foreground">Areas we cover</a></li>
+            <li><a href="/privacy" className="hover:text-foreground">Privacy notice</a></li>
           </ul>
         </div>
       </div>

@@ -11,6 +11,10 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ServiceRouteImport } from './routes/$service'
+import { Route as AboutRouteImport } from './routes/about'
+import { Route as ContactRouteImport } from './routes/contact'
+import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as ServiceAreaRouteImport } from './routes/$service_.$area'
 import { Route as AreasIndexRouteImport } from './routes/areas/index'
 import { Route as AreasAreaRouteImport } from './routes/areas/$area'
 
@@ -22,6 +26,26 @@ const IndexRoute = IndexRouteImport.update({
 const ServiceRoute = ServiceRouteImport.update({
   id: '/$service',
   path: '/$service',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AboutRoute = AboutRouteImport.update({
+  id: '/about',
+  path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacyRoute = PrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ServiceAreaRoute = ServiceAreaRouteImport.update({
+  id: '/$service_/$area',
+  path: '/$service/$area',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AreasIndexRoute = AreasIndexRouteImport.update({
@@ -38,12 +62,20 @@ const AreasAreaRoute = AreasAreaRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/$service': typeof ServiceRoute
+  '/about': typeof AboutRoute
+  '/contact': typeof ContactRoute
+  '/privacy': typeof PrivacyRoute
+  '/$service/$area': typeof ServiceAreaRoute
   '/areas/$area': typeof AreasAreaRoute
   '/areas/': typeof AreasIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/$service': typeof ServiceRoute
+  '/about': typeof AboutRoute
+  '/contact': typeof ContactRoute
+  '/privacy': typeof PrivacyRoute
+  '/$service/$area': typeof ServiceAreaRoute
   '/areas/$area': typeof AreasAreaRoute
   '/areas': typeof AreasIndexRoute
 }
@@ -51,20 +83,53 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/$service': typeof ServiceRoute
+  '/about': typeof AboutRoute
+  '/contact': typeof ContactRoute
+  '/privacy': typeof PrivacyRoute
+  '/$service_/$area': typeof ServiceAreaRoute
   '/areas/$area': typeof AreasAreaRoute
   '/areas/': typeof AreasIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/$service' | '/areas/$area' | '/areas/'
+  fullPaths:
+    | '/'
+    | '/$service'
+    | '/about'
+    | '/contact'
+    | '/privacy'
+    | '/$service/$area'
+    | '/areas/$area'
+    | '/areas/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/$service' | '/areas/$area' | '/areas'
-  id: '__root__' | '/' | '/$service' | '/areas/$area' | '/areas/'
+  to:
+    | '/'
+    | '/$service'
+    | '/about'
+    | '/contact'
+    | '/privacy'
+    | '/$service/$area'
+    | '/areas/$area'
+    | '/areas'
+  id:
+    | '__root__'
+    | '/'
+    | '/$service'
+    | '/about'
+    | '/contact'
+    | '/privacy'
+    | '/$service_/$area'
+    | '/areas/$area'
+    | '/areas/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   ServiceRoute: typeof ServiceRoute
+  AboutRoute: typeof AboutRoute
+  ContactRoute: typeof ContactRoute
+  PrivacyRoute: typeof PrivacyRoute
+  ServiceAreaRoute: typeof ServiceAreaRoute
   AreasAreaRoute: typeof AreasAreaRoute
   AreasIndexRoute: typeof AreasIndexRoute
 }
@@ -83,6 +148,34 @@ declare module '@tanstack/react-router' {
       path: '/$service'
       fullPath: '/$service'
       preLoaderRoute: typeof ServiceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/about': {
+      id: '/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacy': {
+      id: '/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/$service_/$area': {
+      id: '/$service_/$area'
+      path: '/$service/$area'
+      fullPath: '/$service/$area'
+      preLoaderRoute: typeof ServiceAreaRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/areas/': {
@@ -105,6 +198,10 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   ServiceRoute: ServiceRoute,
+  AboutRoute: AboutRoute,
+  ContactRoute: ContactRoute,
+  PrivacyRoute: PrivacyRoute,
+  ServiceAreaRoute: ServiceAreaRoute,
   AreasAreaRoute: AreasAreaRoute,
   AreasIndexRoute: AreasIndexRoute,
 }

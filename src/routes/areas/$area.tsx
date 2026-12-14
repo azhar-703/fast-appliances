@@ -1,7 +1,7 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
 import { MapPin } from "lucide-react";
 import { SeoPageLayout, LinkGrid } from "@/components/SeoPageLayout";
-import { AREAS, SERVICES, SITE_URL, findArea } from "@/lib/seo-pages";
+import { AREAS, PROVIDER_REF, SERVICES, SITE_URL, comboHref, findArea, isComboPage } from "@/lib/seo-pages";
 
 export const Route = createFileRoute("/areas/$area")({
   loader: ({ params }) => {
@@ -34,7 +34,7 @@ function AreaPageView() {
     name: `Appliance repair in ${page.name}`,
     serviceType: "Domestic appliance repair",
     url: `${SITE_URL}/areas/${page.slug}`,
-    provider: { "@type": "HomeAndConstructionBusiness", name: "Fast Appliances Repair 4U", telephone: "+447827045534", url: `${SITE_URL}/` },
+    provider: PROVIDER_REF,
     areaServed: { "@type": "Place", name: page.name },
   };
   return (
@@ -93,7 +93,10 @@ function AreaPageView() {
 
       <LinkGrid
         title={`Appliances we repair in ${page.short}`}
-        links={SERVICES.map((s) => ({ href: `/${s.slug}`, label: `${s.name} repair ${page.short}` }))}
+        links={SERVICES.map((s) => ({
+          href: isComboPage(s.slug, page.slug) ? comboHref(s.slug, page.slug) : `/${s.slug}`,
+          label: `${s.name} repair ${page.short}`,
+        }))}
       />
       <LinkGrid
         title="Nearby areas"
