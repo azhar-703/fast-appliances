@@ -191,7 +191,7 @@ export function ExplodedWasher() {
             const delay = apart ? (REFIT.length - 1 - i) * STEP : i * STEP;
             const isSel = selected === name;
             // when fitted, the door carries the cabinet strip to its left so the front reads as one panel
-            const fitted = name === "Door & front panel" && !apart;
+            const fitted = false; // the 3D machine covers the assembled view, so the door never needs the cabinet strip
             const bx = fitted ? x - DOOR_EXT : x;
             const bw = fitted ? w + DOOR_EXT : w;
             return (
