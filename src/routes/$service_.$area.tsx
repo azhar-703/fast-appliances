@@ -1,7 +1,7 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
 import { CheckCircle2, MapPin } from "lucide-react";
 import { SeoPageLayout, LinkGrid } from "@/components/SeoPageLayout";
-import { AREAS, CORE_AREA_SLUGS, PROVIDER_REF, SERVICES, SITE_URL, comboHref, isComboPage } from "@/lib/seo-pages";
+import { AREAS, CORE_AREA_SLUGS, PROVIDER_REF, SERVICES, SITE_URL, SERVICE_IMAGES, comboHref, isComboPage } from "@/lib/seo-pages";
 import { buildCombo } from "@/lib/seo-combo";
 
 // /$service/$area, e.g. /washing-machine-repair/staines-upon-thames.
@@ -55,12 +55,13 @@ function ComboPageView() {
       ]}
       faqs={page.faqs}
       jsonLd={[serviceLd]}
+      heroImage={SERVICE_IMAGES[service.slug]}
       bookHref={`/?book=${service.slug}`}
     >
       <p className="text-lg leading-relaxed text-foreground/90">{page.coverage}</p>
 
       <section className="mt-10 grid gap-4 sm:grid-cols-2">
-        <div className="rounded-2xl border border-border bg-card p-6">
+        <div className="rounded-xl border border-border bg-card p-6">
           <h2 className="flex items-center gap-2 font-semibold">
             <MapPin className="h-4 w-4 text-accent" /> Postcodes covered
           </h2>
@@ -68,19 +69,19 @@ function ComboPageView() {
             {area.postcodes.join(", ")}: {area.distance}.
           </p>
         </div>
-        <div className="rounded-2xl border border-border bg-card p-6">
+        <div className="rounded-xl border border-border bg-card p-6">
           <h2 className="font-semibold">Neighbourhoods</h2>
           <p className="mt-2 text-sm text-muted-foreground">{area.neighbourhoods.join(", ")}.</p>
         </div>
       </section>
 
       <section className="mt-12">
-        <h2 className="text-2xl font-semibold tracking-tight">
+        <h2 className="display text-2xl">
           {service.name} repair prices in {area.short}
         </h2>
         <div className="mt-5 grid gap-3 sm:grid-cols-3">
           {service.prices.map((p) => (
-            <div key={p.label} className="rounded-2xl border border-border bg-card p-6">
+            <div key={p.label} className="rounded-xl border border-border bg-card p-6">
               <p className="text-3xl font-semibold">£{p.price}</p>
               <p className="mt-1 text-sm text-muted-foreground">{p.label}</p>
             </div>
@@ -92,12 +93,12 @@ function ComboPageView() {
       </section>
 
       <section className="mt-12">
-        <h2 className="text-2xl font-semibold tracking-tight">
+        <h2 className="display text-2xl">
           {service.name} faults we fix in {area.short}
         </h2>
         <div className="mt-5 grid gap-4 sm:grid-cols-2">
           {service.faults.map((f) => (
-            <div key={f.name} className="rounded-2xl border border-border bg-card p-6">
+            <div key={f.name} className="rounded-xl border border-border bg-card p-6">
               <h3 className="flex items-center gap-2 font-semibold">
                 <CheckCircle2 className="h-4 w-4 text-accent" /> {f.name}
               </h3>
@@ -108,7 +109,7 @@ function ComboPageView() {
       </section>
 
       <section className="mt-12">
-        <h2 className="text-2xl font-semibold tracking-tight">{area.local.heading}</h2>
+        <h2 className="display text-2xl">{area.local.heading}</h2>
         <p className="mt-3 leading-relaxed text-muted-foreground">{area.local.body}</p>
       </section>
 

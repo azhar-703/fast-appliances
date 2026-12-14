@@ -64,13 +64,10 @@ export function CoverageChecker() {
     }
   }
   return (
-    <section id="coverage" className="px-6 py-24">
+    <section id="coverage" className="bg-white px-5 py-20 sm:px-6 lg:py-28">
       <div className="mx-auto max-w-7xl">
         <div className="mb-12 max-w-2xl">
-          <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-border bg-background px-3 py-1 text-xs text-muted-foreground">
-            <MapPin className="h-3.5 w-3.5" /> Coverage area
-          </div>
-          <h2 className="text-4xl font-semibold tracking-tight sm:text-5xl">
+          <h2 className="display text-4xl sm:text-5xl">
             Are we in your area?
           </h2>
           <p className="mt-4 text-muted-foreground">
@@ -78,8 +75,8 @@ export function CoverageChecker() {
             Pop in your postcode to check.
           </p>
         </div>
-        <div className="grid gap-8 lg:grid-cols-[1.1fr_1fr]">
-          <div className="relative overflow-hidden rounded-3xl border border-border bg-muted">
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-[1.1fr_1fr]">
+          <div className="relative min-w-0 overflow-hidden rounded-xl border border-border bg-muted">
             <iframe
               title="Coverage area map"
               src={OSM_SRC}
@@ -96,7 +93,7 @@ export function CoverageChecker() {
               Approx. 50-mile radius from Stanwell
             </div>
           </div>
-          <div className="flex flex-col justify-center rounded-3xl border border-border bg-card p-8 shadow-sm">
+          <div className="flex min-w-0 flex-col justify-center rounded-xl border border-border bg-card p-6 sm:p-8">
             <form onSubmit={handleSubmit} className="space-y-4">
               <label htmlFor="postcode" className="text-sm font-medium">
                 Enter your postcode
@@ -108,12 +105,12 @@ export function CoverageChecker() {
                   onChange={(e) => setPostcode(e.target.value)}
                   placeholder="e.g. TW19 7AA"
                   maxLength={10}
-                  className="flex-1 rounded-full border border-input bg-background px-5 py-3 text-sm outline-none focus:ring-2 focus:ring-accent"
+                  className="min-w-0 flex-1 rounded-lg border border-input bg-background px-5 py-3 text-sm outline-none focus:ring-2 focus:ring-accent"
                 />
                 <button
                   type="submit"
                   disabled={loading}
-                  className="inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3 text-sm font-medium text-accent-foreground transition-transform hover:scale-[1.02] disabled:opacity-60"
+                  className="inline-flex items-center gap-2 rounded-lg bg-accent px-6 py-3 text-sm font-bold text-accent-foreground disabled:opacity-60"
                 >
                   {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : "Check"}
                 </button>

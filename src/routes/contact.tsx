@@ -56,7 +56,7 @@ function ContactPage() {
           <a
             key={label}
             href={href}
-            className="flex items-center gap-4 rounded-2xl border border-border bg-card p-6 transition-colors hover:border-accent/50"
+            className="flex items-center gap-4 rounded-xl border border-border bg-card p-6 transition-colors hover:border-accent/50"
           >
             <span className="grid h-11 w-11 place-items-center rounded-xl bg-primary text-primary-foreground">
               <Icon className="h-5 w-5" />
@@ -70,7 +70,7 @@ function ContactPage() {
       </section>
 
       <section className="mt-12">
-        <h2 className="flex items-center gap-2 text-2xl font-semibold tracking-tight">
+        <h2 className="flex items-center gap-2 display text-2xl">
           <MapPin className="h-5 w-5 text-accent" /> Where we work
         </h2>
         <div className="mt-4 space-y-4 leading-relaxed text-muted-foreground">
@@ -86,7 +86,7 @@ function ContactPage() {
         </div>
       </section>
 
-      <section className="mt-12 rounded-2xl border border-border bg-card p-6 text-sm text-muted-foreground">
+      <section className="mt-12 rounded-xl border border-border bg-card p-6 text-sm text-muted-foreground">
         <h2 className="text-base font-semibold text-foreground">Company details</h2>
         <p className="mt-2">
           Fast Appliances Repair 4U Ltd. Registered in England and Wales, company no. 14722203. Registered office (postal

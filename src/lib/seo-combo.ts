@@ -63,7 +63,8 @@ export function buildCombo(serviceSlug: string, areaSlug: string): ComboPage | u
   if (!service || !area) return undefined;
 
   const lower = service.name.toLowerCase();
-  const prices = service.prices.map((p) => `£${p.price} (${p.label.toLowerCase()})`);
+  const lc = (t: string) => (t.startsWith("American") ? t : t.toLowerCase());
+  const prices = service.prices.map((p) => `£${p.price} (${lc(p.label)})`);
   const isBase = area.slug === "stanwell";
 
   return {

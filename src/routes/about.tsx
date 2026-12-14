@@ -30,7 +30,7 @@ function AboutPage() {
       jsonLd={[]}
     >
       <section>
-        <h2 className="text-2xl font-semibold tracking-tight">How we work</h2>
+        <h2 className="display text-2xl">How we work</h2>
         <div className="mt-4 space-y-4 leading-relaxed text-muted-foreground">
           <p>
             Our engineers are based locally, not in a distant call centre, so when you call before 6pm we can usually be
@@ -53,9 +53,9 @@ function AboutPage() {
       </section>
 
       <section className="mt-12">
-        <h2 className="text-2xl font-semibold tracking-tight">Company details</h2>
+        <h2 className="display text-2xl">Company details</h2>
         <dl className="mt-4 grid gap-3 text-sm sm:grid-cols-2">
-          <div className="rounded-2xl border border-border bg-card p-5">
+          <div className="rounded-xl border border-border bg-card p-5">
             <dt className="text-muted-foreground">Registered company</dt>
             <dd className="mt-1 font-medium">
               Fast Appliances Repair 4U Ltd, company no.{" "}
@@ -70,7 +70,7 @@ function AboutPage() {
               , incorporated in England and Wales in March 2023
             </dd>
           </div>
-          <div className="rounded-2xl border border-border bg-card p-5">
+          <div className="rounded-xl border border-border bg-card p-5">
             <dt className="text-muted-foreground">Data protection</dt>
             <dd className="mt-1 font-medium">
               Registered with the Information Commissioner's Office, reference{" "}
@@ -84,11 +84,11 @@ function AboutPage() {
               </a>
             </dd>
           </div>
-          <div className="rounded-2xl border border-border bg-card p-5">
+          <div className="rounded-xl border border-border bg-card p-5">
             <dt className="text-muted-foreground">Engineers based in</dt>
             <dd className="mt-1 font-medium">Stanwell (TW19), covering up to 50 miles</dd>
           </div>
-          <div className="rounded-2xl border border-border bg-card p-5">
+          <div className="rounded-xl border border-border bg-card p-5">
             <dt className="text-muted-foreground">Registered office</dt>
             <dd className="mt-1 font-medium">Suite 203 Crown House, North Circular Road, London, NW10 7NP</dd>
           </div>

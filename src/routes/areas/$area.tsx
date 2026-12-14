@@ -53,7 +53,7 @@ function AreaPageView() {
       ))}
 
       <section className="mt-10 grid gap-4 sm:grid-cols-2">
-        <div className="rounded-2xl border border-border bg-card p-6">
+        <div className="rounded-xl border border-border bg-card p-6">
           <h2 className="flex items-center gap-2 font-semibold">
             <MapPin className="h-4 w-4 text-accent" /> Postcodes covered
           </h2>
@@ -61,26 +61,26 @@ function AreaPageView() {
             {page.postcodes.join(", ")}: {page.distance}.
           </p>
         </div>
-        <div className="rounded-2xl border border-border bg-card p-6">
+        <div className="rounded-xl border border-border bg-card p-6">
           <h2 className="font-semibold">Neighbourhoods</h2>
           <p className="mt-2 text-sm text-muted-foreground">{page.neighbourhoods.join(", ")}.</p>
         </div>
       </section>
 
       <section className="mt-12">
-        <h2 className="text-2xl font-semibold tracking-tight">{page.local.heading}</h2>
+        <h2 className="display text-2xl">{page.local.heading}</h2>
         <p className="mt-3 leading-relaxed text-muted-foreground">{page.local.body}</p>
       </section>
 
       <section className="mt-12">
-        <h2 className="text-2xl font-semibold tracking-tight">Repair prices in {page.short}</h2>
+        <h2 className="display text-2xl">Repair prices in {page.short}</h2>
         <div className="mt-5 grid gap-3 sm:grid-cols-3">
           {[
             { label: "Freestanding appliances", price: 75 },
             { label: "Integrated appliances", price: 90 },
             { label: "American-style fridge freezers", price: 110 },
           ].map((p) => (
-            <div key={p.label} className="rounded-2xl border border-border bg-card p-6">
+            <div key={p.label} className="rounded-xl border border-border bg-card p-6">
               <p className="text-3xl font-semibold">£{p.price}</p>
               <p className="mt-1 text-sm text-muted-foreground">{p.label}</p>
             </div>

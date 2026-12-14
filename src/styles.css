@@ -1,6 +1,7 @@
 @import "tailwindcss" source(none);
 @source "../src";
 @import "tw-animate-css";
+@import "@fontsource-variable/archivo/wdth.css";
 @custom-variant dark (&:is(.dark *));
 @theme inline {
   --radius-sm: calc(var(--radius) - 4px);
@@ -45,26 +46,26 @@
   --color-sidebar-ring: var(--sidebar-ring);
 }
 :root {
-  --radius: 0.875rem;
-  --background: oklch(0.985 0.005 95);
-  --foreground: oklch(0.18 0.02 250);
+  --radius: 0.625rem;
+  --background: #ffffff;
+  --foreground: #0f1e33;
   --card: oklch(1 0 0);
-  --card-foreground: oklch(0.18 0.02 250);
+  --card-foreground: #0f1e33;
   --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.18 0.02 250);
-  --primary: oklch(0.22 0.04 250);
-  --primary-foreground: oklch(0.985 0.005 95);
-  --secondary: oklch(0.95 0.01 95);
+  --popover-foreground: #0f1e33;
+  --primary: #0f1e33;
+  --primary-foreground: #ffffff;
+  --secondary: #f1f4f7;
   --secondary-foreground: oklch(0.22 0.04 250);
-  --muted: oklch(0.95 0.012 95);
-  --muted-foreground: oklch(0.48 0.02 250);
-  --accent: oklch(0.72 0.16 55);
-  --accent-foreground: oklch(0.18 0.02 250);
+  --muted: #f1f4f7;
+  --muted-foreground: #52627a;
+  --accent: #f07a1a;
+  --accent-foreground: #ffffff;
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(0.9 0.012 95);
-  --input: oklch(0.9 0.012 95);
-  --ring: oklch(0.72 0.16 55);
+  --border: #dbe2ea;
+  --input: #cfd8e3;
+  --ring: #f07a1a;
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
@@ -122,5 +123,49 @@
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
+    font-family: "Archivo Variable", ui-sans-serif, system-ui, sans-serif;
+    font-variation-settings: "wdth" 100;
   }
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 2px;
+  }
+}
+
+/* Display type: Archivo pushed wider and heavier, like van livery lettering. */
+.display {
+  font-weight: 800;
+  font-variation-settings: "wdth" 118;
+  letter-spacing: -0.015em;
+}
+/* Faint engineering grid behind the hero. */
+.hero-grid {
+  background-image:
+    linear-gradient(to right, #fff 1px, transparent 1px),
+    linear-gradient(to bottom, #fff 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: linear-gradient(to bottom, #000 30%, transparent);
+}
+/* Price ticket: drop shadow on the whole ticket and a perforated tear line. */
+.ticket {
+  filter: drop-shadow(0 30px 40px rgb(0 0 0 / 0.35));
+}
+.ticket-tear {
+  background:
+    radial-gradient(circle at 0 50%, transparent 10px, #fff 10.5px) left / 51% 100% no-repeat,
+    radial-gradient(circle at 100% 50%, transparent 10px, #fff 10.5px) right / 51% 100% no-repeat;
+}
+.ticket-tear::after {
+  content: "";
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  top: 50%;
+  border-top: 2px dashed #dbe2ea;
+}
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }

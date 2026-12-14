@@ -791,3 +791,12 @@ export const COMBO_SERVICE_SLUGS = [
 export const isComboPage = (serviceSlug: string, areaSlug: string) =>
   COMBO_SERVICE_SLUGS.includes(serviceSlug) && CORE_AREA_SLUGS.includes(areaSlug);
 export const comboHref = (serviceSlug: string, areaSlug: string) => `/${serviceSlug}/${areaSlug}`;
+
+export const SERVICE_IMAGES: Record<string, string> = {
+  "washing-machine-repair": "/images/appliances/washer.webp",
+  "fridge-freezer-repair": "/images/appliances/fridge.webp",
+  "oven-cooker-repair": "/images/appliances/oven.webp",
+  "dishwasher-repair": "/images/appliances/dishwasher.webp",
+  "tumble-dryer-repair": "/images/appliances/dryer.webp",
+  "microwave-repair": "/images/appliances/microwave.webp",
+};

@@ -62,7 +62,7 @@ function GuidePageView() {
       )}
       {page.sections.map((s) => (
         <section key={s.heading} className="mt-10">
-          <h2 className="text-2xl font-semibold tracking-tight">{s.heading}</h2>
+          <h2 className="display text-2xl">{s.heading}</h2>
           {s.body.map((p) => (
             <p key={p} className="mt-3 leading-relaxed text-muted-foreground">{p}</p>
           ))}

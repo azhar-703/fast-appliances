@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { CalendarCheck, Phone, ShieldCheck, Clock, PoundSterling, ArrowRight, MessageCircle, MapPin } from "lucide-react";
 import logo from "@/assets/logo.png";
+import { MobileCallBar } from "@/components/MobileCallBar";
 import { AREAS, SERVICES, PHONE_DISPLAY, PHONE_TEL, WHATSAPP_URL, SITE_URL, type Faq } from "@/lib/seo-pages";
 
 type Crumb = { name: string; href: string };
@@ -13,6 +14,7 @@ export function SeoPageLayout({
   faqs,
   jsonLd,
   bookHref = "/?book=1",
+  heroImage,
 }: {
   h1: string;
   lead: string;
@@ -21,6 +23,7 @@ export function SeoPageLayout({
   faqs: Faq[];
   jsonLd: object[];
   bookHref?: string;
+  heroImage?: string;
 }) {
   const breadcrumb = {
     "@context": "https://schema.org",
@@ -43,11 +46,11 @@ export function SeoPageLayout({
   };
 
   return (
-    <div className="min-h-screen bg-background text-foreground antialiased">
-      <header className="sticky top-0 z-50 border-b border-border bg-background/95 shadow-sm backdrop-blur-xl">
+    <div className="min-h-screen bg-background pb-20 text-foreground antialiased lg:pb-0">
+      <header className="sticky top-0 z-50 border-b border-border bg-white/95 backdrop-blur-xl">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-2 sm:px-6">
           <a href="/" className="flex shrink-0 items-center" aria-label="Fast Appliances Repair 4U, home">
-            <img src={logo} alt="Fast Appliances Repair 4U" width={520} height={276} className="h-14 w-auto sm:h-16 lg:h-20" />
+            <img src={logo} alt="Fast Appliances Repair 4U" width={520} height={276} className="h-12 w-auto sm:h-14 lg:h-16" />
           </a>
           <nav className="hidden items-center gap-7 text-sm font-medium text-muted-foreground lg:flex">
             <a href="/#services" className="transition-colors hover:text-foreground">Services</a>
@@ -58,13 +61,14 @@ export function SeoPageLayout({
           <div className="flex items-center gap-2">
             <a
               href={PHONE_TEL}
-              className="hidden items-center gap-2 rounded-full border border-border bg-card px-4 py-2.5 text-sm font-semibold text-foreground hover:bg-muted sm:inline-flex"
+              className="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-sm font-bold text-primary-foreground"
+              aria-label={`Call ${PHONE_DISPLAY}`}
             >
-              <Phone className="h-4 w-4" /> {PHONE_DISPLAY}
+              <Phone className="h-4 w-4" /> <span className="hidden sm:inline">{PHONE_DISPLAY}</span><span className="sm:hidden">Call</span>
             </a>
             <a
               href={bookHref}
-              className="inline-flex items-center gap-2 rounded-full bg-accent px-4 py-2.5 text-sm font-semibold text-accent-foreground shadow-sm"
+              className="hidden items-center gap-2 rounded-lg bg-accent px-4 py-2.5 text-sm font-bold text-accent-foreground sm:inline-flex"
             >
               Book online
             </a>
@@ -73,45 +77,49 @@ export function SeoPageLayout({
       </header>
 
       <main>
-        <section className="border-b border-border bg-muted/30">
-          <div className="mx-auto max-w-5xl px-6 pt-10 pb-14">
-            <nav aria-label="Breadcrumb" className="text-xs text-muted-foreground">
-              <a href="/" className="hover:text-foreground">Home</a>
+        <section className="relative overflow-hidden bg-primary text-primary-foreground">
+          <div aria-hidden className="hero-grid pointer-events-none absolute inset-0 opacity-[0.07]" />
+          <div className="relative mx-auto max-w-5xl px-5 pb-14 pt-10 sm:px-6">
+            {heroImage && (
+              <img src={heroImage} alt="" width={260} height={260} className="pointer-events-none absolute -bottom-2 right-4 hidden h-[260px] w-[260px] object-contain drop-shadow-2xl lg:block" />
+            )}
+            <nav aria-label="Breadcrumb" className="text-xs text-primary-foreground/70">
+              <a href="/" className="hover:text-primary-foreground">Home</a>
               {crumbs.map((c) => (
                 <span key={c.href}>
                   {" / "}
-                  <a href={c.href} className="hover:text-foreground">{c.name}</a>
+                  <a href={c.href} className="hover:text-primary-foreground">{c.name}</a>
                 </span>
               ))}
             </nav>
-            <h1 className="mt-6 text-4xl font-semibold leading-tight tracking-tight sm:text-5xl">{h1}</h1>
-            <p className="mt-5 max-w-2xl text-lg text-muted-foreground">{lead}</p>
+            <h1 className="display mt-6 max-w-3xl text-4xl leading-[1.05] sm:text-5xl lg:max-w-[40rem]">{h1}</h1>
+            <p className="mt-5 max-w-2xl text-lg text-primary-foreground/80 lg:max-w-[36rem]">{lead}</p>
             <div className="mt-8 flex flex-wrap gap-3">
               <a
-                href={bookHref}
-                className="inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3.5 text-sm font-semibold text-accent-foreground shadow-[var(--shadow-elegant)]"
-              >
-                <CalendarCheck className="h-4 w-4" /> Book online
-              </a>
-              <a
                 href={PHONE_TEL}
-                className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3.5 text-sm font-medium text-primary-foreground shadow-[var(--shadow-elegant)]"
+                className="inline-flex items-center gap-2 rounded-lg bg-accent px-6 py-3.5 text-sm font-bold text-accent-foreground"
               >
                 <Phone className="h-4 w-4" /> Call {PHONE_DISPLAY}
+              </a>
+              <a
+                href={bookHref}
+                className="inline-flex items-center gap-2 rounded-lg border border-primary-foreground/25 px-6 py-3.5 text-sm font-semibold text-primary-foreground hover:bg-primary-foreground/10"
+              >
+                <CalendarCheck className="h-4 w-4" /> Book online
               </a>
               <a
                 href={WHATSAPP_URL}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-6 py-3.5 text-sm font-medium text-white"
+                className="inline-flex items-center gap-2 rounded-lg bg-[#25D366] px-6 py-3.5 text-sm font-semibold text-white"
               >
                 <MessageCircle className="h-4 w-4" /> WhatsApp us
               </a>
             </div>
-            <ul className="mt-8 grid gap-3 text-sm sm:grid-cols-3">
-              <li className="flex items-center gap-2"><Clock className="h-4 w-4 text-accent" /> Same-day visits available</li>
-              <li className="flex items-center gap-2"><PoundSterling className="h-4 w-4 text-accent" /> From £75 fixed repair price</li>
-              <li className="flex items-center gap-2"><ShieldCheck className="h-4 w-4 text-accent" /> 90-day warranty</li>
+            <ul className="mt-8 grid gap-3 text-sm sm:grid-cols-3 lg:max-w-[38rem]">
+              <li className="flex items-center gap-2 text-primary-foreground/85"><Clock className="h-4 w-4 text-accent" /> Same-day visits available</li>
+              <li className="flex items-center gap-2 text-primary-foreground/85"><PoundSterling className="h-4 w-4 text-accent" /> From £75 fixed repair price</li>
+              <li className="flex items-center gap-2 text-primary-foreground/85"><ShieldCheck className="h-4 w-4 text-accent" /> 90-day warranty</li>
             </ul>
           </div>
         </section>
@@ -119,13 +127,13 @@ export function SeoPageLayout({
         <div className="mx-auto max-w-5xl px-6 py-14">{children}</div>
 
         {faqs.length > 0 && (
-        <section className="border-t border-border bg-muted/30">
+        <section className="border-t border-border bg-muted">
           <div className="mx-auto max-w-5xl px-6 py-14">
-            <h2 className="text-2xl font-semibold tracking-tight">Frequently asked questions</h2>
-            <div className="mt-6 divide-y divide-border rounded-2xl border border-border bg-card">
+            <h2 className="display text-3xl">Frequently asked questions</h2>
+            <div className="mt-6 divide-y divide-border rounded-xl border border-border bg-card">
               {faqs.map((f) => (
                 <details key={f.q} className="group p-5">
-                  <summary className="cursor-pointer list-none font-medium">{f.q}</summary>
+                  <summary className="cursor-pointer list-none font-semibold">{f.q}</summary>
                   <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{f.a}</p>
                 </details>
               ))}
@@ -135,14 +143,14 @@ export function SeoPageLayout({
         )}
 
         <section className="px-6 py-14">
-          <div className="mx-auto max-w-5xl rounded-3xl bg-primary p-10 text-primary-foreground">
-            <h2 className="text-3xl font-semibold tracking-tight">Get it fixed today.</h2>
+          <div className="mx-auto max-w-5xl rounded-xl bg-primary p-8 text-primary-foreground sm:p-10">
+            <h2 className="display text-3xl sm:text-4xl">Get it fixed today.</h2>
             <p className="mt-3 max-w-xl text-primary-foreground/75">
               Call before 6pm for a same-day visit. Fixed price agreed upfront, and every repair backed for 90 days.
             </p>
             <a
               href={PHONE_TEL}
-              className="mt-6 inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3.5 text-sm font-semibold text-accent-foreground"
+              className="mt-6 inline-flex items-center gap-2 rounded-lg bg-accent px-6 py-3.5 text-sm font-bold text-accent-foreground"
             >
               <Phone className="h-4 w-4" /> {PHONE_DISPLAY}
             </a>
@@ -151,6 +159,7 @@ export function SeoPageLayout({
       </main>
 
       <SiteFooter />
+      <MobileCallBar bookHref={bookHref} />
       {[breadcrumb, ...(faqs.length > 0 ? [faqLd] : []), ...jsonLd].map((ld, i) => (
         <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
       ))}
@@ -161,13 +170,13 @@ export function SeoPageLayout({
 export function LinkGrid({ title, links }: { title: string; links: { href: string; label: string }[] }) {
   return (
     <section className="mt-12">
-      <h2 className="text-2xl font-semibold tracking-tight">{title}</h2>
+      <h2 className="display text-2xl">{title}</h2>
       <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {links.map((l) => (
           <a
             key={l.href}
             href={l.href}
-            className="flex items-center justify-between rounded-xl border border-border bg-card px-4 py-3 text-sm transition-colors hover:border-accent/50"
+            className="flex items-center justify-between rounded-lg border border-border bg-card px-4 py-3 text-sm font-medium transition-colors hover:border-primary/40"
           >
             {l.label} <ArrowRight className="h-4 w-4 text-accent" />
           </a>
