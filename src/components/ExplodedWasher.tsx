@@ -72,6 +72,11 @@ const INFO: Record<string, { does: string; signs: string }> = {
   "Wiring loom": { does: "Connects the control board to every part of the machine.", signs: "Faults that come and go, burnt or chewed wires." },
 };
 
+// Parts shown one by one during the automatic demo
+const TOUR = ["Drum", "Motor", "Drain pump", "Heating element", "Control board", "Door & front panel"];
+const RUN_MS = 6000;
+const TOUR_MS = 1800;
+
 const pctX = (v: number) => `${(v / W) * 100}%`;
 const pctY = (v: number) => `${(v / H) * 100}%`;
 const STEP = 70; // ms between parts
@@ -79,32 +84,81 @@ const MOVE = 700; // ms per part
 
 export function ExplodedWasher() {
   const [apart, setApart] = useState(false);
-  const [running, setRunning] = useState(false);
+  const [wantRun, setWantRun] = useState(true); // runs by default
+  const [settled, setSettled] = useState(true); // all parts back in place
+  const [visible, setVisible] = useState(false);
   const [selected, setSelected] = useState<string | null>(null);
+  const [mins, setMins] = useState(119);
+  const box = useRef<HTMLDivElement>(null);
   const timer = useRef<number | undefined>(undefined);
-  useEffect(() => () => window.clearTimeout(timer.current), []);
+  const [auto, setAuto] = useState(true); // demo loop until the customer takes over
+  const running = wantRun && !apart && settled && visible;
 
-  const takeApart = () => { setRunning(false); setApart(true); };
-  const putBack = () => { setSelected(null); setApart(false); };
-  const run = () => {
+  useEffect(() => () => window.clearTimeout(timer.current), []);
+  // only animate while the machine is on screen
+  useEffect(() => {
+    const el = box.current;
+    if (!el || !("IntersectionObserver" in window)) { setVisible(true); return; }
+    const io = new IntersectionObserver(([e]) => setVisible(e.isIntersecting), { threshold: 0.25 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  // wash timer on the display
+  useEffect(() => {
+    if (!running) return;
+    const t = window.setInterval(() => setMins((v) => (v <= 1 ? 119 : v - 1)), 1000);
+    return () => window.clearInterval(t);
+  }, [running]);
+
+  // demo loop: run, take apart, show parts, refit, run again
+  useEffect(() => {
+    if (!auto || !visible) return;
+    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
+    let alive = true;
+    const ids: number[] = [];
+    const at = (ms: number, fn: () => void) => ids.push(window.setTimeout(() => alive && fn(), ms));
+    const cycle = () => {
+      const apartMs = REFIT.length * STEP + MOVE;
+      let t = RUN_MS;
+      at(t, () => { setSettled(false); setApart(true); });
+      t += apartMs;
+      TOUR.forEach((name, i) => at(t + i * TOUR_MS, () => setSelected(name)));
+      t += TOUR.length * TOUR_MS;
+      at(t, () => { setSelected(null); setApart(false); });
+      t += apartMs;
+      at(t, () => setSettled(true));
+      at(t + 50, cycle);
+    };
+    setWantRun(true);
+    cycle();
+    return () => { alive = false; ids.forEach((i) => window.clearTimeout(i)); };
+  }, [auto, visible]);
+
+  const takeApart = () => { setAuto(false); window.clearTimeout(timer.current); setSettled(false); setApart(true); };
+  const putBack = () => {
+    setAuto(false);
     window.clearTimeout(timer.current);
-    const wait = apart ? REFIT.length * STEP + MOVE : 0;
-    putBack();
-    timer.current = window.setTimeout(() => {
-      setRunning(true);
-      timer.current = window.setTimeout(() => setRunning(false), 6000);
-    }, wait);
+    setSelected(null);
+    setApart(false);
+    timer.current = window.setTimeout(() => setSettled(true), REFIT.length * STEP + MOVE);
   };
+  const toggleRun = () => {
+    setAuto(false);
+    if (apart) { setWantRun(true); putBack(); return; }
+    setWantRun((v) => !v);
+  };
+  const clock = `${Math.floor(mins / 60)}:${String(mins % 60).padStart(2, "0")}`;
 
   const info = selected ? INFO[selected] : null;
   const z = (name: string) => (name === "Door & front panel" ? 30 : name === "Top panel" ? 25 : name === "Drum" ? 5 : 10);
 
   return (
     <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] lg:gap-12">
-      <div>
+      <div className="[container-type:inline-size]">
         <div
+          ref={box}
           className="relative w-full select-none overflow-hidden rounded-xl border border-border bg-[#f1f2f2]"
-          style={{ aspectRatio: `${W} / ${H}`, animation: running ? "wash-shake 0.11s linear infinite" : undefined }}
+          style={{ aspectRatio: `${W} / ${H}`, animation: running ? "wash-shake 0.14s linear infinite" : undefined }}
         >
           <img src={`${IMG}plate.webp`} alt="" width={W} height={H} className="absolute inset-0 h-full w-full" draggable={false} />
 
@@ -130,7 +184,7 @@ export function ExplodedWasher() {
                   type="button"
                   tabIndex={apart ? 0 : -1}
                   aria-label={name}
-                  onClick={() => apart && setSelected(name)}
+                  onClick={() => { if (apart) { setAuto(false); setSelected(name); } }}
                   className="pointer-events-auto absolute cursor-pointer rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                   style={{ left: pctX(x), top: pctY(y), width: pctX(w), height: pctY(h), filter: isSel ? "drop-shadow(0 0 2px #f07a1a) drop-shadow(0 0 8px rgba(240,122,26,.8))" : undefined }}
                 >
@@ -147,7 +201,7 @@ export function ExplodedWasher() {
               type="button"
               tabIndex={apart ? 0 : -1}
               aria-label={name}
-              onClick={() => setSelected(name)}
+              onClick={() => { setAuto(false); setSelected(name); }}
               className="absolute z-20 h-5 w-5 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white bg-accent transition-opacity duration-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
               style={{ left: pctX(x), top: pctY(y), opacity: apart ? 1 : 0, pointerEvents: apart ? "auto" : "none", animation: apart ? "part-pulse 1.6s ease-out infinite" : undefined }}
             />
@@ -156,16 +210,37 @@ export function ExplodedWasher() {
           {/* Drum turning behind the door glass while running */}
           <div
             aria-hidden
-            className="pointer-events-none absolute overflow-hidden rounded-[50%] transition-opacity duration-500"
-            style={{ zIndex: 31, left: pctX(400), top: pctY(250), width: pctX(88), height: pctY(152), opacity: running ? 0.5 : 0, mixBlendMode: "multiply" }}
+            className="pointer-events-none absolute overflow-hidden rounded-[50%] transition-opacity duration-700"
+            style={{ zIndex: 31, left: pctX(399), top: pctY(248), width: pctX(90), height: pctY(156), opacity: running ? 1 : 0 }}
           >
+            {/* clothes and lifters, turning */}
             <div
               className="absolute left-1/2 top-1/2 aspect-square w-[175%] -translate-x-1/2 -translate-y-1/2 rounded-full"
               style={{
-                background: "repeating-conic-gradient(#2f6fd6 0 25deg, #e25b45 25deg 55deg, #f2c94c 55deg 80deg, #8fb4d9 80deg 120deg)",
-                animation: running ? "wash-spin 0.55s linear infinite" : undefined,
+                mixBlendMode: "multiply",
+                opacity: 0.68,
+                filter: "blur(1.4px) saturate(.9)",
+                background:
+                  "radial-gradient(circle at 50% 50%, rgba(255,255,255,.9) 0 18%, transparent 19%)," +
+                  "repeating-conic-gradient(rgba(40,48,60,.85) 0 6deg, transparent 6deg 120deg)," +
+                  "radial-gradient(circle at 30% 70%, #5b7fb5 0 14%, transparent 15%), radial-gradient(circle at 68% 64%, #c8705f 0 12%, transparent 13%), radial-gradient(circle at 60% 28%, #d9c27a 0 11%, transparent 12%), radial-gradient(circle at 28% 34%, #7fa58a 0 10%, transparent 11%), radial-gradient(circle at 50% 50%, #cfd5dc 0 60%, #a9b1ba 61%)",
+                animation: running ? "wash-spin 0.8s linear infinite" : undefined,
               }}
             />
+            {/* water in the bottom of the drum */}
+            <div
+              className="absolute inset-x-0 bottom-0 h-[38%]"
+              style={{ background: "linear-gradient(to bottom, rgba(120,180,230,.0), rgba(80,150,215,.55))", mixBlendMode: "multiply" }}
+            />
+          </div>
+
+          {/* Wash time counting down on the display */}
+          <div
+            aria-hidden
+            className="pointer-events-none absolute flex items-center justify-center rounded-[2px] bg-[#0d1620] font-bold tabular-nums text-[#5fd0ff] transition-opacity duration-500"
+            style={{ zIndex: 26, left: pctX(461), top: pctY(158), width: pctX(52), height: pctY(30), fontSize: "clamp(8px, 2.1cqw, 17px)", opacity: running ? 1 : 0, transform: "skewY(-6deg)", textShadow: "0 0 4px rgba(95,208,255,.8)" }}
+          >
+            {clock}
           </div>
 
           {/* Tap anywhere on the assembled machine to take it apart */}
@@ -177,7 +252,7 @@ export function ExplodedWasher() {
               aria-label="Take the washing machine apart"
             >
               <span className="rounded-full bg-primary px-4 py-2 text-sm font-bold text-primary-foreground shadow-lg">
-                {running ? "Running…" : "Tap to take it apart"}
+                {running ? "Running. Tap to take it apart" : settled ? "Tap to take it apart" : "Putting it back together"}
               </span>
             </button>
           )}
@@ -193,9 +268,14 @@ export function ExplodedWasher() {
               Take it apart
             </button>
           )}
-          <button type="button" onClick={run} className="rounded-lg border border-border bg-white px-4 py-2.5 text-sm font-bold">
-            {apart ? "Refit and run it" : "Run the machine"}
+          <button type="button" onClick={toggleRun} className="rounded-lg border border-border bg-white px-4 py-2.5 text-sm font-bold">
+            {apart ? "Refit and run it" : wantRun ? "Stop the machine" : "Run the machine"}
           </button>
+          {!auto && (
+            <button type="button" onClick={() => { setSelected(null); setApart(false); setSettled(true); setAuto(true); }} className="px-2 py-2.5 text-sm font-medium underline decoration-border underline-offset-4 hover:decoration-accent">
+              Replay demo
+            </button>
+          )}
           <a href="/images/appliances/washer-parts-diagram.webp" target="_blank" rel="noopener" className="px-2 py-2.5 text-sm font-medium underline decoration-border underline-offset-4 hover:decoration-accent">
             Labelled diagram
           </a>
@@ -226,7 +306,7 @@ export function ExplodedWasher() {
           <>
             <h3 className="display text-2xl">See inside a washing machine</h3>
             <p className="mt-3 text-muted-foreground">
-              Tap the machine to take it apart, then tap any part to see what it does and the signs it has failed. Press "Run the machine" to watch it spin.
+              It's running now. Tap the machine to take it apart, then tap any part to see what it does and the signs it has failed.
             </p>
           </>
         )}
