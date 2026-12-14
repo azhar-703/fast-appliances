@@ -1,75 +1,236 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
-const FAULTS = [
-  { name: "Door lock", fault: "Door won't open, or won't lock so the wash never starts." },
-  { name: "Control board", fault: "Dead display, flashing error codes, buttons that don't respond." },
-  { name: "Door seal", fault: "Water on the floor at the front, mould or a split in the rubber." },
-  { name: "Drum bearings", fault: "Loud rumbling on spin, or the drum rocks and knocks." },
-  { name: "Heating element", fault: "Clothes come out cold, or the machine trips the electrics." },
-  { name: "Pump & filter", fault: "Water left sitting in the drum, or the machine won't spin." },
-  { name: "Motor & drive belt", fault: "Drum won't turn, or you hear a hum or a burning smell." },
-  { name: "Shock absorbers & springs", fault: "Machine bangs or walks across the floor on spin." },
+// Interactive washing machine built from the owner's parts diagram.
+// Every part is a cut-out sprite; "assembled" moves each one into (or behind) the cabinet.
+const W = 796;
+const H = 790;
+const IMG = "/images/washer-parts/";
+
+// name, file, x, y, w, h (exploded box, px in the 796×790 plate),
+// assembled centre tx, ty, assembled scale, assembled opacity
+type Sprite = [string, string, number, number, number, number, number, number, number, number];
+const SPRITES: Sprite[] = [
+  ["Control board", "control-board", 109, 39, 121, 126, 450, 120, 0.45, 0],
+  ["Display board", "small-control-board", 22, 24, 66, 116, 480, 120, 0.45, 0],
+  ["Heater relay", "heating-element-relay", 264, 64, 40, 40, 470, 135, 0.5, 0],
+  ["Detergent drawer", "detergent-drawer", 44, 148, 199, 101, 350, 160, 0.5, 0],
+  ["Door & front panel", "door", 20, 261, 197, 359, 445, 360, 1, 1],
+  ["Drum", "drum", 196, 233, 236, 270, 450, 315, 0.8, 0],
+  ["Top panel", "top-panel", 319, 11, 374, 98, 506, 102, 1, 1],
+  ["Motor", "motor", 313, 522, 132, 109, 480, 505, 0.5, 0],
+  ["Drive pulley", "drive-pulley", 236, 566, 75, 98, 600, 325, 0.5, 0],
+  ["Motor bracket", "motor-bracket", 324, 626, 98, 75, 480, 515, 0.5, 0],
+  ["Pressure switch", "pressure-switch", 427, 704, 71, 83, 620, 145, 0.45, 0],
+  ["Drain hose", "drain-hose", 518, 533, 195, 198, 640, 465, 0.5, 0],
+  ["Filter basket", "drain-filter", 517, 582, 38, 50, 380, 505, 0.5, 0],
+  ["Filter cap", "filter-cap", 588, 666, 51, 43, 380, 515, 0.5, 0],
+  ["Drain pump", "drain-pump", 642, 674, 90, 93, 400, 515, 0.5, 0],
+  ["Suspension spring", "suspension-spring", 644, 506, 30, 136, 600, 155, 0.5, 0],
+  ["Suspension fittings", "suspension-fittings", 697, 563, 40, 45, 600, 165, 0.5, 0],
+  ["Electronic control module", "electronic-control-module", 75, 630, 131, 135, 440, 145, 0.45, 0],
+  ["Water inlet valves", "water-inlet-valves", 668, 217, 120, 141, 610, 135, 0.4, 0],
+  ["Drive belt", "drive-belt", 417, 530, 91, 31, 500, 465, 0.7, 0],
 ];
 
+// Parts that stay fixed in the cabinet: shown as tap points once the machine is apart.
+const HOTSPOTS: [string, number, number][] = [
+  ["Heating element", 478, 425],
+  ["Shock absorbers", 582, 440],
+  ["Wiring loom", 606, 300],
+];
+
+// The order an engineer would refit them. Taking apart runs in reverse.
+const REFIT = [
+  "Drum", "Drive belt", "Drive pulley", "Motor", "Motor bracket", "Suspension spring", "Suspension fittings",
+  "Filter basket", "Filter cap", "Drain pump", "Drain hose", "Pressure switch", "Water inlet valves", "Heater relay",
+  "Electronic control module", "Display board", "Control board", "Detergent drawer", "Top panel", "Door & front panel",
+];
+
+const INFO: Record<string, { does: string; signs: string }> = {
+  "Door & front panel": { does: "Closes the drum and holds the glass bowl, hinge and handle.", signs: "Door won't shut or latch, broken handle or hinge, cracked glass." },
+  Drum: { does: "Holds the washing. It turns on a shaft and two bearings at the back of the tub.", signs: "Rumbling or roaring on spin, the drum rocks or knocks, rust marks on clothes." },
+  "Top panel": { does: "Covers the top of the machine. It comes off first for most repairs.", signs: "Rarely fails. Loose or rattling if the fixings at the back are missing." },
+  "Detergent drawer": { does: "Holds powder, liquid and softener. Water from the inlet valves flushes it into the drum.", signs: "Powder left behind, water pooling in the drawer, leaks under the front." },
+  "Control board": { does: "The machine's brain. It runs the programme and switches the motor, heater, pump and valves.", signs: "Dead display, error codes, programme stops halfway, buttons do nothing." },
+  "Display board": { does: "Runs the display, buttons and programme dial on the front.", signs: "Blank or flickering display, buttons or dial that don't respond." },
+  "Heater relay": { does: "Switches power to the heating element on and off.", signs: "Water never heats, or the electrics trip when the machine starts to heat." },
+  "Electronic control module": { does: "A second board on many machines. It drives the motor and the pump.", signs: "Drum won't turn or won't spin fast, motor or pump error codes." },
+  "Water inlet valves": { does: "Open to let water in from your taps, then shut tight when the drum is full.", signs: "Won't fill, fills slowly, or keeps filling when switched off." },
+  Motor: { does: "Turns the drum through the drive belt: slowly to wash, fast to spin.", signs: "Drum won't turn, humming, a burning smell, or a spin that never speeds up." },
+  "Drive pulley": { does: "The large wheel on the back of the drum that the belt turns.", signs: "Wobbling, a loose centre bolt or a crack, often with a knocking noise." },
+  "Motor bracket": { does: "Holds the motor in place under the tub.", signs: "Knocking from underneath, or the belt keeps coming off." },
+  "Drive belt": { does: "Links the motor to the drum pulley.", signs: "Motor runs but the drum doesn't turn, squealing, belt found loose inside." },
+  "Pressure switch": { does: "Senses the water level so the machine knows when to stop filling.", signs: "Overfilling, not filling, or water level error codes." },
+  "Drain hose": { does: "Carries waste water from the pump to your sink or standpipe.", signs: "Water left in the drum, leaks at the back, a kinked or blocked hose." },
+  "Filter basket": { does: "Catches coins, hair grips and fluff before they reach the pump.", signs: "Slow draining, a musty smell, rattling from the pump." },
+  "Filter cap": { does: "The cap behind the small hatch at the front, where you clean the filter.", signs: "Leaks at the bottom front, or a cap that is stuck or cross-threaded." },
+  "Drain pump": { does: "Pumps the water out at the end of each wash and before the spin.", signs: "Water left in the drum, humming without draining, won't spin." },
+  "Suspension spring": { does: "Hangs the tub from the top of the cabinet so it can move on spin.", signs: "Banging on spin, or the tub sagging to one side." },
+  "Suspension fittings": { does: "The hooks and bolts that hold the springs and shock absorbers.", signs: "Clunking noises, or a spring that has come loose." },
+  "Heating element": { does: "Heats the water in the bottom of the tub.", signs: "Cold washes, or the electrics trip during a wash." },
+  "Shock absorbers": { does: "Damp the drum's movement so the machine stays still on spin.", signs: "Loud banging, or the machine walking across the floor." },
+  "Wiring loom": { does: "Connects the control board to every part of the machine.", signs: "Faults that come and go, burnt or chewed wires." },
+};
+
+const pctX = (v: number) => `${(v / W) * 100}%`;
+const pctY = (v: number) => `${(v / H) * 100}%`;
+const STEP = 70; // ms between parts
+const MOVE = 700; // ms per part
+
 export function ExplodedWasher() {
-  const video = useRef<HTMLVideoElement>(null);
-  useEffect(() => {
-    const v = video.current;
-    if (v && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) {
-      v.pause();
-      v.controls = true;
-    }
-  }, []);
+  const [apart, setApart] = useState(false);
+  const [running, setRunning] = useState(false);
+  const [selected, setSelected] = useState<string | null>(null);
+  const timer = useRef<number | undefined>(undefined);
+  useEffect(() => () => window.clearTimeout(timer.current), []);
+
+  const takeApart = () => { setRunning(false); setApart(true); };
+  const putBack = () => { setSelected(null); setApart(false); };
+  const run = () => {
+    window.clearTimeout(timer.current);
+    const wait = apart ? REFIT.length * STEP + MOVE : 0;
+    putBack();
+    timer.current = window.setTimeout(() => {
+      setRunning(true);
+      timer.current = window.setTimeout(() => setRunning(false), 6000);
+    }, wait);
+  };
+
+  const info = selected ? INFO[selected] : null;
+  const z = (name: string) => (name === "Door & front panel" ? 30 : name === "Top panel" ? 25 : name === "Drum" ? 5 : 10);
 
   return (
-    <div className="grid gap-12">
-      <figure className="overflow-hidden rounded-xl border border-border bg-[#f6f8fb]">
-        <video
-          ref={video}
-          className="block h-auto w-full"
-          src="/videos/washer-assembly.mp4"
-          poster="/videos/washer-assembly.jpg"
-          width={1280}
-          height={720}
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="metadata"
-          aria-label="Animation of a washing machine being taken apart and put back together, part by part"
-        />
-        <figcaption className="border-t border-border bg-white px-5 py-3 text-sm text-muted-foreground sm:px-6">
-          Every part, taken out and refitted one at a time. Then it runs again.
-        </figcaption>
-      </figure>
+    <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] lg:gap-12">
+      <div>
+        <div
+          className="relative w-full select-none overflow-hidden rounded-xl border border-border bg-[#f1f2f2]"
+          style={{ aspectRatio: `${W} / ${H}`, animation: running ? "wash-shake 0.11s linear infinite" : undefined }}
+        >
+          <img src={`${IMG}plate.webp`} alt="" width={W} height={H} className="absolute inset-0 h-full w-full" draggable={false} />
 
-      <div className="grid items-start gap-10 lg:grid-cols-2 lg:gap-14">
-        <figure className="overflow-hidden rounded-xl border border-border bg-white">
-          <a href="/images/appliances/washer-parts-diagram.webp" target="_blank" rel="noopener" className="block focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
-            <img
-              src="/images/appliances/washer-parts-diagram.webp"
-              alt="Labelled diagram of the parts inside a front-loading washing machine: control board, detergent dispenser, door, drum, heating element, motor, drive belt and pulley, pressure switch, water inlet valves, suspension, drain hose, filter and pump"
-              width={796}
-              height={1006}
-              loading="lazy"
-              className="h-auto w-full"
-            />
-          </a>
-          <figcaption className="border-t border-border px-5 py-3 text-sm text-muted-foreground">Tap the diagram to open it full size.</figcaption>
-        </figure>
-
-        <div>
-          <h3 className="text-xl font-bold tracking-tight">Signs a part needs replacing</h3>
-          <dl className="mt-6 grid gap-6">
-            {FAULTS.map((f) => (
-              <div key={f.name} className="border-l-2 border-accent pl-4">
-                <dt className="font-bold">{f.name}</dt>
-                <dd className="mt-1 text-muted-foreground">{f.fault}</dd>
+          {SPRITES.map(([name, file, x, y, w, h, tx, ty, s, o]) => {
+            const cx = x + w / 2;
+            const cy = y + h / 2;
+            const i = REFIT.indexOf(name);
+            const delay = apart ? (REFIT.length - 1 - i) * STEP : i * STEP;
+            const isSel = selected === name;
+            return (
+              <div
+                key={name}
+                className="pointer-events-none absolute inset-0"
+                style={{
+                  zIndex: isSel ? 40 : z(name),
+                  transformOrigin: `${pctX(cx)} ${pctY(cy)}`,
+                  transform: apart ? "none" : `translate(${pctX(tx - cx)}, ${pctY(ty - cy)}) scale(${s})`,
+                  opacity: apart ? 1 : o,
+                  transition: `transform ${MOVE}ms cubic-bezier(.65,0,.35,1) ${delay}ms, opacity ${MOVE}ms ease ${delay + (apart ? 0 : MOVE * 0.4)}ms`,
+                }}
+              >
+                <button
+                  type="button"
+                  tabIndex={apart ? 0 : -1}
+                  aria-label={name}
+                  onClick={() => apart && setSelected(name)}
+                  className="pointer-events-auto absolute cursor-pointer rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                  style={{ left: pctX(x), top: pctY(y), width: pctX(w), height: pctY(h), filter: isSel ? "drop-shadow(0 0 2px #f07a1a) drop-shadow(0 0 8px rgba(240,122,26,.8))" : undefined }}
+                >
+                  <img src={`${IMG}${file}.webp`} alt="" className="h-full w-full" draggable={false} />
+                </button>
               </div>
-            ))}
-          </dl>
+            );
+          })}
+
+          {/* Fixed parts: tap points once the machine is apart */}
+          {HOTSPOTS.map(([name, x, y]) => (
+            <button
+              key={name}
+              type="button"
+              tabIndex={apart ? 0 : -1}
+              aria-label={name}
+              onClick={() => setSelected(name)}
+              className="absolute z-20 h-5 w-5 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white bg-accent transition-opacity duration-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              style={{ left: pctX(x), top: pctY(y), opacity: apart ? 1 : 0, pointerEvents: apart ? "auto" : "none", animation: apart ? "part-pulse 1.6s ease-out infinite" : undefined }}
+            />
+          ))}
+
+          {/* Drum turning behind the door glass while running */}
+          <div
+            aria-hidden
+            className="pointer-events-none absolute overflow-hidden rounded-[50%] transition-opacity duration-500"
+            style={{ zIndex: 31, left: pctX(400), top: pctY(250), width: pctX(88), height: pctY(152), opacity: running ? 0.5 : 0, mixBlendMode: "multiply" }}
+          >
+            <div
+              className="absolute left-1/2 top-1/2 aspect-square w-[175%] -translate-x-1/2 -translate-y-1/2 rounded-full"
+              style={{
+                background: "repeating-conic-gradient(#2f6fd6 0 25deg, #e25b45 25deg 55deg, #f2c94c 55deg 80deg, #8fb4d9 80deg 120deg)",
+                animation: running ? "wash-spin 0.55s linear infinite" : undefined,
+              }}
+            />
+          </div>
+
+          {/* Tap anywhere on the assembled machine to take it apart */}
+          {!apart && (
+            <button
+              type="button"
+              onClick={takeApart}
+              className="absolute inset-0 z-50 flex items-end justify-center pb-5 focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-accent"
+              aria-label="Take the washing machine apart"
+            >
+              <span className="rounded-full bg-primary px-4 py-2 text-sm font-bold text-primary-foreground shadow-lg">
+                {running ? "Running…" : "Tap to take it apart"}
+              </span>
+            </button>
+          )}
+        </div>
+
+        <div className="mt-4 flex flex-wrap gap-3">
+          {apart ? (
+            <button type="button" onClick={putBack} className="rounded-lg bg-primary px-4 py-2.5 text-sm font-bold text-primary-foreground">
+              Put it back together
+            </button>
+          ) : (
+            <button type="button" onClick={takeApart} className="rounded-lg bg-primary px-4 py-2.5 text-sm font-bold text-primary-foreground">
+              Take it apart
+            </button>
+          )}
+          <button type="button" onClick={run} className="rounded-lg border border-border bg-white px-4 py-2.5 text-sm font-bold">
+            {apart ? "Refit and run it" : "Run the machine"}
+          </button>
+          <a href="/images/appliances/washer-parts-diagram.webp" target="_blank" rel="noopener" className="px-2 py-2.5 text-sm font-medium underline decoration-border underline-offset-4 hover:decoration-accent">
+            Labelled diagram
+          </a>
         </div>
       </div>
+
+      <aside aria-live="polite" className="rounded-xl border border-border bg-white p-6 lg:sticky lg:top-24">
+        {info && selected ? (
+          <>
+            <h3 className="display text-2xl">{selected}</h3>
+            <h4 className="mt-5 text-sm font-bold">What it does</h4>
+            <p className="mt-1 text-muted-foreground">{info.does}</p>
+            <h4 className="mt-5 text-sm font-bold">Signs it's failing</h4>
+            <p className="mt-1 text-muted-foreground">{info.signs}</p>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <a href="tel:07827045534" className="rounded-lg bg-accent px-4 py-2.5 text-sm font-bold text-accent-foreground">Call 07827 045534</a>
+              <a href="#services" className="rounded-lg border border-border px-4 py-2.5 text-sm font-bold">Book a repair</a>
+            </div>
+          </>
+        ) : apart ? (
+          <>
+            <h3 className="display text-2xl">Tap any part</h3>
+            <p className="mt-3 text-muted-foreground">
+              Every part is laid out. Tap one to see what it does and the signs it has failed. The orange dots mark parts that stay inside the cabinet.
+            </p>
+          </>
+        ) : (
+          <>
+            <h3 className="display text-2xl">See inside a washing machine</h3>
+            <p className="mt-3 text-muted-foreground">
+              Tap the machine to take it apart, then tap any part to see what it does and the signs it has failed. Press "Run the machine" to watch it spin.
+            </p>
+          </>
+        )}
+      </aside>
     </div>
   );
 }
