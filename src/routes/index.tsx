@@ -377,7 +377,7 @@ function Index() {
       <section id="inside" className="bg-white py-20 lg:py-28">
         <div className="mx-auto max-w-7xl px-5 sm:px-6">
           <h2 className="display max-w-2xl text-4xl sm:text-5xl">We fix the part that failed, not the whole machine</h2>
-          <p className="mt-4 max-w-2xl text-lg text-muted-foreground">Most washing machine faults come down to one of six parts. Tap a number to see the signs. Our engineers carry the common ones in the van, so many repairs are done on the first visit.</p>
+          <p className="mt-4 max-w-2xl text-lg text-muted-foreground">Here's what's inside a typical washing machine. When it breaks down, it's usually one of these parts that has failed. Our engineers carry the common ones in the van, so many repairs are done on the first visit.</p>
           <div className="mt-12"><ExplodedWasher /></div>
         </div>
       </section>
