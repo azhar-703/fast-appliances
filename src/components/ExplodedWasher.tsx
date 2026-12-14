@@ -215,6 +215,17 @@ export function ExplodedWasher() {
             );
           })}
 
+          {/* The assembled machine as one seamless picture, shown once every part is in place */}
+          <img
+            src={`${IMG}assembled.webp`}
+            alt=""
+            width={W}
+            height={H}
+            draggable={false}
+            className="pointer-events-none absolute inset-0 h-full w-full"
+            style={{ zIndex: 30, opacity: !apart && settled ? 1 : 0, transition: `opacity ${!apart && settled ? 250 : 0}ms linear` }}
+          />
+
           {/* Fixed parts: tap points once the machine is apart */}
           {HOTSPOTS.map(([name, x, y]) => (
             <button
@@ -259,7 +270,7 @@ export function ExplodedWasher() {
           <div
             aria-hidden
             className="pointer-events-none absolute flex items-center justify-center rounded-[2px] bg-[#0d1620] font-bold tabular-nums text-[#5fd0ff] transition-opacity duration-500"
-            style={{ zIndex: 26, left: pctX(459), top: pctY(159), width: pctX(57), height: pctY(33), fontSize: "clamp(8px, 2.2cqw, 18px)", opacity: running ? 1 : 0, transform: "skewY(8.5deg)", textShadow: "0 0 4px rgba(95,208,255,.8)" }}
+            style={{ zIndex: 33, left: pctX(459), top: pctY(159), width: pctX(57), height: pctY(33), fontSize: "clamp(8px, 2.2cqw, 18px)", opacity: running ? 1 : 0, transform: "skewY(8.5deg)", textShadow: "0 0 4px rgba(95,208,255,.8)" }}
           >
             {clock}
           </div>
