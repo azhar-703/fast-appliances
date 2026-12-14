@@ -42,9 +42,9 @@ const HOTSPOTS: [string, number, number][] = [
 
 // The order an engineer would refit them. Taking apart runs in reverse.
 const REFIT = [
-  "Drum", "Drive belt", "Drive pulley", "Motor", "Motor bracket", "Suspension spring", "Suspension fittings",
+  "Drive belt", "Drive pulley", "Motor", "Motor bracket", "Suspension spring", "Suspension fittings",
   "Filter basket", "Filter cap", "Drain pump", "Drain hose", "Pressure switch", "Water inlet valves", "Heater relay",
-  "Electronic control module", "Display board", "Control board", "Detergent drawer", "Top panel", "Door & front panel",
+  "Electronic control module", "Display board", "Control board", "Detergent drawer", "Top panel", "Drum", "Door & front panel",
 ];
 
 const INFO: Record<string, { does: string; signs: string }> = {
@@ -86,6 +86,9 @@ const CENTRE = (() => {
 })();
 
 const DOOR_EXT = 29.5; // width of the cabinet strip the fitted door image adds on its left
+
+// Parts that go in through the front openings (they stay in front of the cabinet)
+const SLOT_IN = new Set(["Drum", "Detergent drawer"]);
 
 const pctX = (v: number) => `${(v / W) * 100}%`;
 const pctY = (v: number) => `${(v / H) * 100}%`;
@@ -160,8 +163,7 @@ export function ExplodedWasher() {
   const clock = `${Math.floor(mins / 60)}:${String(mins % 60).padStart(2, "0")}`;
 
   const info = selected ? INFO[selected] : null;
-  const z = (name: string) => (name === "Door & front panel" ? 30 : name === "Top panel" ? 25 : name === "Drum" ? 5 : 10);
-
+  
   return (
     <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] lg:gap-12">
       <div className="[container-type:inline-size]">
@@ -179,6 +181,8 @@ export function ExplodedWasher() {
             }}
           >
           <img src={`${IMG}plate.webp`} alt="" width={W} height={H} className="absolute inset-0 h-full w-full" draggable={false} />
+          {/* The cabinet on its own, above the parts that slide inside it */}
+          <img src={`${IMG}plate-cab.webp`} alt="" width={W} height={H} className="pointer-events-none absolute inset-0 h-full w-full" style={{ zIndex: 20 }} draggable={false} />
 
           {SPRITES.map(([name, file, x, y, w, h, tx, ty, s, o]) => {
             const cx = x + w / 2;
@@ -195,11 +199,13 @@ export function ExplodedWasher() {
                 key={name}
                 className="pointer-events-none absolute inset-0"
                 style={{
-                  zIndex: isSel ? 40 : z(name),
+                  // Door and top panel stay in view. The drum and drawer slot in through the front.
+                  // Everything else slides behind the cabinet, so it disappears inside it, not fades.
+                  zIndex: isSel ? 49 : o === 1 ? (name === "Door & front panel" ? 48 : 47) : apart || SLOT_IN.has(name) ? 22 + i : 10,
                   transformOrigin: `${pctX(cx)} ${pctY(cy)}`,
                   transform: apart ? "none" : `translate(${pctX(tx - cx)}, ${pctY(ty - cy)}) scale(${s})`,
                   opacity: apart ? 1 : o,
-                  transition: `transform ${MOVE}ms cubic-bezier(.65,0,.35,1) ${delay}ms, opacity ${MOVE}ms ease ${delay + (apart ? 0 : MOVE * 0.4)}ms`,
+                  transition: `transform ${MOVE}ms cubic-bezier(.65,0,.35,1) ${delay}ms, z-index 0s linear ${apart ? delay + MOVE : 0}ms, opacity ${apart ? 120 : 160}ms linear ${apart ? delay : delay + MOVE - 160}ms`,
                 }}
               >
                 <button
@@ -224,7 +230,7 @@ export function ExplodedWasher() {
             height={H}
             draggable={false}
             className="pointer-events-none absolute inset-0 h-full w-full"
-            style={{ zIndex: 30, opacity: !apart && settled ? 1 : 0, transition: `opacity ${!apart && settled ? 350 : 300}ms ease` }}
+            style={{ zIndex: 50, opacity: apart ? 0 : 1, transition: apart ? "opacity 220ms ease 180ms" : `opacity 240ms ease ${(REFIT.length - 1) * STEP + MOVE * 0.72}ms` }}
           />
 
           {/* Fixed parts: tap points once the machine is apart */}
@@ -235,7 +241,7 @@ export function ExplodedWasher() {
               tabIndex={apart ? 0 : -1}
               aria-label={name}
               onClick={() => { setAuto(false); setSelected(name); }}
-              className="absolute z-20 h-5 w-5 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white bg-accent transition-opacity duration-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              className="absolute z-[40] h-5 w-5 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white bg-accent transition-opacity duration-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
               style={{ left: pctX(x), top: pctY(y), opacity: apart ? 1 : 0, pointerEvents: apart ? "auto" : "none", animation: apart ? "part-pulse 1.6s ease-out infinite" : undefined }}
             />
           ))}
@@ -244,7 +250,7 @@ export function ExplodedWasher() {
           <div
             aria-hidden
             className="pointer-events-none absolute overflow-hidden rounded-[50%] transition-opacity duration-700"
-            style={{ zIndex: 31, left: pctX(353.4), top: pctY(238.3), width: pctX(126), height: pctY(148.5), opacity: running ? 1 : 0 }}
+            style={{ zIndex: 51, left: pctX(353.4), top: pctY(238.3), width: pctX(126), height: pctY(148.5), opacity: running ? 1 : 0 }}
           >
             {/* clothes and lifters, turning */}
             <div
@@ -271,7 +277,7 @@ export function ExplodedWasher() {
           <div
             aria-hidden
             className="pointer-events-none absolute flex items-center justify-center rounded-[2px] bg-[#0d1620] font-bold tabular-nums text-[#5fd0ff] transition-opacity duration-500"
-            style={{ zIndex: 33, left: pctX(428.1), top: pctY(170.9), width: pctX(53), height: pctY(20.4), fontSize: "clamp(7px, 1.7cqw, 15px)", opacity: running ? 1 : 0, transform: "skewY(12.3deg)", textShadow: "0 0 4px rgba(95,208,255,.8)" }}
+            style={{ zIndex: 52, left: pctX(428.1), top: pctY(170.9), width: pctX(53), height: pctY(20.4), fontSize: "clamp(7px, 1.7cqw, 15px)", opacity: running ? 1 : 0, transform: "skewY(12.3deg)", textShadow: "0 0 4px rgba(95,208,255,.8)" }}
           >
             {clock}
           </div>
@@ -283,10 +289,10 @@ export function ExplodedWasher() {
             <button
               type="button"
               onClick={takeApart}
-              className="absolute inset-0 z-50 flex items-end justify-center pb-5 focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-accent"
+              className="absolute inset-0 z-[60] flex items-end justify-center pb-2 sm:pb-5 focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-accent"
               aria-label="Take the washing machine apart"
             >
-              <span className="rounded-full bg-primary px-4 py-2 text-sm font-bold text-primary-foreground shadow-lg">
+              <span className="rounded-full bg-primary px-3 py-1 text-[11px] font-bold text-primary-foreground shadow-lg sm:px-4 sm:py-2 sm:text-sm">
                 {running ? "Running. Tap to take it apart" : settled ? "Tap to take it apart" : "Putting it back together"}
               </span>
             </button>
