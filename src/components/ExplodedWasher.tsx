@@ -77,6 +77,13 @@ const TOUR = ["Drum", "Motor", "Drain pump", "Heating element", "Control board",
 const RUN_MS = 6000;
 const TOUR_MS = 1800;
 
+// Assembled machine spans roughly x 318–694, y 53–545 in the plate. Move its centre to the
+// middle of the frame and enlarge it a little.
+const CENTRE = (() => {
+  const s = 1.18, mx = 506, my = 299, ty = H * 0.44; // sit a little above centre, clear of the tap label
+  return { s, x: (-(mx - W / 2) * s / W) * 100, y: ((ty - H / 2 - (my - H / 2) * s) / H) * 100 };
+})();
+
 const pctX = (v: number) => `${(v / W) * 100}%`;
 const pctY = (v: number) => `${(v / H) * 100}%`;
 const STEP = 70; // ms between parts
@@ -160,6 +167,14 @@ export function ExplodedWasher() {
           className="relative w-full select-none overflow-hidden rounded-xl border border-border bg-[#f1f2f2]"
           style={{ aspectRatio: `${W} / ${H}`, animation: running ? "wash-shake 0.14s linear infinite" : undefined }}
         >
+          {/* Everything that moves together: centred and enlarged while assembled */}
+          <div
+            className="absolute inset-0"
+            style={{
+              transform: apart ? "none" : `translate(${CENTRE.x}%, ${CENTRE.y}%) scale(${CENTRE.s})`,
+              transition: `transform ${MOVE}ms cubic-bezier(.65,0,.35,1) ${apart ? 0 : REFIT.length * STEP}ms`,
+            }}
+          >
           <img src={`${IMG}plate.webp`} alt="" width={W} height={H} className="absolute inset-0 h-full w-full" draggable={false} />
 
           {SPRITES.map(([name, file, x, y, w, h, tx, ty, s, o]) => {
@@ -238,9 +253,11 @@ export function ExplodedWasher() {
           <div
             aria-hidden
             className="pointer-events-none absolute flex items-center justify-center rounded-[2px] bg-[#0d1620] font-bold tabular-nums text-[#5fd0ff] transition-opacity duration-500"
-            style={{ zIndex: 26, left: pctX(461), top: pctY(158), width: pctX(52), height: pctY(30), fontSize: "clamp(8px, 2.1cqw, 17px)", opacity: running ? 1 : 0, transform: "skewY(-6deg)", textShadow: "0 0 4px rgba(95,208,255,.8)" }}
+            style={{ zIndex: 26, left: pctX(459), top: pctY(159), width: pctX(57), height: pctY(33), fontSize: "clamp(8px, 2.2cqw, 18px)", opacity: running ? 1 : 0, transform: "skewY(8.5deg)", textShadow: "0 0 4px rgba(95,208,255,.8)" }}
           >
             {clock}
+          </div>
+
           </div>
 
           {/* Tap anywhere on the assembled machine to take it apart */}
