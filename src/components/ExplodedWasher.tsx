@@ -84,6 +84,8 @@ const CENTRE = (() => {
   return { s, x: (-(mx - W / 2) * s / W) * 100, y: ((ty - H / 2 - (my - H / 2) * s) / H) * 100 };
 })();
 
+const DOOR_EXT = 29.5; // width of the cabinet strip the fitted door image adds on its left
+
 const pctX = (v: number) => `${(v / W) * 100}%`;
 const pctY = (v: number) => `${(v / H) * 100}%`;
 const STEP = 70; // ms between parts
@@ -183,6 +185,10 @@ export function ExplodedWasher() {
             const i = REFIT.indexOf(name);
             const delay = apart ? (REFIT.length - 1 - i) * STEP : i * STEP;
             const isSel = selected === name;
+            // when fitted, the door carries the cabinet strip to its left so the front reads as one panel
+            const fitted = name === "Door & front panel" && !apart;
+            const bx = fitted ? x - DOOR_EXT : x;
+            const bw = fitted ? w + DOOR_EXT : w;
             return (
               <div
                 key={name}
@@ -201,9 +207,9 @@ export function ExplodedWasher() {
                   aria-label={name}
                   onClick={() => { if (apart) { setAuto(false); setSelected(name); } }}
                   className="pointer-events-auto absolute cursor-pointer rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-                  style={{ left: pctX(x), top: pctY(y), width: pctX(w), height: pctY(h), filter: isSel ? "drop-shadow(0 0 2px #f07a1a) drop-shadow(0 0 8px rgba(240,122,26,.8))" : undefined }}
+                  style={{ left: pctX(bx), top: pctY(y), width: pctX(bw), height: pctY(h), filter: isSel ? "drop-shadow(0 0 2px #f07a1a) drop-shadow(0 0 8px rgba(240,122,26,.8))" : undefined }}
                 >
-                  <img src={`${IMG}${file}.webp`} alt="" className="h-full w-full" draggable={false} />
+                  <img src={`${IMG}${fitted ? "door-fitted" : file}.webp`} alt="" className="h-full w-full" draggable={false} />
                 </button>
               </div>
             );
