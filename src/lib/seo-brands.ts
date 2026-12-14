@@ -1,0 +1,365 @@
+// Brand repair pages (/brands/<slug>) and fault guides (/guides/<slug>).
+import type { Faq } from "./seo-pages";
+
+export type BrandPage = {
+  slug: string;
+  name: string;
+  title: string;
+  description: string;
+  intro: string[];
+  appliances: { service: string; label: string; note: string }[];
+  faults: { name: string; detail: string }[];
+  faqs: Faq[];
+};
+
+const PRICE_ANSWER =
+  "The same fixed repair price as any brand: £75 for a freestanding appliance, £90 for an integrated one and £110 for an American-style fridge freezer. Parts are quoted before we fit them.";
+
+export const BRANDS: BrandPage[] = [
+  {
+    slug: "bosch",
+    name: "Bosch",
+    title: "Bosch Appliance Repair Staines & West London | From £75",
+    description:
+      "Bosch washing machine, dishwasher, oven and fridge repair in Staines, Ashford, Hayes and West London. Local engineers, fixed price from £75, 90-day warranty.",
+    intro: [
+      "Bosch makes some of the most common appliances in local kitchens, especially integrated dishwashers and washing machines in newer flats and houses. Our engineers repair Bosch appliances every week across Staines, Ashford, Stanwell, Hayes and West London.",
+      "We're an independent repairer, not Bosch's own service team. That means a fixed price agreed upfront, a same-day visit when you call before 6pm, and a 90-day warranty on parts and labour.",
+    ],
+    appliances: [
+      { service: "dishwasher-repair", label: "Bosch dishwasher repair", note: "Freestanding and integrated Serie 2, 4, 6 and 8 models." },
+      { service: "washing-machine-repair", label: "Bosch washing machine repair", note: "Including Serie 4, 6 and 8 and washer dryers." },
+      { service: "oven-cooker-repair", label: "Bosch oven repair", note: "Built-in single and double ovens." },
+      { service: "fridge-freezer-repair", label: "Bosch fridge freezer repair", note: "Freestanding and integrated fridge freezers." },
+    ],
+    faults: [
+      { name: "Dishwasher E24 or E25", detail: "Water isn't draining away. Usually a blocked filter, a kinked drain hose or debris in the drain pump." },
+      { name: "Dishwasher E15", detail: "The leak protection has triggered because water has collected in the base. We find and fix the leak." },
+      { name: "Washing machine E18 / F18", detail: "A drainage fault: blocked pump filter, blocked hose or a failed drain pump." },
+      { name: "Oven fan not working", detail: "Worn fan motor or a failed fan element, which leaves the oven heating unevenly or not at all." },
+    ],
+    faqs: [
+      { q: "How much does a Bosch repair cost?", a: PRICE_ANSWER },
+      { q: "Do you use genuine Bosch parts?", a: "We fit genuine or manufacturer-approved parts wherever they are available, and every repair has a 90-day warranty." },
+      { q: "My Bosch is still under the manufacturer's guarantee. Should I call you?", a: "If it's under Bosch's own guarantee, contact Bosch first, because a third-party repair may affect that cover. Once it's out of guarantee, we can help." },
+    ],
+  },
+  {
+    slug: "hotpoint",
+    name: "Hotpoint",
+    title: "Hotpoint Repair Staines & West London | Washing Machines, Ovens",
+    description:
+      "Hotpoint washing machine, tumble dryer, oven, dishwasher and fridge freezer repair in Staines, Ashford, Hayes and West London. Fixed price from £75, 90-day warranty.",
+    intro: [
+      "Hotpoint is one of the most common brands we repair, from washing machines and tumble dryers to built-in ovens and fridge freezers. Our local engineers carry common Hotpoint parts, so many repairs are finished in one visit.",
+      "Call before 6pm for a same-day visit in Staines, Ashford, Stanwell, Feltham, Hayes and nearby towns. The price is fixed and agreed before we start.",
+    ],
+    appliances: [
+      { service: "washing-machine-repair", label: "Hotpoint washing machine repair", note: "Freestanding, integrated and washer dryers." },
+      { service: "tumble-dryer-repair", label: "Hotpoint tumble dryer repair", note: "Condenser, vented and heat-pump dryers." },
+      { service: "oven-cooker-repair", label: "Hotpoint oven and cooker repair", note: "Built-in ovens and freestanding cookers." },
+      { service: "dishwasher-repair", label: "Hotpoint dishwasher repair", note: "Freestanding and integrated." },
+    ],
+    faults: [
+      { name: "Washing machine F05", detail: "The machine can't drain. Usually a blocked filter or hose, or a failed drain pump." },
+      { name: "Washing machine not spinning", detail: "Worn carbon brushes, a broken drive belt or a motor fault." },
+      { name: "Tumble dryer not heating", detail: "A failed heater, thermostat or thermal cut-out, often caused by a blocked filter." },
+      { name: "Oven not heating", detail: "A failed fan element, top or bottom element, or a faulty thermostat." },
+    ],
+    faqs: [
+      { q: "How much does a Hotpoint repair cost?", a: PRICE_ANSWER },
+      { q: "Is my old Hotpoint worth repairing?", a: "Usually, if it's under about 10 years old and the drum or body is in good condition. Our engineer will tell you honestly if replacing makes more sense." },
+      { q: "Can you come today?", a: "Call before 6pm and we aim to visit the same day. Next-day slots are always available." },
+    ],
+  },
+  {
+    slug: "samsung",
+    name: "Samsung",
+    title: "Samsung Appliance Repair Staines | American Fridges & Washers",
+    description:
+      "Samsung washing machine and American fridge freezer repair in Staines, Ashford, Hayes and West London. Local engineers, fixed price from £75, 90-day warranty.",
+    intro: [
+      "Samsung washing machines and American-style fridge freezers are common in homes across West London. We repair cooling faults, ice and water dispenser problems, and washing machine errors, usually in one visit.",
+      "American-style fridge freezers have a fixed £110 repair price; freestanding washing machines are £75. Parts are quoted before fitting, and every repair has a 90-day warranty.",
+    ],
+    appliances: [
+      { service: "fridge-freezer-repair", label: "Samsung American fridge freezer repair", note: "Side-by-side and French-door models, ice makers and water dispensers." },
+      { service: "washing-machine-repair", label: "Samsung washing machine repair", note: "EcoBubble, AddWash and washer dryers." },
+      { service: "tumble-dryer-repair", label: "Samsung tumble dryer repair", note: "Heat-pump and condenser dryers." },
+    ],
+    faults: [
+      { name: "Fridge not cooling, freezer fine", detail: "Often an iced-up evaporator or a failed fan, which blocks cold air from reaching the fridge section." },
+      { name: "Ice maker not working", detail: "A frozen water line, a faulty inlet valve or a failed ice maker unit." },
+      { name: "Washing machine 4C / 4E", detail: "The machine isn't getting enough water: check the tap is on, then the inlet hose and inlet valve." },
+      { name: "Washing machine 5C / 5E", detail: "A drainage fault, usually a blocked filter or drain pump." },
+    ],
+    faqs: [
+      { q: "How much is a Samsung American fridge freezer repair?", a: "A fixed £110 repair price, with any parts quoted before fitting." },
+      { q: "Can you fix a Samsung fridge that's leaking water?", a: "Yes. Leaks usually come from a blocked defrost drain, the water filter or the dispenser line." },
+      { q: "How much does a Samsung washing machine repair cost?", a: "£75 for a freestanding washing machine, with parts quoted before fitting." },
+    ],
+  },
+  {
+    slug: "beko",
+    name: "Beko",
+    title: "Beko Appliance Repair Staines & West London | From £75",
+    description:
+      "Beko washing machine, fridge freezer, cooker and dishwasher repair in Staines, Ashford, Hayes and West London. Fixed price from £75, 90-day warranty.",
+    intro: [
+      "Beko appliances are popular in rented homes and new builds across Staines, Ashford and Hayes. Our engineers repair Beko washing machines, fridge freezers, cookers, dishwashers and tumble dryers.",
+      "We work with landlords and letting agents too, and can invoice them directly. Call before 6pm for a same-day visit.",
+    ],
+    appliances: [
+      { service: "washing-machine-repair", label: "Beko washing machine repair", note: "Freestanding and integrated." },
+      { service: "fridge-freezer-repair", label: "Beko fridge freezer repair", note: "Frost-free and standard models." },
+      { service: "oven-cooker-repair", label: "Beko cooker and oven repair", note: "Electric cookers and built-in ovens." },
+      { service: "dishwasher-repair", label: "Beko dishwasher repair", note: "Freestanding and integrated." },
+    ],
+    faults: [
+      { name: "Fridge freezer not cooling", detail: "A failed fan, thermostat or compressor relay, or a frozen air duct on frost-free models." },
+      { name: "Washing machine not draining", detail: "A blocked filter, hose or drain pump." },
+      { name: "Cooker oven not heating", detail: "A failed element, thermostat or selector switch." },
+      { name: "Dishwasher leaving dishes dirty", detail: "Blocked spray arms or filters, a failed wash pump or a heater fault." },
+    ],
+    faqs: [
+      { q: "How much does a Beko repair cost?", a: PRICE_ANSWER },
+      { q: "Can you work with my landlord?", a: "Yes. We can invoice a landlord or letting agent directly; just tell us when you book." },
+      { q: "Can you come today?", a: "Call before 6pm and we aim to visit the same day." },
+    ],
+  },
+  {
+    slug: "lg",
+    name: "LG",
+    title: "LG Appliance Repair Staines | Washing Machines & Fridges",
+    description:
+      "LG washing machine and American fridge freezer repair in Staines, Ashford, Hayes and West London. Local engineers, fixed price from £75, 90-day warranty.",
+    intro: [
+      "We repair LG direct-drive washing machines, washer dryers and American-style fridge freezers across Staines, Ashford, Stanwell, Hayes and West London.",
+      "The repair price is fixed: £75 for a freestanding washing machine and £110 for an American-style fridge freezer, with parts quoted before fitting and a 90-day warranty.",
+    ],
+    appliances: [
+      { service: "washing-machine-repair", label: "LG washing machine repair", note: "Direct-drive washers and washer dryers." },
+      { service: "fridge-freezer-repair", label: "LG American fridge freezer repair", note: "Including ice and water dispensers." },
+    ],
+    faults: [
+      { name: "Washing machine OE", detail: "The machine can't drain: a blocked filter, hose or drain pump." },
+      { name: "Washing machine IE", detail: "Not enough water coming in: check the tap, then the inlet hose and inlet valve." },
+      { name: "Washing machine UE", detail: "The load is unbalanced. If it keeps happening with normal loads, the suspension may be worn." },
+      { name: "Fridge not cooling", detail: "Often an iced-up evaporator, a failed fan or a compressor fault." },
+    ],
+    faqs: [
+      { q: "How much does an LG repair cost?", a: PRICE_ANSWER },
+      { q: "Do you repair LG washer dryers?", a: "Yes, both the washing and drying side." },
+      { q: "Can you come today?", a: "Call before 6pm and we aim to visit the same day." },
+    ],
+  },
+  {
+    slug: "indesit",
+    name: "Indesit",
+    title: "Indesit Repair Staines & West London | From £75 Fixed Price",
+    description:
+      "Indesit washing machine, tumble dryer, oven and fridge freezer repair in Staines, Ashford, Hayes and West London. Fixed price from £75, 90-day warranty.",
+    intro: [
+      "Indesit appliances are in many homes and rentals across West London. Our engineers repair Indesit washing machines, tumble dryers, ovens, cookers and fridge freezers, usually in one visit.",
+      "Call before 6pm for a same-day visit. The repair price is fixed and agreed before we start, and every repair has a 90-day warranty.",
+    ],
+    appliances: [
+      { service: "washing-machine-repair", label: "Indesit washing machine repair", note: "Freestanding and integrated." },
+      { service: "tumble-dryer-repair", label: "Indesit tumble dryer repair", note: "Condenser and vented dryers." },
+      { service: "oven-cooker-repair", label: "Indesit oven and cooker repair", note: "Built-in ovens and freestanding cookers." },
+      { service: "fridge-freezer-repair", label: "Indesit fridge freezer repair", note: "Freestanding and integrated." },
+    ],
+    faults: [
+      { name: "Washing machine F05", detail: "A drainage fault, usually a blocked filter, hose or drain pump." },
+      { name: "Washing machine drum not turning", detail: "A broken belt, worn carbon brushes or a motor fault." },
+      { name: "Tumble dryer not heating", detail: "A failed heater or thermal cut-out, often after a blocked filter." },
+      { name: "Fridge freezer icing up", detail: "A worn door seal, a defrost fault or a blocked drain." },
+    ],
+    faqs: [
+      { q: "How much does an Indesit repair cost?", a: PRICE_ANSWER },
+      { q: "Is it worth repairing an Indesit?", a: "Usually, for common faults like pumps, belts, heaters and seals. Our engineer will tell you honestly if it isn't worth it." },
+      { q: "Can you come today?", a: "Call before 6pm and we aim to visit the same day." },
+    ],
+  },
+];
+
+export type GuidePage = {
+  slug: string;
+  title: string;
+  description: string;
+  h1: string;
+  lead: string;
+  service: string; // related service slug
+  safety?: string;
+  sections: { heading: string; body: string[] }[];
+  faqs: Faq[];
+};
+
+export const GUIDES: GuidePage[] = [
+  {
+    slug: "washing-machine-not-draining",
+    title: "Washing Machine Not Draining? 3 Checks Before You Call",
+    description:
+      "Washing machine full of water and won't drain? Three safe checks you can do yourself, what usually causes it, and what a repair costs (from £75).",
+    h1: "Washing machine not draining: 3 checks before you call",
+    lead: "Most washing machines that won't drain have a blockage you can clear yourself in ten minutes. If these checks don't fix it, the drain pump has usually failed, which is a single-visit repair.",
+    service: "washing-machine-repair",
+    safety: "Switch the machine off at the wall and unplug it before you start. The water inside may be hot if it stopped mid-wash, so let it cool first.",
+    sections: [
+      {
+        heading: "1. Clean the pump filter",
+        body: [
+          "The filter is behind a small flap at the bottom front of most machines. Put towels down and a shallow tray underneath, because a lot of water will come out.",
+          "Unscrew the filter slowly to let the water drain, then pull it out and clear any coins, hair grips, fluff or tissue. Screw it back in firmly so it doesn't leak.",
+        ],
+      },
+      {
+        heading: "2. Check the drain hose",
+        body: [
+          "Pull the machine out carefully and check the grey drain hose at the back isn't kinked or squashed against the wall.",
+          "If it connects under the sink, the trap or spigot it connects to can block too. A new sink or dishwasher fitting sometimes leaves a blanking cap in place.",
+        ],
+      },
+      {
+        heading: "3. Try a rinse and spin",
+        body: [
+          "Plug back in and run a rinse and spin programme on its own. If it now drains, the blockage is cleared.",
+          "If you hear the pump humming but no water moves, or there's no pump sound at all, the drain pump has probably failed.",
+        ],
+      },
+      {
+        heading: "When to call an engineer",
+        body: [
+          "Call us if the filter and hose are clear but it still won't drain, if it shows a drain error code (such as Bosch E18, Hotpoint or Indesit F05, LG OE or Samsung 5C), or if water leaks from underneath.",
+          "Replacing a drain pump is usually done in one visit. Our fixed repair price is £75 for a freestanding machine and £90 for an integrated one, with the part quoted before fitting.",
+        ],
+      },
+    ],
+    faqs: [
+      { q: "Why is my washing machine full of water?", a: "Almost always a blocked filter, a kinked or blocked drain hose, or a failed drain pump." },
+      { q: "Can I use the machine if it won't drain?", a: "No. Clear the blockage first or have it repaired, otherwise water can leak and the pump can overheat." },
+    ],
+  },
+  {
+    slug: "bosch-dishwasher-e24-e25",
+    title: "Bosch Dishwasher E24 or E25 Error: What It Means & How to Fix",
+    description:
+      "Bosch, Neff or Siemens dishwasher showing E24 or E25? It means water isn't draining. Safe checks to try first, and when to book a repair (from £75).",
+    h1: "Bosch dishwasher E24 or E25 error",
+    lead: "E24 and E25 on a Bosch, Neff or Siemens dishwasher both mean water isn't draining away. E24 usually points to a blocked filter or drain hose, and E25 to a blockage at the drain pump.",
+    service: "dishwasher-repair",
+    safety: "Switch the dishwasher off at the wall before you start, and let any hot water cool.",
+    sections: [
+      {
+        heading: "Clean the filters",
+        body: [
+          "Lift out the bottom basket, twist and remove the filter assembly, and rinse it under the tap. Food, labels and broken glass are common culprits.",
+          "Scoop out any standing water with a cup and a sponge.",
+        ],
+      },
+      {
+        heading: "Check the pump cover (E25)",
+        body: [
+          "Under the filter there's a small cover over the drain pump. On many models it unclips with a spoon handle. Remove any glass or debris, taking care with sharp pieces, then clip it back.",
+        ],
+      },
+      {
+        heading: "Check the drain hose and sink connection",
+        body: [
+          "Make sure the drain hose isn't kinked behind the unit, and that the sink waste or trap it connects to isn't blocked. A new sink waste can still have a blanking cap fitted.",
+        ],
+      },
+      {
+        heading: "When to call an engineer",
+        body: [
+          "If the error comes back after cleaning, the drain pump or its non-return valve has usually failed. That's a common single-visit repair.",
+          "Our fixed price is £75 for a freestanding dishwasher and £90 for an integrated one, with parts quoted before fitting and a 90-day warranty.",
+        ],
+      },
+    ],
+    faqs: [
+      { q: "What's the difference between E24 and E25?", a: "Both are drainage errors. E24 usually means a blocked filter or hose; E25 usually means a blockage at or in the drain pump." },
+      { q: "Does this apply to Neff and Siemens?", a: "Yes. Bosch, Neff and Siemens dishwashers share the same error codes." },
+    ],
+  },
+  {
+    slug: "hotpoint-washing-machine-f05",
+    title: "Hotpoint Washing Machine F05 Error: Causes & Fix",
+    description:
+      "Hotpoint or Indesit washing machine showing F05? It's a drainage fault. Simple checks to try first, and when to book a repair (from £75).",
+    h1: "Hotpoint washing machine F05 error",
+    lead: "F05 on a Hotpoint or Indesit washing machine means it can't pump the water out. Most of the time it's a blocked filter or hose; otherwise the drain pump needs replacing.",
+    service: "washing-machine-repair",
+    safety: "Unplug the machine first, and let the water cool if it stopped during a hot wash.",
+    sections: [
+      {
+        heading: "Clear the filter",
+        body: [
+          "Open the flap at the bottom front, put down towels and a tray, and slowly unscrew the filter to let the water out. Clear any debris and screw it back firmly.",
+        ],
+      },
+      {
+        heading: "Check the hose and outlet",
+        body: [
+          "Make sure the drain hose isn't kinked and the sink connection or standpipe isn't blocked.",
+        ],
+      },
+      {
+        heading: "Reset and test",
+        body: [
+          "Plug back in, switch on and run a drain or spin programme. If F05 comes straight back, or you hear the pump hum without draining, the pump has probably failed.",
+        ],
+      },
+      {
+        heading: "When to call an engineer",
+        body: [
+          "We replace Hotpoint and Indesit drain pumps in one visit. Our fixed price is £75 for a freestanding machine and £90 for an integrated one, with the part quoted before fitting.",
+        ],
+      },
+    ],
+    faqs: [
+      { q: "Does F05 mean the same on Indesit?", a: "Yes. Hotpoint and Indesit use the same F05 drainage code." },
+      { q: "Is F05 expensive to fix?", a: "Usually not. Most cases are a blockage or a replacement drain pump." },
+    ],
+  },
+  {
+    slug: "oven-not-heating-grill-works",
+    title: "Oven Not Heating But Grill Works? Causes & Repair Cost",
+    description:
+      "Electric oven not heating but the grill works? Usually a failed fan element or thermostat. What causes it and what a repair costs (from £75).",
+    h1: "Oven not heating but the grill works",
+    lead: "If the grill heats but the main oven doesn't, the power supply is fine. The fault is in the oven's own heating circuit, most often the fan element.",
+    service: "oven-cooker-repair",
+    safety: "Oven repairs involve mains electrics. Don't remove panels yourself; switch the oven off at the isolator if it trips the electrics or smells of burning.",
+    sections: [
+      {
+        heading: "Quick checks",
+        body: [
+          "Make sure the clock or timer isn't set to an automatic programme, which stops many ovens heating until it's cleared. Check the oven function knob is on a fan or conventional setting, not defrost.",
+        ],
+      },
+      {
+        heading: "Most likely causes",
+        body: [
+          "Fan oven not heating but the fan turns: usually a failed fan element (the circular element behind the back panel).",
+          "Fan not turning either: a failed fan motor or a fault on the selector switch.",
+          "Heats slowly or not to temperature: a faulty thermostat or temperature sensor.",
+          "Oven cuts out after a while: a failing thermal cut-out.",
+        ],
+      },
+      {
+        heading: "Repair cost",
+        body: [
+          "These are common, single-visit repairs. Our fixed price is £75 for a freestanding cooker and £90 for a built-in oven, with the part quoted before fitting and a 90-day warranty.",
+        ],
+      },
+    ],
+    faqs: [
+      { q: "Is it worth repairing an oven that won't heat?", a: "Almost always. Fan elements and thermostats are inexpensive parts compared with a new built-in oven." },
+      { q: "Do you repair gas ovens?", a: "Call us to check. Gas appliance work must only be done by a Gas Safe registered engineer." },
+    ],
+  },
+];
+
+export const findBrand = (slug: string) => BRANDS.find((b) => b.slug === slug);
+export const findGuide = (slug: string) => GUIDES.find((g) => g.slug === slug);

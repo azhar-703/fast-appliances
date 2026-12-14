@@ -6,7 +6,7 @@ import { PHONE_DISPLAY, PHONE_TEL, SITE_URL, WHATSAPP_URL } from "@/lib/seo-page
 const EMAIL = "fastappliancesrepair4u@gmail.com";
 const TITLE = "Contact Fast Appliances Repair 4U | 07827 045534";
 const DESCRIPTION =
-  "Call 07827 045534, WhatsApp or email to book an appliance repair. Engineers based in Stanwell, covering Staines, Ashford, Hayes and up to 50 miles. Same-day before 6pm.";
+  "Call 07827 045534, WhatsApp or email to book an appliance repair. Engineers based in Stanwell, covering Staines, Ashford, Hayes and beyond. Same-day before 6pm.";
 
 export const Route = createFileRoute("/contact")({
   head: () => ({

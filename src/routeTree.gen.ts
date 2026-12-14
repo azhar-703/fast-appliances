@@ -17,6 +17,10 @@ import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ServiceAreaRouteImport } from './routes/$service_.$area'
 import { Route as AreasIndexRouteImport } from './routes/areas/index'
 import { Route as AreasAreaRouteImport } from './routes/areas/$area'
+import { Route as BrandsIndexRouteImport } from './routes/brands/index'
+import { Route as BrandsBrandRouteImport } from './routes/brands/$brand'
+import { Route as GuidesIndexRouteImport } from './routes/guides/index'
+import { Route as GuidesGuideRouteImport } from './routes/guides/$guide'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -58,6 +62,26 @@ const AreasAreaRoute = AreasAreaRouteImport.update({
   path: '/areas/$area',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BrandsIndexRoute = BrandsIndexRouteImport.update({
+  id: '/brands/',
+  path: '/brands/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BrandsBrandRoute = BrandsBrandRouteImport.update({
+  id: '/brands/$brand',
+  path: '/brands/$brand',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GuidesIndexRoute = GuidesIndexRouteImport.update({
+  id: '/guides/',
+  path: '/guides/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GuidesGuideRoute = GuidesGuideRouteImport.update({
+  id: '/guides/$guide',
+  path: '/guides/$guide',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -67,7 +91,11 @@ export interface FileRoutesByFullPath {
   '/privacy': typeof PrivacyRoute
   '/$service/$area': typeof ServiceAreaRoute
   '/areas/$area': typeof AreasAreaRoute
+  '/brands/$brand': typeof BrandsBrandRoute
+  '/guides/$guide': typeof GuidesGuideRoute
   '/areas/': typeof AreasIndexRoute
+  '/brands/': typeof BrandsIndexRoute
+  '/guides/': typeof GuidesIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -77,7 +105,11 @@ export interface FileRoutesByTo {
   '/privacy': typeof PrivacyRoute
   '/$service/$area': typeof ServiceAreaRoute
   '/areas/$area': typeof AreasAreaRoute
+  '/brands/$brand': typeof BrandsBrandRoute
+  '/guides/$guide': typeof GuidesGuideRoute
   '/areas': typeof AreasIndexRoute
+  '/brands': typeof BrandsIndexRoute
+  '/guides': typeof GuidesIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -88,7 +120,11 @@ export interface FileRoutesById {
   '/privacy': typeof PrivacyRoute
   '/$service_/$area': typeof ServiceAreaRoute
   '/areas/$area': typeof AreasAreaRoute
+  '/brands/$brand': typeof BrandsBrandRoute
+  '/guides/$guide': typeof GuidesGuideRoute
   '/areas/': typeof AreasIndexRoute
+  '/brands/': typeof BrandsIndexRoute
+  '/guides/': typeof GuidesIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -100,7 +136,11 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/$service/$area'
     | '/areas/$area'
+    | '/brands/$brand'
+    | '/guides/$guide'
     | '/areas/'
+    | '/brands/'
+    | '/guides/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -110,7 +150,11 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/$service/$area'
     | '/areas/$area'
+    | '/brands/$brand'
+    | '/guides/$guide'
     | '/areas'
+    | '/brands'
+    | '/guides'
   id:
     | '__root__'
     | '/'
@@ -120,7 +164,11 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/$service_/$area'
     | '/areas/$area'
+    | '/brands/$brand'
+    | '/guides/$guide'
     | '/areas/'
+    | '/brands/'
+    | '/guides/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -131,7 +179,11 @@ export interface RootRouteChildren {
   PrivacyRoute: typeof PrivacyRoute
   ServiceAreaRoute: typeof ServiceAreaRoute
   AreasAreaRoute: typeof AreasAreaRoute
+  BrandsBrandRoute: typeof BrandsBrandRoute
+  GuidesGuideRoute: typeof GuidesGuideRoute
   AreasIndexRoute: typeof AreasIndexRoute
+  BrandsIndexRoute: typeof BrandsIndexRoute
+  GuidesIndexRoute: typeof GuidesIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -192,6 +244,34 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AreasAreaRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/brands/': {
+      id: '/brands/'
+      path: '/brands'
+      fullPath: '/brands/'
+      preLoaderRoute: typeof BrandsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/brands/$brand': {
+      id: '/brands/$brand'
+      path: '/brands/$brand'
+      fullPath: '/brands/$brand'
+      preLoaderRoute: typeof BrandsBrandRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/guides/': {
+      id: '/guides/'
+      path: '/guides'
+      fullPath: '/guides/'
+      preLoaderRoute: typeof GuidesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/guides/$guide': {
+      id: '/guides/$guide'
+      path: '/guides/$guide'
+      fullPath: '/guides/$guide'
+      preLoaderRoute: typeof GuidesGuideRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -203,7 +283,11 @@ const rootRouteChildren: RootRouteChildren = {
   PrivacyRoute: PrivacyRoute,
   ServiceAreaRoute: ServiceAreaRoute,
   AreasAreaRoute: AreasAreaRoute,
+  BrandsBrandRoute: BrandsBrandRoute,
+  GuidesGuideRoute: GuidesGuideRoute,
   AreasIndexRoute: AreasIndexRoute,
+  BrandsIndexRoute: BrandsIndexRoute,
+  GuidesIndexRoute: GuidesIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

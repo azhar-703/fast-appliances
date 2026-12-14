@@ -1,0 +1,85 @@
+import { createFileRoute, notFound } from "@tanstack/react-router";
+import { ShieldAlert } from "lucide-react";
+import { SeoPageLayout, LinkGrid } from "@/components/SeoPageLayout";
+import { BUSINESS_ID, SITE_URL, findService } from "@/lib/seo-pages";
+import { GUIDES, findGuide } from "@/lib/seo-brands";
+
+export const Route = createFileRoute("/guides/$guide")({
+  loader: ({ params }) => {
+    const page = findGuide(params.guide);
+    if (!page) throw notFound();
+    return { slug: page.slug, title: page.title, description: page.description };
+  },
+  head: ({ loaderData }) => {
+    if (!loaderData) return {};
+    const url = `${SITE_URL}/guides/${loaderData.slug}`;
+    return {
+      meta: [
+        { title: loaderData.title },
+        { name: "description", content: loaderData.description },
+        { property: "og:title", content: loaderData.title },
+        { property: "og:description", content: loaderData.description },
+        { property: "og:type", content: "article" },
+        { property: "og:url", content: url },
+      ],
+      links: [{ rel: "canonical", href: url }],
+    };
+  },
+  component: GuidePageView,
+});
+
+function GuidePageView() {
+  const { slug } = Route.useLoaderData();
+  const page = findGuide(slug)!;
+  const service = findService(page.service);
+  const articleLd = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: page.h1,
+    description: page.description,
+    url: `${SITE_URL}/guides/${page.slug}`,
+    datePublished: "2026-12-14",
+    author: { "@id": BUSINESS_ID },
+    publisher: { "@id": BUSINESS_ID },
+  };
+  return (
+    <SeoPageLayout
+      h1={page.h1}
+      lead={page.lead}
+      crumbs={[
+        { name: "Guides", href: "/guides" },
+        { name: page.h1, href: `/guides/${page.slug}` },
+      ]}
+      faqs={page.faqs}
+      jsonLd={[articleLd]}
+      bookHref={`/?book=${page.service}`}
+    >
+      {page.safety && (
+        <div className="flex gap-3 rounded-2xl border border-amber-500/40 bg-amber-500/10 p-5 text-sm leading-relaxed">
+          <ShieldAlert className="mt-0.5 h-5 w-5 shrink-0 text-amber-600" />
+          <p><strong>Safety first:</strong> {page.safety}</p>
+        </div>
+      )}
+      {page.sections.map((s) => (
+        <section key={s.heading} className="mt-10">
+          <h2 className="text-2xl font-semibold tracking-tight">{s.heading}</h2>
+          {s.body.map((p) => (
+            <p key={p} className="mt-3 leading-relaxed text-muted-foreground">{p}</p>
+          ))}
+        </section>
+      ))}
+      <section className="mt-12 rounded-2xl border border-accent/30 bg-accent/5 p-6">
+        <h2 className="text-xl font-semibold tracking-tight">Still not working?</h2>
+        <p className="mt-2 leading-relaxed text-muted-foreground">
+          Our local engineers can usually visit the same day if you call before 6pm. Fixed price from £75, 90-day warranty.{" "}
+          {service && (
+            <a href={`/${service.slug}`} className="font-medium text-accent hover:underline">
+              See {service.name.toLowerCase()} repair
+            </a>
+          )}
+        </p>
+      </section>
+      <LinkGrid title="More fault guides" links={GUIDES.filter((g) => g.slug !== page.slug).map((g) => ({ href: `/guides/${g.slug}`, label: g.h1 }))} />
+    </SeoPageLayout>
+  );
+}

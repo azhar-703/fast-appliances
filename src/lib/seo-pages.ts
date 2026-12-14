@@ -231,7 +231,7 @@ export const SERVICES: ServicePage[] = [
     name: "Microwave",
     title: "Microwave Repair Staines & West London | From £75",
     description:
-      "Microwave not heating, sparking or turntable stopped? Microwave repair in Staines, Ashford, Hayes & West London. Built-in and freestanding, from £75, 90-day warranty.",
+      "Microwave not heating, sparking or turntable stopped? Built-in and freestanding microwave repair in Staines, Ashford & West London. From £75, 90-day warranty.",
     h1: "Microwave repair in Staines & West London",
     intro: [
       "Built-in microwaves and combination microwave ovens are often worth repairing, especially when they sit in a matching bank of kitchen appliances and a replacement would mean refitting the housing. Our engineers repair built-in and freestanding microwaves across Staines, Ashford, Stanwell, Hayes and nearby towns.",

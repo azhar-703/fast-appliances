@@ -215,6 +215,8 @@ export function SiteFooter() {
             <li><a href="/about" className="hover:text-foreground">About us</a></li>
             <li><a href="/contact" className="hover:text-foreground">Contact</a></li>
             <li><a href="/areas" className="hover:text-foreground">Areas we cover</a></li>
+            <li><a href="/brands" className="hover:text-foreground">Brands we repair</a></li>
+            <li><a href="/guides" className="hover:text-foreground">Fault guides</a></li>
             <li><a href="/privacy" className="hover:text-foreground">Privacy notice</a></li>
           </ul>
         </div>

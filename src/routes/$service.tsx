@@ -1,6 +1,7 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
 import { CheckCircle2 } from "lucide-react";
 import { SeoPageLayout, LinkGrid } from "@/components/SeoPageLayout";
+import { BRANDS } from "@/lib/seo-brands";
 import { AREAS, PROVIDER_REF, SERVICES, SITE_URL, comboHref, findService, isComboPage } from "@/lib/seo-pages";
 
 export const Route = createFileRoute("/$service")({
@@ -92,6 +93,10 @@ function ServicePageView() {
         <p className="mt-2 leading-relaxed text-muted-foreground">{page.tips.body}</p>
       </section>
 
+      <LinkGrid
+        title="Brand repair pages"
+        links={BRANDS.map((b) => ({ href: `/brands/${b.slug}`, label: `${b.name} repair` }))}
+      />
       <LinkGrid
         title={`${page.name} repair near you`}
         links={AREAS.map((a) => ({
