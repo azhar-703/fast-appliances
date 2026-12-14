@@ -1,6 +1,7 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
 import { CheckCircle2 } from "lucide-react";
 import { SeoPageLayout, LinkGrid } from "@/components/SeoPageLayout";
+import { ExplodedWasher } from "@/components/ExplodedWasher";
 import { BRANDS } from "@/lib/seo-brands";
 import { AREAS, PROVIDER_REF, SERVICES, SITE_URL, SERVICE_IMAGES, comboHref, findService, isComboPage } from "@/lib/seo-pages";
 
@@ -93,6 +94,13 @@ function ServicePageView() {
         <h2 className="text-xl font-semibold tracking-tight">{page.tips.heading}</h2>
         <p className="mt-2 leading-relaxed text-muted-foreground">{page.tips.body}</p>
       </section>
+
+      {page.slug === "washing-machine-repair" && (
+        <section className="mt-12">
+          <h2 className="display text-2xl">Common washing machine faults, part by part</h2>
+          <div className="mt-6"><ExplodedWasher /></div>
+        </section>
+      )}
 
       <LinkGrid
         title="Brand repair pages"

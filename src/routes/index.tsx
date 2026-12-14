@@ -28,6 +28,7 @@ import logo from "@/assets/logo.png";
 import { CoverageChecker } from "@/components/CoverageChecker";
 import { SiteFooter } from "@/components/SeoPageLayout";
 import { MobileCallBar, sameDayStatus } from "@/components/MobileCallBar";
+import { ExplodedWasher } from "@/components/ExplodedWasher";
 import { BUSINESS_ID, SERVICES as SERVICE_PAGES } from "@/lib/seo-pages";
 import {
   Dialog,
@@ -373,7 +374,15 @@ function Index() {
         </div>
       </section>
 
-      <section id="how" className="bg-white py-20 lg:py-28">
+      <section id="inside" className="bg-white py-20 lg:py-28">
+        <div className="mx-auto max-w-7xl px-5 sm:px-6">
+          <h2 className="display max-w-2xl text-4xl sm:text-5xl">We fix the part that failed, not the whole machine</h2>
+          <p className="mt-4 max-w-2xl text-lg text-muted-foreground">Most washing machine faults come down to one of six parts. Tap a number to see the signs. Our engineers carry the common ones in the van, so many repairs are done on the first visit.</p>
+          <div className="mt-12"><ExplodedWasher /></div>
+        </div>
+      </section>
+
+      <section id="how" className="bg-muted py-20 lg:py-28">
         <div className="mx-auto max-w-7xl px-5 sm:px-6">
           <h2 className="display max-w-2xl text-4xl sm:text-5xl">From breakdown to fixed, usually in one visit</h2>
           <ol className="mt-14 grid gap-10 md:grid-cols-3 md:gap-8">
@@ -391,7 +400,7 @@ function Index() {
         </div>
       </section>
 
-      <section id="reviews" className="bg-muted py-20 lg:py-28">
+      <section id="reviews" className="bg-white py-20 lg:py-28">
         <div className="mx-auto max-w-7xl px-5 sm:px-6">
           <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
             <h2 className="display max-w-xl text-4xl sm:text-5xl">Rated 4.8 by 289 local customers</h2>
