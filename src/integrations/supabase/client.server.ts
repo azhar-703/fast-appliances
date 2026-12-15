@@ -5,7 +5,8 @@
 import { createClient } from '@supabase/supabase-js';
 import type { Database } from './types';
 function createSupabaseAdminClient() {
-  const SUPABASE_URL = process.env.SUPABASE_URL;
+  // Accept the URL with or without a trailing /rest/v1 or slash (Hostinger env was set with /rest/v1).
+  const SUPABASE_URL = process.env.SUPABASE_URL?.trim().replace(/\/+$/, '').replace(/\/rest\/v1$/, '');
   const SUPABASE_SERVICE_ROLE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY;
   if (!SUPABASE_URL || !SUPABASE_SERVICE_ROLE_KEY) {
     const missing = [
