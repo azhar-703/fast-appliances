@@ -604,7 +604,7 @@ function BookingDialog({
           bookingTime: `${data.time}:00`,
         },
         }),
-        new Promise<null>((resolve) => setTimeout(() => resolve(null), 5000)),
+        new Promise<null>((resolve) => setTimeout(() => resolve(null), 12000)),
       ]);
       if (result && result.error === "slot_taken") {
         setSubmitting(false);

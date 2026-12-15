@@ -34,14 +34,17 @@ export const createBooking = createServerFn({ method: "POST" })
       })
       .select("id")
       .single();
-    if (insertError || !inserted) {
-      if (insertError?.code === "23505") {
-        return { ok: false as const, error: "slot_taken" as const };
-      }
-      console.error("Booking insert failed:", insertError);
-      return { ok: false as const, error: "insert_failed" as const };
+    if (insertError?.code === "23505") {
+      return { ok: false as const, error: "slot_taken" as const };
     }
-    return { ok: true as const, error: null, bookingId: inserted.id };
+    if (insertError || !inserted) console.error("Booking insert failed:", insertError);
+    // Email the booking to the business inbox, whether or not the database save worked.
+    const { sendBookingEmail } = await import("./booking-email.server");
+    const emailed = await sendBookingEmail({ ...data, bookingTime, savedToDatabase: !!inserted && !insertError });
+    if (insertError || !inserted) {
+      return { ok: false as const, error: "insert_failed" as const, emailed };
+    }
+    return { ok: true as const, error: null, bookingId: inserted.id, emailed };
   });
 export const getBookedSlots = createServerFn({ method: "GET" })
   .inputValidator(
