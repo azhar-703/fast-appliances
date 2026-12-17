@@ -13,6 +13,8 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as ServiceRouteImport } from './routes/$service'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as ContactRouteImport } from './routes/contact'
+import { Route as GuaranteeRouteImport } from './routes/guarantee'
+import { Route as PricingRouteImport } from './routes/pricing'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ServiceAreaRouteImport } from './routes/$service_.$area'
 import { Route as AreasIndexRouteImport } from './routes/areas/index'
@@ -40,6 +42,16 @@ const AboutRoute = AboutRouteImport.update({
 const ContactRoute = ContactRouteImport.update({
   id: '/contact',
   path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GuaranteeRoute = GuaranteeRouteImport.update({
+  id: '/guarantee',
+  path: '/guarantee',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PricingRoute = PricingRouteImport.update({
+  id: '/pricing',
+  path: '/pricing',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PrivacyRoute = PrivacyRouteImport.update({
@@ -88,6 +100,8 @@ export interface FileRoutesByFullPath {
   '/$service': typeof ServiceRoute
   '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
+  '/guarantee': typeof GuaranteeRoute
+  '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
   '/$service/$area': typeof ServiceAreaRoute
   '/areas/$area': typeof AreasAreaRoute
@@ -102,6 +116,8 @@ export interface FileRoutesByTo {
   '/$service': typeof ServiceRoute
   '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
+  '/guarantee': typeof GuaranteeRoute
+  '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
   '/$service/$area': typeof ServiceAreaRoute
   '/areas/$area': typeof AreasAreaRoute
@@ -117,6 +133,8 @@ export interface FileRoutesById {
   '/$service': typeof ServiceRoute
   '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
+  '/guarantee': typeof GuaranteeRoute
+  '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
   '/$service_/$area': typeof ServiceAreaRoute
   '/areas/$area': typeof AreasAreaRoute
@@ -133,6 +151,8 @@ export interface FileRouteTypes {
     | '/$service'
     | '/about'
     | '/contact'
+    | '/guarantee'
+    | '/pricing'
     | '/privacy'
     | '/$service/$area'
     | '/areas/$area'
@@ -147,6 +167,8 @@ export interface FileRouteTypes {
     | '/$service'
     | '/about'
     | '/contact'
+    | '/guarantee'
+    | '/pricing'
     | '/privacy'
     | '/$service/$area'
     | '/areas/$area'
@@ -161,6 +183,8 @@ export interface FileRouteTypes {
     | '/$service'
     | '/about'
     | '/contact'
+    | '/guarantee'
+    | '/pricing'
     | '/privacy'
     | '/$service_/$area'
     | '/areas/$area'
@@ -176,6 +200,8 @@ export interface RootRouteChildren {
   ServiceRoute: typeof ServiceRoute
   AboutRoute: typeof AboutRoute
   ContactRoute: typeof ContactRoute
+  GuaranteeRoute: typeof GuaranteeRoute
+  PricingRoute: typeof PricingRoute
   PrivacyRoute: typeof PrivacyRoute
   ServiceAreaRoute: typeof ServiceAreaRoute
   AreasAreaRoute: typeof AreasAreaRoute
@@ -214,6 +240,20 @@ declare module '@tanstack/react-router' {
       path: '/contact'
       fullPath: '/contact'
       preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/guarantee': {
+      id: '/guarantee'
+      path: '/guarantee'
+      fullPath: '/guarantee'
+      preLoaderRoute: typeof GuaranteeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pricing': {
+      id: '/pricing'
+      path: '/pricing'
+      fullPath: '/pricing'
+      preLoaderRoute: typeof PricingRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/privacy': {
@@ -280,6 +320,8 @@ const rootRouteChildren: RootRouteChildren = {
   ServiceRoute: ServiceRoute,
   AboutRoute: AboutRoute,
   ContactRoute: ContactRoute,
+  GuaranteeRoute: GuaranteeRoute,
+  PricingRoute: PricingRoute,
   PrivacyRoute: PrivacyRoute,
   ServiceAreaRoute: ServiceAreaRoute,
   AreasAreaRoute: AreasAreaRoute,

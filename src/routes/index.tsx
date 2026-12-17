@@ -232,6 +232,7 @@ function Index() {
             <a href="#services" className="hover:text-foreground">Services &amp; prices</a>
             <a href="#how" className="hover:text-foreground">How it works</a>
             <a href="#reviews" className="hover:text-foreground">Reviews</a>
+            <a href="/pricing" className="hover:text-foreground">Prices</a>
             <a href="/areas" className="hover:text-foreground">Areas</a>
             <a href="/contact" className="hover:text-foreground">Contact</a>
           </nav>
@@ -301,12 +302,14 @@ function Index() {
       </section>
 
       <section aria-label="Why customers trust us" className="border-b border-border bg-white">
-        <ul className="mx-auto grid max-w-7xl grid-cols-2 gap-x-6 gap-y-4 px-5 py-6 text-sm sm:px-6 lg:grid-cols-4">
+        <ul className="mx-auto grid max-w-7xl grid-cols-2 gap-x-6 gap-y-4 px-5 py-6 text-sm sm:px-6 lg:grid-cols-3">
           {[
             { icon: ShieldCheck, t: "90-day warranty", d: "on parts and labour" },
             { icon: PoundSterling, t: "Fixed price", d: "agreed before we start" },
             { icon: MapPin, t: "Based in Stanwell", d: "minutes from Staines" },
             { icon: Award, t: "Genuine parts", d: "manufacturer-approved" },
+            { icon: Award, t: "Registered company", d: "Companies House 14722203" },
+            { icon: ShieldCheck, t: "£5m public liability", d: "insured with Simply Business" },
           ].map(({ icon: Icon, t, d }) => (
             <li key={t} className="flex items-center gap-3">
               <Icon className="h-6 w-6 shrink-0 text-accent" />

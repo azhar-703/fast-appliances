@@ -54,6 +54,7 @@ export function SeoPageLayout({
           </a>
           <nav className="hidden items-center gap-7 text-sm font-medium text-muted-foreground lg:flex">
             <a href="/#services" className="transition-colors hover:text-foreground">Services</a>
+            <a href="/pricing" className="transition-colors hover:text-foreground">Prices</a>
             <a href="/areas" className="transition-colors hover:text-foreground">Areas</a>
             <a href="/#reviews" className="transition-colors hover:text-foreground">Reviews</a>
             <a href="/contact" className="transition-colors hover:text-foreground">Contact</a>
@@ -224,6 +225,8 @@ export function SiteFooter() {
             <li><a href="/about" className="hover:text-foreground">About us</a></li>
             <li><a href="/contact" className="hover:text-foreground">Contact</a></li>
             <li><a href="/areas" className="hover:text-foreground">Areas we cover</a></li>
+            <li><a href="/pricing" className="hover:text-foreground">Prices</a></li>
+            <li><a href="/guarantee" className="hover:text-foreground">90-day warranty</a></li>
             <li><a href="/brands" className="hover:text-foreground">Brands we repair</a></li>
             <li><a href="/guides" className="hover:text-foreground">Fault guides</a></li>
             <li><a href="/privacy" className="hover:text-foreground">Privacy notice</a></li>
