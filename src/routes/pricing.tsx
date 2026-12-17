@@ -4,7 +4,7 @@ import { SERVICES, SITE_URL, PHONE_DISPLAY } from "@/lib/seo-pages";
 
 const TITLE = "Appliance Repair Prices | £75 Fixed Price | Staines & West London";
 const DESCRIPTION =
-  "Fixed appliance repair prices: £75 freestanding, £90 integrated, £110 American-style fridge freezers. No call-out fee, parts quoted before fitting, 90-day warranty.";
+  "Fixed appliance repair prices: £75 freestanding, £90 integrated, £110 American-style fridge freezers. Same price in every town, 90-day warranty.";
 
 export const Route = createFileRoute("/pricing")({
   head: () => ({
@@ -24,11 +24,9 @@ function PricingPage() {
   return (
     <SeoPageLayout
       h1="Our prices, in plain numbers"
-      lead="One fixed repair price per appliance, the same in every town we cover. You know the price before we start, and any part is quoted before we fit it."
+      lead="One fixed repair price per appliance, the same in every town we cover. You know the price before we start."
       crumbs={[{ name: "Prices", href: "/pricing" }]}
       faqs={[
-        { q: "Is there a call-out fee on top?", a: "No. The fixed repair price covers the visit, the diagnosis and the labour. The only extra is a part, if one is needed, and we tell you its price before fitting it." },
-        { q: "What if a part is needed?", a: "We tell you what it costs before we fit it. If you'd rather not go ahead, you only pay the fixed repair price." },
         { q: "Do prices change by area?", a: "No. The price is the same in Staines, Ashford, Hayes, Windsor and everywhere else we cover." },
         { q: "What's covered after the repair?", a: "Every repair has a 90-day warranty on parts and labour. If the same fault comes back in that time, we put it right." },
       ]}
@@ -59,9 +57,7 @@ function PricingPage() {
       <section className="mt-12">
         <h2 className="display text-2xl">What the price includes</h2>
         <ul className="mt-4 list-disc space-y-2 pl-5 leading-relaxed text-muted-foreground">
-          <li>The visit to your home, with no separate call-out charge</li>
           <li>Finding the fault and the labour to fix it</li>
-          <li>Parts quoted before fitting, so you decide first</li>
           <li>A 90-day warranty on parts and labour</li>
           <li>Same-day visits when you call before 6pm, and next-day slots every day</li>
         </ul>
