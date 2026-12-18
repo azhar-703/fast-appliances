@@ -2,9 +2,9 @@ import { createFileRoute } from "@tanstack/react-router";
 import { SeoPageLayout } from "@/components/SeoPageLayout";
 import { SITE_URL, PHONE_DISPLAY } from "@/lib/seo-pages";
 
-const TITLE = "Our 90-Day Repair Warranty | Fast Appliances Repair 4U";
+const TITLE = "Our 60-Day Repair Warranty | Fast Appliances Repair 4U";
 const DESCRIPTION =
-  "Every appliance repair comes with a 90-day warranty on parts and labour. If the same fault comes back, we put it right. Fixed prices, genuine parts.";
+  "Every appliance repair comes with a 60-day warranty on parts and labour. If the same fault comes back, we put it right. Fixed prices, genuine parts.";
 
 export const Route = createFileRoute("/guarantee")({
   head: () => ({
@@ -23,8 +23,8 @@ export const Route = createFileRoute("/guarantee")({
 function GuaranteePage() {
   return (
     <SeoPageLayout
-      h1="Our 90-day repair warranty"
-      lead="Every repair we do is covered for 90 days on parts and labour. If the same fault comes back in that time, we come back and put it right. This warranty is in addition to, and does not affect, your statutory rights."
+      h1="Our 60-day repair warranty"
+      lead="Every repair we do is covered for 60 days on parts and labour. If the same fault comes back in that time, we come back and put it right. This warranty is in addition to, and does not affect, your statutory rights."
       crumbs={[{ name: "Warranty", href: "/guarantee" }]}
       faqs={[
         { q: "How do I claim?", a: `Call or WhatsApp ${PHONE_DISPLAY} with your name and the date of the repair. We'll book a return visit.` },
@@ -36,8 +36,8 @@ function GuaranteePage() {
       <section>
         <h2 className="display text-2xl">What's covered</h2>
         <ul className="mt-4 list-disc space-y-2 pl-5 leading-relaxed text-muted-foreground">
-          <li>Parts we fitted, for 90 days from the repair date</li>
-          <li>Our labour on that repair, for the same 90 days</li>
+          <li>Parts we fitted, for 60 days from the repair date</li>
+          <li>Our labour on that repair, for the same 60 days</li>
           <li>A return visit if the same fault comes back</li>
         </ul>
       </section>
