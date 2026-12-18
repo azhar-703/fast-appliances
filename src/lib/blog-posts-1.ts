@@ -41,7 +41,7 @@ export const BLOG_POSTS_1: BlogPost[] = [
       {
         heading: "What a repair in Staines costs",
         body: [
-          "A built-in oven is £90 fixed price and a freestanding cooker is £75. That covers the visit, diagnosis and labour. If a part is needed, we tell you the price and only fit it once you agree. Every repair has a 90-day warranty on parts and labour.",
+          "A built-in oven is £90 fixed price and a freestanding cooker is £75. That covers the visit, diagnosis and labour. If a part is needed, we tell you the price and only fit it once you agree. Every repair has a 60-day warranty on parts and labour.",
           "We're based in Stanwell, about two miles away, so Staines is one of the places we can most often reach the same day if you call before 6pm.",
         ],
       },
@@ -145,7 +145,7 @@ export const BLOG_POSTS_1: BlogPost[] = [
         heading: "3. The fix",
         body: [
           "Common oven parts such as fan elements, fan motors, thermostats and door seals are often on the van, so a lot of repairs are finished in one visit. If a less common part has to be ordered, we'll tell you how long it should take. Remember suppliers close for the bank holidays, so parts ordered on Christmas Eve may not arrive until the following week.",
-          "Every repair carries a 90-day warranty on parts and labour.",
+          "Every repair carries a 60-day warranty on parts and labour.",
         ],
       },
       {
@@ -305,7 +305,7 @@ export const BLOG_POSTS_1: BlogPost[] = [
         heading: "How we work with landlords and agents",
         body: [
           "We can take the booking from you, your landlord or your agent, and invoice the landlord or agent directly if they agree. Tell us when you book. The engineer reports back what was wrong and what was fixed, so everyone has a record.",
-          "The fixed price is £75 for a freestanding cooker or £90 for a built-in oven, covering the visit, diagnosis and labour. Parts are priced and agreed before fitting, and every repair has a 90-day warranty.",
+          "The fixed price is £75 for a freestanding cooker or £90 for a built-in oven, covering the visit, diagnosis and labour. Parts are priced and agreed before fitting, and every repair has a 60-day warranty.",
         ],
       },
       {
