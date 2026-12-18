@@ -340,7 +340,7 @@ function Index() {
                 </div>
                 <div className="col-span-2 flex items-center justify-between gap-4 sm:col-span-1 sm:flex-col sm:items-end">
                   <p className="text-sm text-muted-foreground">
-                    from <span className="display text-3xl text-foreground">£{Math.min(...Object.values(service.pricing))}</span>
+                    from <span className="display text-3xl text-foreground"><OfferPrice price={Math.min(...(Object.values(service.pricing) as number[]))} /></span>
                   </p>
                   <button
                     type="button"
@@ -1126,7 +1126,7 @@ function PriceTicket() {
                 <span className="block font-bold">{r.label}</span>
                 <span className="text-sm text-muted-foreground">{r.note}</span>
               </dt>
-              <dd className="display text-3xl">£{r.price}</dd>
+              <dd className="display text-3xl"><OfferPrice price={r.price} /></dd>
             </div>
           ))}
         </dl>
