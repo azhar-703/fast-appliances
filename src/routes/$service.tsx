@@ -65,7 +65,7 @@ function ServicePageView() {
           ))}
         </div>
         <p className="mt-3 text-sm text-muted-foreground">
-          Fixed repair price. If a part is needed, we tell you the cost before fitting it. 90-day warranty on parts and labour.
+          Fixed repair price. 90-day warranty on parts and labour.
         </p>
       </section>
 

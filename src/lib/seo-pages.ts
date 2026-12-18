@@ -55,7 +55,7 @@ export const SERVICES: ServicePage[] = [
     h1: "Washing machine repair in Staines & West London",
     intro: [
       "A washing machine that stops mid-cycle, won't drain or leaves clothes soaking wet can put a whole household on hold. Our local engineers repair freestanding and integrated washing machines across Staines, Ashford, Stanwell, Hayes and the surrounding towns, usually in a single visit.",
-      "Call before 6pm and we'll aim to be with you the same day. You'll know the price before we start: a fixed repair price, with parts quoted upfront, and every repair backed by a 90-day warranty on parts and labour.",
+      "Call before 6pm and we'll aim to be with you the same day. You'll know the price before we start: a fixed repair price, with every repair backed by a 90-day warranty on parts and labour.",
     ],
     prices: [
       { label: "Freestanding washing machine", price: 75 },
@@ -78,7 +78,7 @@ export const SERVICES: ServicePage[] = [
     },
     faqs: [
       { q: "Is it worth repairing my washing machine?", a: "If the machine is under about 10 years old and the drum and bearings are in good shape, a repair is usually much cheaper than a new machine. Our engineer will tell you honestly if it isn't worth fixing." },
-      { q: "How much does a washing machine repair cost?", a: "Our fixed repair price is £75 for a freestanding washing machine and £90 for an integrated one. If a part is needed, we quote it before fitting it." },
+      { q: "How much does a washing machine repair cost?", a: "Our fixed repair price is £75 for a freestanding washing machine and £90 for an integrated one." },
       { q: "Can you come today?", a: "If you call before 6pm we aim to visit the same day. Next-day appointments are always available." },
       { q: "Do you repair washer dryers?", a: "Yes. We repair washer dryers as well as standard washing machines, including drying faults." },
     ],
@@ -151,7 +151,7 @@ export const SERVICES: ServicePage[] = [
     },
     faqs: [
       { q: "Do you repair gas cookers?", a: "No. We repair electric ovens, cookers and hobs only. For gas appliances, please use a Gas Safe registered engineer." },
-      { q: "How much is an oven repair?", a: "Our fixed repair price is £75 for a freestanding cooker and £90 for a built-in oven. Parts are quoted before we fit them." },
+      { q: "How much is an oven repair?", a: "Our fixed repair price is £75 for a freestanding cooker and £90 for a built-in oven." },
       { q: "Can you replace an oven element or fan the same day?", a: "We carry common elements and fan motors in the van, so many repairs are finished on the first visit." },
       { q: "Do you repair double ovens?", a: "Yes, both built-in double ovens and freestanding cookers with two cavities." },
     ],
@@ -222,7 +222,7 @@ export const SERVICES: ServicePage[] = [
     faqs: [
       { q: "Do you repair heat-pump dryers?", a: "Yes. We repair heat-pump, condenser and vented dryers." },
       { q: "My dryer smells of burning. What should I do?", a: "Switch it off at the wall straight away and don't use it until it has been checked. It is often fluff on the heater or a failing motor." },
-      { q: "How much does a tumble dryer repair cost?", a: "Our fixed repair price is £75 for a freestanding dryer and £90 for an integrated one, with parts quoted before we fit them." },
+      { q: "How much does a tumble dryer repair cost?", a: "Our fixed repair price is £75 for a freestanding dryer and £90 for an integrated one." },
       { q: "Do you repair washer dryers too?", a: "Yes, see our washing machine repair page. We fix the washing and the drying side." },
     ],
   },
@@ -235,7 +235,7 @@ export const SERVICES: ServicePage[] = [
     h1: "Microwave repair in Staines & West London",
     intro: [
       "Built-in microwaves and combination microwave ovens are often worth repairing, especially when they sit in a matching bank of kitchen appliances and a replacement would mean refitting the housing. Our engineers repair built-in and freestanding microwaves across Staines, Ashford, Stanwell, Hayes and nearby towns.",
-      "Call before 6pm and we aim to visit the same day. The repair price is fixed and agreed before we start, parts are quoted before fitting, and the work carries a 90-day warranty on parts and labour.",
+      "Call before 6pm and we aim to visit the same day. The repair price is fixed and agreed before we start, and the work carries a 90-day warranty on parts and labour.",
     ],
     prices: [
       { label: "Freestanding microwave", price: 75 },
@@ -256,7 +256,7 @@ export const SERVICES: ServicePage[] = [
     },
     faqs: [
       { q: "Is it worth repairing a microwave?", a: "Built-in and combination microwaves usually are, because a replacement often means refitting the housing. For a cheap freestanding microwave, our engineer will tell you honestly if replacing it makes more sense." },
-      { q: "How much does a microwave repair cost?", a: "Our fixed repair price is £75 for a freestanding microwave and £90 for a built-in or combination model, with any parts quoted before fitting." },
+      { q: "How much does a microwave repair cost?", a: "Our fixed repair price is £75 for a freestanding microwave and £90 for a built-in or combination model." },
       { q: "Can you come today?", a: "If you call before 6pm we aim to visit the same day. Next-day appointments are always available." },
     ],
   },
@@ -309,7 +309,7 @@ export const AREAS: AreaPage[] = [
     },
     faqs: [
       { q: "Is this Ashford in Middlesex or Kent?", a: "We cover Ashford in Middlesex (Surrey), postcode TW15, near Staines and Heathrow, not Ashford in Kent." },
-      { q: "Do you charge a call-out fee on top?", a: "No. Our fixed repair price is £75 for freestanding and £90 for integrated appliances, with parts quoted upfront." },
+      { q: "Do you charge a call-out fee on top?", a: "No. Our fixed repair price is £75 for freestanding and £90 for integrated appliances." },
       { q: "Can I book for tomorrow morning?", a: "Yes, next-day appointments are always available." },
     ],
   },
@@ -385,7 +385,7 @@ export const AREAS: AreaPage[] = [
     faqs: [
       { q: "Do you cover Harlington and Yeading?", a: "Yes, as well as Hayes Town, Hayes End and all of Southall." },
       { q: "Can you repair rental property appliances?", a: "Yes. We regularly work for landlords and letting agents and can invoice them directly." },
-      { q: "Do you repair American-style fridge freezers in Hayes?", a: "Yes, for a fixed £110 repair price with parts quoted before fitting." },
+      { q: "Do you repair American-style fridge freezers in Hayes?", a: "Yes, for a fixed £110 repair price." },
     ],
   },
   {
@@ -434,7 +434,7 @@ export const AREAS: AreaPage[] = [
     },
     faqs: [
       { q: "Do you cover Upper Halliford and Littleton?", a: "Yes, as well as Sunbury-on-Thames, Sunbury Common and Shepperton." },
-      { q: "How much is a built-in oven repair?", a: "Integrated (built-in) appliances are a fixed £90 repair price, with parts quoted before fitting." },
+      { q: "How much is a built-in oven repair?", a: "Integrated (built-in) appliances are a fixed £90 repair price." },
       { q: "Is there a warranty?", a: "Every repair comes with a 90-day warranty on parts and labour." },
     ],
   },
@@ -484,7 +484,7 @@ export const AREAS: AreaPage[] = [
     },
     faqs: [
       { q: "Do you cover Osterley and Spring Grove?", a: "Yes, all of TW7 including Osterley, Spring Grove and Old Isleworth." },
-      { q: "How much is a repair in Isleworth?", a: "£75 for freestanding appliances, £90 for integrated and £110 for American-style fridge freezers, with parts quoted before fitting." },
+      { q: "How much is a repair in Isleworth?", a: "£75 for freestanding appliances, £90 for integrated and £110 for American-style fridge freezers." },
       { q: "Can you come the same day?", a: "Call before 6pm and we aim to reach you the same day; next-day slots are always available." },
     ],
   },
@@ -534,7 +534,7 @@ export const AREAS: AreaPage[] = [
     },
     faqs: [
       { q: "Do you cover Hampton and Hampton Hill?", a: "Yes, as well as Teddington, Hampton Wick and Fulwell." },
-      { q: "Is there a call-out charge?", a: "No separate call-out: our fixed repair price is £75 freestanding and £90 integrated, with parts quoted upfront." },
+      { q: "Is there a call-out charge?", a: "No separate call-out: our fixed repair price is £75 freestanding and £90 integrated." },
       { q: "What warranty do I get?", a: "Every repair is guaranteed for 90 days on parts and labour." },
     ],
   },
@@ -634,7 +634,7 @@ export const AREAS: AreaPage[] = [
     },
     faqs: [
       { q: "Do you cover Northfields and Boston Manor?", a: "Yes, along with Hanwell, West Ealing, Ealing Broadway and Pitshanger." },
-      { q: "How much is a washing machine repair in Hanwell?", a: "£75 for a freestanding washing machine, £90 for an integrated one, with any parts quoted before fitting." },
+      { q: "How much is a washing machine repair in Hanwell?", a: "£75 for a freestanding washing machine, £90 for an integrated one." },
       { q: "Do you work weekends?", a: "Call us to check availability. We fit urgent repairs in as soon as we can." },
     ],
   },
@@ -660,7 +660,7 @@ export const AREAS: AreaPage[] = [
     faqs: [
       { q: "Do you cover Wealdstone and Kenton?", a: "Yes, along with Harrow, Harrow on the Hill, South Harrow, West Harrow and Rayners Lane." },
       { q: "Can you come the same day to Harrow?", a: "Call early. Before 6pm we aim to reach you the same day, and next-day slots are always available." },
-      { q: "How much does it cost?", a: "£75 freestanding, £90 integrated and £110 American-style fridge freezers, with parts quoted before fitting." },
+      { q: "How much does it cost?", a: "£75 freestanding, £90 integrated and £110 American-style fridge freezers." },
     ],
   },
   {
@@ -735,7 +735,7 @@ export const AREAS: AreaPage[] = [
     },
     faqs: [
       { q: "Do you cover Cookham and Bray?", a: "Yes, along with Maidenhead, Furze Platt, Cox Green, Holyport and Twyford." },
-      { q: "How much is a fridge freezer repair in Maidenhead?", a: "£75 freestanding, £90 integrated and £110 for an American-style fridge freezer, with parts quoted before fitting." },
+      { q: "How much is a fridge freezer repair in Maidenhead?", a: "£75 freestanding, £90 integrated and £110 for an American-style fridge freezer." },
       { q: "Can you come today?", a: "Call before 6pm and we aim to reach you the same day." },
     ],
   },
@@ -751,7 +751,7 @@ export const AREAS: AreaPage[] = [
     distance: "at the far edge of our area, reached round the M25 and M11",
     intro: [
       "We cover Harlow and its neighbourhoods for washing machine, fridge freezer, oven, dishwasher and tumble dryer repairs. Harlow is at the far edge of our service area, so we plan Harlow visits in advance and group them together.",
-      "Call or WhatsApp us with the appliance and the fault, and we'll book you the earliest slot. You pay the same fixed repair price as everywhere else we cover, with parts quoted before fitting and a 90-day warranty on the work.",
+      "Call or WhatsApp us with the appliance and the fault, and we'll book you the earliest slot. You pay the same fixed repair price as everywhere else we cover, and the work has a 90-day warranty.",
     ],
     neighbourhoods: ["Harlow town centre", "Old Harlow", "Church Langley", "Newhall", "Potter Street", "Great Parndon", "Harlow Mill", "The Stow"],
     local: {

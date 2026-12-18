@@ -38,8 +38,7 @@ function AboutPage() {
           </p>
           <p>
             You know the price before we start. The repair price is fixed: £75 for a freestanding appliance, £90 for an
-            integrated one and £110 for an American-style fridge freezer. If a part is needed, we tell you what it costs
-            before we fit it.
+            integrated one and £110 for an American-style fridge freezer.
           </p>
           <p>
             We fit manufacturer-approved parts wherever possible, and every repair is covered by a 90-day warranty on

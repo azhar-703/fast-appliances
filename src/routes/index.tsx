@@ -318,7 +318,7 @@ function Index() {
           <div className="max-w-2xl">
             <h2 className="display text-4xl sm:text-5xl">What we repair, and what it costs</h2>
             <p className="mt-4 text-lg text-muted-foreground">
-              One fixed repair price per appliance. Parts are quoted before we fit them, so there are no surprises.
+              One fixed repair price per appliance.
             </p>
           </div>
           <ul className="mt-12 divide-y divide-border overflow-hidden rounded-xl border border-border bg-white">
@@ -1155,7 +1155,7 @@ function PriceTicket() {
       <div aria-hidden className="ticket-tear relative h-5 bg-white" />
       <div className="rounded-b-xl bg-white px-6 pb-6 pt-2 sm:px-7">
         <ul className="space-y-2 text-sm">
-          {["No hidden charges", "Parts quoted before fitting", "90-day warranty on parts and labour"].map((t) => (
+          {["No hidden charges", "90-day warranty on parts and labour"].map((t) => (
             <li key={t} className="flex items-center gap-2.5">
               <CheckCircle2 className="h-4 w-4 shrink-0 text-[#1f9d55]" /> {t}
             </li>

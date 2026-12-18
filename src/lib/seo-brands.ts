@@ -13,7 +13,7 @@ export type BrandPage = {
 };
 
 const PRICE_ANSWER =
-  "The same fixed repair price as any brand: £75 for a freestanding appliance, £90 for an integrated one and £110 for an American-style fridge freezer. Parts are quoted before we fit them.";
+  "The same fixed repair price as any brand: £75 for a freestanding appliance, £90 for an integrated one and £110 for an American-style fridge freezer.";
 
 export const BRANDS: BrandPage[] = [
   {
@@ -80,7 +80,7 @@ export const BRANDS: BrandPage[] = [
       "Samsung washing machine and American fridge freezer repair in Staines, Ashford, Hayes and West London. Local engineers, fixed price from £75, 90-day warranty.",
     intro: [
       "Samsung washing machines and American-style fridge freezers are common in homes across West London. We repair cooling faults, ice and water dispenser problems, and washing machine errors, usually in one visit.",
-      "American-style fridge freezers have a fixed £110 repair price; freestanding washing machines are £75. Parts are quoted before fitting, and every repair has a 90-day warranty.",
+      "American-style fridge freezers have a fixed £110 repair price; freestanding washing machines are £75. Every repair has a 90-day warranty.",
     ],
     appliances: [
       { service: "fridge-freezer-repair", label: "Samsung American fridge freezer repair", note: "Side-by-side and French-door models, ice makers and water dispensers." },
@@ -94,9 +94,9 @@ export const BRANDS: BrandPage[] = [
       { name: "Washing machine 5C / 5E", detail: "A drainage fault, usually a blocked filter or drain pump." },
     ],
     faqs: [
-      { q: "How much is a Samsung American fridge freezer repair?", a: "A fixed £110 repair price, with any parts quoted before fitting." },
+      { q: "How much is a Samsung American fridge freezer repair?", a: "A fixed £110 repair price." },
       { q: "Can you fix a Samsung fridge that's leaking water?", a: "Yes. Leaks usually come from a blocked defrost drain, the water filter or the dispenser line." },
-      { q: "How much does a Samsung washing machine repair cost?", a: "£75 for a freestanding washing machine, with parts quoted before fitting." },
+      { q: "How much does a Samsung washing machine repair cost?", a: "£75 for a freestanding washing machine." },
     ],
   },
   {
@@ -135,7 +135,7 @@ export const BRANDS: BrandPage[] = [
       "LG washing machine and American fridge freezer repair in Staines, Ashford, Hayes and West London. Local engineers, fixed price from £75, 90-day warranty.",
     intro: [
       "We repair LG direct-drive washing machines, washer dryers and American-style fridge freezers across Staines, Ashford, Stanwell, Hayes and West London.",
-      "The repair price is fixed: £75 for a freestanding washing machine and £110 for an American-style fridge freezer, with parts quoted before fitting and a 90-day warranty.",
+      "The repair price is fixed: £75 for a freestanding washing machine and £110 for an American-style fridge freezer, and every repair has a 90-day warranty.",
     ],
     appliances: [
       { service: "washing-machine-repair", label: "LG washing machine repair", note: "Direct-drive washers and washer dryers." },
@@ -231,7 +231,7 @@ export const GUIDES: GuidePage[] = [
         heading: "When to call an engineer",
         body: [
           "Call us if the filter and hose are clear but it still won't drain, if it shows a drain error code (such as Bosch E18, Hotpoint or Indesit F05, LG OE or Samsung 5C), or if water leaks from underneath.",
-          "Replacing a drain pump is usually done in one visit. Our fixed repair price is £75 for a freestanding machine and £90 for an integrated one, with the part quoted before fitting.",
+          "Replacing a drain pump is usually done in one visit. Our fixed repair price is £75 for a freestanding machine and £90 for an integrated one.",
         ],
       },
     ],
@@ -273,7 +273,7 @@ export const GUIDES: GuidePage[] = [
         heading: "When to call an engineer",
         body: [
           "If the error comes back after cleaning, the drain pump or its non-return valve has usually failed. That's a common single-visit repair.",
-          "Our fixed price is £75 for a freestanding dishwasher and £90 for an integrated one, with parts quoted before fitting and a 90-day warranty.",
+          "Our fixed price is £75 for a freestanding dishwasher and £90 for an integrated one, and every repair has a 90-day warranty.",
         ],
       },
     ],
@@ -313,7 +313,7 @@ export const GUIDES: GuidePage[] = [
       {
         heading: "When to call an engineer",
         body: [
-          "We replace Hotpoint and Indesit drain pumps in one visit. Our fixed price is £75 for a freestanding machine and £90 for an integrated one, with the part quoted before fitting.",
+          "We replace Hotpoint and Indesit drain pumps in one visit. Our fixed price is £75 for a freestanding machine and £90 for an integrated one.",
         ],
       },
     ],
@@ -350,7 +350,7 @@ export const GUIDES: GuidePage[] = [
       {
         heading: "Repair cost",
         body: [
-          "These are common, single-visit repairs. Our fixed price is £75 for a freestanding cooker and £90 for a built-in oven, with the part quoted before fitting and a 90-day warranty.",
+          "These are common, single-visit repairs. Our fixed price is £75 for a freestanding cooker and £90 for a built-in oven, and every repair has a 90-day warranty.",
         ],
       },
     ],

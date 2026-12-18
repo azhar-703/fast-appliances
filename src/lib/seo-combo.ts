@@ -76,11 +76,11 @@ export function buildCombo(serviceSlug: string, areaSlug: string): ComboPage | u
     lead: isBase
       ? `Our engineers are based in Stanwell, so ${lower} repairs in ${area.postcodes.join(", ")} are among the quickest we do. Call before 6pm for a same-day visit.`
       : `Local ${lower} repair across ${area.postcodes.join(", ")}, ${area.distance}. Call before 6pm and we aim to be with you the same day.`,
-    coverage: `We repair ${lower}s in homes, flats and rented properties across ${listJoin(area.neighbourhoods)}. Our fixed repair price is ${listJoin(prices)}, with any parts quoted before we fit them and a 90-day warranty on parts and labour.`,
+    coverage: `We repair ${lower}s in homes, flats and rented properties across ${listJoin(area.neighbourhoods)}. Our fixed repair price is ${listJoin(prices)}, and every repair has a 90-day warranty on parts and labour.`,
     faqs: [
       {
         q: `How much is a ${lower} repair in ${area.short}?`,
-        a: `The same fixed price as everywhere we cover: ${listJoin(prices)}. There is no extra travel charge for ${area.short}, and parts are quoted before fitting.`,
+        a: `The same fixed price as everywhere we cover: ${listJoin(prices)}. There is no extra travel charge for ${area.short}.`,
       },
       {
         q: `Can you come to ${area.short} today?`,

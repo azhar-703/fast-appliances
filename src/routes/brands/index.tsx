@@ -25,7 +25,7 @@ export const Route = createFileRoute("/brands/")({
       crumbs={[{ name: "Brands", href: "/brands" }]}
       faqs={[
         { q: "Do you repair brands not listed here?", a: "Yes, including Neff, Siemens, AEG, Zanussi, Whirlpool, Miele, Smeg, Haier and Hisense. Call 07827 045534 to check." },
-        { q: "Is the price different for premium brands?", a: "No. The fixed repair price is the same for every brand, with parts quoted before fitting." },
+        { q: "Is the price different for premium brands?", a: "No. The fixed repair price is the same for every brand." },
       ]}
       jsonLd={[]}
     >

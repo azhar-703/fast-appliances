@@ -42,7 +42,7 @@ function ContactPage() {
         },
         {
           q: "Do you charge a call-out fee?",
-          a: "No separate call-out fee. The fixed repair price is £75 for freestanding appliances, £90 for integrated and £110 for American-style fridge freezers, with parts quoted before fitting.",
+          a: "No separate call-out fee. The fixed repair price is £75 for freestanding appliances, £90 for integrated and £110 for American-style fridge freezers.",
         },
         {
           q: "Do you cover my area?",

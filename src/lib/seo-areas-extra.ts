@@ -4,7 +4,7 @@ import type { AreaPage } from "./seo-pages";
 
 const PRICE_FAQ = (town: string) => ({
   q: `How much does an appliance repair cost in ${town}?`,
-  a: "The same fixed price as everywhere we cover: £75 freestanding, £90 integrated and £110 American-style fridge freezers, with parts quoted before fitting. No extra travel charge.",
+  a: "The same fixed price as everywhere we cover: £75 freestanding, £90 integrated and £110 American-style fridge freezers. No extra travel charge.",
 });
 
 export const EXTRA_AREAS: AreaPage[] = [
