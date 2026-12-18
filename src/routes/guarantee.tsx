@@ -44,7 +44,7 @@ function GuaranteePage() {
       <section className="mt-12">
         <h2 className="display text-2xl">Fully insured</h2>
         <p className="mt-4 leading-relaxed text-muted-foreground">
-          Fast Appliances Repair 4U Ltd holds £5,000,000 public liability and £10,000,000 employers liability insurance with Simply Business, policy CHBS5369820XB.
+          We're fully insured with public liability cover.
         </p>
       </section>
       <section className="mt-12">

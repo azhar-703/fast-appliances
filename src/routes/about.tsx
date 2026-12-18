@@ -43,8 +43,8 @@ function AboutPage() {
           </p>
           <p>
             We fit manufacturer-approved parts wherever possible, and every repair is covered by a 90-day warranty on
-            parts and labour. If the same fault comes back in that time, we put it right. We're fully insured, with
-            £5,000,000 public liability and £10,000,000 employers liability cover through Simply Business.
+            parts and labour. If the same fault comes back in that time, we put it right. We're fully insured with
+            public liability cover.
           </p>
           <p>
             Customers rate us 4.8 out of 5 from 289 Google reviews. They mention our speed, honesty and tidy

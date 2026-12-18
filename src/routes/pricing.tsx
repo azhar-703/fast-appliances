@@ -37,7 +37,7 @@ function PricingPage() {
         <ul className="mt-4 list-disc space-y-2 pl-5 leading-relaxed text-muted-foreground">
           <li>Finding the fault and the labour to fix it</li>
           <li>A 90-day warranty on parts and labour</li>
-          <li>Fully insured: £5,000,000 public liability and £10,000,000 employers liability with Simply Business</li>
+          <li>Fully insured with public liability cover</li>
           <li>Same-day visits when you call before 6pm, and next-day slots every day</li>
         </ul>
         <p className="mt-6 rounded-xl border border-border bg-muted p-4 text-sm"><strong>Electric appliances only.</strong> We don't repair gas cookers, ovens or hobs. For gas, please use a Gas Safe registered engineer.</p>

@@ -296,7 +296,7 @@ function Index() {
             { icon: MapPin, t: "Based in Stanwell", d: "minutes from Staines" },
             { icon: Award, t: "Genuine parts", d: "manufacturer-approved" },
             { icon: Award, t: "Registered company", d: "Companies House 14722203" },
-            { icon: ShieldCheck, t: "£5m public liability", d: "insured with Simply Business" },
+            { icon: ShieldCheck, t: "Public liability", d: "fully insured" },
           ].map(({ icon: Icon, t, d }) => (
             <li key={t} className="flex items-center gap-3">
               <Icon className="h-6 w-6 shrink-0 text-accent" />
