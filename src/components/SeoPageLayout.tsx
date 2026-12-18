@@ -122,7 +122,7 @@ export function SeoPageLayout({
             <ul className="mt-8 grid gap-3 text-sm sm:grid-cols-3 lg:max-w-[38rem]">
               <li className="flex items-center gap-2 text-primary-foreground/85"><Clock className="h-4 w-4 text-accent" /> Same-day visits available</li>
               <li className="flex items-center gap-2 text-primary-foreground/85"><PoundSterling className="h-4 w-4 text-accent" /> From £75 fixed repair price</li>
-              <li className="flex items-center gap-2 text-primary-foreground/85"><ShieldCheck className="h-4 w-4 text-accent" /> 90-day warranty</li>
+              <li className="flex items-center gap-2 text-primary-foreground/85"><ShieldCheck className="h-4 w-4 text-accent" /> 60-day warranty</li>
             </ul>
           </div>
         </section>
@@ -149,7 +149,7 @@ export function SeoPageLayout({
           <div className="mx-auto max-w-5xl rounded-xl bg-primary p-8 text-primary-foreground sm:p-10">
             <h2 className="display text-3xl sm:text-4xl">Get it fixed today.</h2>
             <p className="mt-3 max-w-xl text-primary-foreground/75">
-              Call before 6pm for a same-day visit. Fixed price agreed upfront, and every repair backed for 90 days.
+              Call before 6pm for a same-day visit. Fixed price agreed upfront, and every repair backed for 60 days.
             </p>
             <a
               href={PHONE_TEL}
@@ -228,7 +228,7 @@ export function SiteFooter() {
             <li><a href="/contact" className="hover:text-foreground">Contact</a></li>
             <li><a href="/areas" className="hover:text-foreground">Areas we cover</a></li>
             <li><a href="/pricing" className="hover:text-foreground">Prices</a></li>
-            <li><a href="/guarantee" className="hover:text-foreground">90-day warranty</a></li>
+            <li><a href="/guarantee" className="hover:text-foreground">60-day warranty</a></li>
             <li><a href="/brands" className="hover:text-foreground">Brands we repair</a></li>
             <li><a href="/guides" className="hover:text-foreground">Fault guides</a></li>
             <li><a href="/blog" className="hover:text-foreground">Blog</a></li>
