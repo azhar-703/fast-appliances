@@ -309,7 +309,7 @@ export const AREAS: AreaPage[] = [
     },
     faqs: [
       { q: "Is this Ashford in Middlesex or Kent?", a: "We cover Ashford in Middlesex (Surrey), postcode TW15, near Staines and Heathrow, not Ashford in Kent." },
-      { q: "Do you charge a call-out fee on top?", a: "No. Our fixed repair price is £75 for freestanding and £90 for integrated appliances." },
+      { q: "Do you charge a call-out fee on top?", a: "No extra call-out fee is added. Our fixed price of £75 for freestanding and £90 for integrated appliances includes the visit, diagnosis and labour." },
       { q: "Can I book for tomorrow morning?", a: "Yes, next-day appointments are always available." },
     ],
   },
@@ -534,7 +534,7 @@ export const AREAS: AreaPage[] = [
     },
     faqs: [
       { q: "Do you cover Hampton and Hampton Hill?", a: "Yes, as well as Teddington, Hampton Wick and Fulwell." },
-      { q: "Is there a call-out charge?", a: "No separate call-out: our fixed repair price is £75 freestanding and £90 integrated." },
+      { q: "Is there a call-out charge?", a: "No extra call-out charge is added. Our fixed price of £75 freestanding and £90 integrated includes the visit, diagnosis and labour." },
       { q: "What warranty do I get?", a: "Every repair is guaranteed for 90 days on parts and labour." },
     ],
   },

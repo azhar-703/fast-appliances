@@ -88,7 +88,7 @@ function ComboPageView() {
           ))}
         </div>
         <p className="mt-3 text-sm text-muted-foreground">
-          Fixed repair price with no extra travel charge. Parts are quoted separately if required. 90-day warranty on parts and labour.
+          Our fixed price covers the visit, diagnosis and labour, with no extra travel charge. If a replacement part is needed, we will tell you the price and ask for your agreement before fitting it. Parts are charged separately. All repairs carry a 90-day warranty on parts and labour.
         </p>
       </section>
 

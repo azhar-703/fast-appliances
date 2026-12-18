@@ -318,7 +318,7 @@ function Index() {
           <div className="max-w-2xl">
             <h2 className="display text-4xl sm:text-5xl">What we repair, and what it costs</h2>
             <p className="mt-4 text-lg text-muted-foreground">
-              One fixed repair price per appliance. Parts are quoted separately if required.
+              One fixed price per appliance, covering the visit, diagnosis and labour. If a replacement part is needed, we will tell you the price and ask for your agreement before fitting it. Parts are charged separately.
             </p>
           </div>
           <ul className="mt-12 divide-y divide-border overflow-hidden rounded-xl border border-border bg-white">
@@ -426,7 +426,7 @@ function Index() {
               <GoogleG className="h-5 w-5" /> Read all reviews on Google
             </a>
           </div>
-          <p className="mt-6 text-sm text-muted-foreground">Real reviews, copied word for word from our Google Business Profile.</p>
+          <p className="mt-6 text-sm text-muted-foreground">A selection of our Google reviews, copied word for word. Read all 289 reviews, good and bad, on Google.</p>
           <div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
             {reviews.map((r, i) => (
               <figure key={r.name} className={`flex flex-col rounded-xl bg-white p-7 ${i === 0 ? "md:row-span-2 md:p-9" : ""}`}>
@@ -853,7 +853,7 @@ function BookingDialog({
                   {data.installType && (
                     <div className="rounded-xl border border-border bg-muted/40 p-4">
                       <p className="text-xs font-medium uppercase tracking-[0.14em] text-muted-foreground">
-                        Callout fee (paid to engineer)
+                        Fixed price: visit, diagnosis and labour (paid to engineer)
                       </p>
                       <p className="mt-1 flex items-baseline gap-2">
                         <span className="text-3xl font-semibold tracking-tight">

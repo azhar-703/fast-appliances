@@ -24,7 +24,7 @@ function GuaranteePage() {
   return (
     <SeoPageLayout
       h1="Our 90-day repair warranty"
-      lead="Every repair we do is covered for 90 days on parts and labour. If the same fault comes back in that time, we come back and put it right."
+      lead="Every repair we do is covered for 90 days on parts and labour. If the same fault comes back in that time, we come back and put it right. This warranty is in addition to, and does not affect, your statutory rights."
       crumbs={[{ name: "Warranty", href: "/guarantee" }]}
       faqs={[
         { q: "How do I claim?", a: `Call or WhatsApp ${PHONE_DISPLAY} with your name and the date of the repair. We'll book a return visit.` },
