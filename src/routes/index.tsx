@@ -1,4 +1,4 @@
-import { ChristmasOffer } from "@/components/ChristmasOffer";
+import { ChristmasOffer, OfferPrice, xmasOfferOn, XMAS_DISCOUNT } from "@/components/ChristmasOffer";
 import { createFileRoute } from "@tanstack/react-router";
 import { useState, useEffect, type FormEvent } from "react";
 import { createBooking, getBookedSlots } from "@/lib/api/checkout.functions";
@@ -627,6 +627,9 @@ function BookingDialog({
         `Phone: ${data.phone.trim()}`,
         `Email: ${data.email.trim()}`,
         `Postcode: ${data.postcode.trim().toUpperCase()}`,
+        ...(xmasOfferOn() && data.installType
+          ? [`Christmas offer: £${XMAS_DISCOUNT} off (£${Number(service.pricing[data.installType as InstallOption]) - XMAS_DISCOUNT} instead of £${service.pricing[data.installType as InstallOption]})`]
+          : []),
       ].join("\n")
     : "";
   const whatsappHref = `https://wa.me/447827045534?text=${encodeURIComponent(bookingMessage)}`;
@@ -700,7 +703,7 @@ function BookingDialog({
                         >
                           <span className="block">{opt}</span>
                           <span className="mt-1 block text-xs font-semibold text-accent">
-                            £{service.pricing[opt]}
+                            <OfferPrice price={Number(service.pricing[opt])} />
                           </span>
                         </button>
                       ))}
@@ -833,10 +836,10 @@ function BookingDialog({
                       </p>
                       <p className="mt-1 flex items-baseline gap-2">
                         <span className="text-3xl font-semibold tracking-tight">
-                          £{service.pricing[data.installType as InstallOption]}
+                          <OfferPrice price={Number(service.pricing[data.installType as InstallOption])} />
                         </span>
                         <span className="text-xs text-muted-foreground">
-                          Cash or card accepted on the day
+                          {xmasOfferOn() ? "Christmas offer: £15 off applied. " : ""}Cash or card accepted on the day
                         </span>
                       </p>
                     </div>
@@ -982,7 +985,7 @@ function DetailsView({ service, onBook }: { service: Service; onBook: () => void
             >
               <p className="text-sm font-medium text-muted-foreground">{opt}</p>
               <p className="mt-2 text-4xl font-semibold tracking-tight">
-                £{service.pricing[opt]}
+                <OfferPrice price={Number(service.pricing[opt])} />
               </p>
               <p className="mt-2 text-xs text-muted-foreground">
                 Diagnosis + labour

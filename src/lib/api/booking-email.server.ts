@@ -53,6 +53,9 @@ export async function sendBookingEmail(b: BookingEmail): Promise<boolean> {
     ["Phone", b.phone],
     ["Email", b.email],
     ["Postcode", b.postcode],
+    ...(new Date() < new Date("2027-01-07T00:00:00Z")
+      ? ([["Christmas offer", "£15 off this repair (booked during the offer)"]] as [string, string][])
+      : []),
   ];
   const text = [
     "New booking from the website",
