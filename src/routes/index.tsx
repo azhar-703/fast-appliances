@@ -318,7 +318,7 @@ function Index() {
           <div className="max-w-2xl">
             <h2 className="display text-4xl sm:text-5xl">What we repair, and what it costs</h2>
             <p className="mt-4 text-lg text-muted-foreground">
-              One fixed price per appliance, covering the visit, diagnosis and labour. If a replacement part is needed, we will tell you the price and ask for your agreement before fitting it. Parts are charged separately.
+              One fixed price per appliance, covering the visit, diagnosis and labour. If a replacement part is needed, we will tell you the price and ask for your agreement before fitting it. Parts are charged separately. If you decide not to go ahead, you only pay the fixed price.
             </p>
           </div>
           <ul className="mt-12 divide-y divide-border overflow-hidden rounded-xl border border-border bg-white">
