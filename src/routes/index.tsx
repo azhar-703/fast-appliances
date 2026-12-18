@@ -1,3 +1,4 @@
+import { AREAS as AREA_PAGES } from "@/lib/seo-pages";
 import { ChristmasOffer, OfferPrice, xmasOfferOn, XMAS_DISCOUNT } from "@/components/ChristmasOffer";
 import { createFileRoute } from "@tanstack/react-router";
 import { useState, useEffect, type FormEvent } from "react";
@@ -56,6 +57,10 @@ const AREAS = [
   "Egham",
   "Windsor",
   "Slough",
+  "Maidenhead",
+  "Reading",
+  "High Wycombe",
+  "Marlow",
 ];
 // Central Stanwell, where the engineers are based.
 const BASE_GEO = { "@type": "GeoCoordinates", latitude: 51.457, longitude: -0.473 };
@@ -389,6 +394,22 @@ function Index() {
               </li>
             ))}
           </ol>
+        </div>
+      </section>
+
+      <section aria-label="Areas we cover" className="border-y border-border bg-white py-12">
+        <div className="mx-auto max-w-7xl px-5 sm:px-6">
+          <h2 className="display text-3xl">Areas we cover</h2>
+          <p className="mt-2 text-muted-foreground">From our Stanwell base across West London, Surrey, Berkshire and Buckinghamshire, including Reading and High Wycombe.</p>
+          <ul className="mt-6 flex flex-wrap gap-2">
+            {AREA_PAGES.map((a) => (
+              <li key={a.slug}>
+                <a href={`/areas/${a.slug}`} className="inline-block rounded-lg border border-border bg-card px-3 py-1.5 text-sm font-medium hover:border-accent">
+                  {a.name}
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
