@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 
 // Google Analytics 4. Paste the Measurement ID from analytics.google.com
 // (Admin → Data streams → Web) here. While it is empty, nothing loads.
-export const GA_MEASUREMENT_ID = "";
+export const GA_MEASUREMENT_ID = "G-WRXZTSW1T9";
 
 const CONSENT_KEY = "fa_analytics_consent"; // "granted" | "denied"
 
