@@ -50,7 +50,7 @@ function PrivacyPage() {
       <Section title="What we collect">
         <p>When you book online, we collect your name, phone number, email address, postcode, the appliance, its brand and whether it is freestanding or built-in, and the day and time you choose.</p>
         <p>If you call, text, WhatsApp or email us, we receive the details you send, such as your number and messages.</p>
-        <p>When our engineer visits, we record the fault, the work done and any parts fitted, so we can honour the 90-day warranty.</p>
+        <p>When our engineer visits, we record the fault, the work done and any parts fitted, so we can honour the 60-day warranty.</p>
       </Section>
 
       <Section title="Why we use it">
