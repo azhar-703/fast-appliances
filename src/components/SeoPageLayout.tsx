@@ -231,6 +231,7 @@ export function SiteFooter() {
             <li><a href="/guarantee" className="hover:text-foreground">90-day warranty</a></li>
             <li><a href="/brands" className="hover:text-foreground">Brands we repair</a></li>
             <li><a href="/guides" className="hover:text-foreground">Fault guides</a></li>
+            <li><a href="/blog" className="hover:text-foreground">Blog</a></li>
             <li><a href="/privacy" className="hover:text-foreground">Privacy notice</a></li>
           </ul>
         </div>

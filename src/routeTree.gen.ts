@@ -19,6 +19,8 @@ import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ServiceAreaRouteImport } from './routes/$service_.$area'
 import { Route as AreasIndexRouteImport } from './routes/areas/index'
 import { Route as AreasAreaRouteImport } from './routes/areas/$area'
+import { Route as BlogIndexRouteImport } from './routes/blog/index'
+import { Route as BlogPostRouteImport } from './routes/blog/$post'
 import { Route as BrandsIndexRouteImport } from './routes/brands/index'
 import { Route as BrandsBrandRouteImport } from './routes/brands/$brand'
 import { Route as GuidesIndexRouteImport } from './routes/guides/index'
@@ -74,6 +76,16 @@ const AreasAreaRoute = AreasAreaRouteImport.update({
   path: '/areas/$area',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BlogIndexRoute = BlogIndexRouteImport.update({
+  id: '/blog/',
+  path: '/blog/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BlogPostRoute = BlogPostRouteImport.update({
+  id: '/blog/$post',
+  path: '/blog/$post',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const BrandsIndexRoute = BrandsIndexRouteImport.update({
   id: '/brands/',
   path: '/brands/',
@@ -105,9 +117,11 @@ export interface FileRoutesByFullPath {
   '/privacy': typeof PrivacyRoute
   '/$service/$area': typeof ServiceAreaRoute
   '/areas/$area': typeof AreasAreaRoute
+  '/blog/$post': typeof BlogPostRoute
   '/brands/$brand': typeof BrandsBrandRoute
   '/guides/$guide': typeof GuidesGuideRoute
   '/areas/': typeof AreasIndexRoute
+  '/blog/': typeof BlogIndexRoute
   '/brands/': typeof BrandsIndexRoute
   '/guides/': typeof GuidesIndexRoute
 }
@@ -121,9 +135,11 @@ export interface FileRoutesByTo {
   '/privacy': typeof PrivacyRoute
   '/$service/$area': typeof ServiceAreaRoute
   '/areas/$area': typeof AreasAreaRoute
+  '/blog/$post': typeof BlogPostRoute
   '/brands/$brand': typeof BrandsBrandRoute
   '/guides/$guide': typeof GuidesGuideRoute
   '/areas': typeof AreasIndexRoute
+  '/blog': typeof BlogIndexRoute
   '/brands': typeof BrandsIndexRoute
   '/guides': typeof GuidesIndexRoute
 }
@@ -138,9 +154,11 @@ export interface FileRoutesById {
   '/privacy': typeof PrivacyRoute
   '/$service_/$area': typeof ServiceAreaRoute
   '/areas/$area': typeof AreasAreaRoute
+  '/blog/$post': typeof BlogPostRoute
   '/brands/$brand': typeof BrandsBrandRoute
   '/guides/$guide': typeof GuidesGuideRoute
   '/areas/': typeof AreasIndexRoute
+  '/blog/': typeof BlogIndexRoute
   '/brands/': typeof BrandsIndexRoute
   '/guides/': typeof GuidesIndexRoute
 }
@@ -156,9 +174,11 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/$service/$area'
     | '/areas/$area'
+    | '/blog/$post'
     | '/brands/$brand'
     | '/guides/$guide'
     | '/areas/'
+    | '/blog/'
     | '/brands/'
     | '/guides/'
   fileRoutesByTo: FileRoutesByTo
@@ -172,9 +192,11 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/$service/$area'
     | '/areas/$area'
+    | '/blog/$post'
     | '/brands/$brand'
     | '/guides/$guide'
     | '/areas'
+    | '/blog'
     | '/brands'
     | '/guides'
   id:
@@ -188,9 +210,11 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/$service_/$area'
     | '/areas/$area'
+    | '/blog/$post'
     | '/brands/$brand'
     | '/guides/$guide'
     | '/areas/'
+    | '/blog/'
     | '/brands/'
     | '/guides/'
   fileRoutesById: FileRoutesById
@@ -205,9 +229,11 @@ export interface RootRouteChildren {
   PrivacyRoute: typeof PrivacyRoute
   ServiceAreaRoute: typeof ServiceAreaRoute
   AreasAreaRoute: typeof AreasAreaRoute
+  BlogPostRoute: typeof BlogPostRoute
   BrandsBrandRoute: typeof BrandsBrandRoute
   GuidesGuideRoute: typeof GuidesGuideRoute
   AreasIndexRoute: typeof AreasIndexRoute
+  BlogIndexRoute: typeof BlogIndexRoute
   BrandsIndexRoute: typeof BrandsIndexRoute
   GuidesIndexRoute: typeof GuidesIndexRoute
 }
@@ -284,6 +310,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AreasAreaRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/blog/': {
+      id: '/blog/'
+      path: '/blog'
+      fullPath: '/blog/'
+      preLoaderRoute: typeof BlogIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/$post': {
+      id: '/blog/$post'
+      path: '/blog/$post'
+      fullPath: '/blog/$post'
+      preLoaderRoute: typeof BlogPostRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/brands/': {
       id: '/brands/'
       path: '/brands'
@@ -325,9 +365,11 @@ const rootRouteChildren: RootRouteChildren = {
   PrivacyRoute: PrivacyRoute,
   ServiceAreaRoute: ServiceAreaRoute,
   AreasAreaRoute: AreasAreaRoute,
+  BlogPostRoute: BlogPostRoute,
   BrandsBrandRoute: BrandsBrandRoute,
   GuidesGuideRoute: GuidesGuideRoute,
   AreasIndexRoute: AreasIndexRoute,
+  BlogIndexRoute: BlogIndexRoute,
   BrandsIndexRoute: BrandsIndexRoute,
   GuidesIndexRoute: GuidesIndexRoute,
 }

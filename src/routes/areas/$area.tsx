@@ -1,6 +1,7 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
 import { MapPin } from "lucide-react";
 import { SeoPageLayout, LinkGrid } from "@/components/SeoPageLayout";
+import { findPostForArea } from "@/lib/blog-posts";
 import { AREAS, PROVIDER_REF, SERVICES, SITE_URL, comboHref, findArea, isComboPage } from "@/lib/seo-pages";
 
 export const Route = createFileRoute("/areas/$area")({
@@ -71,6 +72,20 @@ function AreaPageView() {
         <h2 className="display text-2xl">{page.local.heading}</h2>
         <p className="mt-3 leading-relaxed text-muted-foreground">{page.local.body}</p>
       </section>
+
+      {(() => {
+        const post = findPostForArea(page.slug);
+        return post ? (
+          <a
+            href={`/blog/${post.slug}`}
+            className="mt-8 block rounded-2xl border border-accent/30 bg-accent/5 p-6 transition-colors hover:border-accent/60"
+          >
+            <span className="text-xs font-semibold uppercase tracking-wide text-accent">From our {page.short} blog</span>
+            <span className="mt-1 block text-lg font-semibold">{post.h1}</span>
+            <span className="mt-1 block text-sm text-muted-foreground">{post.description}</span>
+          </a>
+        ) : null;
+      })()}
 
       <section className="mt-12">
         <h2 className="display text-2xl">Repair prices in {page.short}</h2>

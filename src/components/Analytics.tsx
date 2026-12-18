@@ -1,0 +1,110 @@
+import { useEffect, useState } from "react";
+
+// Google Analytics 4. Paste the Measurement ID from analytics.google.com
+// (Admin → Data streams → Web) here. While it is empty, nothing loads.
+export const GA_MEASUREMENT_ID = "";
+
+const CONSENT_KEY = "fa_analytics_consent"; // "granted" | "denied"
+
+declare global {
+  interface Window {
+    dataLayer: unknown[];
+    gtag: (...args: unknown[]) => void;
+  }
+}
+
+function readConsent(): string | null {
+  try {
+    return localStorage.getItem(CONSENT_KEY);
+  } catch {
+    return null;
+  }
+}
+
+function saveConsent(v: "granted" | "denied") {
+  try {
+    localStorage.setItem(CONSENT_KEY, v);
+  } catch {
+    /* storage unavailable: ask again next visit */
+  }
+}
+
+let loaded = false;
+function loadGa() {
+  if (loaded || !GA_MEASUREMENT_ID) return;
+  loaded = true;
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function gtag() {
+    // eslint-disable-next-line prefer-rest-params
+    window.dataLayer.push(arguments);
+  };
+  window.gtag("js", new Date());
+  window.gtag("config", GA_MEASUREMENT_ID, { anonymize_ip: true });
+  const s = document.createElement("script");
+  s.async = true;
+  s.src = `https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`;
+  document.head.appendChild(s);
+
+  // Count calls and WhatsApp taps, the actions that bring in work.
+  document.addEventListener(
+    "click",
+    (e) => {
+      const a = (e.target as HTMLElement | null)?.closest?.("a");
+      const href = a?.getAttribute("href") ?? "";
+      if (href.startsWith("tel:")) window.gtag("event", "click_call", { link_url: href, page_path: location.pathname });
+      else if (href.includes("wa.me")) window.gtag("event", "click_whatsapp", { page_path: location.pathname });
+      else if (href.startsWith("sms:")) window.gtag("event", "click_sms", { page_path: location.pathname });
+      else if (href.startsWith("mailto:")) window.gtag("event", "click_email", { page_path: location.pathname });
+    },
+    { capture: true },
+  );
+}
+
+// Analytics cookies need consent under UK PECR, so GA only loads after "Accept".
+export function Analytics() {
+  const [ask, setAsk] = useState(false);
+
+  useEffect(() => {
+    if (!GA_MEASUREMENT_ID) return;
+    const c = readConsent();
+    if (c === "granted") loadGa();
+    else if (c !== "denied") setAsk(true);
+  }, []);
+
+  if (!ask) return null;
+  return (
+    <div
+      role="dialog"
+      aria-label="Cookie choice"
+      className="fixed inset-x-3 bottom-24 z-[60] mx-auto max-w-xl rounded-2xl border border-border bg-white p-4 text-sm shadow-xl lg:bottom-4"
+    >
+      <p className="leading-relaxed text-foreground">
+        We'd like to use Google Analytics cookies to see how people find and use this site. Nothing is set unless you accept.{" "}
+        <a href="/privacy" className="font-medium text-accent hover:underline">Privacy notice</a>
+      </p>
+      <div className="mt-3 flex gap-2">
+        <button
+          type="button"
+          onClick={() => {
+            saveConsent("granted");
+            setAsk(false);
+            loadGa();
+          }}
+          className="rounded-lg bg-primary px-4 py-2 font-semibold text-primary-foreground"
+        >
+          Accept
+        </button>
+        <button
+          type="button"
+          onClick={() => {
+            saveConsent("denied");
+            setAsk(false);
+          }}
+          className="rounded-lg border border-border px-4 py-2 font-semibold text-foreground"
+        >
+          Reject
+        </button>
+      </div>
+    </div>
+  );
+}

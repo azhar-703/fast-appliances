@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { SeoPageLayout } from "@/components/SeoPageLayout";
 import { SITE_URL } from "@/lib/seo-pages";
+import { GA_MEASUREMENT_ID } from "@/components/Analytics";
 
 const EMAIL = "fastappliancesrepair4u@gmail.com";
 const TITLE = "Privacy Notice | Fast Appliances Repair 4U";
@@ -81,10 +82,20 @@ function PrivacyPage() {
       </Section>
 
       <Section title="Cookies">
-        <p>
-          This website does not use advertising or analytics cookies. Embedded content, such as the OpenStreetMap
-          coverage map, may set its own cookies.
-        </p>
+        {GA_MEASUREMENT_ID ? (
+          <p>
+            This website does not use advertising cookies. If you click "Accept" on our cookie message, we use Google
+            Analytics to count visits and see which pages and buttons (such as call and WhatsApp) are used. Google Analytics
+            sets cookies and Google processes this data for us; IP addresses are anonymised. If you click "Reject", no
+            analytics cookies are set. To change your choice, clear this site's data in your browser and you will be asked
+            again. Embedded content, such as the OpenStreetMap coverage map, may set its own cookies.
+          </p>
+        ) : (
+          <p>
+            This website does not use advertising or analytics cookies. Embedded content, such as the OpenStreetMap
+            coverage map, may set its own cookies.
+          </p>
+        )}
       </Section>
 
       <Section title="Your rights">
