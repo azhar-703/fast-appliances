@@ -4,7 +4,7 @@ import { CORE_AREA_SLUGS, AREAS, SERVICES, SITE_URL } from "@/lib/seo-pages";
 
 const TITLE = "About Fast Appliances Repair 4U | Local Engineers in Stanwell";
 const DESCRIPTION =
-  "Fast Appliances Repair 4U is a local appliance repair company based in Stanwell, near Staines. Fixed prices, genuine parts and a 90-day warranty on every repair.";
+  "Fast Appliances Repair 4U is a local appliance repair company based in Stanwell, near Staines. Fixed prices, genuine parts and a 60-day warranty on every repair.";
 
 export const Route = createFileRoute("/about")({
   head: () => ({
@@ -41,7 +41,7 @@ function AboutPage() {
             integrated one and £110 for an American-style fridge freezer.
           </p>
           <p>
-            We fit manufacturer-approved parts wherever possible, and every repair is covered by a 90-day warranty on
+            We fit manufacturer-approved parts wherever possible, and every repair is covered by a 60-day warranty on
             parts and labour. If the same fault comes back in that time, we put it right. We're fully insured with
             public liability cover.
           </p>
