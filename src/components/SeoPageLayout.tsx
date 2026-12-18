@@ -1,3 +1,4 @@
+import { ChristmasOffer } from "@/components/ChristmasOffer";
 import type { ReactNode } from "react";
 import { CalendarCheck, Phone, ShieldCheck, Clock, PoundSterling, ArrowRight, MessageCircle, MapPin } from "lucide-react";
 import logo from "@/assets/logo.png";
@@ -47,6 +48,7 @@ export function SeoPageLayout({
 
   return (
     <div className="min-h-screen bg-background pb-20 text-foreground antialiased lg:pb-0">
+      <ChristmasOffer />
       <header className="sticky top-0 z-50 border-b border-border bg-white/95 backdrop-blur-xl">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-2 sm:px-6">
           <a href="/" className="flex shrink-0 items-center" aria-label="Fast Appliances Repair 4U, home">

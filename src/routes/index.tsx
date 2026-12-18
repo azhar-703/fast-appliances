@@ -1,3 +1,4 @@
+import { ChristmasOffer } from "@/components/ChristmasOffer";
 import { createFileRoute } from "@tanstack/react-router";
 import { useState, useEffect, type FormEvent } from "react";
 import { createBooking, getBookedSlots } from "@/lib/api/checkout.functions";
@@ -210,6 +211,7 @@ function Index() {
   }, []);
   return (
     <div className="min-h-screen bg-background pb-20 text-foreground antialiased lg:pb-0">
+      <ChristmasOffer />
       <header className="sticky top-0 z-50 border-b border-border bg-white/95 backdrop-blur-xl">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-2 sm:px-6">
           <a href="#top" className="flex shrink-0 items-center" aria-label="Fast Appliances Repair 4U, home">
