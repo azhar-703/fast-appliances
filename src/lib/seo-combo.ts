@@ -49,9 +49,9 @@ function pickDescription(service: ServicePage, area: AreaPage) {
   const lower = service.name.toLowerCase();
   const from = Math.min(...service.prices.map((p) => p.price));
   const options = [
-    `${service.name} repair in ${area.name} (${area.postcodes.join(", ")}) by local engineers. Same-day visits, £${from} fixed price, 90-day warranty.`,
-    `Local ${lower} repair in ${area.short} (${area.postcodes.join(", ")}). Same-day visits from our Stanwell base, £${from} fixed price, 90-day warranty.`,
-    `Local ${lower} repair in ${area.short}. Same-day visits, £${from} fixed price, 90-day warranty.`,
+    `${service.name} repair in ${area.name} (${area.postcodes.join(", ")}) by local engineers. Same-day visits, £${from} fixed price, 60-day warranty.`,
+    `Local ${lower} repair in ${area.short} (${area.postcodes.join(", ")}). Same-day visits from our Stanwell base, £${from} fixed price, 60-day warranty.`,
+    `Local ${lower} repair in ${area.short}. Same-day visits, £${from} fixed price, 60-day warranty.`,
   ];
   return options.find((d) => d.length <= 160) ?? options[options.length - 1];
 }
@@ -76,7 +76,7 @@ export function buildCombo(serviceSlug: string, areaSlug: string): ComboPage | u
     lead: isBase
       ? `Our engineers are based in Stanwell, so ${lower} repairs in ${area.postcodes.join(", ")} are among the quickest we do. Call before 6pm for a same-day visit.`
       : `Local ${lower} repair across ${area.postcodes.join(", ")}, ${area.distance}. Call before 6pm and we aim to be with you the same day.`,
-    coverage: `We repair ${lower}s in homes, flats and rented properties across ${listJoin(area.neighbourhoods)}. Our fixed repair price is ${listJoin(prices)}, and every repair has a 90-day warranty on parts and labour.`,
+    coverage: `We repair ${lower}s in homes, flats and rented properties across ${listJoin(area.neighbourhoods)}. Our fixed repair price is ${listJoin(prices)}, and every repair has a 60-day warranty on parts and labour.`,
     faqs: [
       {
         q: `How much is a ${lower} repair in ${area.short}?`,
