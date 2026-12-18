@@ -28,6 +28,7 @@ function PricingPage() {
       crumbs={[{ name: "Prices", href: "/pricing" }]}
       faqs={[
         { q: "When do I pay?", a: "The fixed price is paid to the engineer at the start of the visit, by cash or card. Any replacement part is paid for in advance, once you have agreed its price, before it is ordered or fitted." },
+        { q: "What if I change my mind about a part?", a: "If you cancel before the part has been ordered or fitted, we will refund the part payment in full. This does not affect your statutory rights, including your right to cancel additional work within 14 days." },
         { q: "Do prices change by area?", a: "No. The price is the same in Staines, Ashford, Hayes, Windsor and everywhere else we cover." },
         { q: "What's covered after the repair?", a: "Every repair has a 90-day warranty on parts and labour. If the same fault comes back in that time, we put it right. This does not affect your statutory rights." },
       ]}
