@@ -114,7 +114,7 @@ function BlogPostView() {
         <h2 className="text-xl font-semibold tracking-tight">Oven or cooker playing up{area ? ` in ${area.short}` : ""}?</h2>
         <p className="mt-2 leading-relaxed text-muted-foreground">
           We repair electric ovens, cookers and hobs (not gas). Fixed price £75 for a freestanding cooker or £90 for a built-in oven,
-          covering the visit, diagnosis and labour, with a 90-day warranty. Call before 6pm and we can often visit the same day.{" "}
+          covering the visit, diagnosis and labour, with a 60-day warranty. Call before 6pm and we can often visit the same day.{" "}
           <a href={serviceHref} className="font-medium text-accent hover:underline">
             Oven and cooker repair{area ? ` in ${area.short}` : ""}
           </a>
