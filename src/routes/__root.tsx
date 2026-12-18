@@ -77,7 +77,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       {
         name: "description",
         content:
-          "Same-day appliance repair in Staines, Ashford, Stanwell, Hayes & West London. £75 fixed price, 90-day warranty. Call 07827 045534.",
+          "Same-day appliance repair in Staines, Ashford, Stanwell, Hayes & West London. £75 fixed price, 60-day warranty. Call 07827 045534.",
       },
       { name: "author", content: "Fast Appliances Repair 4U Ltd" },
       { property: "og:site_name", content: "Fast Appliances Repair 4U" },
