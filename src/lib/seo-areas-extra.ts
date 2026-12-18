@@ -191,13 +191,13 @@ export const EXTRA_AREAS: AreaPage[] = [
     description:
       "Appliance repair in Gerrards Cross, Beaconsfield, Iver, Denham and Chalfont St Peter. Washing machines, fridges, ovens and dishwashers. 90-day warranty.",
     h1: "Appliance repair in Gerrards Cross and Beaconsfield",
-    postcodes: ["SL9", "HP9", "HP8", "SL0", "UB9"],
+    postcodes: ["SL9", "HP9", "SL0", "UB9"],
     distance: "about 10 to 17 miles from our Stanwell base",
     intro: [
       "Iver, Denham, Gerrards Cross and Beaconsfield are reached up the M25 and M40. We cover south Buckinghamshire for same-day and next-day appliance repairs.",
       "Our engineers repair washing machines, fridge freezers, built-in ovens, range cookers, dishwashers and tumble dryers across SL9, HP9, SL0 and UB9.",
     ],
-    neighbourhoods: ["Iver", "Iver Heath", "Denham", "Gerrards Cross", "Chalfont St Peter", "Chalfont St Giles", "Beaconsfield", "Seer Green"],
+    neighbourhoods: ["Iver", "Iver Heath", "Denham", "Gerrards Cross", "Chalfont St Peter", "Beaconsfield", "Seer Green"],
     local: {
       heading: "Large kitchens and premium appliances",
       body: "Homes around Gerrards Cross and Beaconsfield often have large kitchens with premium built-in appliances and electric range cookers. We repair them carefully in place, using genuine or manufacturer-approved parts.",
@@ -216,13 +216,13 @@ export const EXTRA_AREAS: AreaPage[] = [
     description:
       "Appliance repair in High Wycombe, Marlow, Loudwater and Hazlemere. Washing machine, fridge, oven and dishwasher repairs. £75 fixed price, 90-day warranty.",
     h1: "Appliance repair in High Wycombe and Marlow",
-    postcodes: ["HP10", "HP11", "HP12", "HP13", "HP14", "HP15", "HP27", "SL7"],
+    postcodes: ["HP10", "HP11", "HP12", "HP13", "HP15", "SL7"],
     distance: "about 20 to 22 miles from our Stanwell base, up the M40",
     intro: [
       "High Wycombe and Marlow are a straight run up the M40 and A404. We cover both towns and the villages between them for appliance repairs, with same-day visits when you call early.",
       "We repair washing machines, fridge freezers, ovens and cookers, dishwashers and tumble dryers across the HP10 to HP15 postcodes and SL7.",
     ],
-    neighbourhoods: ["High Wycombe town centre", "Downley", "Hazlemere", "Totteridge", "Loudwater", "Flackwell Heath", "Marlow", "Bourne End", "Lane End", "Naphill", "Stokenchurch", "Princes Risborough"],
+    neighbourhoods: ["High Wycombe town centre", "Downley", "Hazlemere", "Totteridge", "Loudwater", "Flackwell Heath", "Marlow", "Bourne End"],
     local: {
       heading: "Grouped visits for faster service",
       body: "We plan High Wycombe and Marlow visits together, so the earlier you call the more likely we can fit you in the same day. Send us the make, model and fault when you book and we'll bring the likely parts.",
@@ -231,6 +231,81 @@ export const EXTRA_AREAS: AreaPage[] = [
       { q: "Do you cover Marlow and Bourne End?", a: "Yes, along with High Wycombe, Downley, Hazlemere, Loudwater and Flackwell Heath." },
       PRICE_FAQ("High Wycombe"),
       { q: "Can you come the same day?", a: "Call in the morning for the best chance; next-day appointments are always available." },
+    ],
+  },
+  {
+    slug: "amersham-chesham",
+    name: "Amersham, Chesham & Chalfont St Giles",
+    short: "Amersham & Chesham",
+    title: "Appliance Repair Amersham & Chesham (HP5, HP6, HP7, HP8) | £75",
+    description:
+      "Appliance repair in Amersham, Chesham, Little Chalfont and Chalfont St Giles. Washing machine, fridge, oven and dishwasher repairs. 90-day warranty.",
+    h1: "Appliance repair in Amersham and Chesham",
+    postcodes: ["HP5", "HP6", "HP7", "HP8"],
+    distance: "about 22 to 26 miles from our Stanwell base, via the M25 and A413",
+    intro: [
+      "We repair appliances in Amersham, Chesham, Little Chalfont and Chalfont St Giles, covering the HP5, HP6, HP7 and HP8 postcodes, with same-day visits when you call early.",
+      "Our engineers fix electric washing machines, fridge freezers, ovens and cookers, dishwashers, tumble dryers and microwaves, and every repair has a 90-day warranty on parts and labour.",
+    ],
+    neighbourhoods: ["Amersham Old Town", "Amersham-on-the-Hill", "Chesham", "Chesham Bois", "Little Chalfont", "Chalfont St Giles", "Hyde Heath", "Chartridge"],
+    local: {
+      heading: "Planned visits up the A413",
+      body: "We group Amersham and Chesham visits together. Call in the morning for the best chance of a same-day slot, and send us the make, model and fault so we can bring the likely parts.",
+    },
+    faqs: [
+      { q: "Do you cover Chalfont St Giles and Little Chalfont?", a: "Yes, along with Amersham, Chesham, Chesham Bois and the villages around them." },
+      PRICE_FAQ("Amersham"),
+      { q: "Do you repair gas cookers?", a: "No. We repair electric appliances only. For gas, please use a Gas Safe registered engineer." },
+    ],
+  },
+  {
+    slug: "berkhamsted-tring",
+    name: "Berkhamsted & Tring",
+    short: "Berkhamsted & Tring",
+    title: "Appliance Repair Berkhamsted & Tring (HP4, HP23) | £75 Fixed",
+    description:
+      "Appliance repair in Berkhamsted, Tring, Northchurch and Wigginton. Washing machine, fridge, oven and dishwasher repairs. 90-day warranty.",
+    h1: "Appliance repair in Berkhamsted and Tring",
+    postcodes: ["HP4", "HP23"],
+    distance: "about 30 to 35 miles from our Stanwell base, via the M25 and A41",
+    intro: [
+      "We cover Berkhamsted, Tring and the villages between them for appliance repairs across the HP4 and HP23 postcodes.",
+      "We repair electric washing machines, fridge freezers, ovens and cookers, dishwashers, tumble dryers and microwaves, with a 90-day warranty on parts and labour.",
+    ],
+    neighbourhoods: ["Berkhamsted town centre", "Northchurch", "Potten End", "Bourne End (Herts)", "Tring", "Wigginton", "Aldbury", "Wilstone"],
+    local: {
+      heading: "Book early for the best slot",
+      body: "Berkhamsted and Tring are up the A41, so we plan visits in advance. Next-day appointments are always available, and same-day when we have engineers nearby.",
+    },
+    faqs: [
+      { q: "Do you cover Tring and Northchurch?", a: "Yes, along with Berkhamsted, Potten End, Wigginton and Aldbury." },
+      PRICE_FAQ("Berkhamsted"),
+      { q: "Can you come the same day?", a: "Sometimes. Call in the morning; next-day slots are always available." },
+    ],
+  },
+  {
+    slug: "princes-risborough-stokenchurch",
+    name: "Princes Risborough, Stokenchurch & Haddenham",
+    short: "Princes Risborough",
+    title: "Appliance Repair Princes Risborough & Stokenchurch (HP14, HP27) | £75",
+    description:
+      "Appliance repair in Princes Risborough, Stokenchurch, Lane End, Naphill and Haddenham. Washing machine, fridge, oven and dishwasher repairs. 90-day warranty.",
+    h1: "Appliance repair in Princes Risborough and Stokenchurch",
+    postcodes: ["HP14", "HP27"],
+    distance: "about 25 to 30 miles from our Stanwell base, up the M40",
+    intro: [
+      "We repair appliances in Princes Risborough, Stokenchurch, Lane End, Naphill and the villages of the HP14 and HP27 postcodes.",
+      "Our engineers fix electric washing machines, fridge freezers, ovens and cookers, dishwashers, tumble dryers and microwaves, with a 90-day warranty on every repair.",
+    ],
+    neighbourhoods: ["Princes Risborough", "Monks Risborough", "Longwick", "Stokenchurch", "Lane End", "Naphill", "Walter's Ash", "Hughenden Valley"],
+    local: {
+      heading: "Covered with our High Wycombe visits",
+      body: "We plan these villages together with our High Wycombe rounds, so call early in the day for the best chance of a same-day visit.",
+    },
+    faqs: [
+      { q: "Do you cover Lane End and Naphill?", a: "Yes, along with Stokenchurch, Princes Risborough, Walter's Ash and Hughenden Valley." },
+      PRICE_FAQ("Princes Risborough"),
+      { q: "Do you repair gas ovens?", a: "No. We repair electric appliances only. For gas, please use a Gas Safe registered engineer." },
     ],
   },
   {
@@ -266,13 +341,13 @@ export const EXTRA_AREAS: AreaPage[] = [
     description:
       "Appliance repair in St Albans, Hemel Hempstead, Kings Langley and Harpenden. Washing machines, fridges, ovens and dishwashers. £75 fixed price, 90-day warranty.",
     h1: "Appliance repair in St Albans and Hemel Hempstead",
-    postcodes: ["AL1", "AL2", "AL3", "AL4", "AL5", "HP1", "HP2", "HP3", "HP4", "HP23", "WD4"],
+    postcodes: ["AL1", "AL2", "AL3", "AL4", "AL5", "HP1", "HP2", "HP3", "WD4"],
     distance: "about 25 miles from our Stanwell base, up the M25",
     intro: [
       "St Albans, Hemel Hempstead, Kings Langley and Harpenden are reached up the M25 and M1. We cover them for appliance repairs and plan visits by area so we can get to you quickly.",
       "We repair washing machines, fridge freezers, built-in ovens, dishwashers and tumble dryers across the AL and HP postcodes, at the same fixed price as everywhere we cover.",
     ],
-    neighbourhoods: ["St Albans city centre", "Marshalswick", "London Colney", "Harpenden", "Hemel Hempstead", "Apsley", "Leverstock Green", "Kings Langley", "Berkhamsted", "Tring"],
+    neighbourhoods: ["St Albans city centre", "Marshalswick", "London Colney", "Harpenden", "Hemel Hempstead", "Apsley", "Leverstock Green", "Kings Langley"],
     local: {
       heading: "Book early for Hertfordshire",
       body: "We group Hertfordshire visits together, so calling early gives you the best chance of a same-day slot. Most St Albans and Hemel repairs are finished in one visit when you send us the make, model and fault in advance.",
@@ -441,13 +516,13 @@ export const EXTRA_AREAS: AreaPage[] = [
     description:
       "Appliance repair in Aylesbury, Amersham, Chesham and Great Missenden. Washing machines, fridges, ovens and dishwashers. £75 fixed price, 90-day warranty.",
     h1: "Appliance repair in Aylesbury and Amersham",
-    postcodes: ["HP5", "HP6", "HP7", "HP16", "HP17", "HP18", "HP19", "HP20", "HP21", "HP22"],
+    postcodes: ["HP16", "HP17", "HP18", "HP19", "HP20", "HP21", "HP22"],
     distance: "about 22 to 38 miles from our Stanwell base",
     intro: [
       "Amersham, Chesham and Great Missenden are reached via the M25 and A413, with Aylesbury further up the same road. We cover the Chilterns and Aylesbury Vale for appliance repairs on planned rounds.",
       "Our engineers repair washing machines, fridge freezers, ovens and range cookers, dishwashers and tumble dryers across the HP postcodes, at the same fixed price as everywhere we cover.",
     ],
-    neighbourhoods: ["Amersham", "Little Chalfont", "Chesham", "Great Missenden", "Wendover", "Aylesbury", "Stoke Mandeville", "Bedgrove", "Haddenham", "Waddesdon"],
+    neighbourhoods: ["Great Missenden", "Wendover", "Aylesbury", "Stoke Mandeville", "Bedgrove", "Haddenham", "Waddesdon"],
     local: {
       heading: "Planned rounds through the Chilterns",
       body: "We plan visits up the A413 corridor together. Amersham and Chesham can often be reached the same day if you call early; Aylesbury visits are usually booked for the next day.",
