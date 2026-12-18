@@ -150,7 +150,7 @@ export const SERVICES: ServicePage[] = [
       body: "Electric ovens and cookers run on a high-current circuit. If your oven is tripping the fuse box or smells of burning, switch it off at the cooker switch and don't try to open the back panel. Our engineers isolate and test the circuit before every repair.",
     },
     faqs: [
-      { q: "Do you repair gas cookers?", a: "We repair electric ovens, cookers and hobs. For gas appliance faults you need a Gas Safe registered engineer." },
+      { q: "Do you repair gas cookers?", a: "No. We repair electric ovens, cookers and hobs only. For gas appliances, please use a Gas Safe registered engineer." },
       { q: "How much is an oven repair?", a: "Our fixed repair price is £75 for a freestanding cooker and £90 for a built-in oven. Parts are quoted before we fit them." },
       { q: "Can you replace an oven element or fan the same day?", a: "We carry common elements and fan motors in the van, so many repairs are finished on the first visit." },
       { q: "Do you repair double ovens?", a: "Yes, both built-in double ovens and freestanding cookers with two cavities." },

@@ -356,7 +356,184 @@ export const GUIDES: GuidePage[] = [
     ],
     faqs: [
       { q: "Is it worth repairing an oven that won't heat?", a: "Almost always. Fan elements and thermostats are inexpensive parts compared with a new built-in oven." },
-      { q: "Do you repair gas ovens?", a: "Call us to check. Gas appliance work must only be done by a Gas Safe registered engineer." },
+      { q: "Do you repair gas ovens?", a: "No. We repair electric appliances only. For gas ovens, cookers or hobs, please use a Gas Safe registered engineer." },
+    ],
+  },
+  {
+    slug: "fridge-not-cooling",
+    title: "Fridge Not Cooling But Freezer Works? Causes & Fixes",
+    description:
+      "Fridge warm but the freezer still cold? Safe checks you can do yourself, the usual causes, and when to book a fridge freezer repair (from £75).",
+    h1: "Fridge not cooling but the freezer works",
+    lead: "When the freezer stays cold but the fridge goes warm, the cold air usually isn't reaching the fridge. Often that's ice blocking the vent or a fan that has stopped, and some causes you can check yourself.",
+    service: "fridge-freezer-repair",
+    safety: "Move food you want to keep into a cool box or another fridge before you start. Unplug the appliance before touching anything at the back.",
+    sections: [
+      {
+        heading: "1. Check the temperature setting and door seal",
+        body: [
+          "Make sure the fridge dial hasn't been knocked to a warmer setting. Most fridges should sit between 3°C and 5°C.",
+          "Close the door on a sheet of paper. If it slides out easily, the seal isn't closing properly and warm air is getting in.",
+        ],
+      },
+      {
+        heading: "2. Look for ice on the back wall of the freezer",
+        body: [
+          "On frost-free fridge freezers, cold air passes from the freezer to the fridge through a vent. A thick sheet of ice on the back panel of the freezer usually means the defrost system has failed and the vent is blocked.",
+          "A full manual defrost (switch off, doors open, towels down, for 24 hours) often brings it back for a while, but the fault usually returns if a defrost part has failed.",
+        ],
+      },
+      {
+        heading: "3. Listen for the fan",
+        body: [
+          "With the freezer door open, press the door switch. On most frost-free models you should hear a fan running. Silence can mean a failed fan motor.",
+          "Also check the vents inside the fridge aren't blocked by food packed against them.",
+        ],
+      },
+      {
+        heading: "When to call an engineer",
+        body: [
+          "Book a repair if the fridge stays warm after these checks, if ice keeps building up after a defrost, or if the compressor clicks on and off without cooling.",
+          "Our fixed repair price is £75 for a freestanding fridge freezer, £90 for an integrated one and £110 for an American-style model.",
+        ],
+      },
+    ],
+    faqs: [
+      { q: "Why is my fridge warm but the freezer cold?", a: "Most often a blocked air vent from iced-up defrost parts, or a failed evaporator fan. Both stop cold air reaching the fridge." },
+      { q: "Is the food safe?", a: "If the fridge has been above 8°C for more than a few hours, throw away high-risk foods such as meat, fish, dairy and cooked leftovers." },
+    ],
+  },
+  {
+    slug: "tumble-dryer-not-heating",
+    title: "Tumble Dryer Not Heating? Checks Before You Call",
+    description:
+      "Tumble dryer turning but not getting hot? Safe checks for condenser, vented and heat-pump dryers, the common causes, and repair prices (from £75).",
+    h1: "Tumble dryer not heating up",
+    lead: "If your dryer turns but the clothes come out cold and damp, the problem is usually blocked airflow that has tripped a safety cut-out, or a failed heater or thermostat.",
+    service: "tumble-dryer-repair",
+    safety: "Unplug the dryer before you clean anything inside it. Never run a dryer with a blocked filter or hose, because overheating is a fire risk.",
+    sections: [
+      {
+        heading: "1. Clean the lint filter",
+        body: [
+          "Pull out the lint filter (usually inside the door rim) and clear all the fluff. A blocked filter is the most common reason a dryer overheats and then stops heating.",
+          "On condenser dryers, also empty the water tank. Many models stop heating when it's full.",
+        ],
+      },
+      {
+        heading: "2. Clean the condenser or check the vent hose",
+        body: [
+          "Condenser dryers have a condenser unit behind a panel at the bottom front. Take it out and rinse the fluff off under the tap, then let it dry.",
+          "Vented dryers have a hose out of the back. Make sure it isn't squashed, kinked or packed with fluff.",
+        ],
+      },
+      {
+        heading: "3. Try a short heated programme",
+        body: [
+          "Run a 20-minute heated programme with a few damp towels. If it now gets warm, the blockage was the cause.",
+          "Heat-pump dryers run cooler and take longer than older dryers, so lukewarm air on those can be normal.",
+        ],
+      },
+      {
+        heading: "When to call an engineer",
+        body: [
+          "Book a repair if it still won't heat after the filter, condenser and hose are clean, or if you smell burning. A failed heater, thermostat or thermal fuse is usually a single-visit repair.",
+          "Our fixed repair price is £75 for a freestanding dryer and £90 for an integrated one.",
+        ],
+      },
+    ],
+    faqs: [
+      { q: "Why does my dryer turn but not heat?", a: "Usually a blocked filter, condenser or vent hose has tripped the thermal cut-out, or the heater element has failed." },
+      { q: "Is it safe to keep using it?", a: "No. Stop using it until the cause is found, especially if you smell burning." },
+    ],
+  },
+  {
+    slug: "washing-machine-not-spinning",
+    title: "Washing Machine Not Spinning? Causes & What To Check",
+    description:
+      "Washing machine finishing with soaking wet clothes? Why it won't spin, what to check first, and when to book a washing machine repair (from £75).",
+    h1: "Washing machine not spinning",
+    lead: "A machine that won't spin is often protecting itself: an unbalanced load or water that hasn't drained. If those aren't the cause, worn motor brushes or a broken belt are common and repairable.",
+    service: "washing-machine-repair",
+    safety: "Switch off and unplug before checking the filter or moving the machine.",
+    sections: [
+      {
+        heading: "1. Check the load",
+        body: [
+          "One heavy item, like a bath mat or a duvet, can stop the machine spinning because it can't balance the drum. Add a couple of towels or spread the load out and run a spin again.",
+          "Very small loads can do the same. A single item rarely balances well.",
+        ],
+      },
+      {
+        heading: "2. Make sure it has drained",
+        body: [
+          "Machines won't spin while water is still in the drum. If water is left in the bottom, clean the pump filter and check the drain hose, as in our guide to a washing machine not draining.",
+        ],
+      },
+      {
+        heading: "3. Check the programme",
+        body: [
+          "Some settings (wool, hand wash, rinse hold) use very low spin or none. Check the spin speed hasn't been set to 0 or 'no spin'.",
+        ],
+      },
+      {
+        heading: "When to call an engineer",
+        body: [
+          "Book a repair if the drum doesn't turn at all, if you hear a hum or burning smell, or if it still won't spin with a balanced load. Worn carbon brushes, a snapped drive belt or a motor fault are the usual causes.",
+          "Our fixed repair price is £75 for a freestanding machine and £90 for an integrated one.",
+        ],
+      },
+    ],
+    faqs: [
+      { q: "Why are my clothes soaking wet at the end?", a: "Either the load was unbalanced, the water didn't drain, or the motor, brushes or belt have a fault." },
+      { q: "Is it worth repairing?", a: "Usually, for machines under about 10 years old. Brushes and belts are among the cheaper repairs." },
+    ],
+  },
+  {
+    slug: "dishwasher-not-cleaning",
+    title: "Dishwasher Not Cleaning Properly? 5 Things to Check",
+    description:
+      "Dishes coming out dirty or gritty? Five simple checks for any dishwasher, and when it's time to book a repair (from £75).",
+    h1: "Dishwasher not cleaning properly",
+    lead: "Dirty dishes are usually down to a blocked filter or spray arm, or water that isn't getting hot. Most of the checks take five minutes.",
+    service: "dishwasher-repair",
+    safety: "Switch the dishwasher off before taking out the filter or spray arms.",
+    sections: [
+      {
+        heading: "1. Clean the filter",
+        body: [
+          "Twist out the filter from the base of the tub and rinse it under the tap. A clogged filter means dirty water gets sprayed back onto the dishes.",
+        ],
+      },
+      {
+        heading: "2. Clear the spray arms",
+        body: [
+          "Unclip the spray arms and run water through them. Use a cocktail stick to clear any holes blocked with food or limescale. Check they spin freely when back in place.",
+        ],
+      },
+      {
+        heading: "3. Check salt, rinse aid and detergent",
+        body: [
+          "In hard-water areas like Staines and West London, empty salt and rinse aid leave a white film and spots. Top both up and use a dishwasher cleaner once a month.",
+        ],
+      },
+      {
+        heading: "4. Load it so the water can reach",
+        body: [
+          "Tall pans or trays can block the spray arms or the detergent drawer. Make sure the arms can turn before you start a cycle.",
+        ],
+      },
+      {
+        heading: "5. Feel whether it heats",
+        body: [
+          "Open the door carefully mid-wash. If the dishes and water are cold, the heater or its control has probably failed and needs a repair.",
+          "Our fixed repair price is £75 for a freestanding dishwasher and £90 for an integrated one.",
+        ],
+      },
+    ],
+    faqs: [
+      { q: "Why are my glasses cloudy?", a: "Usually hard water with no salt or rinse aid. If it's etching that won't wash off, the water softener setting may need adjusting." },
+      { q: "Why is there grit on my dishes?", a: "A blocked filter or spray arm is recirculating dirty water. Clean both and run a hot empty cycle." },
     ],
   },
 ];

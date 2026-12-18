@@ -61,6 +61,7 @@ function PricingPage() {
           <li>A 90-day warranty on parts and labour</li>
           <li>Same-day visits when you call before 6pm, and next-day slots every day</li>
         </ul>
+        <p className="mt-6 rounded-xl border border-border bg-muted p-4 text-sm"><strong>Electric appliances only.</strong> We don't repair gas cookers, ovens or hobs. For gas, please use a Gas Safe registered engineer.</p>
         <p className="mt-6 text-muted-foreground">Not sure which price applies? Call {PHONE_DISPLAY} and we'll tell you on the phone.</p>
       </section>
 
