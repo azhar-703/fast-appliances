@@ -21,10 +21,10 @@ export const BRANDS: BrandPage[] = [
     name: "Bosch",
     title: "Bosch Appliance Repair Staines & West London | From £75",
     description:
-      "Bosch washing machine, dishwasher, oven and fridge repair in Staines, Ashford, Hayes and West London. Local engineers, fixed price from £75, 90-day warranty.",
+      "Bosch washing machine, dishwasher, oven and fridge repair in Staines, Ashford, Hayes and West London. Local engineers, fixed price from £75, 60-day warranty.",
     intro: [
       "Bosch makes some of the most common appliances in local kitchens, especially integrated dishwashers and washing machines in newer flats and houses. Our engineers repair Bosch appliances every week across Staines, Ashford, Stanwell, Hayes and West London.",
-      "We're an independent repairer, not Bosch's own service team. That means a fixed price agreed upfront, a same-day visit when you call before 6pm, and a 90-day warranty on parts and labour.",
+      "We're an independent repairer, not Bosch's own service team. That means a fixed price agreed upfront, a same-day visit when you call before 6pm, and a 60-day warranty on parts and labour.",
     ],
     appliances: [
       { service: "dishwasher-repair", label: "Bosch dishwasher repair", note: "Freestanding and integrated Serie 2, 4, 6 and 8 models." },
@@ -40,7 +40,7 @@ export const BRANDS: BrandPage[] = [
     ],
     faqs: [
       { q: "How much does a Bosch repair cost?", a: PRICE_ANSWER },
-      { q: "Do you use genuine Bosch parts?", a: "We fit genuine or manufacturer-approved parts wherever they are available, and every repair has a 90-day warranty." },
+      { q: "Do you use genuine Bosch parts?", a: "We fit genuine or manufacturer-approved parts wherever they are available, and every repair has a 60-day warranty." },
       { q: "My Bosch is still under the manufacturer's guarantee. Should I call you?", a: "If it's under Bosch's own guarantee, contact Bosch first, because a third-party repair may affect that cover. Once it's out of guarantee, we can help." },
     ],
   },
@@ -49,7 +49,7 @@ export const BRANDS: BrandPage[] = [
     name: "Hotpoint",
     title: "Hotpoint Repair Staines & West London | Washing Machines, Ovens",
     description:
-      "Hotpoint washing machine, tumble dryer, oven, dishwasher and fridge freezer repair in Staines, Ashford, Hayes and West London. Fixed price from £75, 90-day warranty.",
+      "Hotpoint washing machine, tumble dryer, oven, dishwasher and fridge freezer repair in Staines, Ashford, Hayes and West London. Fixed price from £75, 60-day warranty.",
     intro: [
       "Hotpoint is one of the most common brands we repair, from washing machines and tumble dryers to built-in ovens and fridge freezers. Our local engineers carry common Hotpoint parts, so many repairs are finished in one visit.",
       "Call before 6pm for a same-day visit in Staines, Ashford, Stanwell, Feltham, Hayes and nearby towns. The price is fixed and agreed before we start.",
@@ -77,10 +77,10 @@ export const BRANDS: BrandPage[] = [
     name: "Samsung",
     title: "Samsung Appliance Repair Staines | American Fridges & Washers",
     description:
-      "Samsung washing machine and American fridge freezer repair in Staines, Ashford, Hayes and West London. Local engineers, fixed price from £75, 90-day warranty.",
+      "Samsung washing machine and American fridge freezer repair in Staines, Ashford, Hayes and West London. Local engineers, fixed price from £75, 60-day warranty.",
     intro: [
       "Samsung washing machines and American-style fridge freezers are common in homes across West London. We repair cooling faults, ice and water dispenser problems, and washing machine errors, usually in one visit.",
-      "American-style fridge freezers have a fixed £110 repair price; freestanding washing machines are £75. Every repair has a 90-day warranty.",
+      "American-style fridge freezers have a fixed £110 repair price; freestanding washing machines are £75. Every repair has a 60-day warranty.",
     ],
     appliances: [
       { service: "fridge-freezer-repair", label: "Samsung American fridge freezer repair", note: "Side-by-side and French-door models, ice makers and water dispensers." },
@@ -104,7 +104,7 @@ export const BRANDS: BrandPage[] = [
     name: "Beko",
     title: "Beko Appliance Repair Staines & West London | From £75",
     description:
-      "Beko washing machine, fridge freezer, cooker and dishwasher repair in Staines, Ashford, Hayes and West London. Fixed price from £75, 90-day warranty.",
+      "Beko washing machine, fridge freezer, cooker and dishwasher repair in Staines, Ashford, Hayes and West London. Fixed price from £75, 60-day warranty.",
     intro: [
       "Beko appliances are popular in rented homes and new builds across Staines, Ashford and Hayes. Our engineers repair Beko washing machines, fridge freezers, cookers, dishwashers and tumble dryers.",
       "We work with landlords and letting agents too, and can invoice them directly. Call before 6pm for a same-day visit.",
@@ -132,10 +132,10 @@ export const BRANDS: BrandPage[] = [
     name: "LG",
     title: "LG Appliance Repair Staines | Washing Machines & Fridges",
     description:
-      "LG washing machine and American fridge freezer repair in Staines, Ashford, Hayes and West London. Local engineers, fixed price from £75, 90-day warranty.",
+      "LG washing machine and American fridge freezer repair in Staines, Ashford, Hayes and West London. Local engineers, fixed price from £75, 60-day warranty.",
     intro: [
       "We repair LG direct-drive washing machines, washer dryers and American-style fridge freezers across Staines, Ashford, Stanwell, Hayes and West London.",
-      "The repair price is fixed: £75 for a freestanding washing machine and £110 for an American-style fridge freezer, and every repair has a 90-day warranty.",
+      "The repair price is fixed: £75 for a freestanding washing machine and £110 for an American-style fridge freezer, and every repair has a 60-day warranty.",
     ],
     appliances: [
       { service: "washing-machine-repair", label: "LG washing machine repair", note: "Direct-drive washers and washer dryers." },
@@ -158,10 +158,10 @@ export const BRANDS: BrandPage[] = [
     name: "Indesit",
     title: "Indesit Repair Staines & West London | From £75 Fixed Price",
     description:
-      "Indesit washing machine, tumble dryer, oven and fridge freezer repair in Staines, Ashford, Hayes and West London. Fixed price from £75, 90-day warranty.",
+      "Indesit washing machine, tumble dryer, oven and fridge freezer repair in Staines, Ashford, Hayes and West London. Fixed price from £75, 60-day warranty.",
     intro: [
       "Indesit appliances are in many homes and rentals across West London. Our engineers repair Indesit washing machines, tumble dryers, ovens, cookers and fridge freezers, usually in one visit.",
-      "Call before 6pm for a same-day visit. The repair price is fixed and agreed before we start, and every repair has a 90-day warranty.",
+      "Call before 6pm for a same-day visit. The repair price is fixed and agreed before we start, and every repair has a 60-day warranty.",
     ],
     appliances: [
       { service: "washing-machine-repair", label: "Indesit washing machine repair", note: "Freestanding and integrated." },
@@ -273,7 +273,7 @@ export const GUIDES: GuidePage[] = [
         heading: "When to call an engineer",
         body: [
           "If the error comes back after cleaning, the drain pump or its non-return valve has usually failed. That's a common single-visit repair.",
-          "Our fixed price is £75 for a freestanding dishwasher and £90 for an integrated one, and every repair has a 90-day warranty.",
+          "Our fixed price is £75 for a freestanding dishwasher and £90 for an integrated one, and every repair has a 60-day warranty.",
         ],
       },
     ],
@@ -350,7 +350,7 @@ export const GUIDES: GuidePage[] = [
       {
         heading: "Repair cost",
         body: [
-          "These are common, single-visit repairs. Our fixed price is £75 for a freestanding cooker and £90 for a built-in oven, and every repair has a 90-day warranty.",
+          "These are common, single-visit repairs. Our fixed price is £75 for a freestanding cooker and £90 for a built-in oven, and every repair has a 60-day warranty.",
         ],
       },
     ],
