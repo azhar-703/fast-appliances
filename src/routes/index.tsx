@@ -187,26 +187,13 @@ const steps = [
   { n: "03", title: "Fix on the spot", desc: "Most jobs completed in a single visit with a 90-day warranty." },
 ];
 const reviews = [
-  {
-    name: "Ryan Tiller",
-    text: "Washing machine broke down mid-cycle. They scheduled a same-day visit. The technician was polite, knowledgeable and well-prepared with parts.",
-    tag: "Washing machine",
-  },
-  {
-    name: "Chrissie T.",
-    text: "Reasonable pricing, clear quote upfront, and an engineer who knew his way around an oven.",
-    tag: "Oven",
-  },
-  {
-    name: "Marcus L.",
-    text: "Fridge stopped cooling on a Friday evening. They came out Saturday morning, diagnosed the compressor issue and had it running again by noon.",
-    tag: "Fridge",
-  },
-  {
-    name: "Priya K.",
-    text: "Had two appliances that needed attention — a dryer and a dishwasher. One visit, both sorted, and the warranty gives real peace of mind.",
-    tag: "Dryer & Dishwasher",
-  },
+  // Copied word for word from our Google Business Profile reviews (December 2026).
+  { name: "Kofi A.", text: "Excellent response and advise. Mohammed privided cogent and important advice that saved a lot of money. I recommend him thoroughly.", tag: "Google review" },
+  { name: "Jagroop S.", text: "Fast and reliable service, called and came on the same day in Uxbridge, will use again", tag: "Uxbridge" },
+  { name: "Adam K.", text: "Muhammad very quick and fast with the job. Would recommend highly!", tag: "Google review" },
+  { name: "Gabriel R.", text: "Very prompt and fairly priced service. Quite professinal", tag: "Google review" },
+  { name: "Shaheena S.", text: "Wonderful service..very reasonable and reliable.", tag: "Google review" },
+  { name: "Keith M.", text: "Best oven repairs in Egham Surrey", tag: "Oven, Egham" },
 ];
 function Index() {
   const [activeService, setActiveService] = useState<Service | null>(null);
@@ -416,7 +403,8 @@ function Index() {
               <GoogleG className="h-5 w-5" /> Read all reviews on Google
             </a>
           </div>
-          <div className="mt-12 grid gap-5 md:grid-cols-2">
+          <p className="mt-6 text-sm text-muted-foreground">Real reviews, copied word for word from our Google Business Profile.</p>
+          <div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
             {reviews.map((r, i) => (
               <figure key={r.name} className={`flex flex-col rounded-xl bg-white p-7 ${i === 0 ? "md:row-span-2 md:p-9" : ""}`}>
                 <div className="flex">
