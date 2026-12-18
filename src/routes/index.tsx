@@ -318,7 +318,7 @@ function Index() {
           <div className="max-w-2xl">
             <h2 className="display text-4xl sm:text-5xl">What we repair, and what it costs</h2>
             <p className="mt-4 text-lg text-muted-foreground">
-              One fixed price per appliance, covering the visit, diagnosis and labour. If a replacement part is needed, we will tell you the price and ask for your agreement before fitting it. Parts are charged separately. If you decide not to go ahead, you only pay the fixed price.
+              One fixed price per appliance, covering the visit, diagnosis and labour. If a replacement part is needed, we will tell you the price and ask for your agreement before fitting it. Parts are charged separately. The fixed price is paid at the start of the visit. If you decide not to go ahead with a part, you only pay the fixed price.
             </p>
           </div>
           <ul className="mt-12 divide-y divide-border overflow-hidden rounded-xl border border-border bg-white">
@@ -853,14 +853,14 @@ function BookingDialog({
                   {data.installType && (
                     <div className="rounded-xl border border-border bg-muted/40 p-4">
                       <p className="text-xs font-medium uppercase tracking-[0.14em] text-muted-foreground">
-                        Fixed price: visit, diagnosis and labour (paid to engineer)
+                        Fixed price: visit, diagnosis and labour (paid to the engineer on arrival)
                       </p>
                       <p className="mt-1 flex items-baseline gap-2">
                         <span className="text-3xl font-semibold tracking-tight">
                           <OfferPrice price={Number(service.pricing[data.installType as InstallOption])} />
                         </span>
                         <span className="text-xs text-muted-foreground">
-                          {xmasOfferOn() ? "Christmas offer: £15 off applied. " : ""}Cash or card accepted on the day
+                          {xmasOfferOn() ? "Christmas offer: £15 off applied. " : ""}Payable at the start of the visit, by cash or card
                         </span>
                       </p>
                     </div>

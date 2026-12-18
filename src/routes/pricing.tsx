@@ -27,6 +27,7 @@ function PricingPage() {
       lead="One fixed repair price per appliance, the same in every town we cover. You know the price before we start."
       crumbs={[{ name: "Prices", href: "/pricing" }]}
       faqs={[
+        { q: "When do I pay?", a: "The fixed price is paid to the engineer at the start of the visit, by cash or card. Any replacement part is paid for once you have agreed its price and it has been fitted." },
         { q: "Do prices change by area?", a: "No. The price is the same in Staines, Ashford, Hayes, Windsor and everywhere else we cover." },
         { q: "What's covered after the repair?", a: "Every repair has a 90-day warranty on parts and labour. If the same fault comes back in that time, we put it right. This does not affect your statutory rights." },
       ]}
@@ -36,7 +37,7 @@ function PricingPage() {
         <h2 className="display text-2xl">What the price includes</h2>
         <ul className="mt-4 list-disc space-y-2 pl-5 leading-relaxed text-muted-foreground">
           <li>The visit, finding the fault and the labour to fix it</li>
-          <li>If a replacement part is needed, we will tell you the price and ask for your agreement before fitting it. Parts are charged separately. If you decide not to go ahead, you only pay the fixed price.</li>
+          <li>If a replacement part is needed, we will tell you the price and ask for your agreement before fitting it. Parts are charged separately. The fixed price is paid at the start of the visit. If you decide not to go ahead with a part, you only pay the fixed price.</li>
           <li>A 90-day warranty on parts and labour</li>
           <li>Fully insured with public liability cover</li>
           <li>Same-day visits when you call before 6pm, and next-day slots every day</li>
