@@ -105,13 +105,13 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "Same-day appliance repair in Staines, Ashford, Stanwell, Hayes and West London. Washers, fridges, ovens, dishwashers. £75 fixed price, 90-day warranty.",
+          "Same-day appliance repair in Staines, Ashford, Stanwell, Hayes and West London. Washers, fridges, ovens, dishwashers. £75 fixed price, 60-day warranty.",
       },
       { property: "og:title", content: "Appliance Repair Staines & Ashford | Same-Day | Fast Appliances" },
       {
         property: "og:description",
         content:
-          "Same-day appliance repair in Staines, Ashford, Stanwell, Hayes & West London. £75 fixed price, 90-day warranty. Call 07827 045534.",
+          "Same-day appliance repair in Staines, Ashford, Stanwell, Hayes & West London. £75 fixed price, 60-day warranty. Call 07827 045534.",
       },
       { property: "og:url", content: SITE_URL },
     ],
@@ -133,7 +133,7 @@ const services: Service[] = [
   {
     icon: WashingMachine,
     title: "Washing Machines",
-    desc: "Not draining, not spinning, leaking, noisy or showing an error code.",
+    desc: "Won't drain, won't spin, leaking, banging about or showing an error code.",
     installOptions: ["Freestanding", "Integrated"],
     pricing: { Freestanding: 75, Integrated: 90 },
     image: "/images/appliances/washer.webp",
@@ -142,7 +142,7 @@ const services: Service[] = [
   {
     icon: Refrigerator,
     title: "Fridges & Freezers",
-    desc: "Not cooling, icing up or leaking, including American-style fridge freezers.",
+    desc: "Not getting cold, frosting up or leaking water. American-style ones too.",
     installOptions: ["Freestanding", "Integrated", "American style"],
     pricing: { Freestanding: 75, Integrated: 90, "American style": 110 },
     image: "/images/appliances/fridge.webp",
@@ -151,7 +151,7 @@ const services: Service[] = [
   {
     icon: ChefHat,
     title: "Ovens & cookers",
-    desc: "Not heating, fan not working, tripping the electrics or temperature faults.",
+    desc: "Not heating up, fan stopped, tripping the electrics or burning everything on one side.",
     installOptions: ["Freestanding", "Integrated"],
     pricing: { Freestanding: 75, Integrated: 90 },
     image: "/images/appliances/oven.webp",
@@ -160,7 +160,7 @@ const services: Service[] = [
   {
     icon: Snowflake,
     title: "Dryers & Dishwashers",
-    desc: "Tumble dryers that won't heat or turn, and dishwashers that won't drain or clean.",
+    desc: "Dryers that won't heat or turn, and dishwashers that won't drain or leave the plates dirty.",
     installOptions: ["Freestanding", "Integrated"],
     pricing: { Freestanding: 75, Integrated: 90 },
     image: "/images/appliances/dishwasher.webp",
@@ -172,7 +172,7 @@ const services: Service[] = [
   {
     icon: Microwave,
     title: "Microwaves",
-    desc: "Not heating, sparking, turntable or door faults on built-in and freestanding models.",
+    desc: "Not heating, sparking, plate not turning or the door won't shut properly. Built-in and freestanding.",
     installOptions: ["Freestanding", "Integrated"],
     pricing: { Freestanding: 75, Integrated: 90 },
     image: "/images/appliances/microwave.webp",
@@ -188,9 +188,9 @@ const BOOK_SLUG_TO_SERVICE: Record<string, string> = {
   "microwave-repair": "Microwaves",
 };
 const steps = [
-  { n: "01", title: "Call or book online", desc: "Tell us the appliance and the symptom in under a minute." },
-  { n: "02", title: "Same-day or next-day visit", desc: "Engineer arrives in a clear time window. Same-day slots close at 6pm." },
-  { n: "03", title: "Fix on the spot", desc: "Most jobs completed in a single visit with a 90-day warranty." },
+  { n: "01", title: "Call us or book online", desc: "Tell us what the appliance is and what it's doing. That's all we need to get started." },
+  { n: "02", title: "We come out today or tomorrow", desc: "You get a time slot, not an all-day wait. Call before 6pm for a same-day visit." },
+  { n: "03", title: "We fix it there and then", desc: "Most repairs are done on the first visit, and the work is covered for 60 days." },
 ];
 const reviews = [
   // Copied word for word from our Google Business Profile reviews (December 2026).
@@ -257,11 +257,11 @@ function Index() {
               {status ? status.text : "Same-day visits when you call before 6pm."}
             </p>
             <h1 className="display mt-6 text-[2.6rem] leading-[1.02] sm:text-6xl lg:text-[4.6rem]">
-              Broken appliance? Fixed today or tomorrow.
+              Appliance packed up? Let's get it fixed.
             </h1>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-primary-foreground/80">
-              Local engineers based in Stanwell, repairing washing machines, fridges, ovens and
-              dishwashers across Staines, Ashford, Hayes and West London.
+              We're a local repair company in Stanwell. We fix washing machines, fridges, ovens and
+              dishwashers in Staines, Ashford, Hayes and across West London. One fixed price, and every repair has a 60-day warranty.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-3">
               <a
@@ -298,7 +298,7 @@ function Index() {
       <section aria-label="Why customers trust us" className="border-b border-border bg-white">
         <ul className="mx-auto grid max-w-7xl grid-cols-2 gap-x-6 gap-y-4 px-5 py-6 text-sm sm:px-6 lg:grid-cols-3">
           {[
-            { icon: ShieldCheck, t: "90-day warranty", d: "on parts and labour" },
+            { icon: ShieldCheck, t: "60-day warranty", d: "on parts and labour" },
             { icon: PoundSterling, t: "Fixed price", d: "agreed before we start" },
             { icon: MapPin, t: "Based in Stanwell", d: "minutes from Staines" },
             { icon: Award, t: "Genuine parts", d: "manufacturer-approved" },
@@ -316,9 +316,9 @@ function Index() {
       <section id="services" className="bg-muted py-20 lg:py-28">
         <div className="mx-auto max-w-7xl px-5 sm:px-6">
           <div className="max-w-2xl">
-            <h2 className="display text-4xl sm:text-5xl">What we repair, and what it costs</h2>
+            <h2 className="display text-4xl sm:text-5xl">What we fix, and what it costs</h2>
             <p className="mt-4 text-lg text-muted-foreground">
-              One fixed price per appliance, covering the visit, diagnosis and labour. If a replacement part is needed, we will tell you the price and ask for your agreement before fitting it. Parts are charged separately. The fixed price is paid at the start of the visit. If you decide not to go ahead with a part, you only pay the fixed price.
+              No hourly rate and no call-out fee on top. You pay one fixed price for the visit, finding the fault and the labour, at the start of the visit. If it needs a new part, we'll tell you the price first and only fit it if you say yes. If you'd rather not, you just pay the fixed price and that's it.
             </p>
           </div>
           <ul className="mt-12 divide-y divide-border overflow-hidden rounded-xl border border-border bg-white">
@@ -373,15 +373,15 @@ function Index() {
 
       <section id="inside" className="bg-white py-20 lg:py-28">
         <div className="mx-auto max-w-7xl px-5 sm:px-6">
-          <h2 className="display max-w-2xl text-4xl sm:text-5xl">We fix the part that failed, not the whole machine</h2>
-          <p className="mt-4 max-w-2xl text-lg text-muted-foreground">Here's what's inside a typical washing machine. When it breaks down, it's usually one of these parts that has failed. Our engineers carry the common ones in the van, so many repairs are done on the first visit.</p>
+          <h2 className="display max-w-2xl text-4xl sm:text-5xl">Usually it's one part, not the whole machine</h2>
+          <p className="mt-4 max-w-2xl text-lg text-muted-foreground">This is what's inside a normal washing machine. When one breaks down, it's usually just one of these parts. We carry the common ones in the van, so a lot of jobs get finished on the first visit and you don't have to buy a new machine.</p>
           <div className="mt-12"><ExplodedWasher /></div>
         </div>
       </section>
 
       <section id="how" className="bg-muted py-20 lg:py-28">
         <div className="mx-auto max-w-7xl px-5 sm:px-6">
-          <h2 className="display max-w-2xl text-4xl sm:text-5xl">From breakdown to fixed, usually in one visit</h2>
+          <h2 className="display max-w-2xl text-4xl sm:text-5xl">Most jobs are done in one visit</h2>
           <ol className="mt-14 grid gap-10 md:grid-cols-3 md:gap-8">
             {steps.map((s, i) => (
               <li key={s.n} className="relative md:pr-6">
@@ -400,7 +400,7 @@ function Index() {
       <section aria-label="Areas we cover" className="border-y border-border bg-white py-12">
         <div className="mx-auto max-w-7xl px-5 sm:px-6">
           <h2 className="display text-3xl">Areas we cover</h2>
-          <p className="mt-2 text-muted-foreground">From our Stanwell base across West London, Surrey, Berkshire and Buckinghamshire, including Reading and High Wycombe.</p>
+          <p className="mt-2 text-muted-foreground">We're based in Stanwell and cover West London, Surrey, Berkshire and Buckinghamshire, out as far as Reading and High Wycombe.</p>
           <ul className="mt-6 flex flex-wrap gap-2">
             {AREA_PAGES.map((a) => (
               <li key={a.slug}>
@@ -426,7 +426,7 @@ function Index() {
               <GoogleG className="h-5 w-5" /> Read all reviews on Google
             </a>
           </div>
-          <p className="mt-6 text-sm text-muted-foreground">A selection of our Google reviews, copied word for word. Read all 289 reviews, good and bad, on Google.</p>
+          <p className="mt-6 text-sm text-muted-foreground">A few of our Google reviews, copied exactly as they were written, typos and all. You can read every one of them, good and bad, on Google.</p>
           <div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
             {reviews.map((r, i) => (
               <figure key={r.name} className={`flex flex-col rounded-xl bg-white p-7 ${i === 0 ? "md:row-span-2 md:p-9" : ""}`}>
@@ -451,10 +451,10 @@ function Index() {
       <section id="contact" className="bg-primary text-primary-foreground">
         <div className="mx-auto grid max-w-7xl gap-10 px-5 py-16 sm:px-6 lg:grid-cols-[1.2fr_1fr] lg:items-center lg:py-24">
           <div>
-            <h2 className="display text-4xl sm:text-5xl">Get it fixed today.</h2>
+            <h2 className="display text-4xl sm:text-5xl">Need it fixed today?</h2>
             <p className="mt-4 max-w-xl text-lg text-primary-foreground/80">
-              Call before 6pm for a same-day visit. You'll know the price before we start, and the repair is
-              covered for 90 days.
+              Call before 6pm and we'll do our best to get someone out the same day. You'll know the price before we
+              start, and the repair is covered for 60 days.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <a href={PHONE_TEL} className="inline-flex items-center gap-2.5 rounded-lg bg-accent px-6 py-4 text-base font-bold text-accent-foreground">
@@ -474,10 +474,10 @@ function Index() {
           </div>
           <ul className="grid gap-3 text-[15px]">
             {[
-              "Price agreed before any work starts",
-              "Most jobs finished in a single visit",
-              "Genuine parts, 90-day warranty",
-              "Qualified, insured engineers",
+              "You know the price before we start",
+              "Most jobs finished in one visit",
+              "Genuine parts, 60-day warranty",
+              "Qualified and insured engineers",
             ].map((p) => (
               <li key={p} className="flex items-center gap-3 border-b border-primary-foreground/15 pb-3">
                 <CheckCircle2 className="h-5 w-5 shrink-0 text-accent" />
@@ -1016,10 +1016,10 @@ function DetailsView({ service, onBook }: { service: Service; onBook: () => void
         </div>
         <ul className="mt-6 space-y-2 text-sm">
           {[
-            "No hidden charges",
-            "Parts not included",
-            "90-day repair warranty",
-            "Same-day before 6pm · next-day available",
+            "No hidden extras",
+            "Parts priced separately, only fitted if you say yes",
+            "60-day repair warranty",
+            "Same day if you book before 6pm, or next day",
           ].map((p) => (
             <li key={p} className="flex items-start gap-2 text-muted-foreground">
               <CheckCircle2 className="mt-0.5 h-4 w-4 text-accent" />
@@ -1136,7 +1136,7 @@ function PriceTicket() {
         <div className="flex items-start justify-between gap-4">
           <div>
             <p className="text-sm font-semibold text-muted-foreground">Fixed repair price</p>
-            <p className="display mt-1 text-2xl">One price, agreed upfront</p>
+            <p className="display mt-1 text-2xl">One price, agreed before we start</p>
           </div>
           <img src="/images/appliances/washer.webp" alt="" width={84} height={84} className="-mt-2 h-[84px] w-[84px] object-contain" />
         </div>
@@ -1155,7 +1155,7 @@ function PriceTicket() {
       <div aria-hidden className="ticket-tear relative h-5 bg-white" />
       <div className="rounded-b-xl bg-white px-6 pb-6 pt-2 sm:px-7">
         <ul className="space-y-2 text-sm">
-          {["No hidden charges", "90-day warranty on parts and labour"].map((t) => (
+          {["No hidden extras", "60-day warranty on parts and labour"].map((t) => (
             <li key={t} className="flex items-center gap-2.5">
               <CheckCircle2 className="h-4 w-4 shrink-0 text-[#1f9d55]" /> {t}
             </li>
