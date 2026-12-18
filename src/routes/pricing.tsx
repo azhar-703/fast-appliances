@@ -33,28 +33,6 @@ function PricingPage() {
       jsonLd={[]}
     >
       <section>
-        <h2 className="display text-2xl">Repair prices by appliance</h2>
-        <div className="mt-4 overflow-hidden rounded-xl border border-border bg-card">
-          <table className="w-full text-left text-sm">
-            <thead className="bg-muted text-muted-foreground">
-              <tr><th className="p-4 font-medium">Appliance</th><th className="p-4 font-medium">Type</th><th className="p-4 text-right font-medium">Fixed price</th></tr>
-            </thead>
-            <tbody className="divide-y divide-border">
-              {SERVICES.flatMap((s) =>
-                s.prices.map((p) => (
-                  <tr key={s.slug + p.label}>
-                    <td className="p-4 font-medium"><a href={`/${s.slug}`} className="text-accent hover:underline">{s.name}</a></td>
-                    <td className="p-4 text-muted-foreground">{p.label}</td>
-                    <td className="p-4 text-right font-bold">£{p.price}</td>
-                  </tr>
-                )),
-              )}
-            </tbody>
-          </table>
-        </div>
-      </section>
-
-      <section className="mt-12">
         <h2 className="display text-2xl">What the price includes</h2>
         <ul className="mt-4 list-disc space-y-2 pl-5 leading-relaxed text-muted-foreground">
           <li>Finding the fault and the labour to fix it</li>
