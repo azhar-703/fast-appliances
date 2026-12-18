@@ -65,7 +65,7 @@ function ServicePageView() {
           ))}
         </div>
         <p className="mt-3 text-sm text-muted-foreground">
-          Fixed repair price. 90-day warranty on parts and labour.
+          Fixed repair price. Parts are quoted separately if required. 90-day warranty on parts and labour.
         </p>
       </section>
 

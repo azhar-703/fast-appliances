@@ -36,6 +36,7 @@ function PricingPage() {
         <h2 className="display text-2xl">What the price includes</h2>
         <ul className="mt-4 list-disc space-y-2 pl-5 leading-relaxed text-muted-foreground">
           <li>Finding the fault and the labour to fix it</li>
+          <li>Parts are quoted separately if required</li>
           <li>A 90-day warranty on parts and labour</li>
           <li>Fully insured with public liability cover</li>
           <li>Same-day visits when you call before 6pm, and next-day slots every day</li>

@@ -318,7 +318,7 @@ function Index() {
           <div className="max-w-2xl">
             <h2 className="display text-4xl sm:text-5xl">What we repair, and what it costs</h2>
             <p className="mt-4 text-lg text-muted-foreground">
-              One fixed repair price per appliance.
+              One fixed repair price per appliance. Parts are quoted separately if required.
             </p>
           </div>
           <ul className="mt-12 divide-y divide-border overflow-hidden rounded-xl border border-border bg-white">
