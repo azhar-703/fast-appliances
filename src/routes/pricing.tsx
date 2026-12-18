@@ -4,7 +4,7 @@ import { SERVICES, SITE_URL, PHONE_DISPLAY } from "@/lib/seo-pages";
 
 const TITLE = "Appliance Repair Prices | £75 Fixed Price | Staines & West London";
 const DESCRIPTION =
-  "Fixed appliance repair prices: £75 freestanding, £90 integrated, £110 American-style fridge freezers. Same price in every town, 90-day warranty.";
+  "Fixed appliance repair prices: £75 freestanding, £90 integrated, £110 American-style fridge freezers. Same price in every town, 60-day warranty.";
 
 export const Route = createFileRoute("/pricing")({
   head: () => ({
@@ -30,7 +30,7 @@ function PricingPage() {
         { q: "When do I pay?", a: "The fixed price is paid to the engineer at the start of the visit, by cash or card. Any replacement part is paid for in advance, once you have agreed its price, before it is ordered or fitted." },
         { q: "What if I change my mind about a part?", a: "If you cancel before the part has been ordered or fitted, we will refund the part payment in full. This does not affect your statutory rights, including your right to cancel additional work within 14 days." },
         { q: "Do prices change by area?", a: "No. The price is the same in Staines, Ashford, Hayes, Windsor and everywhere else we cover." },
-        { q: "What's covered after the repair?", a: "Every repair has a 90-day warranty on parts and labour. If the same fault comes back in that time, we put it right. This does not affect your statutory rights." },
+        { q: "What's covered after the repair?", a: "Every repair has a 60-day warranty on parts and labour. If the same fault comes back in that time, we put it right. This does not affect your statutory rights." },
       ]}
       jsonLd={[]}
     >
@@ -39,7 +39,7 @@ function PricingPage() {
         <ul className="mt-4 list-disc space-y-2 pl-5 leading-relaxed text-muted-foreground">
           <li>The visit, finding the fault and the labour to fix it</li>
           <li>If a replacement part is needed, we will tell you the price and ask for your agreement before fitting it. Parts are charged separately. The fixed price is paid at the start of the visit. If you decide not to go ahead with a part, you only pay the fixed price.</li>
-          <li>A 90-day warranty on parts and labour</li>
+          <li>A 60-day warranty on parts and labour</li>
           <li>Fully insured with public liability cover</li>
           <li>Same-day visits when you call before 6pm, and next-day slots every day</li>
         </ul>
