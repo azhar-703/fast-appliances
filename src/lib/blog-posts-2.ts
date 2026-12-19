@@ -291,7 +291,7 @@ export const BLOG_POSTS_2: BlogPost[] = [
       {
         heading: "Repairs in HA1, HA2 and HA3",
         body: [
-          "We repair electric double ovens, single ovens, range cookers and freestanding cookers. The fixed price is £75 freestanding or £90 built-in, with parts priced and agreed before fitting, and a 60-day warranty. Harrow is about 14 miles from our Stanwell base. Call before 6pm for the best chance of a same-day visit.",
+          "We repair electric double ovens, single ovens, range cookers and freestanding cookers. The fixed price is £75 freestanding or £90 built-in, with parts priced and agreed before fitting, and a 60-day warranty. Harrow is about 14 miles from our Stanwell base. Call before 9pm for the best chance of a same-day visit.",
         ],
       },
     ],
@@ -330,7 +330,7 @@ export const BLOG_POSTS_2: BlogPost[] = [
         heading: "Call as soon as you notice a problem",
         body: [
           "Ovens rarely fail out of nowhere. A noisy fan, slower preheating, a door seal coming loose or an occasional trip are all early signs. If you call when you first notice them, we can usually fit you into a planned Reading visit.",
-          "On the days we're already working in Reading, Caversham, Earley or Tilehurst, a same-day slot is possible. Call before 6pm and we'll tell you honestly when we can be there.",
+          "On the days we're already working in Reading, Caversham, Earley or Tilehurst, a same-day slot is possible. Call before 9pm and we'll tell you honestly when we can be there.",
         ],
       },
       {
@@ -393,7 +393,7 @@ export const BLOG_POSTS_2: BlogPost[] = [
         heading: "If it's out of warranty, or the wait is too long",
         body: [
           "Once the warranty has ended, you're free to choose who repairs it. We repair all the common built-in brands found on new estates, including Bosch, Neff, Siemens, AEG, Zanussi, Hotpoint, Indesit and Beko.",
-          "The fixed price is £90 for a built-in oven or £75 for a freestanding cooker, covering the visit, diagnosis and labour. Parts are priced and agreed first, and our repairs carry a 60-day warranty on parts and labour.",
+          "The fixed price is £90 for a built-in oven or £75 for a freestanding cooker, covering the visit, diagnosis and labour. Parts are priced and agreed first, and our repairs carry a 60-day warranty on parts.",
         ],
       },
       {
@@ -545,7 +545,7 @@ export const BLOG_POSTS_2: BlogPost[] = [
       {
         heading: "Repair costs",
         body: [
-          "Built-in steam and combination ovens are £90 fixed price, covering the visit, diagnosis and labour. Parts are priced and agreed before fitting, and some premium brand parts may need ordering. Walton and Weybridge are about eight miles from our Stanwell base, so same-day visits are often possible when you call before 6pm.",
+          "Built-in steam and combination ovens are £90 fixed price, covering the visit, diagnosis and labour. Parts are priced and agreed before fitting, and some premium brand parts may need ordering. Walton and Weybridge are about eight miles from our Stanwell base, so same-day visits are often possible when you call before 9pm.",
         ],
       },
     ],
