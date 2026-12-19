@@ -578,6 +578,8 @@ function BookingDialog({
   const [loadingSlots, setLoadingSlots] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [emailed, setEmailed] = useState(false);
+  const [jobRef, setJobRef] = useState("");
+  const [confirmationSent, setConfirmationSent] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const now = new Date();
   const todayStr = toYMD(now);
@@ -612,6 +614,8 @@ function BookingDialog({
     setData(EMPTY);
     setDone(false);
     setEmailed(false);
+    setJobRef("");
+    setConfirmationSent(false);
     setError(null);
     setBookedTimes([]);
   };
@@ -640,6 +644,7 @@ function BookingDialog({
     // Also try to record the booking in the database, but never let a
     // database problem stop the customer: the booking reaches the business
     // by WhatsApp or text on the next screen.
+    let ref = "";
     try {
       const result = await Promise.race([
         createBooking({
@@ -653,10 +658,22 @@ function BookingDialog({
           email: data.email.trim(),
           bookingDate: selectedDate,
           bookingTime: `${data.time}:00`,
+          model: data.model.trim(),
+          fault: data.fault.trim(),
+          address: data.address.trim(),
+          town: data.town.trim(),
+          price: data.installType
+            ? Number(service.pricing[data.installType as InstallOption]) - (xmasOfferOn() ? XMAS_DISCOUNT : 0)
+            : undefined,
         },
         }),
-        new Promise<null>((resolve) => setTimeout(() => resolve(null), 12000)),
+        new Promise<null>((resolve) => setTimeout(() => resolve(null), 15000)),
       ]);
+      if (result && "ref" in result && result.ref) {
+        ref = result.ref;
+        setJobRef(result.ref);
+        setConfirmationSent(!!result.confirmationSent);
+      }
       if (result && result.error === "slot_taken") {
         setSubmitting(false);
         setError(
@@ -671,15 +688,17 @@ function BookingDialog({
       // Database not available: carry on, the message below still reaches us.
     }
     // Email the full booking to the business inbox (gives up after 10 seconds).
+    const subjectNow = buildSubject(ref);
+    const messageNow = buildMessage(ref);
     let sent = await Promise.race([
-      emailBooking(emailSubject, bookingMessage, data.name.trim(), data.email.trim()),
+      emailBooking(subjectNow, messageNow, data.name.trim(), data.email.trim()),
       new Promise<boolean>((resolve) => setTimeout(() => resolve(false), 10000)),
     ]);
     if (!sent) {
       // Backup through Gmail on our server, only when Web3Forms did not confirm.
       sent = await Promise.race([
         emailBookingBackup({
-          data: { subject: emailSubject, message: bookingMessage, name: data.name.trim(), replyTo: data.email.trim() },
+          data: { subject: subjectNow, message: messageNow, name: data.name.trim(), replyTo: data.email.trim() },
         })
           .then((r) => !!r?.ok)
           .catch(() => false),
@@ -692,9 +711,10 @@ function BookingDialog({
   };
   const slotLabel = TIME_SLOTS.find((s) => s.value === data.time)?.label ?? data.time;
   const dayLabel = data.day === "today" ? "Today" : "Tomorrow";
-  const bookingMessage = service
+  const buildMessage = (ref: string) => service
     ? [
         "New booking request (website)",
+        ...(ref ? [`Job reference: ${ref}`] : []),
         `Appliance: ${service.title} (${data.installType})`,
         `Brand: ${data.manufacturer.trim()}`,
         `Model number: ${data.model.trim() || "not given"}`,
@@ -709,9 +729,12 @@ function BookingDialog({
           : []),
       ].join("\n")
     : "";
+  const buildSubject = (ref: string) =>
+    `Booking request${ref ? ` ${ref}` : ""}: ${service?.title ?? "appliance"} – ${dayLabel} ${slotLabel} – ${data.postcode.trim().toUpperCase()}`;
+  const bookingMessage = buildMessage(jobRef);
+  const emailSubject = buildSubject(jobRef);
   const whatsappHref = `https://wa.me/447827045534?text=${encodeURIComponent(bookingMessage)}`;
   const smsHref = `sms:+447827045534?&body=${encodeURIComponent(bookingMessage)}`;
-  const emailSubject = `Booking request: ${service?.title ?? "appliance"} – ${dayLabel} ${slotLabel} – ${data.postcode.trim().toUpperCase()}`;
   const emailHref = `mailto:fastappliancesrepair4u@gmail.com?subject=${encodeURIComponent(
     emailSubject,
   )}&body=${encodeURIComponent(bookingMessage)}`;
@@ -1026,6 +1049,19 @@ function BookingDialog({
                 </>
               )}
             </DialogDescription>
+            {jobRef && (
+              <div className="mx-auto mt-5 max-w-sm rounded-xl border border-accent/40 bg-accent/10 p-4">
+                <p className="text-xs font-medium uppercase tracking-[0.14em] text-muted-foreground">
+                  Your job reference
+                </p>
+                <p className="mt-1 text-2xl font-semibold tracking-wider text-foreground">{jobRef}</p>
+                <p className="mt-1 text-xs text-muted-foreground">
+                  {confirmationSent
+                    ? `We've emailed a confirmation to ${data.email.trim()}.`
+                    : "Please keep this reference and quote it if you contact us."}
+                </p>
+              </div>
+            )}
             <pre className="mx-auto mt-5 max-w-sm whitespace-pre-wrap rounded-xl border border-border bg-muted/50 p-4 text-left font-sans text-xs leading-relaxed text-foreground">
               {bookingMessage}
             </pre>
