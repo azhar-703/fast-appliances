@@ -71,7 +71,7 @@ function GuidePageView() {
       <section className="mt-12 rounded-2xl border border-accent/30 bg-accent/5 p-6">
         <h2 className="text-xl font-semibold tracking-tight">Still not working?</h2>
         <p className="mt-2 leading-relaxed text-muted-foreground">
-          Our local engineers can usually visit the same day if you call before 6pm. Fixed price from £75, 60-day warranty.{" "}
+          Our local engineers can usually visit the same day if you call before 9pm. Fixed price from £75, 60-day warranty.{" "}
           {service && (
             <a href={`/${service.slug}`} className="font-medium text-accent hover:underline">
               See {service.name.toLowerCase()} repair
