@@ -25,7 +25,7 @@ export const EXTRA_AREAS: AreaPage[] = [
     neighbourhoods: ["Walton-on-Thames", "Hersham", "Weybridge", "St George's Hill", "Addlestone", "New Haw", "Oatlands"],
     local: {
       heading: "Premium kitchens, careful repairs",
-      body: "Many homes around Weybridge and Walton have high-end fitted kitchens with built-in Miele, Neff, Siemens and Bosch appliances. Our engineers repair them in place and use genuine or manufacturer-approved parts wherever possible.",
+      body: "We repair built-in Miele, Neff, Siemens and Bosch appliances in place, using genuine or manufacturer-approved parts wherever possible.",
     },
     faqs: [
       { q: "Do you cover Hersham and Addlestone?", a: "Yes, along with Walton-on-Thames, Weybridge, New Haw and Oatlands." },
@@ -49,8 +49,8 @@ export const EXTRA_AREAS: AreaPage[] = [
     ],
     neighbourhoods: ["Woking town centre", "Horsell", "Knaphill", "St John's", "Goldsworth Park", "Old Woking", "Byfleet", "West Byfleet", "Sheerwater"],
     local: {
-      heading: "Town-centre flats and family estates",
-      body: "Woking has a growing number of new flats around the station, usually with integrated appliances, plus large family estates like Goldsworth Park. We repair integrated appliances in place and fix the hard-working family washing machines and dryers.",
+      heading: "Town-centre flats and family homes",
+      body: "We repair integrated appliances in the newer flats around the station, and washing machines and dryers in family homes across Woking.",
     },
     faqs: [
       { q: "Do you cover Byfleet and Knaphill?", a: "Yes, along with Horsell, St John's, Goldsworth Park, Old Woking and Sheerwater." },
@@ -75,7 +75,7 @@ export const EXTRA_AREAS: AreaPage[] = [
     neighbourhoods: ["Guildford town centre", "Merrow", "Burpham", "Stoughton", "Onslow Village", "Park Barn", "Shalford", "Send"],
     local: {
       heading: "Student lets and family homes",
-      body: "With the University of Surrey and plenty of shared houses, Guildford landlords need repairs done quickly between and during tenancies. We can invoice landlords and letting agents directly, and we repair everything from student-house washing machines to built-in ovens in family homes.",
+      body: "If you're a landlord near the University of Surrey, we can get repairs done quickly between and during tenancies and invoice you or your letting agent directly. We also repair everything from washing machines to built-in ovens in family homes.",
     },
     faqs: [
       { q: "Do you cover Merrow and Burpham?", a: "Yes, along with Stoughton, Onslow Village, Park Barn, Shalford and Send." },
@@ -99,8 +99,8 @@ export const EXTRA_AREAS: AreaPage[] = [
     ],
     neighbourhoods: ["Epsom", "Ewell", "Stoneleigh", "Ashtead", "Leatherhead", "Fetcham", "Bookham", "Cobham"],
     local: {
-      heading: "Larger homes, more appliances",
-      body: "Homes around Ashtead, Fetcham and Cobham often have a second fridge freezer, a separate tumble dryer and double built-in ovens. We repair all of them, and can usually look at more than one appliance on the same visit.",
+      heading: "More than one appliance?",
+      body: "If a second fridge freezer, a tumble dryer or a double oven needs looking at too, we can usually check more than one appliance on the same visit.",
     },
     faqs: [
       { q: "Do you cover Ashtead, Bookham and Cobham?", a: "Yes, along with Epsom, Ewell, Stoneleigh, Leatherhead and Fetcham." },
@@ -125,7 +125,7 @@ export const EXTRA_AREAS: AreaPage[] = [
     neighbourhoods: ["Wimbledon Village", "Wimbledon town centre", "South Wimbledon", "Raynes Park", "Colliers Wood", "Morden", "Merton Park"],
     local: {
       heading: "Terraces and flat conversions",
-      body: "Wimbledon's terraced houses and flat conversions often have compact kitchens with integrated appliances fitted tightly between units. Our engineers remove and refit them carefully, and we plan visits around local parking so we arrive on time.",
+      body: "If your integrated appliances are fitted tightly between units, we remove and refit them carefully, and plan visits around local parking so we arrive on time.",
     },
     faqs: [
       { q: "Do you cover Raynes Park and Colliers Wood?", a: "Yes, along with Wimbledon, South Wimbledon, Morden and Merton Park." },
@@ -149,8 +149,8 @@ export const EXTRA_AREAS: AreaPage[] = [
     ],
     neighbourhoods: ["Sutton", "Cheam", "Carshalton", "Wallington", "Croydon", "South Croydon", "Purley", "Addiscombe"],
     local: {
-      heading: "Busy households and rentals",
-      body: "Croydon and Sutton have many busy family homes and rented flats. Washing machines that won't drain and fridge freezers that have stopped cooling are the most common faults, and we can invoice landlords and letting agents directly.",
+      heading: "Homes and rented flats",
+      body: "Washing machines that won't drain and fridge freezers that won't cool are common call-outs, and we can invoice landlords and letting agents directly.",
     },
     faqs: [
       { q: "Do you cover Carshalton and Purley?", a: "Yes, along with Sutton, Cheam, Wallington, Croydon, South Croydon and Addiscombe." },
@@ -174,8 +174,8 @@ export const EXTRA_AREAS: AreaPage[] = [
     ],
     neighbourhoods: ["Wembley Central", "Wembley Park", "Sudbury", "Alperton", "Preston", "Kingsbury", "Neasden", "Stonebridge"],
     local: {
-      heading: "New flats and big family homes",
-      body: "Wembley Park has many new apartment blocks with integrated appliances, while the streets around Sudbury and Kingsbury have larger households with big-capacity washing machines and American fridge freezers. We repair all of them.",
+      heading: "New flats and family homes",
+      body: "We repair integrated appliances in the new blocks around Wembley Park, and big-capacity washing machines and American fridge freezers in homes across Sudbury and Kingsbury.",
     },
     faqs: [
       { q: "Do you cover Kingsbury and Neasden?", a: "Yes, along with Wembley Central, Wembley Park, Sudbury, Alperton, Preston and Stonebridge." },
@@ -199,8 +199,8 @@ export const EXTRA_AREAS: AreaPage[] = [
     ],
     neighbourhoods: ["Iver", "Iver Heath", "Denham", "Gerrards Cross", "Chalfont St Peter", "Beaconsfield", "Seer Green"],
     local: {
-      heading: "Large kitchens and premium appliances",
-      body: "Homes around Gerrards Cross and Beaconsfield often have large kitchens with premium built-in appliances and electric range cookers. We repair them carefully in place, using genuine or manufacturer-approved parts.",
+      heading: "Premium appliances and range cookers",
+      body: "We repair premium built-in appliances and electric range cookers carefully in place, using genuine or manufacturer-approved parts.",
     },
     faqs: [
       { q: "Do you cover Iver and Denham?", a: "Yes, along with Iver Heath, Gerrards Cross, Chalfont St Peter, Beaconsfield and Seer Green." },
@@ -375,7 +375,7 @@ export const EXTRA_AREAS: AreaPage[] = [
     neighbourhoods: ["Bagshot", "Lightwater", "Windlesham", "Camberley", "Frimley", "Farnborough", "Aldershot", "Yateley"],
     local: {
       heading: "Straight down the M3",
-      body: "The M3 gives us a quick route from Stanwell to Camberley and Farnborough. Many homes here are newer builds with integrated appliances, which we repair in place for a fixed £90 repair price.",
+      body: "The M3 gives us a quick route from Stanwell to Camberley and Farnborough. We repair integrated appliances in place for a fixed £90.",
     },
     faqs: [
       { q: "Do you cover Aldershot and Yateley?", a: "Yes, along with Bagshot, Lightwater, Windlesham, Camberley, Frimley and Farnborough." },
@@ -400,7 +400,7 @@ export const EXTRA_AREAS: AreaPage[] = [
     neighbourhoods: ["Ascot", "Sunninghill", "Sunningdale", "Virginia Water", "Chertsey", "Ottershaw", "Englefield Green borders"],
     local: {
       heading: "High-end appliances, handled with care",
-      body: "Homes around Ascot, Sunningdale and Virginia Water often have premium built-in appliances and large American-style fridge freezers. We repair them in place with genuine or manufacturer-approved parts and protect floors and units while we work.",
+      body: "We repair premium built-in appliances and American-style fridge freezers in place with genuine or manufacturer-approved parts, and protect floors and units while we work.",
     },
     faqs: [
       { q: "Do you cover Chertsey and Ottershaw?", a: "Yes, along with Ascot, Sunninghill, Sunningdale and Virginia Water." },
@@ -500,7 +500,7 @@ export const EXTRA_AREAS: AreaPage[] = [
     neighbourhoods: ["Reigate", "Redhill", "Merstham", "Horley", "Dorking", "Crawley", "Three Bridges", "Pound Hill"],
     local: {
       heading: "Near Gatwick, planned around the M23",
-      body: "We group visits around Reigate, Horley and Crawley, so calling early gives the best chance of a same-day slot. Many homes here are newer builds with integrated appliances, which we repair in place for a fixed £90 repair price.",
+      body: "We group visits around Reigate, Horley and Crawley, so calling early gives the best chance of a same-day slot. We repair integrated appliances in place for a fixed £90.",
     },
     faqs: [
       { q: "Do you cover Horley and Dorking?", a: "Yes, along with Reigate, Redhill, Merstham, Crawley, Three Bridges and Pound Hill." },
@@ -549,8 +549,8 @@ export const EXTRA_AREAS: AreaPage[] = [
     ],
     neighbourhoods: ["Luton town centre", "Bury Park", "Stopsley", "Wigmore", "Leagrave", "Dunstable", "Houghton Regis"],
     local: {
-      heading: "Large households, big appliances",
-      body: "Many Luton homes are larger households with big-capacity washing machines and American-style fridge freezers. We repair both, and you can help us finish in one visit by sending the make, model and fault when you book.",
+      heading: "Large washing machines and American fridges",
+      body: "We repair big-capacity washing machines and American-style fridge freezers. Send us the make, model and fault when you book so we can finish in one visit.",
     },
     faqs: [
       { q: "Do you cover Dunstable and Houghton Regis?", a: "Yes, along with Luton town centre, Bury Park, Stopsley, Wigmore and Leagrave." },
