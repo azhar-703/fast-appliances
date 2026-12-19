@@ -698,7 +698,7 @@ function BookingDialog({
       if (result && result.error === "slot_taken") {
         setSubmitting(false);
         setError(
-          "Sorry — that slot was just booked by someone else. Please pick another time.",
+          "Sorry, that slot was just booked by someone else. Please pick another time.",
         );
         const refreshed = await getBookedSlots({ data: { date: selectedDate } });
         setBookedTimes(refreshed?.times ?? []);
