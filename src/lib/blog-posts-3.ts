@@ -244,7 +244,7 @@ export const BLOG_POSTS_3: BlogPost[] = [
       {
         heading: "Timing at Christmas",
         body: [
-          "A new oven ordered in late December may not be delivered and fitted until January. A repair with a part from the van can often be done in one visit. Croydon and Sutton are 14 to 18 miles from our Stanwell base; call before 6pm for the best chance of a same-day visit. Every repair has a 60-day warranty on parts and labour.",
+          "A new oven ordered in late December may not be delivered and fitted until January. A repair with a part from the van can often be done in one visit. Croydon and Sutton are 14 to 18 miles from our Stanwell base; call before 9pm for the best chance of a same-day visit. Every repair has a 60-day warranty on parts.",
         ],
       },
     ],
@@ -341,7 +341,7 @@ export const BLOG_POSTS_3: BlogPost[] = [
       {
         heading: "Cost",
         body: [
-          "Built-in ovens are £90 fixed price, covering the visit, diagnosis and labour. Premium-brand parts are priced and agreed with you before ordering. Every repair has a 60-day warranty on parts and labour. Gerrards Cross and Beaconsfield are 10 to 17 miles from our Stanwell base.",
+          "Built-in ovens are £90 fixed price, covering the visit, diagnosis and labour. Premium-brand parts are priced and agreed with you before ordering. Every repair has a 60-day warranty on parts. Gerrards Cross and Beaconsfield are 10 to 17 miles from our Stanwell base.",
         ],
       },
     ],
