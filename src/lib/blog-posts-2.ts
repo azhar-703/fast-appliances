@@ -13,7 +13,7 @@ export const BLOG_POSTS_2: BlogPost[] = [
     description:
       "Oven door glass suddenly shattered mid-roast? Why toughened glass breaks, how to clear it safely, and how a replacement works. Teddington and Hampton.",
     h1: "Oven door glass shattered? What to do next",
-    lead: "It's alarming: a loud crack from the kitchen and the oven door glass has broken into hundreds of small pieces. In busy family kitchens across Teddington, Hampton and Hampton Wick, ovens get a lot of use in December, and this is a fault we're asked about every winter.",
+    lead: "A loud crack from the kitchen, and the oven door glass has broken into hundreds of small pieces. It's alarming, but it's a known fault and the glass can be replaced.",
     safety:
       "Switch the oven off at the wall and let it cool completely before touching anything. Keep children and pets out of the kitchen until all the glass is cleared.",
     sections: [
@@ -65,7 +65,7 @@ export const BLOG_POSTS_2: BlogPost[] = [
     description:
       "Christmas bakes burning or undercooked? A simple oven thermometer test to check your thermostat, and what a faulty one means. Richmond, Kew and Sheen.",
     h1: "Is your oven really at the temperature it says? A simple test",
-    lead: "If your mince pies are burning at the edges or your roast is taking an hour longer than the recipe says, the oven thermostat may be out. In the period homes and flats of Richmond, Kew and East Sheen, plenty of ovens are older models still going strong, and a drifting thermostat is one of the most common faults they develop.",
+    lead: "If your mince pies are burning at the edges or your roast is taking an hour longer than the recipe says, the oven thermostat may be out. It's one of the most common faults in older ovens, and it can be fixed.",
     sections: [
       {
         heading: "The ten-minute thermometer test",
@@ -116,7 +116,7 @@ export const BLOG_POSTS_2: BlogPost[] = [
     description:
       "Grill heats but the oven stays cold, a week before Christmas? The likely cause, what to check and what a repair costs in Kingston, Surbiton and Norbiton.",
     h1: "Grill works but the oven doesn't: the Kingston quick guide",
-    lead: "If you're in one of the new-build flats around Kingston town centre or a shared house in Norbiton or Surbiton, there's a good chance the oven only gets used properly for the Christmas dinner. That's often when people find the grill heats fine but the oven doesn't.",
+    lead: "If your oven mostly gets used for the Christmas dinner, that may be when you find the grill heats fine but the oven doesn't. Here's what usually causes it.",
     sections: [
       {
         heading: "What this combination tells us",
@@ -166,7 +166,7 @@ export const BLOG_POSTS_2: BlogPost[] = [
     description:
       "Induction or ceramic hob flashing an error code or turning itself off mid-cook? Common causes and simple fixes for Chiswick kitchens before Christmas.",
     h1: "Hob flashing an error code or switching itself off",
-    lead: "Chiswick's period houses often hide very modern kitchens, many with induction or ceramic touch-control hobs. These are great until they start beeping, flashing letters or switching off halfway through making the gravy. Most of the time, the cause is something simple.",
+    lead: "Induction and ceramic touch-control hobs are great until they start beeping, flashing letters or switching off halfway through the gravy. Most of the time the cause is something simple.",
     sections: [
       {
         heading: "Hob switches off by itself",
@@ -215,7 +215,7 @@ export const BLOG_POSTS_2: BlogPost[] = [
     description:
       "Cooker completely dead with no lights or display? Safe checks for flat conversions in Hanwell, West Ealing and Ealing before you call an engineer.",
     h1: "Cooker completely dead? Safe checks for flats and conversions",
-    lead: "Lots of homes in Hanwell, Northfields and West Ealing are Victorian and Edwardian houses converted into flats, with consumer units and cooker switches in places you might not expect. If your cooker has gone completely dead, with no lights, display or fan, work through these safe checks before booking a repair.",
+    lead: "If your cooker has gone completely dead, with no lights, display or fan, work through these safe checks before booking a repair. In flat conversions the cooker switch and fuse box can be in places you might not expect.",
     safety:
       "Only check switches and the fuse box. Never take the cover off a cooker switch or the cooker's connection plate; there's no user-serviceable part behind them.",
     sections: [
@@ -266,7 +266,7 @@ export const BLOG_POSTS_2: BlogPost[] = [
     description:
       "Cooking for a big family this Christmas? How to plan a double oven, avoid overloading it, and spot faults early. Advice for homes across Harrow.",
     h1: "Cooking Christmas dinner for a crowd: getting the most from your oven",
-    lead: "Many households in Harrow, Kenton and Rayners Lane cook for a lot of people over the holidays. A big cook puts the oven under more strain than at any other time of year, and an overloaded oven can look like a faulty one. Here's how to plan the day and when to suspect a real fault.",
+    lead: "Cooking for a crowd puts more strain on the oven than any other day of the year, and an overloaded oven can look like a faulty one. Here's how to plan the day, and when to suspect a real fault.",
     sections: [
       {
         heading: "Plan by cavity, not by dish",
@@ -373,7 +373,7 @@ export const BLOG_POSTS_2: BlogPost[] = [
     description:
       "New-build in Wokingham or Bracknell with a faulty oven? How to check if it's still under warranty, when to call the maker, and when we can help instead.",
     h1: "Still under warranty? Oven repairs in newer Wokingham and Bracknell homes",
-    lead: "Many homes on the newer estates around Wokingham, Bracknell, Binfield and Warfield came with a fitted kitchen and built-in appliances. If the oven fails before Christmas, the first question is whether it's still covered by the manufacturer's or developer's warranty. Here's how to work it out.",
+    lead: "If your home came with a fitted kitchen and built-in appliances, the first question when the oven fails before Christmas is whether it's still under the manufacturer's or builder's warranty. Here's how to work it out.",
     sections: [
       {
         heading: "Check your warranty first",
@@ -423,7 +423,7 @@ export const BLOG_POSTS_2: BlogPost[] = [
     description:
       "Oven fan grinding, squealing or rattling? What the noise means, whether it's safe to use over Christmas, and what a fan motor repair costs in Maidenhead.",
     h1: "Noisy, grinding or squealing oven fan: what it means",
-    lead: "An oven fan that's started making a noise is one of the most common early warnings we hear about from homes in Maidenhead, Cox Green, Furze Platt and Cookham. It usually gives you some warning before it fails, which makes this a good one to deal with before Christmas.",
+    lead: "An oven fan that has started making a noise usually gives you some warning before it fails, which makes it a good one to deal with before Christmas.",
     sections: [
       {
         heading: "What different noises mean",
@@ -521,7 +521,7 @@ export const BLOG_POSTS_2: BlogPost[] = [
     description:
       "Steam oven or combination microwave oven playing up before Christmas? Descaling, water tank and door faults explained for Walton and Weybridge kitchens.",
     h1: "Steam ovens and combination ovens: common faults before Christmas",
-    lead: "Premium kitchens in Walton-on-Thames, Weybridge, Hersham and Oatlands often have a second oven alongside the main one: a compact steam oven or a combination microwave oven. At Christmas, these suddenly become essential for veg, puddings and reheating. Here are the problems we see most.",
+    lead: "If you have a compact steam oven or combination microwave alongside your main oven, Christmas is when it suddenly matters for veg, puddings and reheating. Here are the usual faults and what to do.",
     sections: [
       {
         heading: "Steam oven asks for descaling or won't steam",
