@@ -33,7 +33,7 @@ function AboutPage() {
         <h2 className="display text-2xl">How we work</h2>
         <div className="mt-4 space-y-4 leading-relaxed text-muted-foreground">
           <p>
-            Our engineers are based locally, not in a distant call centre, so when you call before 6pm we can usually be
+            Our engineers are based locally, not in a distant call centre, so when you call before 9pm we can usually be
             with you the same day. Next-day slots are always available.
           </p>
           <p>
@@ -42,7 +42,7 @@ function AboutPage() {
           </p>
           <p>
             We fit manufacturer-approved parts wherever possible, and every repair is covered by a 60-day warranty on
-            parts and labour. If the same fault comes back in that time, we put it right. We're fully insured with
+            parts. If a part we fitted fails in that time, we replace it free of charge. We're fully insured with
             public liability cover.
           </p>
           <p>
