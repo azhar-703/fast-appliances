@@ -48,7 +48,7 @@ function PrivacyPage() {
       </Section>
 
       <Section title="What we collect">
-        <p>When you book online, we collect your name, phone number, email address, postcode, the appliance, its brand and whether it is freestanding or built-in, and the day and time you choose.</p>
+        <p>When you book online, we collect your name, phone number, email address, home address and postcode, the appliance, its brand, model number and fault, whether it is freestanding or built-in, and the day and time you choose.</p>
         <p>If you call, text, WhatsApp or email us, we receive the details you send, such as your number and messages.</p>
         <p>When our engineer visits, we record the fault, the work done and any parts fitted, so we can honour the 60-day warranty.</p>
       </Section>
@@ -65,6 +65,7 @@ function PrivacyPage() {
       <Section title="Who else handles it">
         <ul className="list-disc space-y-2 pl-5">
           <li>Online bookings are stored securely with our database provider, Supabase.</li>
+          <li>Booking details are emailed to us through Web3Forms, a form-to-email service.</li>
           <li>The website is hosted by Hostinger.</li>
           <li>
             The postcode checker sends the postcode you type to postcodes.io to work out the distance. The coverage map
