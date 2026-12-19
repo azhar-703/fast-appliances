@@ -13,7 +13,7 @@ export const BLOG_POSTS_3: BlogPost[] = [
     description:
       "Oven smoking every time you use it and setting off the smoke alarm in your Woking flat? Common causes, safe cleaning and when smoke means a fault.",
     h1: "Oven smoking and setting off the smoke alarm",
-    lead: "In the town-centre flats around Woking, the kitchen is often open to the living room, so a smoky oven sets the smoke alarm off fast. Before Christmas, a few minutes of cleaning can save you a lot of hassle. Here's how to tell normal smoke from a sign of a fault.",
+    lead: "In an open-plan kitchen a smoky oven sets the smoke alarm off fast. Before Christmas, a few minutes of cleaning can save a lot of hassle. Here's how to tell normal smoke from a sign of a fault.",
     safety:
       "If you see flames, sparks or smoke coming from the controls or the back of the oven rather than the food, switch it off at the wall, keep the door shut and call for help if needed.",
     sections: [
@@ -64,7 +64,7 @@ export const BLOG_POSTS_3: BlogPost[] = [
     description:
       "Guildford student house or rented home: how to leave the oven clean for your deposit, report faults before the Christmas break, and get repairs done.",
     h1: "Leaving for Christmas? The oven checklist for Guildford student houses",
-    lead: "Guildford has a lot of shared student houses in Stoughton, Onslow Village and Park Barn, and many students go home for the Christmas break. The oven is one of the most common things that comes up at check-out. A little effort now saves arguments about deposits later.",
+    lead: "If you're in a shared house and going home for the Christmas break, the oven often comes up at check-out. A little effort now saves arguments about the deposit later.",
     sections: [
       {
         heading: "Report any faults before you go",
@@ -122,7 +122,7 @@ export const BLOG_POSTS_3: BlogPost[] = [
     description:
       "Warming drawer not heating or second oven playing up before Christmas? Common faults in larger Epsom, Ashtead and Leatherhead kitchens, and repair costs.",
     h1: "Warming drawers and second ovens: faults that show up at Christmas",
-    lead: "Larger family homes in Epsom, Ashtead, Leatherhead and Cobham often have more than one oven: a main oven, a compact second oven and a warming drawer underneath. Some of these hardly get used all year, so Christmas is when their faults come to light.",
+    lead: "If you have a second compact oven or a warming drawer that hardly gets used all year, Christmas is often when its faults come to light.",
     sections: [
       {
         heading: "Warming drawer not warming",
@@ -171,7 +171,7 @@ export const BLOG_POSTS_3: BlogPost[] = [
     description:
       "Oven display flashing 0:00 and the oven won't heat? The simple reset that fixes most cases, and when it means a fault. Wimbledon, Raynes Park and Morden.",
     h1: "Oven clock flashing and the oven won't turn on",
-    lead: "In terraced houses and flat conversions across Wimbledon, Raynes Park and Colliers Wood, a lot of cookers share a circuit that gets switched off now and then for building work or by a tripped switch. When the power comes back, the oven clock starts flashing and the oven won't heat. It's the most common no-cost fix we talk people through.",
+    lead: "If the power to your cooker has been off, for building work or a tripped switch, the oven clock may be flashing and the oven won't heat when it comes back. It's usually a fix you can do yourself for free.",
     sections: [
       {
         heading: "Why the oven won't heat",
@@ -220,7 +220,7 @@ export const BLOG_POSTS_3: BlogPost[] = [
     description:
       "Is it worth repairing an older oven before Christmas or should you replace it? A simple cost comparison for homes and rentals in Croydon and Sutton.",
     h1: "Repair or replace an older oven before Christmas?",
-    lead: "Lots of homes and rental properties in Sutton, Cheam, Carshalton, Croydon and Purley have ovens that are ten years old or more. When one fails just before Christmas, it's tempting to buy a new one. Here's an honest way to decide.",
+    lead: "If your oven is ten years old or more and fails just before Christmas, it's tempting to buy a new one. Here's an honest way to decide.",
     sections: [
       {
         heading: "Compare the real costs",
@@ -268,7 +268,7 @@ export const BLOG_POSTS_3: BlogPost[] = [
     description:
       "Christmas food burning even on low settings? Why an oven runs too hot, quick checks, and thermostat repair costs in Wembley, Sudbury and Alperton.",
     h1: "Oven running too hot and burning everything",
-    lead: "From the new flats around Wembley Park to bigger family homes in Sudbury, Preston and Kingsbury, ovens are working harder than ever in December. If yours has started burning food even on a low setting, the oven probably isn't switching its heat off when it should.",
+    lead: "If your oven has started burning food even on a low setting, it probably isn't switching its heat off when it should. Here's what causes it.",
     safety:
       "An oven that overheats can damage itself and nearby units. If it keeps getting hotter and hotter, or the outside of the door or the cabinets get very hot, switch it off at the wall.",
     sections: [
@@ -317,7 +317,7 @@ export const BLOG_POSTS_3: BlogPost[] = [
     description:
       "Miele, Neff, Siemens or AEG oven faulty before Christmas? How parts ordering works over the holidays and how to avoid a wait. Gerrards Cross & Beaconsfield.",
     h1: "Premium oven faults at Christmas: how parts and timing work",
-    lead: "Kitchens in Gerrards Cross, Beaconsfield, Chalfont St Peter and the Ivers often have premium built-in ovens from brands like Miele, Neff, Siemens, Bosch and AEG. They're well made and worth repairing, but some of their parts are model-specific. Here's what that means for a repair close to Christmas.",
+    lead: "Premium built-in ovens from Miele, Neff, Siemens, Bosch and AEG are well made and worth repairing, but some of their parts are specific to the model. Here's what that means for a repair close to Christmas.",
     sections: [
       {
         heading: "Common parts vs model-specific parts",
@@ -413,7 +413,7 @@ export const BLOG_POSTS_3: BlogPost[] = [
     description:
       "Grease or steam marks between the panes of your oven door? How to take out the inner glass safely and refit it properly. Amersham & Chesham.",
     h1: "Grease between the oven door glass: how to clean it safely before Christmas",
-    lead: "If you're hosting in Amersham, Chesham or the Chalfonts this Christmas, a grubby oven door is the first thing guests see in the kitchen. Grease and streaks often get trapped between the door panes, where a normal clean can't reach. Here's how to deal with it safely.",
+    lead: "If you're hosting this Christmas, a grubby oven door is one of the first things guests see. Grease and streaks often get trapped between the door panes, where a normal clean can't reach. Here's how to deal with it safely.",
     safety:
       "Only do this with the oven off and completely cold. Oven door glass is heavy and can break if knocked on a hard edge, so lay a towel down first.",
     sections: [
@@ -464,7 +464,7 @@ export const BLOG_POSTS_3: BlogPost[] = [
     description:
       "Heard a bang from the oven and the power went off? What happens when an element blows, how to spot it, and what to do next. Berkhamsted, Tring and Northchurch.",
     h1: "The oven went bang and the power tripped: a blown element explained",
-    lead: "It's a fault that tends to happen mid-roast: a loud pop or bang from the oven, maybe a flash behind the back panel, and the power goes off. In Berkhamsted, Tring and the villages around them, we plan our visits up the A41, so knowing what's happened helps us bring the right part.",
+    lead: "A loud pop or bang from the oven, maybe a flash behind the back panel, and the power goes off. It tends to happen mid-roast. We plan Berkhamsted and Tring visits up the A41, so knowing what happened helps us bring the right part.",
     safety:
       "Switch the oven off at the cooker switch on the wall before resetting anything. If the power trips again as soon as you reset it with the oven off, leave it off and call an electrician or us.",
     sections: [
@@ -514,7 +514,7 @@ export const BLOG_POSTS_3: BlogPost[] = [
     description:
       "Winter storm power cut and now the oven won't work? Reset steps, surge damage signs and repairs for Princes Risborough, Stokenchurch and nearby villages.",
     h1: "Oven not working after a winter power cut",
-    lead: "Villages around Princes Risborough, Stokenchurch, Lane End and the Hughenden Valley are more exposed to winter storms and the power cuts that come with them. If your oven won't work after the power comes back, it's usually something simple. Occasionally it's surge damage. Here's how to tell.",
+    lead: "If your oven won't work after a power cut, it's usually something simple. Occasionally a power surge has damaged it. Here's how to tell.",
     sections: [
       {
         heading: "Step 1: reset the clock",
