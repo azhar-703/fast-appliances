@@ -24,7 +24,7 @@ export const BRANDS: BrandPage[] = [
       "Bosch washing machine, dishwasher, oven and fridge repair in Staines, Ashford, Hayes and West London. Local engineers, fixed price from £75, 60-day warranty.",
     intro: [
       "Bosch makes some of the most common appliances in local kitchens, especially integrated dishwashers and washing machines in newer flats and houses. Our engineers repair Bosch appliances every week across Staines, Ashford, Stanwell, Hayes and West London.",
-      "We're an independent repairer, not Bosch's own service team. That means a fixed price agreed upfront, a same-day visit when you call before 6pm, and a 60-day warranty on parts and labour.",
+      "We're an independent repairer, not Bosch's own service team. That means a fixed price agreed upfront, a same-day visit when you call before 9pm, and a 60-day warranty on parts.",
     ],
     appliances: [
       { service: "dishwasher-repair", label: "Bosch dishwasher repair", note: "Freestanding and integrated Serie 2, 4, 6 and 8 models." },
@@ -52,7 +52,7 @@ export const BRANDS: BrandPage[] = [
       "Hotpoint washing machine, tumble dryer, oven, dishwasher and fridge freezer repair in Staines, Ashford, Hayes and West London. Fixed price from £75, 60-day warranty.",
     intro: [
       "Hotpoint is one of the most common brands we repair, from washing machines and tumble dryers to built-in ovens and fridge freezers. Our local engineers carry common Hotpoint parts, so many repairs are finished in one visit.",
-      "Call before 6pm for a same-day visit in Staines, Ashford, Stanwell, Feltham, Hayes and nearby towns. The price is fixed and agreed before we start.",
+      "Call before 9pm for a same-day visit in Staines, Ashford, Stanwell, Feltham, Hayes and nearby towns. The price is fixed and agreed before we start.",
     ],
     appliances: [
       { service: "washing-machine-repair", label: "Hotpoint washing machine repair", note: "Freestanding, integrated and washer dryers." },
@@ -69,7 +69,7 @@ export const BRANDS: BrandPage[] = [
     faqs: [
       { q: "How much does a Hotpoint repair cost?", a: PRICE_ANSWER },
       { q: "Is my old Hotpoint worth repairing?", a: "Usually, if it's under about 10 years old and the drum or body is in good condition. Our engineer will tell you honestly if replacing makes more sense." },
-      { q: "Can you come today?", a: "Call before 6pm and we aim to visit the same day. Next-day slots are always available." },
+      { q: "Can you come today?", a: "Call before 9pm and we aim to visit the same day. Next-day slots are always available." },
     ],
   },
   {
@@ -107,7 +107,7 @@ export const BRANDS: BrandPage[] = [
       "Beko washing machine, fridge freezer, cooker and dishwasher repair in Staines, Ashford, Hayes and West London. Fixed price from £75, 60-day warranty.",
     intro: [
       "Beko appliances are popular in rented homes and new builds across Staines, Ashford and Hayes. Our engineers repair Beko washing machines, fridge freezers, cookers, dishwashers and tumble dryers.",
-      "We work with landlords and letting agents too, and can invoice them directly. Call before 6pm for a same-day visit.",
+      "We work with landlords and letting agents too, and can invoice them directly. Call before 9pm for a same-day visit.",
     ],
     appliances: [
       { service: "washing-machine-repair", label: "Beko washing machine repair", note: "Freestanding and integrated." },
@@ -124,7 +124,7 @@ export const BRANDS: BrandPage[] = [
     faqs: [
       { q: "How much does a Beko repair cost?", a: PRICE_ANSWER },
       { q: "Can you work with my landlord?", a: "Yes. We can invoice a landlord or letting agent directly; just tell us when you book." },
-      { q: "Can you come today?", a: "Call before 6pm and we aim to visit the same day." },
+      { q: "Can you come today?", a: "Call before 9pm and we aim to visit the same day." },
     ],
   },
   {
@@ -150,7 +150,7 @@ export const BRANDS: BrandPage[] = [
     faqs: [
       { q: "How much does an LG repair cost?", a: PRICE_ANSWER },
       { q: "Do you repair LG washer dryers?", a: "Yes, both the washing and drying side." },
-      { q: "Can you come today?", a: "Call before 6pm and we aim to visit the same day." },
+      { q: "Can you come today?", a: "Call before 9pm and we aim to visit the same day." },
     ],
   },
   {
@@ -161,7 +161,7 @@ export const BRANDS: BrandPage[] = [
       "Indesit washing machine, tumble dryer, oven and fridge freezer repair in Staines, Ashford, Hayes and West London. Fixed price from £75, 60-day warranty.",
     intro: [
       "Indesit appliances are in many homes and rentals across West London. Our engineers repair Indesit washing machines, tumble dryers, ovens, cookers and fridge freezers, usually in one visit.",
-      "Call before 6pm for a same-day visit. The repair price is fixed and agreed before we start, and every repair has a 60-day warranty.",
+      "Call before 9pm for a same-day visit. The repair price is fixed and agreed before we start, and every repair has a 60-day warranty.",
     ],
     appliances: [
       { service: "washing-machine-repair", label: "Indesit washing machine repair", note: "Freestanding and integrated." },
@@ -178,7 +178,7 @@ export const BRANDS: BrandPage[] = [
     faqs: [
       { q: "How much does an Indesit repair cost?", a: PRICE_ANSWER },
       { q: "Is it worth repairing an Indesit?", a: "Usually, for common faults like pumps, belts, heaters and seals. Our engineer will tell you honestly if it isn't worth it." },
-      { q: "Can you come today?", a: "Call before 6pm and we aim to visit the same day." },
+      { q: "Can you come today?", a: "Call before 9pm and we aim to visit the same day." },
     ],
   },
 ];
