@@ -2,7 +2,7 @@ import { AREAS as AREA_PAGES } from "@/lib/seo-pages";
 import { ChristmasOffer, OfferPrice, xmasOfferOn, XMAS_DISCOUNT } from "@/components/ChristmasOffer";
 import { createFileRoute } from "@tanstack/react-router";
 import { useState, useEffect, type FormEvent } from "react";
-import { createBooking, getBookedSlots, getBookingEmailKey } from "@/lib/api/checkout.functions";
+import { createBooking, emailBookingBackup, getBookedSlots, getBookingEmailKey } from "@/lib/api/checkout.functions";
 import {
   Phone,
   ShieldCheck,
@@ -671,10 +671,21 @@ function BookingDialog({
       // Database not available: carry on, the message below still reaches us.
     }
     // Email the full booking to the business inbox (gives up after 10 seconds).
-    const sent = await Promise.race([
+    let sent = await Promise.race([
       emailBooking(emailSubject, bookingMessage, data.name.trim(), data.email.trim()),
       new Promise<boolean>((resolve) => setTimeout(() => resolve(false), 10000)),
     ]);
+    if (!sent) {
+      // Backup through Gmail on our server, only when Web3Forms did not confirm.
+      sent = await Promise.race([
+        emailBookingBackup({
+          data: { subject: emailSubject, message: bookingMessage, name: data.name.trim(), replyTo: data.email.trim() },
+        })
+          .then((r) => !!r?.ok)
+          .catch(() => false),
+        new Promise<boolean>((resolve) => setTimeout(() => resolve(false), 12000)),
+      ]);
+    }
     setEmailed(sent);
     setSubmitting(false);
     setDone(true);
