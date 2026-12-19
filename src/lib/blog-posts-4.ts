@@ -13,7 +13,7 @@ export const BLOG_POSTS_4: BlogPost[] = [
     description:
       "Oven not cooking properly? You may be on the wrong setting. Oven symbols explained (fan, grill, defrost, base heat) from our engineers covering Watford.",
     h1: "Oven not cooking right? Check the setting before you call",
-    lead: "A surprising number of the 'faulty oven' calls we get, from Watford, Bushey, Croxley Green and Rickmansworth, turn out to be an oven on the wrong setting. That's especially true for new or unfamiliar ovens, or ones used by a visiting relative at Christmas. Here's a quick guide to the common symbols.",
+    lead: "Some 'faulty oven' calls turn out to be an oven on the wrong setting, especially a new or unfamiliar oven, or one used by a visiting relative at Christmas. Here's a quick guide to the common symbols.",
     sections: [
       {
         heading: "The settings that cause the most confusion",
@@ -64,7 +64,7 @@ export const BLOG_POSTS_4: BlogPost[] = [
     description:
       "Heat escaping from the oven door and cooking taking ages? How to check the door seal, why it matters at Christmas, and replacement costs in St Albans and Hemel.",
     h1: "Worn oven door seal: a small part that makes a big difference",
-    lead: "Hertfordshire homes in St Albans, Harpenden, Hemel Hempstead and Kings Langley do a lot of baking and roasting at this time of year. If your oven takes longer than it used to and you can feel heat coming out round the door, a worn door seal is often to blame, and it's one of the cheaper fixes.",
+    lead: "If your oven takes longer to heat than it used to and you can feel heat coming out round the door, a worn door seal is often to blame. It's one of the cheaper fixes.",
     sections: [
       {
         heading: "What the door seal does",
@@ -112,7 +112,7 @@ export const BLOG_POSTS_4: BlogPost[] = [
     description:
       "Freestanding cooker moved for cleaning or a house move and now it wobbles or the door won't close? Levelling, stability brackets and door fixes. Camberley.",
     h1: "Freestanding cooker wobbling or door not lining up",
-    lead: "Camberley, Frimley, Farnborough and Aldershot see a lot of house moves, including military families moving between postings, and a lot of freestanding cookers get pulled out for a pre-Christmas deep clean. Afterwards, the cooker may wobble, sit unevenly or have a door that won't close properly. Here's what to check.",
+    lead: "If your freestanding cooker has been pulled out for a move or a deep clean, it may wobble, sit unevenly or have a door that won't close properly afterwards. Here's what to check.",
     safety:
       "Freestanding cookers should be fitted with a stability bracket or chain so they can't tip forward if someone leans on the open door. If yours doesn't have one, don't let children lean or climb on the door.",
     sections: [
@@ -161,7 +161,7 @@ export const BLOG_POSTS_4: BlogPost[] = [
     description:
       "High-end oven touch controls frozen, beeping or ignoring you before Christmas? Common causes, safe resets and control board repairs in Ascot and Sunningdale.",
     h1: "Oven touch controls not responding",
-    lead: "Many of the high-end kitchens in Ascot, Sunningdale, Sunninghill and Virginia Water have ovens with glass touch-control panels. They look stunning, but when they stop responding just before Christmas, it can feel like the whole oven has failed. Often it hasn't.",
+    lead: "Glass touch-control panels look smart, but when they stop responding just before Christmas it can feel like the whole oven has failed. Often it hasn't.",
     sections: [
       {
         heading: "Moisture and grease",
@@ -209,7 +209,7 @@ export const BLOG_POSTS_4: BlogPost[] = [
     description:
       "Lining the oven floor with foil to catch Christmas drips? Why manufacturers warn against it, the damage it can do, and what to use instead. Henley-on-Thames.",
     h1: "Lining the oven floor with foil: why it can cause problems",
-    lead: "It seems like a sensible way to keep the oven clean during the Christmas cooking marathon: put a sheet of foil on the oven floor to catch drips. But we see the results in kitchens in Henley, Wargrave and Shiplake every January. Here's why it's worth avoiding.",
+    lead: "A sheet of foil on the oven floor seems a sensible way to catch drips during the Christmas cooking. But it can damage the oven. Here's why it's worth avoiding.",
     sections: [
       {
         heading: "What foil does to an oven",
@@ -257,7 +257,7 @@ export const BLOG_POSTS_4: BlogPost[] = [
     description:
       "Oven knobs or controls too hot to touch, or a fan that runs on after cooking? How the cooling fan works and when it's faulty. Basingstoke and Chineham.",
     h1: "Oven controls getting hot? It could be the cooling fan",
-    lead: "If the control knobs, display or kitchen cupboard above your oven are getting much hotter than usual during long Christmas cooks, the oven's cooling fan may have stopped. It's a fault we see across Basingstoke, Chineham, Hatch Warren and Hook, and it's worth catching early.",
+    lead: "If the control knobs, display or the cupboard above your oven get much hotter than usual during long cooks, the oven's cooling fan may have stopped. It's worth catching early.",
     sections: [
       {
         heading: "What the cooling fan does",
@@ -354,7 +354,7 @@ export const BLOG_POSTS_4: BlogPost[] = [
     description:
       "Oven door dropping open or hanging crooked after resting a heavy tin on it? Hinge faults, safety and repair costs in Crawley, Reigate, Redhill and Horley.",
     h1: "Broken oven door hinge: why it happens and what to do",
-    lead: "One of the most common Christmas-week oven faults in Reigate, Redhill, Horley and Crawley isn't electrical at all. It's a door hinge that gives way, often after a heavy turkey tin has been rested on the open door. Here's what to look for and how it's fixed.",
+    lead: "A common Christmas-week oven fault isn't electrical at all. It's a door hinge that gives way, often after a heavy turkey tin has been rested on the open door. Here's what to look for and how it's fixed.",
     safety:
       "A door that drops suddenly can cause burns. If your oven door won't stay where you put it, take extra care opening and closing it, and keep children clear.",
     sections: [
@@ -452,7 +452,7 @@ export const BLOG_POSTS_4: BlogPost[] = [
     description:
       "100cm or 110cm electric range cooker with a dead fan oven before Christmas? What usually fails, workarounds and repair costs. Luton & Dunstable.",
     h1: "Electric range cooker fan oven stopped working",
-    lead: "Large households in Luton, Bury Park, Leagrave, Dunstable and Houghton Regis often cook on wide electric range cookers with two ovens side by side, a grill and a big hob. When the main fan oven stops in December, you've still got plenty of cooker left. Here's what usually fails and how to keep cooking.",
+    lead: "If you cook on a wide electric range cooker with two ovens, a grill and a big hob, and the main fan oven stops in December, you've still got plenty of cooker left. Here's what usually fails and how to keep cooking.",
     sections: [
       {
         heading: "What usually fails on a range fan oven",
