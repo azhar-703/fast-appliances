@@ -1139,6 +1139,153 @@ export const GUIDES: GuidePage[] = [
       { q: "Why does my oven smell of burning plastic?", a: "Something plastic may have been left inside or melted onto the element, or there may be an electrical fault. Switch off and check. If it isn't a stray item, book a repair." },
     ],
   },
+  {
+    slug: "dishwasher-leaving-white-residue",
+    title: "Dishwasher Leaving White Film or Residue on Dishes? Causes & Fixes",
+    description:
+      "Glasses cloudy and plates gritty after a wash? The usual causes of white film or soap residue from a dishwasher, the fixes to try, and when to book a repair (from £75).",
+    h1: "Dishwasher leaving white film or residue",
+    lead: "A white film on glasses and dishes is usually limescale from hard water, which is common round Staines, Ashford and Stanwell. Gritty or soapy residue is more often too much detergent or a tablet that hasn't dissolved. Most of it you can fix yourself.",
+    service: "dishwasher-repair",
+    safety: "Switch the dishwasher off at the wall before removing the filter or spray arms.",
+    sections: [
+      {
+        heading: "1. Film or residue? Try the vinegar test",
+        body: [
+          "Soak a cloudy glass in white vinegar for five minutes. If it comes out clear, the film is limescale. If it stays cloudy, the glass may be etched, which is permanent damage from soft water or too much detergent.",
+        ],
+      },
+      {
+        heading: "2. Top up the salt and rinse aid",
+        body: [
+          "Dishwasher salt softens the water and rinse aid helps it run off without leaving marks. Many people stop filling them because they use all-in-one tablets, but in hard-water areas the tablets alone often aren't enough.",
+          "Set the water hardness on the dishwasher to match your area. Your water company's website tells you how hard your water is.",
+        ],
+      },
+      {
+        heading: "3. Use the right amount of detergent",
+        body: [
+          "Too much powder or gel leaves a soapy, gritty film. Use the amount on the pack for your water hardness. If a tablet is often still in the dispenser at the end, check nothing tall is blocking the flap from opening.",
+        ],
+      },
+      {
+        heading: "4. Clean the filter and spray arms",
+        body: [
+          "A blocked filter means the same dirty water is sprayed back over the dishes. Twist out the filter at the bottom, rinse it under the tap and refit it firmly.",
+          "Lift out the spray arms and clear the small holes with a cocktail stick. Then run an empty hot wash with a dishwasher cleaner to remove built-up scale.",
+        ],
+      },
+      {
+        heading: "When to call an engineer",
+        body: [
+          "Book a repair if the dishes come out cold, the salt or rinse aid never seems to go down, or the film stays after these fixes. The heater, the water softener unit or the rinse aid dispenser may be faulty.",
+          "Our fixed repair price is £75 for a freestanding dishwasher and £90 for an integrated one. Call before 9pm for a same-day visit.",
+        ],
+      },
+    ],
+    faqs: [
+      { q: "Why is my dishwasher leaving a white residue on everything?", a: "Usually limescale from hard water, because the salt or rinse aid has run out or the hardness setting is too low. Too much detergent leaves a similar gritty film." },
+      { q: "Do I need dishwasher salt if I use all-in-one tablets?", a: "In hard-water areas, usually yes. The tablets contain some softener, but often not enough to stop limescale building up." },
+    ],
+  },
+  {
+    slug: "dishwasher-not-filling-or-leaking",
+    title: "Dishwasher Won't Fill, Won't Turn On or Leaking From the Bottom?",
+    description:
+      "Dishwasher not filling with water, not turning on, or leaking from underneath? The common causes, what is safe to check, and when to book a repair (from £75).",
+    h1: "Dishwasher won't fill, won't turn on or leaks from the bottom",
+    lead: "These three faults often have simple causes: a closed tap, a door not catching, too much foam, or a blocked filter. If those aren't it, the usual culprits are the inlet valve, the door switch or a worn seal, all of which an engineer can replace in one visit.",
+    service: "dishwasher-repair",
+    safety: "Switch the dishwasher off at the wall before checking anything. If water is near the plug or the socket, switch off at the fuse box first and dry the floor.",
+    sections: [
+      {
+        heading: "1. It won't turn on",
+        body: [
+          "Check the plug, the socket and the fuse in the plug. Close the door firmly: most dishwashers won't start unless the door catch clicks shut. Check the child lock and any delay timer aren't set.",
+          "If the display lights up but nothing happens when you press start, the door switch or the control board may be faulty.",
+        ],
+      },
+      {
+        heading: "2. It won't fill with water",
+        body: [
+          "Make sure the tap feeding the dishwasher is fully open and the inlet hose behind it isn't kinked or squashed. If you can, turn the water off, unscrew the hose at the tap end and clean the small mesh filter inside it.",
+          "If water reaches the machine but it still won't fill, the inlet valve or a float switch is the likely fault.",
+        ],
+      },
+      {
+        heading: "3. It leaks from the bottom",
+        body: [
+          "Washing-up liquid instead of dishwasher detergent makes so much foam that it pours out of the door. If you've done that, run a short cycle with a cup of vegetable oil in the bottom to break up the foam.",
+          "Check the door seal for splits or food stuck in it, make sure the filter is fitted firmly, and check the dishwasher is level so water doesn't run to the front. Look at the inlet and drain hose connections behind the machine for drips.",
+        ],
+      },
+      {
+        heading: "4. It won't stop running",
+        body: [
+          "A dishwasher stuck on the same stage, or that keeps filling and draining, often has a blocked filter, a kinked drain hose or a faulty heater. Clean the filter, check the drain hose, then try a short programme.",
+        ],
+      },
+      {
+        heading: "When to call an engineer",
+        body: [
+          "Book a repair if it still won't fill with the tap open, if water comes from underneath the machine itself, or if it won't start with the door shut. Inlet valves, pumps, door switches and seals are common single-visit repairs.",
+          "Our fixed repair price is £75 for a freestanding dishwasher and £90 for an integrated one. Call before 9pm for a same-day visit.",
+        ],
+      },
+    ],
+    faqs: [
+      { q: "Why is my dishwasher leaking from the bottom?", a: "Most often too much foam, a worn or dirty door seal, a loose filter, or a leaking hose or pump. If it leaks from underneath the machine, the pump or a hose inside usually needs replacing." },
+      { q: "Why won't my dishwasher fill with water?", a: "Check the tap is open and the inlet hose isn't kinked. If water is reaching it, the inlet valve or float switch has probably failed." },
+    ],
+  },
+  {
+    slug: "condenser-dryer-not-collecting-water",
+    title: "Condenser Dryer Not Collecting Water or Taking Hours to Dry?",
+    description:
+      "Condenser tumble dryer not filling its water tank, or clothes still damp after hours? Why it happens, the cleaning that usually fixes it, and when to book a repair (from £75).",
+    h1: "Condenser dryer not collecting water or taking hours to dry",
+    lead: "A condenser dryer takes the water out of your clothes and collects it in a tank. When the tank stays empty or drying takes far too long, the condenser or filters are usually blocked with fluff. Cleaning them fixes most cases.",
+    service: "tumble-dryer-repair",
+    safety: "Switch the dryer off at the wall and let it cool before cleaning it. A blocked dryer gets very hot, and fluff build-up is a fire risk.",
+    sections: [
+      {
+        heading: "1. Clean the fluff filters",
+        body: [
+          "Empty the fluff filter in the door after every load. Many dryers have a second filter in front of the condenser at the bottom front: rinse it under the tap and let it dry before refitting.",
+        ],
+      },
+      {
+        heading: "2. Clean the condenser",
+        body: [
+          "Most condenser dryers have a removable condenser behind the small panel at the bottom front. Take it out and rinse it under the tap from the back until the water runs clear. Let it dry and refit it properly so it seals.",
+          "Some models, including many heat-pump dryers, have a fixed condenser that the dryer rinses itself. Check your manual.",
+        ],
+      },
+      {
+        heading: "3. The tank stays empty but the clothes are dry",
+        body: [
+          "Check whether the dryer has been plumbed to drain straight into the sink waste. If it has, the water goes there instead of the tank. If not, the small pump that lifts water to the tank may be blocked or faulty.",
+        ],
+      },
+      {
+        heading: "4. Overloading and the room",
+        body: [
+          "Too many clothes, or very wet ones, take much longer. Spin them well in the washing machine first. A dryer in a small, warm cupboard with no airflow struggles too: leave the door open or give it space.",
+        ],
+      },
+      {
+        heading: "When to call an engineer",
+        body: [
+          "Book a repair if it still takes hours after cleaning, if the clothes come out cold, if the tank warning light stays on when the tank is empty, or if you smell burning. A faulty pump, sensor, thermostat or heater is the usual cause.",
+          "Our fixed repair price is £75 for a freestanding dryer and £90 for an integrated one. Call before 9pm for a same-day visit.",
+        ],
+      },
+    ],
+    faqs: [
+      { q: "Why is my condenser dryer not collecting water?", a: "Usually a blocked condenser or filter, so the moist air isn't condensing. Clean both. If the clothes dry but the tank stays empty, check for a drain hose to the sink or a faulty pump." },
+      { q: "Why is my tumble dryer taking so long to dry?", a: "Fluff in the filters or condenser is the most common cause. Overloading, poorly spun clothes, or a faulty heater or sensor can also make it slow." },
+    ],
+  },
 ];
 
 export const findBrand = (slug: string) => BRANDS.find((b) => b.slug === slug);
