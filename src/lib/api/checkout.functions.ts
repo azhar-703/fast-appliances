@@ -38,14 +38,17 @@ export const createBooking = createServerFn({ method: "POST" })
       return { ok: false as const, error: "slot_taken" as const };
     }
     if (insertError || !inserted) console.error("Booking insert failed:", insertError);
-    // Email the booking to the business inbox, whether or not the database save worked.
-    const { sendBookingEmail } = await import("./booking-email.server");
-    const emailed = await sendBookingEmail({ ...data, bookingTime, savedToDatabase: !!inserted && !insertError });
     if (insertError || !inserted) {
-      return { ok: false as const, error: "insert_failed" as const, emailed };
+      return { ok: false as const, error: "insert_failed" as const };
     }
-    return { ok: true as const, error: null, bookingId: inserted.id, emailed };
+    return { ok: true as const, error: null, bookingId: inserted.id };
   });
+// The booking email is sent from the customer's browser through Web3Forms (its free plan only
+// accepts browser submissions). The access key is set in Hostinger as WEB3FORMS_KEY, so it is
+// not stored in the code; it is a public form key, not a password.
+export const getBookingEmailKey = createServerFn({ method: "GET" }).handler(async () => ({
+  key: process.env.WEB3FORMS_KEY?.trim() ?? "",
+}));
 export const getBookedSlots = createServerFn({ method: "GET" })
   .inputValidator(
     z.object({
