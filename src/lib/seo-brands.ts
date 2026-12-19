@@ -975,6 +975,170 @@ export const GUIDES: GuidePage[] = [
       { q: "Why is my freezer not freezing but my fridge is cold?", a: "On frost-free models, ice often blocks the freezer fan or vents because the defrost system has failed. On manual models, the freezer may just need defrosting." },
     ],
   },
+  {
+    slug: "american-fridge-not-making-ice",
+    title: "American Fridge Freezer Not Making Ice? Causes & Fixes",
+    description:
+      "American-style fridge freezer ice maker not working, or the water dispenser stopped? What to check first and when to book a repair (£110 fixed price).",
+    h1: "American fridge freezer not making ice",
+    lead: "When an American-style fridge freezer stops making ice, the cause is usually the water supply, a blocked filter, the ice maker being switched off, or the freezer not being cold enough. Most of these are quick to check.",
+    service: "fridge-freezer-repair",
+    safety: "Switch the fridge off at the wall before pulling it out or touching the water connections at the back.",
+    sections: [
+      {
+        heading: "1. Check the ice maker is switched on",
+        body: [
+          "Many ice makers have an on/off switch, a lifting arm, or an 'ice off' setting on the display. Check it hasn't been turned off, and that the child lock isn't stopping the controls.",
+          "Make sure the ice bucket is pushed fully into place. If it isn't, a sensor can stop the ice maker filling it.",
+        ],
+      },
+      {
+        heading: "2. Check the water supply",
+        body: [
+          "Press the water dispenser. If you get neither water nor ice, the supply is the likely problem. Check the tap or valve feeding the fridge is open and the pipe behind it isn't kinked or squashed.",
+          "If your fridge isn't plumbed in, check the water tank inside is filled and seated properly.",
+        ],
+      },
+      {
+        heading: "3. Change the water filter",
+        body: [
+          "A clogged filter slows the water down until the ice maker barely fills. Most need changing about every six months.",
+          "After fitting a new filter, run two or three litres through the dispenser to clear the air out of the pipes.",
+        ],
+      },
+      {
+        heading: "4. Check the freezer is cold enough",
+        body: [
+          "The ice maker needs the freezer at around -18°C. If the freezer isn't cold enough, see our guide to a fridge freezing food or a freezer not freezing.",
+        ],
+      },
+      {
+        heading: "5. Look for an ice jam or a frozen fill tube",
+        body: [
+          "Clumped ice in the bucket can jam the dispenser. Empty the bucket and break up any lumps.",
+          "If the small water tube at the back of the ice maker has frozen, switch the fridge off at the wall, put towels down, and let it thaw naturally with the doors open.",
+        ],
+      },
+      {
+        heading: "When to call an engineer",
+        body: [
+          "Book a repair if the water supply is fine but neither water nor ice comes out, if the ice maker never fills, or if there is a leak. A faulty water inlet valve or ice maker is the usual cause.",
+          "Our fixed repair price for an American-style fridge freezer is £110. Call before 9pm for a same-day visit.",
+        ],
+      },
+    ],
+    faqs: [
+      { q: "Why is my water dispenser working but there's no ice?", a: "The water supply is fine, so check the ice maker is switched on, the bucket is seated properly and the freezer is cold enough. A frozen fill tube or a faulty ice maker are the other common causes." },
+      { q: "How often should I change my fridge water filter?", a: "Usually every six months, or sooner if the water flow slows down. Your manual shows the right filter for your model." },
+    ],
+  },
+  {
+    slug: "oven-keeps-turning-off",
+    title: "Oven Keeps Turning Off or Won't Hold Temperature? Causes & Fixes",
+    description:
+      "Electric oven turning itself off, not getting up to temperature or cooking unevenly? Why it happens, what to check, and when to book an oven repair (from £75).",
+    h1: "Oven keeps turning off or won't hold temperature",
+    lead: "An electric oven that switches itself off, or never gets properly hot, usually has a fault in the parts that control the heat: the thermostat, the temperature sensor, the cooling fan or the safety cut-out. The clock and timer settings cause some of it too.",
+    service: "oven-cooker-repair",
+    safety: "Switch the oven off at the wall or cooker switch and let it cool completely before checking anything. We repair electric ovens only, not gas.",
+    sections: [
+      {
+        heading: "1. Check the clock and timer",
+        body: [
+          "Many ovens won't heat until the clock has been set, which catches people out after a power cut. An automatic timer left programmed can also end cooking early. Set the clock and cancel any auto or timer mode.",
+        ],
+      },
+      {
+        heading: "2. Check the real temperature",
+        body: [
+          "Put an oven thermometer in the middle, set 180°C and wait 20 minutes. Within about 10°C is normal. If it's far out, the thermostat or temperature sensor is likely faulty.",
+        ],
+      },
+      {
+        heading: "3. It switches off in the middle of cooking",
+        body: [
+          "Most ovens have a cooling fan behind the controls that keeps running after you finish cooking. If it stops working, the oven overheats and a safety cut-out switches it off. If you never hear the cooling fan, or the controls get very hot, book a repair.",
+        ],
+      },
+      {
+        heading: "4. Check the door seal",
+        body: [
+          "A torn or flattened seal round the door lets heat escape, so the oven takes longer to heat and struggles to stay at temperature. Look all the way round the seal for gaps.",
+        ],
+      },
+      {
+        heading: "5. It trips the electrics",
+        body: [
+          "If the oven trips the fuse box rather than just switching off, see our guide to an appliance that keeps tripping the electrics.",
+        ],
+      },
+      {
+        heading: "When to call an engineer",
+        body: [
+          "Book a repair if the oven keeps switching off, stays well below the set temperature, or cooks unevenly after these checks. Thermostats, sensors, cooling fans, cut-outs and door seals are common single-visit repairs.",
+          "Our fixed repair price is £75 for a freestanding oven or cooker and £90 for a built-in one. Call before 9pm for a same-day visit.",
+        ],
+      },
+    ],
+    faqs: [
+      { q: "Why does my oven turn off by itself?", a: "Most often the safety cut-out has tripped because the cooling fan has stopped, or an auto timer is set. It needs checking, because the cut-out is stopping the oven from overheating." },
+      { q: "Why won't my oven get up to temperature?", a: "Usually a failed element, thermostat or temperature sensor, or a worn door seal letting heat escape." },
+    ],
+  },
+  {
+    slug: "oven-smoking",
+    title: "Oven Smoking When You Turn It On? Causes & What To Do",
+    description:
+      "Oven smoking, smelling of burning or setting off the smoke alarm? The common causes, how to clean it safely, and when it's a fault that needs a repair (from £75).",
+    h1: "Oven smoking when you turn it on",
+    lead: "Most oven smoke comes from grease and food spills burning off, and a new oven smokes a little the first few times. Smoke from behind the controls, a burning plastic smell or sparks are different: switch off and book a repair.",
+    service: "oven-cooker-repair",
+    safety: "If you see flames inside, keep the door shut and switch off at the wall or cooker switch. If smoke comes from the controls, or you smell burning plastic or electrics, switch off and don't use the oven until it has been checked.",
+    sections: [
+      {
+        heading: "1. Spills and grease",
+        body: [
+          "Fat and food on the oven floor, the sides or the back burn every time the oven heats up. Clean it once the oven is completely cool.",
+          "Don't line the oven floor with foil. It traps heat and can damage the enamel and the element.",
+        ],
+      },
+      {
+        heading: "2. A new oven or a new element",
+        body: [
+          "New ovens and new elements have a protective coating that burns off the first few times. Run the oven empty at about 200°C for 30 to 60 minutes with a window open.",
+        ],
+      },
+      {
+        heading: "3. Self-cleaning cycle",
+        body: [
+          "A pyrolytic self-clean burns food to ash at a very high temperature, so some smoke and smell is normal. Take out the racks and any large bits of food before you start.",
+        ],
+      },
+      {
+        heading: "4. The grill is smoking",
+        body: [
+          "Old fat in the grill pan smokes as soon as the grill heats. Clean the pan after use, and don't leave it in the oven when you're not grilling.",
+        ],
+      },
+      {
+        heading: "5. Signs of an electrical fault",
+        body: [
+          "Smoke from the vents above the door or around the controls, sparks from an element, a burning plastic smell, or an element that looks blistered or split all point to a fault. Stop using the oven and book a repair.",
+        ],
+      },
+      {
+        heading: "When to call an engineer",
+        body: [
+          "Book a repair for any of the electrical signs above, or if the oven still smokes after a thorough clean. Element replacements are common single-visit repairs.",
+          "Our fixed repair price is £75 for a freestanding oven or cooker and £90 for a built-in one. Call before 9pm for a same-day visit.",
+        ],
+      },
+    ],
+    faqs: [
+      { q: "Is it normal for a new oven to smoke?", a: "Yes, a little, the first few times, as the protective coating burns off. Run it empty on a high heat with a window open." },
+      { q: "Why does my oven smell of burning plastic?", a: "Something plastic may have been left inside or melted onto the element, or there may be an electrical fault. Switch off and check. If it isn't a stray item, book a repair." },
+    ],
+  },
 ];
 
 export const findBrand = (slug: string) => BRANDS.find((b) => b.slug === slug);
