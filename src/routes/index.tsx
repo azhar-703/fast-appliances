@@ -2,7 +2,7 @@ import { AREAS as AREA_PAGES } from "@/lib/seo-pages";
 import { ChristmasOffer, OfferPrice, xmasOfferOn, XMAS_DISCOUNT } from "@/components/ChristmasOffer";
 import { createFileRoute } from "@tanstack/react-router";
 import { useState, useEffect, type FormEvent } from "react";
-import { createBooking, getBookedSlots } from "@/lib/api/checkout.functions";
+import { createBooking, getBookedSlots, getBookingEmailKey } from "@/lib/api/checkout.functions";
 import {
   Phone,
   ShieldCheck,
@@ -509,6 +509,10 @@ const TIME_SLOTS = Array.from({ length: 8 }, (_, i) => {
 type BookingData = {
   manufacturer: string;
   installType: InstallOption | "";
+  model: string;
+  fault: string;
+  address: string;
+  town: string;
   postcode: string;
   name: string;
   phone: string;
@@ -519,6 +523,10 @@ type BookingData = {
 const EMPTY: BookingData = {
   manufacturer: "",
   installType: "",
+  model: "",
+  fault: "",
+  address: "",
+  town: "",
   postcode: "",
   name: "",
   phone: "",
@@ -526,6 +534,30 @@ const EMPTY: BookingData = {
   day: "",
   time: "",
 };
+// Emails a booking to the business inbox through Web3Forms. Never throws: the customer still
+// gets the WhatsApp / text / email buttons if this fails.
+async function emailBooking(subject: string, message: string, name: string, replyTo: string) {
+  try {
+    const { key } = await getBookingEmailKey();
+    if (!key) return false;
+    const res = await fetch("https://api.web3forms.com/submit", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify({
+        access_key: key,
+        subject,
+        from_name: "Fast Appliances website",
+        name,
+        email: replyTo,
+        message,
+      }),
+    });
+    const json = (await res.json().catch(() => null)) as { success?: boolean } | null;
+    return !!json?.success;
+  } catch {
+    return false;
+  }
+}
 function toYMD(d: Date) {
   const y = d.getFullYear();
   const m = String(d.getMonth() + 1).padStart(2, "0");
@@ -545,6 +577,7 @@ function BookingDialog({
   const [bookedTimes, setBookedTimes] = useState<string[]>([]);
   const [loadingSlots, setLoadingSlots] = useState(false);
   const [submitting, setSubmitting] = useState(false);
+  const [emailed, setEmailed] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const now = new Date();
   const todayStr = toYMD(now);
@@ -578,6 +611,7 @@ function BookingDialog({
     setStep(0);
     setData(EMPTY);
     setDone(false);
+    setEmailed(false);
     setError(null);
     setBookedTimes([]);
   };
@@ -588,8 +622,11 @@ function BookingDialog({
   const update = <K extends keyof BookingData>(k: K, v: BookingData[K]) =>
     setData((d) => ({ ...d, [k]: v, ...(k === "day" ? { time: "" } : {}) }));
   const canNext =
-    (step === 1 && data.manufacturer.trim() && data.installType) ||
-    (step === 2 && /^[A-Z0-9 ]{5,8}$/i.test(data.postcode.trim())) ||
+    (step === 1 && data.manufacturer.trim() && data.installType && data.fault.trim().length >= 3) ||
+    (step === 2 &&
+      data.address.trim().length >= 3 &&
+      data.town.trim().length >= 2 &&
+      /^[A-Z0-9 ]{5,8}$/i.test(data.postcode.trim())) ||
     (step === 3 &&
       data.name.trim() &&
       /^[0-9+\s()-]{7,}$/.test(data.phone.trim()) &&
@@ -633,6 +670,12 @@ function BookingDialog({
     } catch {
       // Database not available: carry on, the message below still reaches us.
     }
+    // Email the full booking to the business inbox (gives up after 10 seconds).
+    const sent = await Promise.race([
+      emailBooking(emailSubject, bookingMessage, data.name.trim(), data.email.trim()),
+      new Promise<boolean>((resolve) => setTimeout(() => resolve(false), 10000)),
+    ]);
+    setEmailed(sent);
     setSubmitting(false);
     setDone(true);
   };
@@ -643,11 +686,13 @@ function BookingDialog({
         "New booking request (website)",
         `Appliance: ${service.title} (${data.installType})`,
         `Brand: ${data.manufacturer.trim()}`,
+        `Model number: ${data.model.trim() || "not given"}`,
+        `Fault: ${data.fault.trim()}`,
         `When: ${dayLabel} ${selectedDate}, around ${slotLabel}`,
         `Name: ${data.name.trim()}`,
         `Phone: ${data.phone.trim()}`,
         `Email: ${data.email.trim()}`,
-        `Postcode: ${data.postcode.trim().toUpperCase()}`,
+        `Address: ${data.address.trim()}, ${data.town.trim()}, ${data.postcode.trim().toUpperCase()}`,
         ...(xmasOfferOn() && data.installType
           ? [`Christmas offer: £${XMAS_DISCOUNT} off (£${Number(service.pricing[data.installType as InstallOption]) - XMAS_DISCOUNT} instead of £${service.pricing[data.installType as InstallOption]})`]
           : []),
@@ -655,8 +700,9 @@ function BookingDialog({
     : "";
   const whatsappHref = `https://wa.me/447827045534?text=${encodeURIComponent(bookingMessage)}`;
   const smsHref = `sms:+447827045534?&body=${encodeURIComponent(bookingMessage)}`;
+  const emailSubject = `Booking request: ${service?.title ?? "appliance"} – ${dayLabel} ${slotLabel} – ${data.postcode.trim().toUpperCase()}`;
   const emailHref = `mailto:fastappliancesrepair4u@gmail.com?subject=${encodeURIComponent(
-    `Booking request: ${service?.title ?? "appliance"} – ${dayLabel} ${slotLabel} – ${data.postcode.trim().toUpperCase()}`,
+    emailSubject,
   )}&body=${encodeURIComponent(bookingMessage)}`;
   return (
     <Dialog
@@ -730,24 +776,65 @@ function BookingDialog({
                       ))}
                     </div>
                   </Field>
+                  <Field label="Model number (optional)">
+                    <input
+                      type="text"
+                      placeholder="Usually on a label inside the door"
+                      value={data.model}
+                      onChange={(e) => update("model", e.target.value)}
+                      className={inputCls}
+                    />
+                  </Field>
+                  <Field label="What's the problem?">
+                    <textarea
+                      rows={3}
+                      placeholder="e.g. Not draining, error code E21, noisy when spinning"
+                      value={data.fault}
+                      onChange={(e) => update("fault", e.target.value)}
+                      className={inputCls}
+                    />
+                  </Field>
                 </div>
               )}
               {step === 2 && (
-                <Field label="Full postcode">
-                  <input
-                    autoFocus
-                    type="text"
-                    placeholder="e.g. SW1A 1AA"
-                    value={data.postcode}
-                    onChange={(e) =>
-                      update("postcode", e.target.value.toUpperCase())
-                    }
-                    className={inputCls}
-                  />
-                  <p className="mt-2 text-xs text-muted-foreground">
-                    We use this to assign your nearest engineer.
-                  </p>
-                </Field>
+                <div className="space-y-3">
+                  <Field label="House number and street">
+                    <input
+                      autoFocus
+                      type="text"
+                      autoComplete="address-line1"
+                      placeholder="e.g. 12 High Street"
+                      value={data.address}
+                      onChange={(e) => update("address", e.target.value)}
+                      className={inputCls}
+                    />
+                  </Field>
+                  <Field label="Town">
+                    <input
+                      type="text"
+                      autoComplete="address-level2"
+                      placeholder="e.g. Staines-upon-Thames"
+                      value={data.town}
+                      onChange={(e) => update("town", e.target.value)}
+                      className={inputCls}
+                    />
+                  </Field>
+                  <Field label="Full postcode">
+                    <input
+                      type="text"
+                      autoComplete="postal-code"
+                      placeholder="e.g. TW18 4AB"
+                      value={data.postcode}
+                      onChange={(e) =>
+                        update("postcode", e.target.value.toUpperCase())
+                      }
+                      className={inputCls}
+                    />
+                    <p className="mt-2 text-xs text-muted-foreground">
+                      We use your address to send your nearest engineer.
+                    </p>
+                  </Field>
+                </div>
               )}
               {step === 3 && (
                 <div className="space-y-3">
@@ -912,12 +999,21 @@ function BookingDialog({
               <CheckCircle2 className="h-7 w-7" />
             </div>
             <DialogTitle className="mt-5 text-2xl tracking-tight">
-              Last step: send us your booking
+              {emailed ? "Booking received" : "Last step: send us your booking"}
             </DialogTitle>
             <DialogDescription className="mt-2">
-              Choose WhatsApp, text or email to send your booking details to our
-              engineers. Your message is already written; just press Send. We'll reply to confirm your{" "}
-              {dayLabel.toLowerCase()} {slotLabel} slot.
+              {emailed ? (
+                <>
+                  Thank you. Your booking details have reached our engineers, and we'll call you to confirm your{" "}
+                  {dayLabel.toLowerCase()} {slotLabel} slot. For a faster reply you can also send them on WhatsApp.
+                </>
+              ) : (
+                <>
+                  Choose WhatsApp, text or email to send your booking details to our
+                  engineers. Your message is already written; just press Send. We'll reply to confirm your{" "}
+                  {dayLabel.toLowerCase()} {slotLabel} slot.
+                </>
+              )}
             </DialogDescription>
             <pre className="mx-auto mt-5 max-w-sm whitespace-pre-wrap rounded-xl border border-border bg-muted/50 p-4 text-left font-sans text-xs leading-relaxed text-foreground">
               {bookingMessage}
