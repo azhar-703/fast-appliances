@@ -4,7 +4,7 @@ import { SITE_URL, PHONE_DISPLAY } from "@/lib/seo-pages";
 
 const TITLE = "Our 60-Day Repair Warranty | Fast Appliances Repair 4U";
 const DESCRIPTION =
-  "Every appliance repair comes with a 60-day warranty on parts and labour. If the same fault comes back, we put it right. Fixed prices, genuine parts.";
+  "Every appliance repair comes with a 60-day warranty on the parts we fit. If a part we fitted fails, we replace it free of charge. Fixed prices, genuine parts.";
 
 export const Route = createFileRoute("/guarantee")({
   head: () => ({
@@ -24,11 +24,11 @@ function GuaranteePage() {
   return (
     <SeoPageLayout
       h1="Our 60-day repair warranty"
-      lead="Every repair we do is covered for 60 days on parts and labour. If the same fault comes back in that time, we come back and put it right. This warranty is in addition to, and does not affect, your statutory rights."
+      lead="Every repair we do comes with a 60-day warranty on the parts we fit. If a part we fitted fails within 60 days, we replace it free of charge; labour for the return visit is charged at our usual fixed price. This warranty is in addition to, and does not affect, your statutory rights."
       crumbs={[{ name: "Warranty", href: "/guarantee" }]}
       faqs={[
         { q: "How do I claim?", a: `Call or WhatsApp ${PHONE_DISPLAY} with your name and the date of the repair. We'll book a return visit.` },
-        { q: "Does it cover a different fault?", a: "The warranty covers the repair we did and the parts we fitted. A new, unrelated fault is a new repair, at our usual fixed price." },
+        { q: "Does it cover a different fault?", a: "The warranty covers the parts we fitted. A new, unrelated fault is a new repair, at our usual fixed price." },
         { q: "Is my manufacturer's warranty affected?", a: "If your appliance is still under the maker's own warranty, contact the manufacturer first, because a third-party repair may affect it." },
       ]}
       jsonLd={[]}
@@ -37,8 +37,8 @@ function GuaranteePage() {
         <h2 className="display text-2xl">What's covered</h2>
         <ul className="mt-4 list-disc space-y-2 pl-5 leading-relaxed text-muted-foreground">
           <li>Parts we fitted, for 60 days from the repair date</li>
-          <li>Our labour on that repair, for the same 60 days</li>
-          <li>A return visit if the same fault comes back</li>
+          <li>Labour is not covered: a return visit is charged at our usual fixed price</li>
+          <li>A free replacement if a part we fitted fails</li>
         </ul>
       </section>
       <section className="mt-12">
