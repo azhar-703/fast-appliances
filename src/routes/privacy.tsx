@@ -66,6 +66,7 @@ function PrivacyPage() {
         <ul className="list-disc space-y-2 pl-5">
           <li>Online bookings are stored securely with our database provider, Supabase.</li>
           <li>Booking details are emailed to us through Web3Forms, a form-to-email service.</li>
+          <li>Your booking confirmation, with your job reference, is emailed to you from our Gmail account, so Google handles your name, email address and booking details. If Web3Forms is unavailable, your booking is also sent to us through Gmail.</li>
           <li>The website is hosted by Hostinger.</li>
           <li>
             The postcode checker sends the postcode you type to postcodes.io to work out the distance. The coverage map
