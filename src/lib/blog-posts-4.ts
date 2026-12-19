@@ -185,7 +185,7 @@ export const BLOG_POSTS_4: BlogPost[] = [
         heading: "When it's a real fault",
         body: [
           "If some buttons work and others don't, the display is partly missing, or the controls freeze when the oven heats up, the touch panel or control board may be failing. Heat from a failed cooling fan can also damage the electronics, so we check the cooling fan too.",
-          "A built-in oven repair is £90 fixed price, covering the visit, diagnosis and labour. Control parts for premium models are priced and agreed before ordering. Ascot and Sunningdale are 6 to 10 miles from our Stanwell base, so same-day visits are often possible when you call before 6pm.",
+          "A built-in oven repair is £90 fixed price, covering the visit, diagnosis and labour. Control parts for premium models are priced and agreed before ordering. Ascot and Sunningdale are 6 to 10 miles from our Stanwell base, so same-day visits are often possible when you call before 9pm.",
         ],
       },
     ],
