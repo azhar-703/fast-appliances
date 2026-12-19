@@ -13,7 +13,7 @@ export const BLOG_POSTS_1: BlogPost[] = [
     description:
       "Built-in oven in a Staines flat gone cold days before Christmas? Check the clock setting first, then what a repair costs (£90 built-in, parts extra).",
     h1: "Oven not heating before Christmas? A Staines guide for built-in ovens",
-    lead: "In the newer flats around Staines town centre and the riverside, most kitchens have a built-in oven under the worktop. When one goes cold in the week before Christmas, the cause is often simpler than people expect, so start here before you panic about the turkey.",
+    lead: "If your built-in oven has gone cold in the week before Christmas, the cause is often simpler than you'd expect. Start with these checks before you worry about the turkey.",
     safety:
       "If the oven smells of burning, has tripped the fuse box, or you can see damage to the cable, switch it off at the cooker switch on the wall and leave the checks below.",
     sections: [
@@ -51,7 +51,7 @@ export const BLOG_POSTS_1: BlogPost[] = [
       items: [
         "The make and model number (on a sticker round the edge of the oven door frame)",
         "What happens: no heat, no power, tripping, or wrong temperature",
-        "Whether you rent, so we can invoice your landlord or agent if needed",
+        "If you rent, so we can invoice your landlord or agent",
       ],
     },
     faqs: [
@@ -74,7 +74,7 @@ export const BLOG_POSTS_1: BlogPost[] = [
     description:
       "Christmas turkey burnt on one side and raw on the other? How to tell a loading problem from a failing fan motor or element, from our Ashford engineers.",
     h1: "Turkey cooking unevenly? How to tell if your fan oven is faulty",
-    lead: "Families in Ashford tend to do a trial run of the big roast in the week before Christmas. If yours came out brown on one side and pale on the other, it might be how the oven was loaded, or it might be the first sign of a fan fault. Here's how to tell the difference.",
+    lead: "If your trial roast came out brown on one side and pale on the other, it might be how the oven was loaded, or it might be the first sign of a fan fault. Here's how to tell the difference.",
     sections: [
       {
         heading: "First, rule out the loading",
@@ -183,7 +183,7 @@ export const BLOG_POSTS_1: BlogPost[] = [
     description:
       "Oven tripping the fuse box when the hob, kettle and lights are all on at Christmas? Why it happens and when it's a faulty element. Feltham & Hounslow.",
     h1: "Oven tripping the electrics on Christmas Day? What it means",
-    lead: "On Christmas morning, homes in Feltham, Bedfont, Hanworth and Hounslow have everything running at once: the oven, all four rings, the kettle, the fairy lights. If the power cuts out mid-cook, it's either a genuine fault in the oven or a sign your circuit is telling you something. Here's how to tell which.",
+    lead: "On Christmas morning the oven, the hob, the kettle and the lights are often all on at once. If the power cuts out mid-cook, it's either a fault in the oven or a sign your circuit is overloaded. Here's how to tell which.",
     safety:
       "Never keep resetting a trip switch that goes straight off again. Switch the oven off at the cooker switch and leave it until it has been checked.",
     sections: [
@@ -235,7 +235,7 @@ export const BLOG_POSTS_1: BlogPost[] = [
     description:
       "Main oven dead but the top oven works, or the other way round? Why one cavity fails, how to cook for a big family meanwhile, and repair costs. Hayes & Southall.",
     h1: "Double oven or range cooker with one side not working",
-    lead: "Big family gatherings in Hayes and Southall mean a lot of cooking over the holidays, and many homes here have a double oven or an electric range cooker to cope. When one cavity stops working, you can usually keep cooking. Here's why it happens and what to do.",
+    lead: "If one side of your double oven or range cooker stops working, you can usually keep cooking with the other. Here's why it happens and what to do.",
     sections: [
       {
         heading: "Why one cavity fails and the other doesn't",
@@ -285,7 +285,7 @@ export const BLOG_POSTS_1: BlogPost[] = [
     description:
       "Tenant in Uxbridge or West Drayton with a broken oven at Christmas? Who usually pays, how to report it, and how we invoice landlords and agents directly.",
     h1: "Oven broken in a rented home at Christmas: a guide for Uxbridge and West Drayton tenants",
-    lead: "A lot of homes around Uxbridge, Hillingdon and West Drayton are rented, from student houses near Brunel to family lets in Yiewsley. If the oven breaks in December, the question is usually not just how to fix it but who should pay and who should book it.",
+    lead: "If you rent in Uxbridge, Hillingdon or West Drayton and the oven breaks in December, the first question is often who should pay and who should book the repair, not just how to fix it.",
     sections: [
       {
         heading: "Who usually pays for an oven repair in a rented home?",
@@ -335,7 +335,7 @@ export const BLOG_POSTS_1: BlogPost[] = [
     description:
       "Worried a built-in oven repair will damage your fitted kitchen? How we remove and refit ovens safely in Sunbury and Shepperton homes, and what it costs.",
     h1: "Built-in oven repairs that leave your kitchen as you found it",
-    lead: "Many homes in Sunbury-on-Thames, Shepperton and Upper Halliford have fitted kitchens with a single or double oven built into a tall housing unit. People sometimes put off a repair before Christmas because they're worried about scratched cabinets or a damaged worktop. Here's what actually happens.",
+    lead: "If your oven is built into a tall housing unit, you might be putting off a repair because you're worried about scratched cabinets or a damaged worktop. Here's what actually happens when we take it out.",
     sections: [
       {
         heading: "Why a built-in oven often has to come out",
@@ -385,7 +385,7 @@ export const BLOG_POSTS_1: BlogPost[] = [
     description:
       "Oven door dropping open or heat pouring out of the top? Hinge and seal faults explained, quick checks, and repair costs in Egham, Windsor and Slough.",
     h1: "Oven door not closing properly? Hinges and seals before Christmas",
-    lead: "An oven door that won't shut flush is easy to ignore until you need the oven at full heat for hours. Heat escapes, the oven struggles to reach temperature, and the knobs and cupboards above get hot. Across Egham, Englefield Green, Windsor, Datchet and Slough, it's one of the quieter faults we see more of in December.",
+    lead: "An oven door that won't shut flush is easy to ignore until you need the oven at full heat for hours. Heat escapes, the oven struggles to reach temperature, and the knobs and cupboards above get hot.",
     sections: [
       {
         heading: "Signs the hinges have gone",
@@ -434,7 +434,7 @@ export const BLOG_POSTS_1: BlogPost[] = [
     description:
       "One ring on your electric cooker stuck on full or not heating at all? Energy regulators, ring elements and touch hobs explained for Isleworth homes.",
     h1: "Electric hob ring not working or stuck on full? A guide for Isleworth homes",
-    lead: "Older terraces in Old Isleworth, Spring Grove and around Busch Corner often have compact kitchens with a freestanding electric cooker, where the hob does a lot of the Christmas work: gravy, sprouts, custard and the rest. When one ring stops behaving, here's what's usually going on.",
+    lead: "On a freestanding cooker the hob does a lot of the Christmas work: gravy, sprouts, custard and the rest. When one ring stops working properly, here's what's usually going on.",
     safety:
       "Ceramic hobs can stay hot long after the warning light goes out. Don't put any weight on a ceramic top that is cracked, and switch the cooker off at the wall if there's a crack. Spills can reach the live parts underneath.",
     sections: [
@@ -486,7 +486,7 @@ export const BLOG_POSTS_1: BlogPost[] = [
     description:
       "Ran the pyrolytic self-clean before Christmas and now the oven door won't unlock? Why it happens on Neff, Bosch, Siemens and AEG ovens, and what to do.",
     h1: "Oven door stuck locked after a pyrolytic self-clean",
-    lead: "Fitted kitchens in Twickenham, Strawberry Hill, St Margarets and Whitton often have premium ovens from brands like Neff, Bosch, Siemens, AEG and Miele with a pyrolytic self-clean. Running it before family arrives for Christmas makes sense. But every December we get calls from people whose oven door won't unlock afterwards.",
+    lead: "Running the pyrolytic self-clean before family arrives for Christmas makes sense. But sometimes the oven door won't unlock afterwards. Here's why, and what to do.",
     safety:
       "A pyrolytic clean heats the oven to around 450 to 500°C. Never try to force the door open during or soon after a clean.",
     sections: [
