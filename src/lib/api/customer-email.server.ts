@@ -24,10 +24,12 @@ export type CustomerConfirmation = {
   price?: number;
 };
 
-// Job reference: two letters then six random numbers, e.g. FA482913. The database refuses
-// a duplicate (unique index on job_ref) and the booking then gets a new one.
-export function makeJobRef() {
-  return `FA${String(randomInt(100000, 1000000))}`;
+// Job reference: the appliance's letter code then six random numbers, e.g. W482913 for a
+// washing machine, DH105377 for a dishwasher. Codes: W washing machine, F fridge/freezer,
+// D tumble dryer, DH dishwasher, C cooker, O oven, M microwave. The database refuses a
+// duplicate (unique index on job_ref) and the booking then gets a new one.
+export function makeJobRef(prefix = "FA") {
+  return `${prefix}${String(randomInt(100000, 1000000))}`;
 }
 
 const esc = (s: string) =>
