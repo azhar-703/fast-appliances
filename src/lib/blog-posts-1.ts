@@ -228,7 +228,7 @@ export const BLOG_POSTS_1: BlogPost[] = [
   },
   {
     slug: "double-oven-one-side-not-working-hayes-southall",
-    area: "hayes-southall",
+    area: "hayes",
     service: S,
     date: D,
     title: "Double Oven: One Side Not Working? Hayes & Southall",
@@ -278,7 +278,7 @@ export const BLOG_POSTS_1: BlogPost[] = [
   },
   {
     slug: "landlord-oven-repair-christmas-uxbridge-west-drayton",
-    area: "uxbridge-west-drayton",
+    area: "uxbridge",
     service: S,
     date: D,
     title: "Rented Home Oven Broken at Christmas? Uxbridge",
