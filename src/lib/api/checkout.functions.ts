@@ -49,6 +49,45 @@ export const createBooking = createServerFn({ method: "POST" })
 export const getBookingEmailKey = createServerFn({ method: "GET" }).handler(async () => ({
   key: process.env.WEB3FORMS_KEY?.trim() ?? "",
 }));
+// Backup: only called when the Web3Forms email fails. Sends the same booking text to the
+// business inbox through Gmail (GMAIL_USER + GMAIL_APP_PASSWORD, set in Hostinger).
+export const emailBookingBackup = createServerFn({ method: "POST" })
+  .inputValidator(
+    z.object({
+      subject: z.string().min(1).max(200),
+      message: z.string().min(1).max(4000),
+      name: z.string().max(200),
+      replyTo: z.string().email(),
+    }),
+  )
+  .handler(async ({ data }) => {
+    const pass = process.env.GMAIL_APP_PASSWORD?.replace(/\s+/g, "");
+    if (!pass) return { ok: false as const };
+    const user = process.env.GMAIL_USER?.trim() || "fastappliancesrepair4u@gmail.com";
+    const to = process.env.BOOKING_EMAIL_TO?.trim() || "fastappliancesrepair4u@gmail.com";
+    try {
+      const nodemailer = (await import("nodemailer")).default;
+      const transport = nodemailer.createTransport({
+        host: "smtp.gmail.com",
+        port: 465,
+        secure: true,
+        auth: { user, pass },
+        connectionTimeout: 8000,
+        socketTimeout: 8000,
+      });
+      await transport.sendMail({
+        from: `"Fast Appliances website" <${user}>`,
+        to,
+        replyTo: `"${data.name.replace(/["\r\n]/g, "")}" <${data.replyTo}>`,
+        subject: data.subject.replace(/[\r\n]+/g, " "),
+        text: `${data.message}\n\n(Sent through the Gmail backup because the main booking email service did not respond.)`,
+      });
+      return { ok: true as const };
+    } catch (err) {
+      console.error("[booking-backup] Gmail send failed:", err);
+      return { ok: false as const };
+    }
+  });
 export const getBookedSlots = createServerFn({ method: "GET" })
   .inputValidator(
     z.object({
