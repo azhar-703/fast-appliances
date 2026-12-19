@@ -17,6 +17,8 @@ export const createBooking = createServerFn({ method: "POST" })
       address: z.string().max(200).optional(),
       town: z.string().max(100).optional(),
       price: z.number().nonnegative().max(2000).optional(),
+      refPrefix: z.enum(["W", "F", "D", "DH", "C", "O", "M"]).optional(),
+      applianceLabel: z.string().max(60).optional(),
     }),
   )
   .handler(async ({ data }) => {
@@ -43,10 +45,10 @@ export const createBooking = createServerFn({ method: "POST" })
       return { ok: false as const, error: "slot_taken" as const };
     }
     if (insertError || !inserted) console.error("Booking insert failed:", insertError);
-    // Job reference from the database id (or random if the save failed), then email the
-    // customer their confirmation. Both happen whether or not the database save worked.
+    // Job reference (appliance letter code + six numbers), then email the customer their
+    // confirmation. Both happen whether or not the database save worked.
     const { makeJobRef, sendCustomerConfirmation } = await import("./customer-email.server");
-    let ref = makeJobRef();
+    let ref = makeJobRef(data.refPrefix);
     if (inserted) {
       // Extra details go in a second step, so the booking itself is still saved if these
       // columns have not been added to the database yet (see supabase/bookings-extra-columns.sql).
@@ -63,7 +65,7 @@ export const createBooking = createServerFn({ method: "POST" })
           .update({ ...extra, job_ref: ref } as never)
           .eq("id", inserted.id);
         if (extraError?.code === "23505") {
-          ref = makeJobRef(); // that reference is already used: pick another
+          ref = makeJobRef(data.refPrefix); // that reference is already used: pick another
           continue;
         }
         if (extraError) console.error("Booking extra details not saved:", extraError);
@@ -74,7 +76,7 @@ export const createBooking = createServerFn({ method: "POST" })
       ref,
       customerName: data.customerName,
       email: data.email,
-      serviceTitle: data.serviceTitle,
+      serviceTitle: data.applianceLabel?.trim() || data.serviceTitle,
       installType: data.installType,
       manufacturer: data.manufacturer,
       model: data.model?.trim() ?? "",
