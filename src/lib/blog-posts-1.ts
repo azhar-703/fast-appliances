@@ -41,8 +41,8 @@ export const BLOG_POSTS_1: BlogPost[] = [
       {
         heading: "What a repair in Staines costs",
         body: [
-          "A built-in oven is £90 fixed price and a freestanding cooker is £75. That covers the visit, diagnosis and labour. If a part is needed, we tell you the price and only fit it once you agree. Every repair has a 60-day warranty on parts and labour.",
-          "We're based in Stanwell, about two miles away, so Staines is one of the places we can most often reach the same day if you call before 6pm.",
+          "A built-in oven is £90 fixed price and a freestanding cooker is £75. That covers the visit, diagnosis and labour. If a part is needed, we tell you the price and only fit it once you agree. Every repair has a 60-day warranty on parts.",
+          "We're based in Stanwell, about two miles away, so Staines is one of the places we can most often reach the same day if you call before 9pm.",
         ],
       },
     ],
@@ -101,7 +101,7 @@ export const BLOG_POSTS_1: BlogPost[] = [
         heading: "Getting it fixed before the 25th",
         body: [
           "Fan motors and fan elements are among the parts we carry in the van, so many of these repairs are finished on the first visit. The fixed price is £75 for a freestanding cooker or £90 for a built-in oven, with parts quoted and agreed before we fit them.",
-          "Ashford is about two miles from our base in Stanwell. Call before 6pm and we can often visit the same day.",
+          "Ashford is about two miles from our base in Stanwell. Call before 9pm and we can often visit the same day.",
         ],
       },
     ],
@@ -131,7 +131,7 @@ export const BLOG_POSTS_1: BlogPost[] = [
         heading: "1. The call",
         body: [
           "Ring or WhatsApp 07827 045534. We'll ask for the make and model of the oven, what it is or isn't doing, and whether it's built in or freestanding. A photo of the rating plate (the sticker on the door frame) sent by WhatsApp saves time, because it lets us check the likely part before we set off.",
-          "Calls made before 6pm can often be booked in the same day, and Stanwell homes are only a few minutes from us.",
+          "Calls made before 9pm can often be booked in the same day, and Stanwell homes are only a few minutes from us.",
         ],
       },
       {
@@ -145,7 +145,7 @@ export const BLOG_POSTS_1: BlogPost[] = [
         heading: "3. The fix",
         body: [
           "Common oven parts such as fan elements, fan motors, thermostats and door seals are often on the van, so a lot of repairs are finished in one visit. If a less common part has to be ordered, we'll tell you how long it should take. Remember suppliers close for the bank holidays, so parts ordered on Christmas Eve may not arrive until the following week.",
-          "Every repair carries a 60-day warranty on parts and labour.",
+          "Every repair carries a 60-day warranty on parts.",
         ],
       },
       {
@@ -211,7 +211,7 @@ export const BLOG_POSTS_1: BlogPost[] = [
         heading: "Getting it fixed in TW13, TW14, TW3, TW4 and TW5",
         body: [
           "Our engineers isolate and test the circuit before every repair, find the failed element and replace it, usually in one visit. The fixed price is £75 for a freestanding cooker or £90 for a built-in oven, with any part priced and agreed before it's fitted.",
-          "Feltham and Hounslow are 4 to 6 miles from our Stanwell base, so same-day visits are often possible when you call before 6pm.",
+          "Feltham and Hounslow are 4 to 6 miles from our Stanwell base, so same-day visits are often possible when you call before 9pm.",
         ],
       },
     ],
@@ -261,7 +261,7 @@ export const BLOG_POSTS_1: BlogPost[] = [
         heading: "Repairs in UB1, UB2, UB3 and UB4",
         body: [
           "We repair built-in double ovens and freestanding electric cookers and range cookers. The fixed price is £75 for a freestanding cooker or range and £90 for a built-in double oven. That covers the visit, diagnosis and labour, and any part is priced and agreed before fitting.",
-          "Hayes and Southall are 6 to 8 miles from our Stanwell base, so same-day visits are often possible when you call before 6pm. We don't work on gas cookers; for gas please use a Gas Safe registered engineer.",
+          "Hayes and Southall are 6 to 8 miles from our Stanwell base, so same-day visits are often possible when you call before 9pm. We don't work on gas cookers; for gas please use a Gas Safe registered engineer.",
         ],
       },
     ],
@@ -361,7 +361,7 @@ export const BLOG_POSTS_1: BlogPost[] = [
         heading: "Price and timing",
         body: [
           "A built-in oven repair is £90 fixed price, the same whether the oven needs to come out or not. That covers the visit, diagnosis and labour; parts are priced and agreed first. Freestanding cookers are £75.",
-          "Sunbury and Shepperton are about five miles from our base in Stanwell, so same-day visits are often possible when you call before 6pm.",
+          "Sunbury and Shepperton are about five miles from our base in Stanwell, so same-day visits are often possible when you call before 9pm.",
         ],
       },
     ],
@@ -462,7 +462,7 @@ export const BLOG_POSTS_1: BlogPost[] = [
         heading: "Repairs in TW7",
         body: [
           "We repair electric hobs, including solid plate, ceramic and many touch-control models, as part of our oven and cooker service. A freestanding cooker is £75 fixed price and a built-in oven or hob is £90, with parts priced and agreed first. We don't repair gas hobs.",
-          "Isleworth is about seven miles from our Stanwell base, and same-day visits are often possible when you call before 6pm.",
+          "Isleworth is about seven miles from our Stanwell base, and same-day visits are often possible when you call before 9pm.",
         ],
       },
     ],
@@ -514,7 +514,7 @@ export const BLOG_POSTS_1: BlogPost[] = [
         heading: "Getting it opened and fixed",
         body: [
           "Our engineers can usually release the door safely, find out why it stuck, and replace the lock motor, micro-switch or control part. A built-in oven repair is £90 fixed price (freestanding £75), with the part priced and agreed before fitting.",
-          "Twickenham is about eight miles from our Stanwell base, and same-day visits are often possible when you call before 6pm.",
+          "Twickenham is about eight miles from our Stanwell base, and same-day visits are often possible when you call before 9pm.",
         ],
       },
     ],
