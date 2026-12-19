@@ -40,6 +40,18 @@ export default {
     if (host === "fastappliancesrepair.co.uk" || host === "fastappliancesrepair.co.uk:443") {
       return Response.redirect(`https://www.fastappliancesrepair.co.uk${url.pathname}${url.search}`, 301);
     }
+    // Old combined town pages were split into one page per town (Dec 2026).
+    const MOVED_AREAS: Record<string, string> = {
+      "hayes-southall": "hayes",
+      "uxbridge-west-drayton": "uxbridge",
+    };
+    const moved = url.pathname.match(/^\/(areas|[a-z-]+-repair)\/(hayes-southall|uxbridge-west-drayton)\/?$/);
+    if (moved) {
+      return Response.redirect(
+        `https://www.fastappliancesrepair.co.uk/${moved[1]}/${MOVED_AREAS[moved[2]]}${url.search}`,
+        301,
+      );
+    }
     try {
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);
