@@ -189,7 +189,7 @@ const BOOK_SLUG_TO_SERVICE: Record<string, string> = {
 };
 const steps = [
   { n: "01", title: "Call us or book online", desc: "Tell us what the appliance is and what it's doing. That's all we need to get started." },
-  { n: "02", title: "We come out today or tomorrow", desc: "You get a time slot, not an all-day wait. Call before 6pm for a same-day visit." },
+  { n: "02", title: "We come out today or tomorrow", desc: "You get a time slot, not an all-day wait. Call before 9pm for a same-day visit." },
   { n: "03", title: "We fix it there and then", desc: "Most repairs are done on the first visit, and the work is covered for 60 days." },
 ];
 const reviews = [
@@ -254,7 +254,7 @@ function Index() {
           <div>
             <p className="flex items-center gap-2.5 text-sm text-primary-foreground/80" aria-live="polite">
               <span className={`inline-block h-2.5 w-2.5 rounded-full ${status && !status.open ? "bg-primary-foreground/50" : "bg-[#3ccf7a] shadow-[0_0_0_4px_rgb(60_207_122/0.2)]"}`} />
-              {status ? status.text : "Same-day visits when you call before 6pm."}
+              {status ? status.text : "Same-day visits when you call before 9pm."}
             </p>
             <h1 className="display mt-6 text-[2.6rem] leading-[1.02] sm:text-6xl lg:text-[4.6rem]">
               Appliance packed up? Let's get it fixed.
@@ -298,7 +298,7 @@ function Index() {
       <section aria-label="Why customers trust us" className="border-b border-border bg-white">
         <ul className="mx-auto grid max-w-7xl grid-cols-2 gap-x-6 gap-y-4 px-5 py-6 text-sm sm:px-6 lg:grid-cols-3">
           {[
-            { icon: ShieldCheck, t: "60-day warranty", d: "on parts and labour" },
+            { icon: ShieldCheck, t: "60-day warranty", d: "on parts" },
             { icon: PoundSterling, t: "Fixed price", d: "agreed before we start" },
             { icon: MapPin, t: "Based in Stanwell", d: "minutes from Staines" },
             { icon: Award, t: "Genuine parts", d: "manufacturer-approved" },
@@ -453,7 +453,7 @@ function Index() {
           <div>
             <h2 className="display text-4xl sm:text-5xl">Need it fixed today?</h2>
             <p className="mt-4 max-w-xl text-lg text-primary-foreground/80">
-              Call before 6pm and we'll do our best to get someone out the same day. You'll know the price before we
+              Call before 9pm and we'll do our best to get someone out the same day. You'll know the price before we
               start, and the repair is covered for 60 days.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
@@ -597,7 +597,7 @@ function BookingDialog({
   const tomorrow = new Date(now);
   tomorrow.setDate(tomorrow.getDate() + 1);
   const tomorrowStr = toYMD(tomorrow);
-  const sameDayCutoff = now.getHours() >= 18; // same-day disabled after 6pm
+  const sameDayCutoff = now.getHours() >= 21; // same-day disabled after 9pm
   const currentHour = now.getHours();
   const selectedDate =
     data.day === "today" ? todayStr : data.day === "tomorrow" ? tomorrowStr : "";
@@ -962,7 +962,7 @@ function BookingDialog({
                         >
                           {opt.label}
                           {opt.disabled && (
-                            <span className="ml-1 text-[10px]">(after 6pm)</span>
+                            <span className="ml-1 text-[10px]">(after 9pm)</span>
                           )}
                         </button>
                       ))}
@@ -1203,7 +1203,7 @@ function DetailsView({ service, onBook }: { service: Service; onBook: () => void
             "No hidden extras",
             "Parts priced separately, only fitted if you say yes",
             "60-day repair warranty",
-            "Same day if you book before 6pm, or next day",
+            "Same day if you book before 9pm, or next day",
           ].map((p) => (
             <li key={p} className="flex items-start gap-2 text-muted-foreground">
               <CheckCircle2 className="mt-0.5 h-4 w-4 text-accent" />
@@ -1339,7 +1339,7 @@ function PriceTicket() {
       <div aria-hidden className="ticket-tear relative h-5 bg-white" />
       <div className="rounded-b-xl bg-white px-6 pb-6 pt-2 sm:px-7">
         <ul className="space-y-2 text-sm">
-          {["No hidden extras", "60-day warranty on parts and labour"].map((t) => (
+          {["No hidden extras", "60-day warranty on parts"].map((t) => (
             <li key={t} className="flex items-center gap-2.5">
               <CheckCircle2 className="h-4 w-4 shrink-0 text-[#1f9d55]" /> {t}
             </li>
