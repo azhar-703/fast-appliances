@@ -824,6 +824,157 @@ export const GUIDES: GuidePage[] = [
       { q: "Why does my washing machine fill and drain at the same time?", a: "Most often the drain hose is too low or pushed too far into the standpipe, so water siphons out. If the hose is set up correctly, the water level sensor or the inlet valve may be faulty." },
     ],
   },
+  {
+    slug: "fridge-leaking-water",
+    title: "Fridge Leaking Water Inside or Onto the Floor? Causes & Fixes",
+    description:
+      "Water pooling under your fridge's salad drawers or on the floor? The usual causes, the fixes you can try, and when to book a fridge repair (from £75).",
+    h1: "Fridge leaking water",
+    lead: "Most fridge leaks come from the defrost drain: a small hole at the back of the fridge that carries melted frost to a tray above the compressor. When it blocks, water pools under the salad drawers or runs onto the floor.",
+    service: "fridge-freezer-repair",
+    safety: "Switch the fridge off at the wall before pulling it out or reaching behind it. If there is water near the plug, switch off first and dry the floor.",
+    sections: [
+      {
+        heading: "1. Water under the salad drawers: clear the drain hole",
+        body: [
+          "Look at the back wall of the fridge, just above the salad drawers, for a small channel and drain hole. Bits of food often block it, so melted frost has nowhere to go.",
+          "Clear it gently with a pipe cleaner or cotton bud, then flush it with a little warm water from a bottle or syringe. Don't use anything sharp, because the pipe behind is easy to puncture.",
+        ],
+      },
+      {
+        heading: "2. Water on the floor: check the drip tray",
+        body: [
+          "With the fridge switched off, pull it out and look at the back, low down. The drain pipe runs into a tray on top of the compressor, where the water evaporates. If the tray is cracked or out of place, or the pipe has come out of it, water ends up on the floor.",
+        ],
+      },
+      {
+        heading: "3. Fridges with an ice and water dispenser",
+        body: [
+          "On American-style fridges, leaks often come from the water supply pipe or the filter. Check the filter is pushed fully home and the pipe connections at the back are tight and not kinked.",
+        ],
+      },
+      {
+        heading: "4. Check the door seal and the tilt",
+        body: [
+          "A damaged door seal lets warm air in, which makes extra frost and so extra water. Close the door on a piece of paper: if it slides out easily, the seal needs replacing.",
+          "The fridge should lean back very slightly so the doors swing shut by themselves and water runs towards the drain.",
+        ],
+      },
+      {
+        heading: "When to call an engineer",
+        body: [
+          "Book a repair if it keeps leaking after you clear the drain, if ice builds up on the back wall inside, or if water comes from under the fridge itself. These usually point to a defrost fault, a split drain pipe or, on American fridges, a faulty water valve.",
+          "Our fixed repair price is £75 for a freestanding fridge freezer, £90 for an integrated one and £110 for an American-style fridge freezer. Call before 9pm for a same-day visit.",
+        ],
+      },
+    ],
+    faqs: [
+      { q: "Why is there water in the bottom of my fridge?", a: "Almost always a blocked defrost drain hole at the back of the fridge. Clearing it usually stops the leak." },
+      { q: "Is a leaking fridge dangerous?", a: "Water on the floor near the plug is a slip and electrical risk. Switch the fridge off at the wall, dry the floor, then find the cause." },
+    ],
+  },
+  {
+    slug: "fridge-making-noise",
+    title: "Fridge Making a Loud Buzzing, Clicking or Knocking Noise? What It Means",
+    description:
+      "Fridge suddenly noisy? Which sounds are normal, which mean a fault, what to check, and when to book a fridge repair (from £75).",
+    h1: "Fridge making a loud noise",
+    lead: "Fridges hum, gurgle and click quietly as they work, and that's normal. A new loud buzz, rattle, grinding or repeated clicking usually points to a fan, the compressor, or the fridge not standing properly.",
+    service: "fridge-freezer-repair",
+    safety: "Switch the fridge off at the wall before moving it or cleaning behind it.",
+    sections: [
+      {
+        heading: "1. Sounds that are normal",
+        body: [
+          "A steady low hum from the compressor, gurgling or bubbling as the refrigerant flows, cracks and pops as the plastic warms and cools, and a single click when the thermostat switches on or off are all normal. They often seem louder at night when the house is quiet.",
+        ],
+      },
+      {
+        heading: "2. Rattling or vibrating: check it stands level and clear",
+        body: [
+          "Make sure the fridge isn't touching the wall or the units beside it, and that nothing on top is vibrating. Check the drip tray at the back is seated properly. Adjust the feet so it stands firmly on an uneven floor.",
+        ],
+      },
+      {
+        heading: "3. Buzzing, whirring or grinding: the fans",
+        body: [
+          "Frost-free fridge freezers have a fan inside the freezer, and many have another at the back. If ice builds up and touches a fan blade, or a fan motor wears out, you'll hear buzzing, ticking or grinding. If the noise stops when you open the freezer door, the inside fan is the likely cause.",
+        ],
+      },
+      {
+        heading: "4. Repeated clicking, and the fridge getting warm",
+        body: [
+          "A click every few minutes, with the fridge getting warmer, usually means the compressor is trying to start and failing. The start relay is a common cause. Book a repair soon, before food spoils.",
+        ],
+      },
+      {
+        heading: "5. Clean the back",
+        body: [
+          "With the power off, gently vacuum the coils and grille at the back or underneath. Dust makes the fridge run longer and louder.",
+        ],
+      },
+      {
+        heading: "When to call an engineer",
+        body: [
+          "Book a repair if it clicks and isn't cooling, if you hear grinding or screeching, or if it runs loudly all the time. Fan motors and start relays are usually fixed in a single visit.",
+          "Our fixed repair price is £75 for a freestanding fridge freezer, £90 for an integrated one and £110 for an American-style fridge freezer. Call before 9pm for a same-day visit.",
+        ],
+      },
+    ],
+    faqs: [
+      { q: "Why is my fridge making a clicking noise and not cooling?", a: "Usually the compressor's start relay is trying and failing to start it. It's a common repair, but book soon, before your food spoils." },
+      { q: "Is it normal for a fridge to make noise at night?", a: "A gentle hum and the odd crack are normal, and seem louder when the house is quiet. A new rattle, buzz or grinding isn't." },
+    ],
+  },
+  {
+    slug: "fridge-freezing-everything",
+    title: "Fridge Freezing Food, or Freezer Not Freezing? Causes & Fixes",
+    description:
+      "Fridge freezing your food, or the freezer not cold enough while the fridge works? Why it happens, what to check, and when to book a repair (from £75).",
+    h1: "Fridge freezing food or freezer not freezing",
+    lead: "Both problems come down to cold air in the wrong place. Settings, blocked vents and door seals cause many of them. A faulty thermostat, fan or defrost system causes the rest.",
+    service: "fridge-freezer-repair",
+    safety: "Switch the fridge off at the wall before cleaning behind it or looking at the back panel inside.",
+    sections: [
+      {
+        heading: "1. Check the settings",
+        body: [
+          "The fridge should be 3 to 5°C and the freezer -18°C. A cheap fridge thermometer tells you for sure. On many dials a higher number means colder, not warmer.",
+          "Check that a fast-freeze, super-cool or holiday mode hasn't been left on.",
+        ],
+      },
+      {
+        heading: "2. Food freezing at the back of the fridge",
+        body: [
+          "Cold air usually comes into the fridge through a vent at the back or top. Food pressed against the back wall or in front of the vent can freeze. Leave a small gap and don't block the vents.",
+        ],
+      },
+      {
+        heading: "3. Freezer not cold enough, but the fridge works",
+        body: [
+          "On frost-free models, ice can build up over the freezer fan or vents when the defrost system fails, and the freezer slowly warms. On manual models, thick ice simply needs defrosting.",
+          "Check the freezer door seal with the paper test, make sure the door isn't being left ajar by a drawer, and avoid putting in lots of warm food at once.",
+        ],
+      },
+      {
+        heading: "4. Fridges in a garage or a cold room",
+        body: [
+          "Many fridge freezers aren't designed to work below about 10°C. In a cold garage the fridge part may barely run, so the freezer warms up, or the controls behave oddly. Check your model's climate class in the manual.",
+        ],
+      },
+      {
+        heading: "When to call an engineer",
+        body: [
+          "Book a repair if the settings are right but the temperature is still wrong after 24 hours, if ice is building up on the back panel of a frost-free freezer, or if frozen food is starting to thaw. Thermostats, sensors, fans and defrost heaters are common repairs.",
+          "Our fixed repair price is £75 for a freestanding fridge freezer, £90 for an integrated one and £110 for an American-style fridge freezer. Call before 9pm for a same-day visit.",
+        ],
+      },
+    ],
+    faqs: [
+      { q: "Why is my fridge freezing everything on the lowest setting?", a: "Check which way your dial works: on many fridges a higher number is colder. If it's set correctly, the thermostat or the air damper may be stuck." },
+      { q: "Why is my freezer not freezing but my fridge is cold?", a: "On frost-free models, ice often blocks the freezer fan or vents because the defrost system has failed. On manual models, the freezer may just need defrosting." },
+    ],
+  },
 ];
 
 export const findBrand = (slug: string) => BRANDS.find((b) => b.slug === slug);
