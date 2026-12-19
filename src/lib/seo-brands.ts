@@ -536,6 +536,150 @@ export const GUIDES: GuidePage[] = [
       { q: "Why is there grit on my dishes?", a: "A blocked filter or spray arm is recirculating dirty water. Clean both and run a hot empty cycle." },
     ],
   },
+  {
+    slug: "washing-machine-noisy-when-spinning",
+    title: "Washing Machine Noisy When Spinning? Grinding, Rattling & Squeaking",
+    description:
+      "Washing machine making a grinding, rattling or loud noise when spinning? What each sound usually means, what to check first, and when to book a repair (from £75).",
+    h1: "Washing machine noisy when spinning",
+    lead: "A loud spin is usually one of three things: something loose in the drum, the machine not standing level, or worn drum bearings. The kind of noise is a good clue to which one it is.",
+    service: "washing-machine-repair",
+    safety: "Switch off and unplug the machine before checking the drum, the pump filter or the feet.",
+    sections: [
+      {
+        heading: "1. Rattling or clanking: look for something loose",
+        body: [
+          "Coins, hair clips, keys and bra wires often slip between the drum and the outer tub. You'll hear a metallic rattle that gets faster as the drum speeds up.",
+          "Check the pump filter behind the small door at the bottom front, with a towel and a shallow tray ready, because small items often end up there. Always empty pockets before a wash.",
+        ],
+      },
+      {
+        heading: "2. Banging or moving across the floor: check the load and the feet",
+        body: [
+          "One heavy item, such as a bath mat or a wet duvet, can throw the drum off balance and make the machine bang or walk. Stop the cycle, spread the load out and spin again.",
+          "Make sure the machine stands level and all four feet touch the floor. If it is new or has just been moved, check the transit bolts at the back have been taken out: running with them in causes violent shaking and damage.",
+        ],
+      },
+      {
+        heading: "3. Grinding or roaring that gets louder with speed: the bearings",
+        body: [
+          "With the machine empty and unplugged, turn the drum slowly by hand. If it feels rough or rumbles, or the drum moves up and down noticeably, the drum bearings are probably worn.",
+          "Worn bearings get worse quickly and can let water leak onto the motor, so stop using the machine and book a repair.",
+        ],
+      },
+      {
+        heading: "4. Squeaking or squealing",
+        body: [
+          "A squeal as the drum starts to turn often comes from a worn drive belt or worn motor brushes. Both are common repairs and usually cheaper than bearings.",
+        ],
+      },
+      {
+        heading: "When to call an engineer",
+        body: [
+          "Book a repair if you hear grinding, if the drum moves up and down, if you smell burning, or if the noise is still there after the checks above. We find the cause and tell you the price of any part before we fit it.",
+          "Our fixed repair price is £75 for a freestanding machine and £90 for an integrated one. Call before 9pm for a same-day visit.",
+        ],
+      },
+    ],
+    faqs: [
+      { q: "Is it safe to keep using a noisy washing machine?", a: "A rattle from a coin is harmless once the coin is removed. A grinding noise from worn bearings gets worse and can damage the drum and motor, so stop using the machine and book a repair." },
+      { q: "Is it worth replacing washing machine bearings?", a: "Often, on machines under about 8 to 10 years old. Some makes seal the bearings into the tub, which makes the part dearer, so we give you the price before ordering anything." },
+    ],
+  },
+  {
+    slug: "washing-machine-leaking-from-bottom",
+    title: "Washing Machine Leaking From the Bottom? Causes & Fixes",
+    description:
+      "Water under your washing machine? How to find where it's leaking from, the simple fixes to try, and when to book a repair (from £75).",
+    h1: "Washing machine leaking from the bottom",
+    lead: "Water under a washing machine usually comes from the pump filter, a hose, or the door seal. Noticing when it leaks, while filling, washing or draining, points you straight to the cause.",
+    service: "washing-machine-repair",
+    safety: "Switch off and unplug at the wall before checking anything near water. If water has reached the plug or socket, don't touch them: switch the power off at the fuse box first.",
+    sections: [
+      {
+        heading: "1. Work out when it leaks",
+        body: [
+          "Leaks while filling usually come from the inlet hose at the back. Leaks during the wash point to the door seal or the detergent drawer. Leaks while draining or spinning usually come from the pump filter, the drain hose or the pump itself.",
+        ],
+      },
+      {
+        heading: "2. Check the pump filter",
+        body: [
+          "The filter is usually behind a small door at the bottom front. If it was cleaned recently, it may not be screwed fully closed, or its rubber seal may be damaged or dirty.",
+          "Put a towel and a shallow tray down, unscrew it slowly, clean it, and screw it back in firmly until it stops.",
+        ],
+      },
+      {
+        heading: "3. Check the hoses at the back",
+        body: [
+          "Pull the machine out carefully and check both hoses. The inlet hose has a rubber washer at the tap end that can perish and drip. The drain hose can split or come loose from the standpipe or sink trap.",
+          "If water comes out of the top of the standpipe while the machine drains, the drain itself is blocked, not the machine.",
+        ],
+      },
+      {
+        heading: "4. Check the door seal and the detergent drawer",
+        body: [
+          "Open the door and look all round the rubber seal for tears, holes or trapped socks and coins. Clean out the detergent drawer: a drawer clogged with powder overflows down the front.",
+          "Too much detergent, or one not made for front loaders, creates foam that can push water out of the seal or the drawer.",
+        ],
+      },
+      {
+        heading: "When to call an engineer",
+        body: [
+          "If the filter, hoses and seal all look fine but water still appears underneath, the leak is inside the machine: usually the pump, an internal hose or the drum seal. Stop using it and book a repair, because water inside can damage the motor and electrics.",
+          "Our fixed repair price is £75 for a freestanding machine and £90 for an integrated one. Call before 9pm for a same-day visit.",
+        ],
+      },
+    ],
+    faqs: [
+      { q: "Why does my washing machine only leak when draining?", a: "Usually the pump filter isn't sealed properly, the drain hose is loose or split, or the pump itself is leaking." },
+      { q: "Can too much detergent make a washing machine leak?", a: "Yes. Too much detergent, or the wrong kind, makes foam that can push out through the door seal or the detergent drawer." },
+    ],
+  },
+  {
+    slug: "appliance-keeps-tripping-electrics",
+    title: "Washing Machine or Oven Keeps Tripping the Electrics? What To Do",
+    description:
+      "Washing machine, oven or tumble dryer tripping the fuse box? Why it happens, the safe checks to make, and when to book an engineer (from £75).",
+    h1: "Appliance keeps tripping the electrics",
+    lead: "When an appliance trips the RCD or a breaker, the fuse box is doing its job: it has detected a fault. On washing machines, ovens and dryers the cause is usually a failed heating element, a damp connection or a worn motor, and it needs finding rather than resetting again and again.",
+    service: "oven-cooker-repair",
+    safety: "Electricity and water are a dangerous mix. Don't keep resetting the switch, and never take the appliance's panels off. If you see scorch marks or smell burning at the plug, socket or cooker switch, leave it switched off.",
+    sections: [
+      {
+        heading: "1. Check it really is the appliance",
+        body: [
+          "Unplug the appliance, or switch it off at the cooker switch, and reset the fuse box. If it trips again with the appliance disconnected, the fault is in the house wiring and you need an electrician.",
+          "If everything stays on until you switch the appliance back on, the fault is in the appliance.",
+        ],
+      },
+      {
+        heading: "2. Notice when it trips",
+        body: [
+          "A washing machine that trips as soon as it starts heating usually has a failed heating element. One that trips during the spin often has a motor fault. One that trips straight away may have water on its electrics from a leak.",
+          "An oven that trips as it heats up, often after a bang, usually has a blown element. If it only trips on the fan setting, the fan element is the likely cause. Tumble dryers that trip usually have a heater fault.",
+        ],
+      },
+      {
+        heading: "3. Simple, safe checks",
+        body: [
+          "Plug the washing machine or dryer straight into a wall socket, not an extension lead. Look for water under the machine, which points to a leak reaching the electrics.",
+          "If an appliance has been in a flood or a big leak, leave it unplugged to dry out for a day before trying it again.",
+        ],
+      },
+      {
+        heading: "When to call an engineer",
+        body: [
+          "If an appliance keeps tripping, leave it off and book a repair. A heating element is one of the most common single-visit repairs, and we test the wiring before we leave. We repair electric appliances only, not gas.",
+          "Our fixed repair price is £75 for a freestanding appliance and £90 for an integrated one. Call before 9pm for a same-day visit.",
+        ],
+      },
+    ],
+    faqs: [
+      { q: "Why does my oven trip the electrics when I turn it on?", a: "Most often a heating element has failed and is leaking current to earth. It's a common repair: the element is replaced and the oven is tested before we leave." },
+      { q: "Is it safe to keep resetting the trip switch?", a: "No. Repeated tripping means there is a fault. Leave the appliance unplugged, or off at the cooker switch, until it has been checked." },
+    ],
+  },
 ];
 
 export const findBrand = (slug: string) => BRANDS.find((b) => b.slug === slug);
