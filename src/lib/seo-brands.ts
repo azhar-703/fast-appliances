@@ -680,6 +680,150 @@ export const GUIDES: GuidePage[] = [
       { q: "Is it safe to keep resetting the trip switch?", a: "No. Repeated tripping means there is a fault. Leave the appliance unplugged, or off at the cooker switch, until it has been checked." },
     ],
   },
+  {
+    slug: "washing-machine-door-wont-open",
+    title: "Washing Machine Door Won't Open or Unlock? What To Do",
+    description:
+      "Washing machine door stuck locked after a wash? Why it happens, how to open it safely, and when to book a repair (from £75).",
+    h1: "Washing machine door won't open",
+    lead: "Most machines keep the door locked for a minute or two after a cycle, and won't unlock at all while there is water in the drum. If it stays locked after that, the cause is usually water that hasn't drained or a faulty door lock.",
+    service: "washing-machine-repair",
+    safety: "Never force the handle: it snaps easily and makes the repair dearer. Switch off and unplug the machine before using the emergency release.",
+    sections: [
+      {
+        heading: "1. Wait two or three minutes",
+        body: [
+          "The door lock releases slowly after the cycle ends, so give it a couple of minutes. Check the display for a child lock symbol too: if the child lock is on, the door may stay shut until you turn it off (your manual shows which buttons to hold).",
+        ],
+      },
+      {
+        heading: "2. Make sure no water is left in the drum",
+        body: [
+          "If you can see water through the glass, the machine won't unlock. Run a drain or spin-only programme. If it won't drain, clean the pump filter, as in our guide to a washing machine not draining.",
+        ],
+      },
+      {
+        heading: "3. Switch it off for five minutes",
+        body: [
+          "Unplug the machine for five minutes to reset its electronics, then plug it back in and try the door again.",
+        ],
+      },
+      {
+        heading: "4. Use the emergency release",
+        body: [
+          "Many machines have a small cord or tab behind the pump filter door at the bottom front. With the drum drained and towels down, pull it gently and the door should open. Only do this when there is no water left inside.",
+        ],
+      },
+      {
+        heading: "When to call an engineer",
+        body: [
+          "Book a repair if the door stays locked after these checks, if the handle has broken, or if the machine won't start because the door won't lock. A door lock is a common single-visit repair, and we tell you the part price before fitting it.",
+          "Our fixed repair price is £75 for a freestanding machine and £90 for an integrated one. Call before 9pm for a same-day visit.",
+        ],
+      },
+    ],
+    faqs: [
+      { q: "Why is my washing machine door locked when the cycle has finished?", a: "Usually the lock hasn't released yet, there is water left in the drum, or the child lock is on. If it's none of those, the door lock may have failed." },
+      { q: "Can a faulty door lock stop the machine starting?", a: "Yes. If the lock can't confirm the door is shut, the machine won't fill or start. It's the same part that keeps the door locked during a wash." },
+    ],
+  },
+  {
+    slug: "washing-machine-shaking",
+    title: "Washing Machine Shaking or Moving Across the Floor? How To Fix It",
+    description:
+      "Washing machine shaking violently, banging or walking across the floor on spin? The causes, the fixes you can do yourself, and when to book a repair (from £75).",
+    h1: "Washing machine shaking or moving",
+    lead: "Some movement on a fast spin is normal. Violent shaking, banging or the machine walking across the floor usually means an unbalanced load, uneven feet, transit bolts left in, or worn shock absorbers.",
+    service: "washing-machine-repair",
+    safety: "Stop the cycle and unplug the machine before moving it or adjusting the feet. Washing machines are heavy, so get help to move one.",
+    sections: [
+      {
+        heading: "1. Balance the load",
+        body: [
+          "A single heavy item, such as a bath mat, a duvet or a pair of jeans on their own, can throw the drum off balance. So can a very small load. Stop the cycle, spread the washing out or add a couple of towels, and spin again.",
+        ],
+      },
+      {
+        heading: "2. Level the machine",
+        body: [
+          "Put a spirit level on top and adjust the feet until it sits level and all four feet touch the floor firmly. Tighten the lock nuts on the feet so they don't unwind.",
+          "Wooden floors flex more than concrete. An anti-vibration mat, or a firm board under the machine, can help a lot.",
+        ],
+      },
+      {
+        heading: "3. Check the transit bolts",
+        body: [
+          "If the machine is new or has just been moved, look at the back for transit bolts. They hold the drum still for delivery and must be taken out before use, or the machine will shake violently and can be damaged.",
+        ],
+      },
+      {
+        heading: "4. Check the shock absorbers",
+        body: [
+          "With the machine unplugged and the door open, press down firmly on the top of the drum and let go. It should rise back and settle straight away. If it bounces several times, clunks, or sits lower than usual, the shock absorbers or springs are likely worn.",
+        ],
+      },
+      {
+        heading: "When to call an engineer",
+        body: [
+          "Book a repair if it still shakes with a balanced load and level feet, if you hear the drum knocking against the cabinet, or if the drum feels loose. Shock absorbers and springs are usually replaced in a single visit.",
+          "Our fixed repair price is £75 for a freestanding machine and £90 for an integrated one. Call before 9pm for a same-day visit.",
+        ],
+      },
+    ],
+    faqs: [
+      { q: "Why does my washing machine shake only on spin?", a: "At high speed any imbalance is magnified. An unbalanced load or uneven feet are the usual causes, and worn shock absorbers make it worse." },
+      { q: "Is a shaking washing machine dangerous?", a: "It can damage the machine, the floor and nearby units, and can pull a hose loose. Stop using it until it is level and balanced, and book a repair if it still shakes." },
+    ],
+  },
+  {
+    slug: "washing-machine-keeps-stopping",
+    title: "Washing Machine Keeps Stopping, Beeping or Adding Time? Causes & Fixes",
+    description:
+      "Washing machine stopping mid-cycle, beeping, adding time, or filling and draining over and over? What it means and when to book a repair (from £75).",
+    h1: "Washing machine keeps stopping mid-cycle",
+    lead: "A machine that stops, beeps or keeps adding time is usually telling you it can't finish a step: it can't drain, can't balance the load, or isn't getting enough water. Sorting out that step usually fixes the whole cycle.",
+    service: "washing-machine-repair",
+    safety: "Switch off and unplug the machine before checking the filter or the hoses.",
+    sections: [
+      {
+        heading: "1. It stops before the spin or keeps adding time",
+        body: [
+          "Before spinning, the machine checks the load is balanced. If it isn't, it tumbles the drum to rearrange the washing and adds time, sometimes again and again. Spread the load out, or add a towel to a very small load.",
+          "Slow draining has the same effect, so clean the pump filter at the bottom front.",
+        ],
+      },
+      {
+        heading: "2. It beeps and stops",
+        body: [
+          "Most machines beep and show an error code when something is wrong. Write the code down and look it up in your manual. Common simple causes are a door that isn't fully shut, a water tap turned off or low water pressure, and the child lock being on.",
+        ],
+      },
+      {
+        heading: "3. It fills and drains over and over",
+        body: [
+          "If water drains away while the machine is still filling, the drain hose is usually too low or pushed too far into the standpipe, so the water siphons out. The hose should loop up high at the back of the machine, and only the end should sit in the standpipe.",
+          "If the hose is set up correctly and it still happens, the water level sensor or the inlet valve may be faulty.",
+        ],
+      },
+      {
+        heading: "4. It stops when it starts to heat",
+        body: [
+          "If the machine stops, or trips the electrics, as it begins heating, the heating element may have failed. See our guide to an appliance that keeps tripping the electrics.",
+        ],
+      },
+      {
+        heading: "When to call an engineer",
+        body: [
+          "Book a repair if the same error code keeps coming back, if it keeps siphoning with the hose set up correctly, or if it still stops after these checks. Tell us the error code when you book, because it helps us bring the right part.",
+          "Our fixed repair price is £75 for a freestanding machine and £90 for an integrated one. Call before 9pm for a same-day visit.",
+        ],
+      },
+    ],
+    faqs: [
+      { q: "Why does my washing machine keep adding time?", a: "It's usually trying to balance the load before spinning, or waiting for water to drain. Spread the load out and clean the pump filter." },
+      { q: "Why does my washing machine fill and drain at the same time?", a: "Most often the drain hose is too low or pushed too far into the standpipe, so water siphons out. If the hose is set up correctly, the water level sensor or the inlet valve may be faulty." },
+    ],
+  },
 ];
 
 export const findBrand = (slug: string) => BRANDS.find((b) => b.slug === slug);
