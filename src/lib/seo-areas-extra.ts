@@ -19,7 +19,7 @@ export const EXTRA_AREAS: AreaPage[] = [
     postcodes: ["KT12", "KT13", "KT15"],
     distance: "about 8 miles from our Stanwell base",
     intro: [
-      "Walton-on-Thames, Weybridge and Addlestone are just across the river from Shepperton, so they're among the quickest towns in Surrey for us to reach. Same-day visits are available when you call before 6pm.",
+      "Walton-on-Thames, Weybridge and Addlestone are just across the river from Shepperton, so they're among the quickest towns in Surrey for us to reach. Same-day visits are available when you call before 9pm.",
       "We repair washing machines, fridge freezers, built-in ovens, dishwashers and tumble dryers across KT12, KT13 and KT15, with a fixed repair price and a 60-day warranty.",
     ],
     neighbourhoods: ["Walton-on-Thames", "Hersham", "Weybridge", "St George's Hill", "Addlestone", "New Haw", "Oatlands"],
@@ -30,7 +30,7 @@ export const EXTRA_AREAS: AreaPage[] = [
     faqs: [
       { q: "Do you cover Hersham and Addlestone?", a: "Yes, along with Walton-on-Thames, Weybridge, New Haw and Oatlands." },
       PRICE_FAQ("Walton-on-Thames"),
-      { q: "Can you come today?", a: "Call before 6pm and we aim to reach you the same day." },
+      { q: "Can you come today?", a: "Call before 9pm and we aim to reach you the same day." },
     ],
   },
   {
@@ -55,7 +55,7 @@ export const EXTRA_AREAS: AreaPage[] = [
     faqs: [
       { q: "Do you cover Byfleet and Knaphill?", a: "Yes, along with Horsell, St John's, Goldsworth Park, Old Woking and Sheerwater." },
       PRICE_FAQ("Woking"),
-      { q: "How quickly can you come to Woking?", a: "Call before 6pm and we aim to visit the same day; next-day slots are always available." },
+      { q: "How quickly can you come to Woking?", a: "Call before 9pm and we aim to visit the same day; next-day slots are always available." },
     ],
   },
   {
@@ -130,7 +130,7 @@ export const EXTRA_AREAS: AreaPage[] = [
     faqs: [
       { q: "Do you cover Raynes Park and Colliers Wood?", a: "Yes, along with Wimbledon, South Wimbledon, Morden and Merton Park." },
       PRICE_FAQ("Wimbledon"),
-      { q: "Can you come today?", a: "Call before 6pm and we aim to reach you the same day." },
+      { q: "Can you come today?", a: "Call before 9pm and we aim to reach you the same day." },
     ],
   },
   {
@@ -245,7 +245,7 @@ export const EXTRA_AREAS: AreaPage[] = [
     distance: "about 22 to 26 miles from our Stanwell base, via the M25 and A413",
     intro: [
       "We repair appliances in Amersham, Chesham, Little Chalfont and Chalfont St Giles, covering the HP5, HP6, HP7 and HP8 postcodes, with same-day visits when you call early.",
-      "Our engineers fix electric washing machines, fridge freezers, ovens and cookers, dishwashers, tumble dryers and microwaves, and every repair has a 60-day warranty on parts and labour.",
+      "Our engineers fix electric washing machines, fridge freezers, ovens and cookers, dishwashers, tumble dryers and microwaves, and every repair has a 60-day warranty on parts.",
     ],
     neighbourhoods: ["Amersham Old Town", "Amersham-on-the-Hill", "Chesham", "Chesham Bois", "Little Chalfont", "Chalfont St Giles", "Hyde Heath", "Chartridge"],
     local: {
@@ -270,7 +270,7 @@ export const EXTRA_AREAS: AreaPage[] = [
     distance: "about 30 to 35 miles from our Stanwell base, via the M25 and A41",
     intro: [
       "We cover Berkhamsted, Tring and the villages between them for appliance repairs across the HP4 and HP23 postcodes.",
-      "We repair electric washing machines, fridge freezers, ovens and cookers, dishwashers, tumble dryers and microwaves, with a 60-day warranty on parts and labour.",
+      "We repair electric washing machines, fridge freezers, ovens and cookers, dishwashers, tumble dryers and microwaves, with a 60-day warranty on parts.",
     ],
     neighbourhoods: ["Berkhamsted town centre", "Northchurch", "Potten End", "Bourne End (Herts)", "Tring", "Wigginton", "Aldbury", "Wilstone"],
     local: {
@@ -394,7 +394,7 @@ export const EXTRA_AREAS: AreaPage[] = [
     postcodes: ["SL5", "GU25", "KT16"],
     distance: "about 6 to 10 miles from our Stanwell base",
     intro: [
-      "Chertsey, Virginia Water, Sunningdale and Ascot are just south-west of Staines, so our engineers can usually reach them the same day when you call before 6pm.",
+      "Chertsey, Virginia Water, Sunningdale and Ascot are just south-west of Staines, so our engineers can usually reach them the same day when you call before 9pm.",
       "We repair washing machines, fridge freezers (including American-style), built-in ovens, range cookers, dishwashers and tumble dryers across SL5, GU25 and KT16.",
     ],
     neighbourhoods: ["Ascot", "Sunninghill", "Sunningdale", "Virginia Water", "Chertsey", "Ottershaw", "Englefield Green borders"],
@@ -405,7 +405,7 @@ export const EXTRA_AREAS: AreaPage[] = [
     faqs: [
       { q: "Do you cover Chertsey and Ottershaw?", a: "Yes, along with Ascot, Sunninghill, Sunningdale and Virginia Water." },
       PRICE_FAQ("Ascot"),
-      { q: "Can you come the same day?", a: "Yes, usually. Call before 6pm and we aim to reach you the same day." },
+      { q: "Can you come the same day?", a: "Yes, usually. Call before 9pm and we aim to reach you the same day." },
     ],
   },
   {
