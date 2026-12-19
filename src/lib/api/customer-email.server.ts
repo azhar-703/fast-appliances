@@ -24,14 +24,10 @@ export type CustomerConfirmation = {
   price?: number;
 };
 
-// A short, random job reference that is easy to read out on the phone, e.g. FA-7K3QXP.
-// No look-alike characters (0/O, 1/I/L). About 700 million possible codes; the database
-// also refuses a duplicate (unique index on job_ref) and the booking then gets a new one.
-const REF_CHARS = "23456789ABCDEFGHJKMNPQRSTUVWXYZ";
+// Job reference: two letters then six random numbers, e.g. FA482913. The database refuses
+// a duplicate (unique index on job_ref) and the booking then gets a new one.
 export function makeJobRef() {
-  let code = "";
-  for (let i = 0; i < 6; i++) code += REF_CHARS[randomInt(REF_CHARS.length)];
-  return `FA-${code}`;
+  return `FA${String(randomInt(100000, 1000000))}`;
 }
 
 const esc = (s: string) =>
