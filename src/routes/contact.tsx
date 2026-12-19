@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Mail, MapPin, MessageCircle, Phone, Smartphone } from "lucide-react";
-import { SeoPageLayout } from "@/components/SeoPageLayout"; import { ContactForm } from "@/components/ContactForm";
+import { SeoPageLayout } from "@/components/SeoPageLayout";
 import { PHONE_DISPLAY, PHONE_TEL, SITE_URL, WHATSAPP_URL } from "@/lib/seo-pages";
 
 const EMAIL = "fastappliancesrepair4u@gmail.com";
@@ -69,7 +69,7 @@ function ContactPage() {
         ))}
       </section>
 
-      <ContactForm /><section className="mt-12">
+      <section className="mt-12">
         <h2 className="flex items-center gap-2 display text-2xl">
           <MapPin className="h-5 w-5 text-accent" /> Where we work
         </h2>
