@@ -55,7 +55,7 @@ export const SERVICES: ServicePage[] = [
     h1: "Washing machine repair in Staines & West London",
     intro: [
       "A washing machine that stops mid-cycle, won't drain or leaves clothes soaking wet can put a whole household on hold. Our local engineers repair freestanding and integrated washing machines across Staines, Ashford, Stanwell, Hayes and the surrounding towns, usually in a single visit.",
-      "Call before 6pm and we'll aim to be with you the same day. You'll know the price before we start: a fixed repair price, with every repair backed by a 60-day warranty on parts and labour.",
+      "Call before 9pm and we'll aim to be with you the same day. You'll know the price before we start: a fixed repair price, with every repair backed by a 60-day warranty on parts.",
     ],
     prices: [
       { label: "Freestanding washing machine", price: 75 },
@@ -79,7 +79,7 @@ export const SERVICES: ServicePage[] = [
     faqs: [
       { q: "Is it worth repairing my washing machine?", a: "If the machine is under about 10 years old and the drum and bearings are in good shape, a repair is usually much cheaper than a new machine. Our engineer will tell you honestly if it isn't worth fixing." },
       { q: "How much does a washing machine repair cost?", a: "Our fixed repair price is £75 for a freestanding washing machine and £90 for an integrated one." },
-      { q: "Can you come today?", a: "If you call before 6pm we aim to visit the same day. Next-day appointments are always available." },
+      { q: "Can you come today?", a: "If you call before 9pm we aim to visit the same day. Next-day appointments are always available." },
       { q: "Do you repair washer dryers?", a: "Yes. We repair washer dryers as well as standard washing machines, including drying faults." },
     ],
   },
@@ -91,7 +91,7 @@ export const SERVICES: ServicePage[] = [
       "Fridge not cooling or freezer icing up? Same-day fridge freezer repair in Staines, Ashford, Hayes & West London, including American-style. From £75, 60-day warranty.",
     h1: "Fridge and freezer repair in Staines & West London",
     intro: [
-      "When a fridge or freezer stops cooling, every hour counts: food goes off and freezers start to defrost. We prioritise cooling faults and aim to reach you the same day if you call before 6pm.",
+      "When a fridge or freezer stops cooling, every hour counts: food goes off and freezers start to defrost. We prioritise cooling faults and aim to reach you the same day if you call before 9pm.",
       "We repair standard fridges, under-counter freezers, integrated fridge freezers and American-style side-by-side models across Staines, Ashford, Stanwell, Feltham, Hayes and nearby towns.",
     ],
     prices: [
@@ -116,7 +116,7 @@ export const SERVICES: ServicePage[] = [
     faqs: [
       { q: "Do you repair American-style fridge freezers?", a: "Yes. American-style fridge freezers are a fixed £110 repair price, including side-by-side and French-door models with ice makers." },
       { q: "Can you re-gas a fridge?", a: "Our engineer will diagnose whether there is a sealed-system (gas) fault. If there is, we'll explain the options and cost honestly before any work." },
-      { q: "How quickly can you come?", a: "Cooling faults are a priority. Call before 6pm and we aim to visit the same day; next-day slots are always available." },
+      { q: "How quickly can you come?", a: "Cooling faults are a priority. Call before 9pm and we aim to visit the same day; next-day slots are always available." },
       { q: "Should I switch it off?", a: "If it is making a burning smell or tripping the electrics, switch it off at the wall. Otherwise leave it running with the doors closed until we arrive." },
     ],
   },
@@ -129,7 +129,7 @@ export const SERVICES: ServicePage[] = [
     h1: "Oven and cooker repair in Staines & West London",
     intro: [
       "An oven that won't heat up or a fan that has gone quiet usually needs a single part, and most oven faults can be fixed in one visit. We repair electric ovens, built-in single and double ovens, freestanding cookers and electric hobs.",
-      "Our engineers cover Staines, Ashford, Stanwell, Sunbury, Hounslow, Hayes and nearby towns, with same-day visits when you call before 6pm.",
+      "Our engineers cover Staines, Ashford, Stanwell, Sunbury, Hounslow, Hayes and nearby towns, with same-day visits when you call before 9pm.",
     ],
     prices: [
       { label: "Freestanding cooker", price: 75 },
@@ -165,7 +165,7 @@ export const SERVICES: ServicePage[] = [
     h1: "Dishwasher repair in Staines & West London",
     intro: [
       "Most dishwasher problems come down to water not getting in, not getting out, or not getting hot. Our engineers repair freestanding, slimline and fully integrated dishwashers, usually on the first visit.",
-      "We cover Staines, Ashford, Stanwell, Egham, Feltham, Hayes and the surrounding towns, with same-day visits when you call before 6pm and a 60-day warranty on every repair.",
+      "We cover Staines, Ashford, Stanwell, Egham, Feltham, Hayes and the surrounding towns, with same-day visits when you call before 9pm and a 60-day warranty on every repair.",
     ],
     prices: [
       { label: "Freestanding dishwasher", price: 75 },
@@ -188,7 +188,7 @@ export const SERVICES: ServicePage[] = [
       { q: "My Bosch dishwasher shows E15. What does it mean?", a: "E15 means water has been detected in the base, so the leak protection has switched on. We find and fix the leak, then reset the system." },
       { q: "Do you repair integrated dishwashers?", a: "Yes. Integrated dishwashers have a £90 fixed repair price because the unit has to be carefully slid out of the kitchen run." },
       { q: "Is it worth repairing a dishwasher?", a: "Pumps, valves and heaters are usually far cheaper than a new dishwasher plus fitting. We'll tell you if it isn't worth it." },
-      { q: "Can you come today?", a: "Call before 6pm and we aim to be with you the same day." },
+      { q: "Can you come today?", a: "Call before 9pm and we aim to be with you the same day." },
     ],
   },
   {
@@ -200,7 +200,7 @@ export const SERVICES: ServicePage[] = [
     h1: "Tumble dryer repair in Staines & West London",
     intro: [
       "We repair vented, condenser and heat-pump tumble dryers, freestanding and integrated. Most faults, from a dryer that won't heat to one that won't turn, can be fixed in a single visit.",
-      "Our engineers cover Staines, Ashford, Stanwell, Shepperton, Hounslow, Hayes and nearby towns, with same-day visits when you call before 6pm.",
+      "Our engineers cover Staines, Ashford, Stanwell, Shepperton, Hounslow, Hayes and nearby towns, with same-day visits when you call before 9pm.",
     ],
     prices: [
       { label: "Freestanding tumble dryer", price: 75 },
@@ -235,7 +235,7 @@ export const SERVICES: ServicePage[] = [
     h1: "Microwave repair in Staines & West London",
     intro: [
       "Built-in microwaves and combination microwave ovens are often worth repairing, especially when they sit in a matching bank of kitchen appliances and a replacement would mean refitting the housing. Our engineers repair built-in and freestanding microwaves across Staines, Ashford, Stanwell, Hayes and nearby towns.",
-      "Call before 6pm and we aim to visit the same day. The repair price is fixed and agreed before we start, and the work carries a 60-day warranty on parts and labour.",
+      "Call before 9pm and we aim to visit the same day. The repair price is fixed and agreed before we start, and the work carries a 60-day warranty on parts.",
     ],
     prices: [
       { label: "Freestanding microwave", price: 75 },
@@ -257,7 +257,7 @@ export const SERVICES: ServicePage[] = [
     faqs: [
       { q: "Is it worth repairing a microwave?", a: "Built-in and combination microwaves usually are, because a replacement often means refitting the housing. For a cheap freestanding microwave, our engineer will tell you honestly if replacing it makes more sense." },
       { q: "How much does a microwave repair cost?", a: "Our fixed repair price is £75 for a freestanding microwave and £90 for a built-in or combination model." },
-      { q: "Can you come today?", a: "If you call before 6pm we aim to visit the same day. Next-day appointments are always available." },
+      { q: "Can you come today?", a: "If you call before 9pm we aim to visit the same day. Next-day appointments are always available." },
     ],
   },
 ];
@@ -284,7 +284,7 @@ export const AREAS: AreaPage[] = [
     },
     faqs: [
       { q: "Do you cover all of TW18?", a: "Yes, all of Staines-upon-Thames and Laleham are well within our 50-mile service area." },
-      { q: "How quickly can you get to Staines?", a: "Staines is a short drive from our base, so if you call before 6pm we can usually reach you the same day." },
+      { q: "How quickly can you get to Staines?", a: "Staines is a short drive from our base, so if you call before 9pm we can usually reach you the same day." },
       { q: "Can you work with my landlord or agent?", a: "Yes. We can invoice a landlord or letting agent directly; just let us know when you book." },
     ],
   },
@@ -299,7 +299,7 @@ export const AREAS: AreaPage[] = [
     postcodes: ["TW15"],
     distance: "about 2 miles from our Stanwell base",
     intro: [
-      "Ashford in Middlesex is one of our busiest areas. It's next door to our Stanwell base, so our engineers are often already nearby and can fit in same-day visits when you call before 6pm.",
+      "Ashford in Middlesex is one of our busiest areas. It's next door to our Stanwell base, so our engineers are often already nearby and can fit in same-day visits when you call before 9pm.",
       "We repair all major domestic appliances across TW15, including family homes around Ashford Common and the flats near the station, with a fixed repair price and a 60-day warranty.",
     ],
     neighbourhoods: ["Ashford town centre", "Ashford Common", "Chattern Hill", "Clockhouse Lane", "Ashford Manor", "near Ashford station"],
@@ -325,7 +325,7 @@ export const AREAS: AreaPage[] = [
     distance: "where our engineers are based",
     intro: [
       "Stanwell is our home. Our engineers are based here, so Stanwell, Stanwell Moor and the streets around Heathrow's southern edge get the fastest response we can offer.",
-      "Whether it's a washing machine that won't drain, a fridge that has stopped cooling or an oven that won't heat, we'll aim to be with you the same day if you call before 6pm.",
+      "Whether it's a washing machine that won't drain, a fridge that has stopped cooling or an oven that won't heat, we'll aim to be with you the same day if you call before 9pm.",
     ],
     neighbourhoods: ["Stanwell village", "Stanwell Moor", "Town Lane", "Long Lane", "Bedfont Road area"],
     local: {
@@ -334,7 +334,7 @@ export const AREAS: AreaPage[] = [
     },
     faqs: [
       { q: "Where are you based?", a: "Our engineers are based in Stanwell, TW19, and cover up to 50 miles around." },
-      { q: "Can you come within a few hours?", a: "In Stanwell we often can. Call before 6pm and we'll give you a time window." },
+      { q: "Can you come within a few hours?", a: "In Stanwell we often can. Call before 9pm and we'll give you a time window." },
       { q: "Do you repair appliances in Stanwell Moor?", a: "Yes, Stanwell Moor and the whole of TW19 are covered." },
     ],
   },
@@ -374,7 +374,7 @@ export const AREAS: AreaPage[] = [
     postcodes: ["UB3", "UB4", "UB1", "UB2"],
     distance: "about 6 to 8 miles from our Stanwell base",
     intro: [
-      "We carry out regular repairs in Hayes, Harlington and Southall, including for landlords and letting agents with properties in the area. Same-day visits are available when you call before 6pm.",
+      "We carry out regular repairs in Hayes, Harlington and Southall, including for landlords and letting agents with properties in the area. Same-day visits are available when you call before 9pm.",
       "Our engineers repair freestanding and integrated washing machines, fridge freezers (including American-style), ovens, cookers, dishwashers and dryers across UB3, UB4, UB1 and UB2.",
     ],
     neighbourhoods: ["Hayes Town", "Harlington", "Yeading", "Hayes End", "Southall", "Norwood Green", "Dormers Wells"],
@@ -410,7 +410,7 @@ export const AREAS: AreaPage[] = [
     faqs: [
       { q: "Do you cover Harmondsworth and Sipson?", a: "Yes, along with West Drayton, Yiewsley, Cowley, Hillingdon, Ickenham and Uxbridge." },
       { q: "Can a tenant book a repair?", a: "Yes, tenants can book directly. If your landlord is paying, let us know and we'll arrange the invoice with them." },
-      { q: "How fast can you come to Uxbridge?", a: "Call before 6pm and we aim to visit the same day; next-day appointments are always available." },
+      { q: "How fast can you come to Uxbridge?", a: "Call before 9pm and we aim to visit the same day; next-day appointments are always available." },
     ],
   },
   {
@@ -424,7 +424,7 @@ export const AREAS: AreaPage[] = [
     postcodes: ["TW16", "TW17"],
     distance: "about 5 miles from our Stanwell base",
     intro: [
-      "Sunbury-on-Thames, Shepperton and Upper Halliford sit just south of Ashford, a quick drive for our Stanwell-based engineers. We offer same-day visits when you call before 6pm.",
+      "Sunbury-on-Thames, Shepperton and Upper Halliford sit just south of Ashford, a quick drive for our Stanwell-based engineers. We offer same-day visits when you call before 9pm.",
       "We repair built-in ovens, integrated dishwashers, fridge freezers, washing machines and tumble dryers across TW16 and TW17, with a fixed repair price agreed before we start.",
     ],
     neighbourhoods: ["Sunbury-on-Thames", "Sunbury Common", "Lower Sunbury", "Shepperton", "Upper Halliford", "Charlton Village", "Littleton"],
@@ -435,7 +435,7 @@ export const AREAS: AreaPage[] = [
     faqs: [
       { q: "Do you cover Upper Halliford and Littleton?", a: "Yes, as well as Sunbury-on-Thames, Sunbury Common and Shepperton." },
       { q: "How much is a built-in oven repair?", a: "Integrated (built-in) appliances are a fixed £90 repair price." },
-      { q: "Is there a warranty?", a: "Every repair comes with a 60-day warranty on parts and labour." },
+      { q: "Is there a warranty?", a: "Every repair comes with a 60-day warranty on parts." },
     ],
   },
   {
@@ -450,7 +450,7 @@ export const AREAS: AreaPage[] = [
     distance: "about 4 to 8 miles from our Stanwell base",
     intro: [
       "Across the river from Staines, Egham and Englefield Green are minutes away, and Windsor, Datchet, Langley and Slough are within easy reach for our engineers.",
-      "We repair washing machines, fridge freezers, ovens, dishwashers and tumble dryers in homes and rented properties across TW20 and the Slough and Windsor postcodes, with same-day visits when you call before 6pm.",
+      "We repair washing machines, fridge freezers, ovens, dishwashers and tumble dryers in homes and rented properties across TW20 and the Slough and Windsor postcodes, with same-day visits when you call before 9pm.",
     ],
     neighbourhoods: ["Egham", "Englefield Green", "Thorpe", "Virginia Water", "Old Windsor", "Windsor", "Datchet", "Langley", "Slough"],
     local: {
@@ -460,7 +460,7 @@ export const AREAS: AreaPage[] = [
     faqs: [
       { q: "Do you cover Virginia Water and Thorpe?", a: "Yes, along with Egham, Englefield Green, Old Windsor, Windsor, Datchet, Langley and Slough." },
       { q: "How much does a repair cost in Windsor?", a: "Our prices are the same across the whole area: £75 freestanding, £90 integrated and £110 American-style fridge freezers." },
-      { q: "Can you come today?", a: "Call before 6pm and we aim to reach you the same day." },
+      { q: "Can you come today?", a: "Call before 9pm and we aim to reach you the same day." },
     ],
   },
   {
@@ -485,7 +485,7 @@ export const AREAS: AreaPage[] = [
     faqs: [
       { q: "Do you cover Osterley and Spring Grove?", a: "Yes, all of TW7 including Osterley, Spring Grove and Old Isleworth." },
       { q: "How much is a repair in Isleworth?", a: "£75 for freestanding appliances, £90 for integrated and £110 for American-style fridge freezers." },
-      { q: "Can you come the same day?", a: "Call before 6pm and we aim to reach you the same day; next-day slots are always available." },
+      { q: "Can you come the same day?", a: "Call before 9pm and we aim to reach you the same day; next-day slots are always available." },
     ],
   },
   {
@@ -500,7 +500,7 @@ export const AREAS: AreaPage[] = [
     distance: "about 8 miles from our Stanwell base",
     intro: [
       "Twickenham, Whitton and Strawberry Hill are a straightforward drive from our Stanwell base, and we cover TW1 and TW2 for same-day and next-day repairs.",
-      "We repair freestanding and integrated washing machines, built-in ovens, dishwashers, fridge freezers and tumble dryers, with a fixed repair price and a 60-day warranty on parts and labour.",
+      "We repair freestanding and integrated washing machines, built-in ovens, dishwashers, fridge freezers and tumble dryers, with a fixed repair price and a 60-day warranty on parts.",
     ],
     neighbourhoods: ["Twickenham town centre", "Whitton", "Strawberry Hill", "St Margarets", "Twickenham Green", "Heatham"],
     local: {
@@ -510,7 +510,7 @@ export const AREAS: AreaPage[] = [
     faqs: [
       { q: "Do you cover Whitton and Strawberry Hill?", a: "Yes, along with St Margarets, Twickenham Green and the rest of TW1 and TW2." },
       { q: "Do you repair Miele and Neff appliances?", a: "Yes. We repair premium brands including Miele, Neff, Siemens and Bosch." },
-      { q: "How quickly can you get to Twickenham?", a: "Call before 6pm and we aim to visit the same day; otherwise next day." },
+      { q: "How quickly can you get to Twickenham?", a: "Call before 9pm and we aim to visit the same day; otherwise next day." },
     ],
   },
   {
@@ -524,7 +524,7 @@ export const AREAS: AreaPage[] = [
     postcodes: ["TW11", "TW12"],
     distance: "about 8 miles from our Stanwell base",
     intro: [
-      "Teddington, Hampton and Hampton Wick are reached quickly via Sunbury and the A316, so our engineers can often fit in a same-day visit when you call before 6pm.",
+      "Teddington, Hampton and Hampton Wick are reached quickly via Sunbury and the A316, so our engineers can often fit in a same-day visit when you call before 9pm.",
       "We repair washing machines, fridges and freezers, ovens and cookers, dishwashers and tumble dryers across TW11 and TW12, with a fixed price before any work starts.",
     ],
     neighbourhoods: ["Teddington", "Hampton Wick", "Hampton", "Hampton Hill", "Fulwell", "Broom Road area"],
@@ -535,7 +535,7 @@ export const AREAS: AreaPage[] = [
     faqs: [
       { q: "Do you cover Hampton and Hampton Hill?", a: "Yes, as well as Teddington, Hampton Wick and Fulwell." },
       { q: "Is there a call-out charge?", a: "No extra call-out charge is added. Our fixed price of £75 freestanding and £90 integrated includes the visit, diagnosis and labour." },
-      { q: "What warranty do I get?", a: "Every repair is guaranteed for 60 days on parts and labour." },
+      { q: "What warranty do I get?", a: "Every repair is guaranteed for 60 days on parts." },
     ],
   },
   {
@@ -560,7 +560,7 @@ export const AREAS: AreaPage[] = [
     faqs: [
       { q: "Do you cover Kew and Ham?", a: "Yes, along with Richmond, North Sheen, Petersham and Richmond Hill." },
       { q: "Do you repair integrated appliances in flats?", a: "Yes. Integrated appliances are a fixed £90 repair price." },
-      { q: "Can you come today?", a: "Call before 6pm and we aim to be with you the same day." },
+      { q: "Can you come today?", a: "Call before 9pm and we aim to be with you the same day." },
     ],
   },
   {
@@ -574,7 +574,7 @@ export const AREAS: AreaPage[] = [
     postcodes: ["KT1", "KT2", "KT6"],
     distance: "about 10 miles from our Stanwell base",
     intro: [
-      "Kingston upon Thames, Surbiton and Norbiton are well within our service area, reached via Hampton and Hampton Wick. We offer same-day visits when you call before 6pm.",
+      "Kingston upon Thames, Surbiton and Norbiton are well within our service area, reached via Hampton and Hampton Wick. We offer same-day visits when you call before 9pm.",
       "Our engineers repair washing machines, fridge freezers (including American-style), ovens, cookers, dishwashers and tumble dryers across KT1, KT2 and KT6.",
     ],
     neighbourhoods: ["Kingston town centre", "Norbiton", "Kingston Hill", "Coombe", "Canbury", "Surbiton"],
@@ -610,7 +610,7 @@ export const AREAS: AreaPage[] = [
     faqs: [
       { q: "Do you cover Grove Park and Strand on the Green?", a: "Yes, along with Turnham Green, Gunnersbury, Bedford Park and the rest of W4." },
       { q: "Do you repair built-in ovens?", a: "Yes, built-in single and double ovens at a fixed £90 repair price." },
-      { q: "Can you come the same day?", a: "Call before 6pm and we aim to reach you the same day." },
+      { q: "Can you come the same day?", a: "Call before 9pm and we aim to reach you the same day." },
     ],
   },
   {
@@ -624,7 +624,7 @@ export const AREAS: AreaPage[] = [
     postcodes: ["W7", "W13", "W5"],
     distance: "about 10 miles from our Stanwell base",
     intro: [
-      "Hanwell, West Ealing and Ealing are just east of Southall, an area our engineers already cover every week. We offer same-day visits when you call before 6pm.",
+      "Hanwell, West Ealing and Ealing are just east of Southall, an area our engineers already cover every week. We offer same-day visits when you call before 9pm.",
       "We repair washing machines, fridge freezers, ovens and cookers, dishwashers and tumble dryers across W7, W13 and W5, with a fixed repair price and a 60-day warranty.",
     ],
     neighbourhoods: ["Hanwell", "Boston Manor", "West Ealing", "Northfields", "Ealing Broadway", "Pitshanger"],
@@ -659,7 +659,7 @@ export const AREAS: AreaPage[] = [
     },
     faqs: [
       { q: "Do you cover Wealdstone and Kenton?", a: "Yes, along with Harrow, Harrow on the Hill, South Harrow, West Harrow and Rayners Lane." },
-      { q: "Can you come the same day to Harrow?", a: "Call early. Before 6pm we aim to reach you the same day, and next-day slots are always available." },
+      { q: "Can you come the same day to Harrow?", a: "Call early. Before 9pm we aim to reach you the same day, and next-day slots are always available." },
       { q: "How much does it cost?", a: "£75 freestanding, £90 integrated and £110 American-style fridge freezers." },
     ],
   },
@@ -736,7 +736,7 @@ export const AREAS: AreaPage[] = [
     faqs: [
       { q: "Do you cover Cookham and Bray?", a: "Yes, along with Maidenhead, Furze Platt, Cox Green, Holyport and Twyford." },
       { q: "How much is a fridge freezer repair in Maidenhead?", a: "£75 freestanding, £90 integrated and £110 for an American-style fridge freezer." },
-      { q: "Can you come today?", a: "Call before 6pm and we aim to reach you the same day." },
+      { q: "Can you come today?", a: "Call before 9pm and we aim to reach you the same day." },
     ],
   },
   {
