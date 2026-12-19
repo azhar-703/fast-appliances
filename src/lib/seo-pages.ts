@@ -279,8 +279,8 @@ export const AREAS: AreaPage[] = [
     ],
     neighbourhoods: ["Staines town centre", "Laleham", "Egham Hythe", "Knowle Green", "Shortwood", "Riverside", "Penton Park"],
     local: {
-      heading: "Flats, new builds and rentals in Staines",
-      body: "Many of the newer apartment blocks around Staines have integrated appliances behind kitchen doors. We repair integrated washing machines, dishwashers and fridge freezers in place for a £90 fixed repair price, and we work with landlords and letting agents who need a repair done quickly between tenants.",
+      heading: "Flats, rentals and integrated kitchens",
+      body: "We repair integrated washing machines, dishwashers and fridge freezers in place for a £90 fixed price. If you're a landlord or letting agent, we can get a repair done quickly between tenants and invoice you directly.",
     },
     faqs: [
       { q: "Do you cover all of TW18?", a: "Yes, all of Staines-upon-Thames and Laleham are well within our 50-mile service area." },
@@ -304,8 +304,8 @@ export const AREAS: AreaPage[] = [
     ],
     neighbourhoods: ["Ashford town centre", "Ashford Common", "Chattern Hill", "Clockhouse Lane", "Ashford Manor", "near Ashford station"],
     local: {
-      heading: "Family homes, busy appliances",
-      body: "Larger families mean washing machines and dishwashers run every day, so worn bearings, blocked pumps and failed heaters are the faults we see most in Ashford. Most are fixed in one visit from parts we carry in the van.",
+      heading: "Common repairs in Ashford",
+      body: "Worn bearings, blocked pumps and failed heaters are everyday faults on washing machines and dishwashers. Most are fixed in one visit from parts we carry in the van.",
     },
     faqs: [
       { q: "Is this Ashford in Middlesex or Kent?", a: "We cover Ashford in Middlesex (Surrey), postcode TW15, near Staines and Heathrow, not Ashford in Kent." },
@@ -354,8 +354,8 @@ export const AREAS: AreaPage[] = [
     ],
     neighbourhoods: ["Feltham", "Bedfont", "East Bedfont", "Hanworth", "Hounslow", "Hounslow West", "Cranford", "Heston"],
     local: {
-      heading: "Busy households near Heathrow",
-      body: "Many homes near Heathrow are shared or multi-generational, so appliances work hard. Washing machine drain pumps, fridge freezer fans and oven elements are the most common repairs we carry out here, and most are finished in a single visit.",
+      heading: "Repairs near Heathrow",
+      body: "Washing machine drain pumps, fridge freezer fans and oven elements are common repairs, and most are finished in a single visit.",
     },
     faqs: [
       { q: "Which Hounslow postcodes do you cover?", a: "All of them, including TW3, TW4 and TW5, plus Feltham (TW13) and Bedfont (TW14)." },
@@ -379,8 +379,8 @@ export const AREAS: AreaPage[] = [
     ],
     neighbourhoods: ["Hayes Town", "Harlington", "Yeading", "Hayes End", "Southall", "Norwood Green", "Dormers Wells"],
     local: {
-      heading: "Large-family appliances and American fridges",
-      body: "Hayes and Southall have plenty of larger households with big-capacity washing machines and American-style fridge freezers. We repair both, with American fridge freezers at a fixed £110 repair price, including water dispensers and ice makers.",
+      heading: "Big appliances and American fridges",
+      body: "We repair large-capacity washing machines and American-style fridge freezers, including water dispensers and ice makers. American-style models are a fixed £110.",
     },
     faqs: [
       { q: "Do you cover Harlington and Yeading?", a: "Yes, as well as Hayes Town, Hayes End and all of Southall." },
@@ -404,8 +404,8 @@ export const AREAS: AreaPage[] = [
     ],
     neighbourhoods: ["West Drayton", "Yiewsley", "Harmondsworth", "Sipson", "Uxbridge", "Cowley", "Hillingdon", "Ickenham"],
     local: {
-      heading: "Student lets and rented homes",
-      body: "With Brunel University nearby, Uxbridge has many shared houses where one appliance serves a lot of people. We work with landlords to get washing machines and fridges back up and running quickly, and can invoice the landlord or agent directly.",
+      heading: "Rented homes and shared houses",
+      body: "We work with landlords and letting agents to get washing machines and fridges in shared houses near Brunel University, and other rented homes, working again quickly. We can invoice the landlord or agent directly.",
     },
     faqs: [
       { q: "Do you cover Harmondsworth and Sipson?", a: "Yes, along with West Drayton, Yiewsley, Cowley, Hillingdon, Ickenham and Uxbridge." },
@@ -430,7 +430,7 @@ export const AREAS: AreaPage[] = [
     neighbourhoods: ["Sunbury-on-Thames", "Sunbury Common", "Lower Sunbury", "Shepperton", "Upper Halliford", "Charlton Village", "Littleton"],
     local: {
       heading: "Built-in kitchens done carefully",
-      body: "Many homes in Sunbury and Shepperton have fitted kitchens with built-in ovens and integrated dishwashers and fridges. Our engineers take care removing and refitting integrated appliances without damaging the kitchen units or flooring.",
+      body: "We take care removing and refitting built-in ovens and integrated dishwashers and fridges, so your kitchen units and flooring aren't damaged.",
     },
     faqs: [
       { q: "Do you cover Upper Halliford and Littleton?", a: "Yes, as well as Sunbury-on-Thames, Sunbury Common and Shepperton." },
@@ -455,7 +455,7 @@ export const AREAS: AreaPage[] = [
     neighbourhoods: ["Egham", "Englefield Green", "Thorpe", "Virginia Water", "Old Windsor", "Windsor", "Datchet", "Langley", "Slough"],
     local: {
       heading: "Student houses and family homes",
-      body: "Egham and Englefield Green have many shared student houses near Royal Holloway, while Windsor and Slough have a mix of family homes and flats. Washing machines and fridges in shared houses work especially hard, and we can invoice landlords directly.",
+      body: "We repair appliances in shared houses near Royal Holloway and in homes and flats across Windsor and Slough, and we can invoice landlords directly.",
     },
     faqs: [
       { q: "Do you cover Virginia Water and Thorpe?", a: "Yes, along with Egham, Englefield Green, Old Windsor, Windsor, Datchet, Langley and Slough." },
@@ -479,8 +479,8 @@ export const AREAS: AreaPage[] = [
     ],
     neighbourhoods: ["Old Isleworth", "Spring Grove", "Osterley", "Worton", "Busch Corner", "St Margarets (TW7 side)"],
     local: {
-      heading: "Older terraces, tight kitchens",
-      body: "Many Isleworth homes have compact kitchens where the washing machine or dishwasher is squeezed into a narrow gap. Our engineers take care sliding appliances out and back without damaging worktops or flooring, and check the hoses and waste pipes while they're there.",
+      heading: "Tight kitchens",
+      body: "If your washing machine or dishwasher is squeezed into a narrow gap, we slide it out and back carefully without damaging worktops or flooring, and check the hoses and waste pipes while it's out.",
     },
     faqs: [
       { q: "Do you cover Osterley and Spring Grove?", a: "Yes, all of TW7 including Osterley, Spring Grove and Old Isleworth." },
@@ -505,7 +505,7 @@ export const AREAS: AreaPage[] = [
     neighbourhoods: ["Twickenham town centre", "Whitton", "Strawberry Hill", "St Margarets", "Twickenham Green", "Heatham"],
     local: {
       heading: "Fitted kitchens and premium brands",
-      body: "Twickenham homes often have fitted kitchens with built-in Bosch, Neff, Siemens and Miele appliances. We repair integrated appliances in place for a £90 fixed repair price and use genuine or manufacturer-approved parts wherever possible.",
+      body: "We repair integrated Bosch, Neff, Siemens and Miele appliances in place for a £90 fixed price, using genuine or manufacturer-approved parts wherever possible.",
     },
     faqs: [
       { q: "Do you cover Whitton and Strawberry Hill?", a: "Yes, along with St Margarets, Twickenham Green and the rest of TW1 and TW2." },
@@ -529,8 +529,8 @@ export const AREAS: AreaPage[] = [
     ],
     neighbourhoods: ["Teddington", "Hampton Wick", "Hampton", "Hampton Hill", "Fulwell", "Broom Road area"],
     local: {
-      heading: "Family homes with hard-working appliances",
-      body: "Larger family houses around Teddington and Hampton often run a washing machine and tumble dryer every day. Worn drum bearings, blocked dryer filters and failed heating elements are the faults we see most, and most are fixed in one visit.",
+      heading: "Washers and dryers that run every day",
+      body: "Worn drum bearings, blocked dryer filters and failed heating elements are common faults on machines that get used a lot. Most are fixed in one visit.",
     },
     faqs: [
       { q: "Do you cover Hampton and Hampton Hill?", a: "Yes, as well as Teddington, Hampton Wick and Fulwell." },
@@ -555,7 +555,7 @@ export const AREAS: AreaPage[] = [
     neighbourhoods: ["Richmond town centre", "Kew", "North Sheen", "East Sheen (TW10 side)", "Ham", "Petersham", "Richmond Hill"],
     local: {
       heading: "Flats, period homes and parking",
-      body: "Richmond has many period conversions and flats with integrated kitchens. We repair integrated washing machines, dishwashers and fridge freezers in place, and plan our visits around local parking so the engineer can get to you on time.",
+      body: "We repair integrated washing machines, dishwashers and fridge freezers in place, and plan visits around local parking so the engineer gets to you on time.",
     },
     faqs: [
       { q: "Do you cover Kew and Ham?", a: "Yes, along with Richmond, North Sheen, Petersham and Richmond Hill." },
@@ -580,7 +580,7 @@ export const AREAS: AreaPage[] = [
     neighbourhoods: ["Kingston town centre", "Norbiton", "Kingston Hill", "Coombe", "Canbury", "Surbiton"],
     local: {
       heading: "Student lets and new-build flats",
-      body: "Kingston has a large student population and many newer apartment blocks. We regularly repair washing machines and fridges in shared houses and integrated appliances in new-build flats, and we can invoice landlords and letting agents directly.",
+      body: "We repair washing machines and fridges in shared houses and integrated appliances in newer flats, and we can invoice landlords and letting agents directly.",
     },
     faqs: [
       { q: "Do you cover Surbiton?", a: "Yes, along with Kingston, Norbiton, Kingston Hill and Coombe." },
@@ -605,7 +605,7 @@ export const AREAS: AreaPage[] = [
     neighbourhoods: ["Chiswick High Road", "Turnham Green", "Gunnersbury", "Grove Park", "Strand on the Green", "Bedford Park"],
     local: {
       heading: "Period houses, modern kitchens",
-      body: "Chiswick's Victorian and Edwardian houses often have modern fitted kitchens with built-in ovens, integrated dishwashers and premium brands. Our engineers repair them carefully in place, using genuine or manufacturer-approved parts.",
+      body: "We repair built-in ovens, integrated dishwashers and premium brands carefully in place, using genuine or manufacturer-approved parts.",
     },
     faqs: [
       { q: "Do you cover Grove Park and Strand on the Green?", a: "Yes, along with Turnham Green, Gunnersbury, Bedford Park and the rest of W4." },
@@ -629,8 +629,8 @@ export const AREAS: AreaPage[] = [
     ],
     neighbourhoods: ["Hanwell", "Boston Manor", "West Ealing", "Northfields", "Ealing Broadway", "Pitshanger"],
     local: {
-      heading: "Busy family homes and conversions",
-      body: "Hanwell and Ealing have a mix of family houses and flat conversions. Washing machines that won't drain and fridge freezers that have stopped cooling are the most common call-outs, and most are fixed in a single visit from parts we carry in the van.",
+      heading: "Common repairs in Ealing",
+      body: "Washing machines that won't drain and fridge freezers that won't cool are common call-outs, and most are fixed in a single visit from parts we carry in the van.",
     },
     faqs: [
       { q: "Do you cover Northfields and Boston Manor?", a: "Yes, along with Hanwell, West Ealing, Ealing Broadway and Pitshanger." },
@@ -654,8 +654,8 @@ export const AREAS: AreaPage[] = [
     ],
     neighbourhoods: ["Harrow town centre", "Harrow on the Hill", "South Harrow", "Wealdstone", "Rayners Lane", "Kenton", "West Harrow"],
     local: {
-      heading: "Larger households, bigger appliances",
-      body: "Many Harrow households run large-capacity washing machines and American-style fridge freezers. We repair both, including American fridge water dispensers and ice makers, at a fixed £110 repair price for American-style models.",
+      heading: "Large washing machines and American fridges",
+      body: "From big-drum washing machines to American-style fridge freezers with ice makers, we repair both. American-style fridge freezers are a fixed £110.",
     },
     faqs: [
       { q: "Do you cover Wealdstone and Kenton?", a: "Yes, along with Harrow, Harrow on the Hill, South Harrow, West Harrow and Rayners Lane." },
@@ -705,8 +705,8 @@ export const AREAS: AreaPage[] = [
     ],
     neighbourhoods: ["Wokingham town centre", "Winnersh", "Finchampstead", "Crowthorne", "Bracknell", "Binfield", "Warfield", "Sandhurst"],
     local: {
-      heading: "Newer estates and fitted kitchens",
-      body: "Many homes around Wokingham, Bracknell and Warfield are on newer estates with fully fitted kitchens and integrated appliances. We repair integrated washing machines, dishwashers and fridge freezers in place for a fixed £90 repair price.",
+      heading: "Fitted kitchens and integrated appliances",
+      body: "We repair integrated washing machines, dishwashers and fridge freezers in place for a fixed £90.",
     },
     faqs: [
       { q: "Do you cover Crowthorne and Sandhurst?", a: "Yes, along with Wokingham, Winnersh, Finchampstead, Bracknell, Binfield and Warfield." },
@@ -731,7 +731,7 @@ export const AREAS: AreaPage[] = [
     neighbourhoods: ["Maidenhead town centre", "Furze Platt", "Pinkneys Green", "Cox Green", "Bray", "Cookham", "Holyport", "Twyford"],
     local: {
       heading: "Between Slough and Reading",
-      body: "Because Maidenhead is on our route between Slough and Reading, it's often easy to fit in a same-day visit. Built-in ovens, integrated dishwashers and American-style fridge freezers are common here, and we repair all of them.",
+      body: "Maidenhead is on our route between Slough and Reading, so it's often easy to fit in a same-day visit. We repair built-in ovens, integrated dishwashers and American-style fridge freezers.",
     },
     faqs: [
       { q: "Do you cover Cookham and Bray?", a: "Yes, along with Maidenhead, Furze Platt, Cox Green, Holyport and Twyford." },
