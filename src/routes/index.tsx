@@ -506,7 +506,17 @@ const TIME_SLOTS = Array.from({ length: 8 }, (_, i) => {
     hour === 12 ? "12:00 pm" : hour < 12 ? `${hour}:00 am` : `${hour - 12}:00 pm`;
   return { value: `${hour}:00`, label };
 });
+// Which appliance each service covers, with the letter code used in job references.
+type ApplianceChoice = { label: string; code: "W" | "F" | "D" | "DH" | "C" | "O" | "M" };
+const APPLIANCE_CHOICES: Record<string, ApplianceChoice[]> = {
+  "Washing Machines": [{ label: "Washing machine", code: "W" }],
+  "Fridges & Freezers": [{ label: "Fridge or freezer", code: "F" }],
+  "Ovens & cookers": [{ label: "Oven", code: "O" }, { label: "Cooker", code: "C" }],
+  "Dryers & Dishwashers": [{ label: "Tumble dryer", code: "D" }, { label: "Dishwasher", code: "DH" }],
+  Microwaves: [{ label: "Microwave", code: "M" }],
+};
 type BookingData = {
+  appliance: string;
   manufacturer: string;
   installType: InstallOption | "";
   model: string;
@@ -521,6 +531,7 @@ type BookingData = {
   time: string;
 };
 const EMPTY: BookingData = {
+  appliance: "",
   manufacturer: "",
   installType: "",
   model: "",
@@ -625,8 +636,16 @@ function BookingDialog({
   };
   const update = <K extends keyof BookingData>(k: K, v: BookingData[K]) =>
     setData((d) => ({ ...d, [k]: v, ...(k === "day" ? { time: "" } : {}) }));
+  const choices = service ? APPLIANCE_CHOICES[service.title] ?? [] : [];
+  const chosen: ApplianceChoice | undefined =
+    choices.length === 1 ? choices[0] : choices.find((c) => c.label === data.appliance);
+  const applianceLabel = chosen?.label ?? service?.title ?? "appliance";
   const canNext =
-    (step === 1 && data.manufacturer.trim() && data.installType && data.fault.trim().length >= 3) ||
+    (step === 1 &&
+      (choices.length <= 1 || !!chosen) &&
+      data.manufacturer.trim() &&
+      data.installType &&
+      data.fault.trim().length >= 3) ||
     (step === 2 &&
       data.address.trim().length >= 3 &&
       data.town.trim().length >= 2 &&
@@ -665,6 +684,8 @@ function BookingDialog({
           price: data.installType
             ? Number(service.pricing[data.installType as InstallOption]) - (xmasOfferOn() ? XMAS_DISCOUNT : 0)
             : undefined,
+          refPrefix: chosen?.code,
+          applianceLabel: chosen?.label,
         },
         }),
         new Promise<null>((resolve) => setTimeout(() => resolve(null), 15000)),
@@ -715,7 +736,7 @@ function BookingDialog({
     ? [
         "New booking request (website)",
         ...(ref ? [`Job reference: ${ref}`] : []),
-        `Appliance: ${service.title} (${data.installType})`,
+        `Appliance: ${applianceLabel} (${data.installType})`,
         `Brand: ${data.manufacturer.trim()}`,
         `Model number: ${data.model.trim() || "not given"}`,
         `Fault: ${data.fault.trim()}`,
@@ -730,7 +751,7 @@ function BookingDialog({
       ].join("\n")
     : "";
   const buildSubject = (ref: string) =>
-    `Booking request${ref ? ` ${ref}` : ""}: ${service?.title ?? "appliance"} – ${dayLabel} ${slotLabel} – ${data.postcode.trim().toUpperCase()}`;
+    `Booking request${ref ? ` ${ref}` : ""}: ${applianceLabel} – ${dayLabel} ${slotLabel} – ${data.postcode.trim().toUpperCase()}`;
   const bookingMessage = buildMessage(jobRef);
   const emailSubject = buildSubject(jobRef);
   const whatsappHref = `https://wa.me/447827045534?text=${encodeURIComponent(bookingMessage)}`;
@@ -779,6 +800,26 @@ function BookingDialog({
             <form onSubmit={submit} className="mt-4 space-y-4">
               {step === 1 && (
                 <div className="space-y-4">
+                  {choices.length > 1 && (
+                    <Field label="Which appliance?">
+                      <div className="grid grid-cols-2 gap-2">
+                        {choices.map((c) => (
+                          <button
+                            key={c.code}
+                            type="button"
+                            onClick={() => update("appliance", c.label)}
+                            className={`rounded-xl border px-3 py-3 text-sm font-medium transition-colors ${
+                              data.appliance === c.label
+                                ? "border-accent bg-accent/10 text-foreground"
+                                : "border-border bg-card text-muted-foreground hover:bg-muted"
+                            }`}
+                          >
+                            {c.label}
+                          </button>
+                        ))}
+                      </div>
+                    </Field>
+                  )}
                   <Field label="Manufacturer">
                     <input
                       autoFocus
