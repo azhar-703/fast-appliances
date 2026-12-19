@@ -12,6 +12,11 @@ export const createBooking = createServerFn({ method: "POST" })
       email: z.string().email(),
       bookingDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
       bookingTime: z.string().regex(/^\d{1,2}:\d{2}(:\d{2})?$/),
+      model: z.string().max(100).optional(),
+      fault: z.string().max(1000).optional(),
+      address: z.string().max(200).optional(),
+      town: z.string().max(100).optional(),
+      price: z.number().nonnegative().max(2000).optional(),
     }),
   )
   .handler(async ({ data }) => {
@@ -38,10 +43,53 @@ export const createBooking = createServerFn({ method: "POST" })
       return { ok: false as const, error: "slot_taken" as const };
     }
     if (insertError || !inserted) console.error("Booking insert failed:", insertError);
-    if (insertError || !inserted) {
-      return { ok: false as const, error: "insert_failed" as const };
+    // Job reference from the database id (or random if the save failed), then email the
+    // customer their confirmation. Both happen whether or not the database save worked.
+    const { makeJobRef, sendCustomerConfirmation } = await import("./customer-email.server");
+    let ref = makeJobRef();
+    if (inserted) {
+      // Extra details go in a second step, so the booking itself is still saved if these
+      // columns have not been added to the database yet (see supabase/bookings-extra-columns.sql).
+      const extra = {
+        address: data.address?.trim() || null,
+        town: data.town?.trim() || null,
+        model: data.model?.trim() || null,
+        fault: data.fault?.trim() || null,
+        amount_pennies: typeof data.price === "number" ? Math.round(data.price * 100) : null,
+      };
+      for (let attempt = 0; attempt < 5; attempt++) {
+        const { error: extraError } = await supabaseAdmin
+          .from("bookings")
+          .update({ ...extra, job_ref: ref } as never)
+          .eq("id", inserted.id);
+        if (extraError?.code === "23505") {
+          ref = makeJobRef(); // that reference is already used: pick another
+          continue;
+        }
+        if (extraError) console.error("Booking extra details not saved:", extraError);
+        break;
+      }
     }
-    return { ok: true as const, error: null, bookingId: inserted.id };
+    const confirmationSent = await sendCustomerConfirmation({
+      ref,
+      customerName: data.customerName,
+      email: data.email,
+      serviceTitle: data.serviceTitle,
+      installType: data.installType,
+      manufacturer: data.manufacturer,
+      model: data.model?.trim() ?? "",
+      fault: data.fault?.trim() ?? "",
+      address: data.address?.trim() ?? "",
+      town: data.town?.trim() ?? "",
+      postcode: data.postcode,
+      bookingDate: data.bookingDate,
+      bookingTime,
+      price: data.price,
+    });
+    if (insertError || !inserted) {
+      return { ok: false as const, error: "insert_failed" as const, ref, confirmationSent };
+    }
+    return { ok: true as const, error: null, bookingId: inserted.id, ref, confirmationSent };
   });
 // The booking email is sent from the customer's browser through Web3Forms (its free plan only
 // accepts browser submissions). The access key is set in Hostinger as WEB3FORMS_KEY, so it is
