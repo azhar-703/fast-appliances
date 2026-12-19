@@ -30,7 +30,7 @@ export function MobileCallBar({ bookHref = "/#services" }: { bookHref?: string }
   );
 }
 
-// Same-day visits are booked until 6pm UK time; after that the next slot is tomorrow.
+// Same-day visits are booked until 9pm UK time; after that the next slot is tomorrow.
 export function sameDayStatus(now = new Date()) {
   const parts = new Intl.DateTimeFormat("en-GB", {
     timeZone: "Europe/London",
@@ -38,8 +38,8 @@ export function sameDayStatus(now = new Date()) {
     hour12: false,
   }).formatToParts(now);
   const hour = Number(parts.find((p) => p.type === "hour")?.value ?? 12);
-  const open = hour < 18;
+  const open = hour < 21;
   return open
-    ? { open: true, text: "Same-day visits available now. Call before 6pm." }
+    ? { open: true, text: "Same-day visits available now. Call before 9pm." }
     : { open: false, text: "Same-day slots have closed. Book now for tomorrow from 8am." };
 }
