@@ -18,7 +18,7 @@ export const JOB_PHOTOS = {
   stovesRangeCooker: photo("stoves-electric-range-cooker-repair", "Stoves electric range cooker repair"),
   ceramicHob: photo("ceramic-hob-repair", "Ceramic hob repair"),
   builtInDoubleOven: photo("built-in-double-oven-repair", "Built-in double oven repair"),
-  integratedDishwasher: photo("integrated-dishwasher-repair", "Integrated dishwasher repair"),
+  integratedDishwasher: photo("integrated-dishwasher-open-repair", "Integrated dishwasher repair"),
   hotpointDishwasher: photo("hotpoint-dishwasher-repair", "Hotpoint dishwasher repair"),
   boschTumbleDryer: photo("bosch-tumble-dryer-repair", "Bosch tumble dryer repair"),
   samsungMicrowave: photo("samsung-microwave-repair", "Samsung microwave repair"),
