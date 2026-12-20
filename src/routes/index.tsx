@@ -400,7 +400,12 @@ function Index() {
       <section aria-label="Areas we cover" className="border-y border-border bg-white py-12">
         <div className="mx-auto max-w-7xl px-5 sm:px-6">
           <h2 className="display text-3xl">Areas we cover</h2>
-          <p className="mt-2 text-muted-foreground">We're based in Stanwell and cover West London, Surrey, Berkshire and Buckinghamshire, out as far as Reading and High Wycombe.</p>
+          <p className="mt-2 text-muted-foreground">
+            We're based in <a href="/areas/stanwell" className="font-medium text-foreground underline underline-offset-2 hover:text-accent">Stanwell</a>, close to{" "}
+            <a href="/areas/staines-upon-thames" className="font-medium text-foreground underline underline-offset-2 hover:text-accent">Staines-upon-Thames</a>,{" "}
+            <a href="/areas/ashford" className="font-medium text-foreground underline underline-offset-2 hover:text-accent">Ashford</a> and{" "}
+            <a href="/areas/feltham-hounslow" className="font-medium text-foreground underline underline-offset-2 hover:text-accent">Feltham and Hounslow</a>, and cover West London, Surrey, Berkshire and Buckinghamshire, out as far as Reading and High Wycombe.
+          </p>
           <ul className="mt-6 flex flex-wrap gap-2">
             {AREA_PAGES.map((a) => (
               <li key={a.slug}>
