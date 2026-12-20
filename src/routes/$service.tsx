@@ -2,6 +2,8 @@ import { createFileRoute, notFound } from "@tanstack/react-router";
 import { CheckCircle2 } from "lucide-react";
 import { SeoPageLayout, LinkGrid } from "@/components/SeoPageLayout";
 import { ExplodedWasher } from "@/components/ExplodedWasher";
+import { JobPhotoGallery } from "@/components/JobPhotoGallery";
+import { SERVICE_GALLERY, SERVICE_HERO } from "@/lib/job-photos";
 import { BRANDS } from "@/lib/seo-brands";
 import { AREAS, PROVIDER_REF, SERVICES, SITE_URL, SERVICE_IMAGES, comboHref, findService, isComboPage } from "@/lib/seo-pages";
 
@@ -48,6 +50,7 @@ function ServicePageView() {
       faqs={page.faqs}
       jsonLd={[serviceLd]}
       heroImage={SERVICE_IMAGES[page.slug]}
+      heroAlt={SERVICE_HERO[page.slug]?.alt}
       bookHref={`/?book=${page.slug}`}
     >
       {page.intro.slice(1).map((p) => (
@@ -82,6 +85,13 @@ function ServicePageView() {
           ))}
         </div>
       </section>
+
+      {(SERVICE_GALLERY[page.slug]?.length ?? 0) > 1 && (
+        <section className="mt-12">
+          <h2 className="display text-2xl">Photos from our {page.name.toLowerCase()} repairs</h2>
+          <JobPhotoGallery photos={SERVICE_GALLERY[page.slug]} className="mt-5" />
+        </section>
+      )}
 
       <section className="mt-12">
         <h2 className="display text-2xl">Brands we repair</h2>

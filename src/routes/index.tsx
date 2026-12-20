@@ -31,6 +31,8 @@ import { CoverageChecker } from "@/components/CoverageChecker";
 import { SiteFooter } from "@/components/SeoPageLayout";
 import { MobileCallBar, sameDayStatus } from "@/components/MobileCallBar";
 import { ExplodedWasher } from "@/components/ExplodedWasher";
+import { JobPhotoGallery } from "@/components/JobPhotoGallery";
+import { HOME_GALLERY, JOB_PHOTOS, smallSrc, type JobPhoto } from "@/lib/job-photos";
 import { BUSINESS_ID, SERVICES as SERVICE_PAGES } from "@/lib/seo-pages";
 import {
   Dialog,
@@ -127,7 +129,7 @@ type Service = {
   installOptions: InstallOption[];
   pricing: Partial<Record<InstallOption, number>>;
   pages: { href: string; label: string }[];
-  image: string;
+  photo: JobPhoto;
 };
 const services: Service[] = [
   {
@@ -136,7 +138,7 @@ const services: Service[] = [
     desc: "Won't drain, won't spin, leaking, banging about or showing an error code.",
     installOptions: ["Freestanding", "Integrated"],
     pricing: { Freestanding: 75, Integrated: 90 },
-    image: "/images/appliances/washer.webp",
+    photo: JOB_PHOTOS.boschIntegratedWasher,
     pages: [{ href: "/washing-machine-repair", label: "Washing machine repair" }],
   },
   {
@@ -145,7 +147,7 @@ const services: Service[] = [
     desc: "Not getting cold, frosting up or leaking water. American-style ones too.",
     installOptions: ["Freestanding", "Integrated", "American style"],
     pricing: { Freestanding: 75, Integrated: 90, "American style": 110 },
-    image: "/images/appliances/fridge.webp",
+    photo: JOB_PHOTOS.americanFridgeFreezer,
     pages: [{ href: "/fridge-freezer-repair", label: "Fridge freezer repair" }],
   },
   {
@@ -154,7 +156,7 @@ const services: Service[] = [
     desc: "Not heating up, fan stopped, tripping the electrics or burning everything on one side.",
     installOptions: ["Freestanding", "Integrated"],
     pricing: { Freestanding: 75, Integrated: 90 },
-    image: "/images/appliances/oven.webp",
+    photo: JOB_PHOTOS.stovesRangeCooker,
     pages: [{ href: "/oven-cooker-repair", label: "Oven and cooker repair" }],
   },
   {
@@ -163,7 +165,7 @@ const services: Service[] = [
     desc: "Dryers that won't heat or turn, and dishwashers that won't drain or leave the plates dirty.",
     installOptions: ["Freestanding", "Integrated"],
     pricing: { Freestanding: 75, Integrated: 90 },
-    image: "/images/appliances/dishwasher.webp",
+    photo: JOB_PHOTOS.integratedDishwasher,
     pages: [
       { href: "/tumble-dryer-repair", label: "Tumble dryer repair" },
       { href: "/dishwasher-repair", label: "Dishwasher repair" },
@@ -175,7 +177,7 @@ const services: Service[] = [
     desc: "Not heating, sparking, plate not turning or the door won't shut properly. Built-in and freestanding.",
     installOptions: ["Freestanding", "Integrated"],
     pricing: { Freestanding: 75, Integrated: 90 },
-    image: "/images/appliances/microwave.webp",
+    photo: JOB_PHOTOS.samsungMicrowave,
     pages: [{ href: "/microwave-repair", label: "Microwave repair" }],
   },
 ];
@@ -325,12 +327,12 @@ function Index() {
             {services.map((service) => (
               <li key={service.title} className="grid grid-cols-[88px_1fr] items-center gap-x-5 gap-y-3 p-4 sm:grid-cols-[120px_1fr_auto] sm:p-5">
                 <img
-                  src={service.image}
-                  alt={`3D illustration of a ${service.title.toLowerCase()}`}
+                  src={smallSrc(service.photo)}
+                  alt={service.photo.alt}
                   width={120}
                   height={120}
                   loading="lazy"
-                  className="h-[88px] w-[88px] object-contain sm:h-[120px] sm:w-[120px]"
+                  className="h-[88px] w-[88px] rounded-lg object-cover sm:h-[120px] sm:w-[120px]"
                 />
                 <div>
                   <h3 className="text-xl font-bold tracking-tight">{service.title}</h3>
@@ -415,6 +417,18 @@ function Index() {
               </li>
             ))}
           </ul>
+        </div>
+      </section>
+
+      <section id="our-work" className="bg-muted py-20 lg:py-28">
+        <div className="mx-auto max-w-7xl px-5 sm:px-6">
+          <div className="max-w-2xl">
+            <h2 className="display text-4xl sm:text-5xl">Photos from our repair jobs</h2>
+            <p className="mt-4 text-lg text-muted-foreground">
+              Real photos from our own jobs: washing machines, fridge freezers, ovens and hobs, dishwashers and tumble dryers.
+            </p>
+          </div>
+          <JobPhotoGallery photos={HOME_GALLERY} className="mt-10" />
         </div>
       </section>
 
@@ -1327,7 +1341,7 @@ function PriceTicket() {
             <p className="text-sm font-semibold text-muted-foreground">Fixed repair price</p>
             <p className="display mt-1 text-2xl">One price, agreed before we start</p>
           </div>
-          <img src="/images/appliances/washer.webp" alt="" width={84} height={84} className="-mt-2 h-[84px] w-[84px] object-contain" />
+          <img src={smallSrc(JOB_PHOTOS.boschIntegratedWasher)} alt="" width={84} height={84} className="-mt-2 h-[84px] w-[84px] rounded-lg object-cover" />
         </div>
         <dl className="mt-5 divide-y divide-dashed divide-border">
           {rows.map((r) => (

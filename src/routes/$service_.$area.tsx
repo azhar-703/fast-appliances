@@ -3,6 +3,7 @@ import { CheckCircle2, MapPin } from "lucide-react";
 import { SeoPageLayout, LinkGrid } from "@/components/SeoPageLayout";
 import { AREAS, CORE_AREA_SLUGS, PROVIDER_REF, SERVICES, SITE_URL, SERVICE_IMAGES, comboHref, isComboPage } from "@/lib/seo-pages";
 import { buildCombo } from "@/lib/seo-combo";
+import { SERVICE_HERO } from "@/lib/job-photos";
 
 // /$service/$area, e.g. /washing-machine-repair/staines-upon-thames.
 // The trailing underscore keeps this page separate from the /$service page layout.
@@ -56,6 +57,7 @@ function ComboPageView() {
       faqs={page.faqs}
       jsonLd={[serviceLd]}
       heroImage={SERVICE_IMAGES[service.slug]}
+      heroAlt={SERVICE_HERO[service.slug]?.alt}
       bookHref={`/?book=${service.slug}`}
     >
       <p className="text-lg leading-relaxed text-foreground/90">{page.coverage}</p>
