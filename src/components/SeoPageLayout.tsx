@@ -16,6 +16,7 @@ export function SeoPageLayout({
   jsonLd,
   bookHref = "/?book=1",
   heroImage,
+  heroAlt,
 }: {
   h1: string;
   lead: string;
@@ -25,6 +26,7 @@ export function SeoPageLayout({
   jsonLd: object[];
   bookHref?: string;
   heroImage?: string;
+  heroAlt?: string;
 }) {
   const breadcrumb = {
     "@context": "https://schema.org",
@@ -84,7 +86,7 @@ export function SeoPageLayout({
           <div aria-hidden className="hero-grid pointer-events-none absolute inset-0 opacity-[0.07]" />
           <div className="relative mx-auto max-w-5xl px-5 pb-14 pt-10 sm:px-6">
             {heroImage && (
-              <img src={heroImage} alt="" width={260} height={260} className="pointer-events-none absolute -bottom-2 right-4 hidden h-[260px] w-[260px] object-contain drop-shadow-2xl lg:block" />
+              <img src={heroImage} alt={heroAlt ?? ""} width={240} height={240} className="pointer-events-none absolute bottom-10 right-6 hidden h-[240px] w-[240px] rounded-2xl border-4 border-white/90 object-cover shadow-2xl lg:block" />
             )}
             <nav aria-label="Breadcrumb" className="text-xs text-primary-foreground/70">
               <a href="/" className="hover:text-primary-foreground">Home</a>
