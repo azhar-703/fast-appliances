@@ -40,10 +40,24 @@ export type AreaPage = {
   intro: string[];
   neighbourhoods: string[];
   local: { heading: string; body: string };
+  // Extra sections, used on the home-town pages closest to the Stanwell base.
+  more?: { heading: string; body: string }[];
+  // Fault guide slugs listed under "Quick checks before you book".
+  guides?: string[];
   faqs: Faq[];
 };
 
-const BRANDS_COMMON = ["Bosch", "Samsung", "Hotpoint", "Indesit", "Beko", "LG", "Whirlpool", "Zanussi", "AEG", "Siemens", "Hoover", "Candy", "Miele", "Neff"];
+// Fault guides linked from the home-town pages.
+const HOME_TOWN_GUIDES = [
+  "washing-machine-not-draining",
+  "washing-machine-not-spinning",
+  "fridge-not-cooling",
+  "oven-not-heating-grill-works",
+  "dishwasher-not-cleaning",
+  "tumble-dryer-not-heating",
+];
+
+const BRANDS_COMMON =["Bosch", "Samsung", "Hotpoint", "Indesit", "Beko", "LG", "Whirlpool", "Zanussi", "AEG", "Siemens", "Hoover", "Candy", "Miele", "Neff"];
 
 export const SERVICES: ServicePage[] = [
   {
@@ -276,16 +290,34 @@ export const AREAS: AreaPage[] = [
     intro: [
       "Staines-upon-Thames is right on our doorstep. Our engineers are based in Stanwell, a few minutes away, so Staines is one of the areas where we can most often get to you the same day.",
       "We repair washing machines, fridge freezers, ovens, dishwashers, tumble dryers and microwaves in homes, flats and rental properties across the TW18 postcode, from the town centre and riverside flats to Laleham and Egham Hythe.",
+      "When you book, tell us the make, model and fault, or send a photo of the model label on WhatsApp. The engineer can then bring the most likely parts, so most Staines repairs are finished in one visit.",
     ],
     neighbourhoods: ["Staines town centre", "Laleham", "Egham Hythe", "Knowle Green", "Shortwood", "Riverside", "Penton Park"],
     local: {
       heading: "Flats, rentals and integrated kitchens",
       body: "We repair integrated washing machines, dishwashers and fridge freezers in place for a £90 fixed price. If you're a landlord or letting agent, we can get a repair done quickly between tenants and invoice you directly.",
     },
+    more: [
+      {
+        heading: "What we repair in Staines",
+        body: "Washing machines and washer dryers, fridge freezers including American-style models, electric ovens, cookers and hobs, dishwashers, tumble dryers and microwaves. We repair all the major brands, from Bosch, Hotpoint and Beko to Samsung, LG and Miele. We work on electric appliances only; for gas cookers and hobs you need a Gas Safe registered engineer.",
+      },
+    ],
+    guides: HOME_TOWN_GUIDES,
     faqs: [
       { q: "Do you cover all of TW18?", a: "Yes, all of Staines-upon-Thames and Laleham are well within our 50-mile service area." },
       { q: "How quickly can you get to Staines?", a: "Staines is a short drive from our base, so if you call before 9pm we can usually reach you the same day." },
       { q: "Can you work with my landlord or agent?", a: "Yes. We can invoice a landlord or letting agent directly; just let us know when you book." },
+      { q: "Is there a call-out fee in Staines?", a: "No separate call-out fee. The fixed price covers the visit, diagnosis and labour. If a part is needed, we tell you its price and ask before fitting it." },
+      { q: "Do you cover Laleham and Egham Hythe?", a: "Yes, both are covered, along with the rest of TW18." },
+      { q: "What if my appliance isn't worth repairing?", a: "The engineer will tell you honestly. If you decide not to go ahead with a part, you only pay the fixed price for the visit." },
+      { q: "How do I pay?", a: "The fixed price is paid to the engineer at the start of the visit, by cash or card. If a part is needed, you pay for it once you have agreed the price, before it is ordered or fitted." },
+      { q: "What does the 60-day warranty cover?", a: "The parts we fit. If one of them fails within 60 days, we replace it free of charge. This doesn't affect your statutory rights." },
+      { q: "How do I book a repair in Staines?", a: "Call or WhatsApp 07827 045534, or book online on this website. Tell us the make, model and fault, and we'll give you a time window." },
+      { q: "My appliance is still under the manufacturer's warranty. Can you help?", a: "Contact the manufacturer first, because a repair by someone else may affect their warranty. Once it's out of warranty, we can repair it." },
+      { q: "Do you repair American-style fridge freezers in Staines?", a: "Yes. The fixed price for an American-style fridge freezer is £110, covering the visit, diagnosis and labour. Parts are priced and agreed with you first." },
+      { q: "Can I book for tomorrow?", a: "Yes. Next-day appointments are always available, and same-day visits are often possible if you call before 9pm." },
+      { q: "Do you repair gas cookers in Staines?", a: "No. We repair electric ovens, cookers and hobs only. For gas, you need a Gas Safe registered engineer." },
     ],
   },
   {
@@ -301,16 +333,34 @@ export const AREAS: AreaPage[] = [
     intro: [
       "Ashford in Middlesex is one of our busiest areas. It's next door to our Stanwell base, so our engineers are often already nearby and can fit in same-day visits when you call before 9pm.",
       "We repair all major domestic appliances across TW15, including family homes around Ashford Common and the flats near the station, with a fixed repair price and a 60-day warranty.",
+      "Booking takes a couple of minutes by phone or WhatsApp. Send the make, model and fault, with a photo of the model label if you can, so the engineer can bring the right parts.",
     ],
     neighbourhoods: ["Ashford town centre", "Ashford Common", "Chattern Hill", "Clockhouse Lane", "Ashford Manor", "near Ashford station"],
     local: {
       heading: "Common repairs in Ashford",
       body: "Worn bearings, blocked pumps and failed heaters are everyday faults on washing machines and dishwashers. Most are fixed in one visit from parts we carry in the van.",
     },
+    more: [
+      {
+        heading: "What we repair in Ashford",
+        body: "Freestanding and integrated washing machines, washer dryers, fridge freezers, American-style fridge freezers, electric ovens and hobs, dishwashers, tumble dryers and microwaves. Integrated appliances are repaired in place, without taking the kitchen units apart. We don't work on gas appliances; for those you need a Gas Safe registered engineer.",
+      },
+    ],
+    guides: HOME_TOWN_GUIDES,
     faqs: [
       { q: "Is this Ashford in Middlesex or Kent?", a: "We cover Ashford in Middlesex (Surrey), postcode TW15, near Staines and Heathrow, not Ashford in Kent." },
       { q: "Do you charge a call-out fee on top?", a: "No extra call-out fee is added. Our fixed price of £75 for freestanding and £90 for integrated appliances includes the visit, diagnosis and labour." },
       { q: "Can I book for tomorrow morning?", a: "Yes, next-day appointments are always available." },
+      { q: "Do you cover Ashford Common and Chattern Hill?", a: "Yes, along with the rest of TW15, including the streets around Ashford station and Clockhouse Lane." },
+      { q: "Which brands do you repair?", a: "All the major brands, including Bosch, Hotpoint, Indesit, Beko, Samsung, LG, Whirlpool, AEG and Miele." },
+      { q: "Do you repair gas cookers in Ashford?", a: "No. We repair electric ovens, cookers and hobs only. For gas, please use a Gas Safe registered engineer." },
+      { q: "When do I pay?", a: "At the start of the visit, by cash or card. Any replacement part is priced and agreed with you first, and paid for before it is ordered or fitted." },
+      { q: "Do you repair American-style fridge freezers in Ashford?", a: "Yes. The fixed price for an American-style fridge freezer is £110, covering the visit, diagnosis and labour." },
+      { q: "What if the part fails after the repair?", a: "Every repair has a 60-day warranty on the parts we fit. If one fails in that time, call or WhatsApp us and we'll replace it free of charge." },
+      { q: "Can I book on WhatsApp?", a: "Yes. Send the make, model and fault to 07827 045534 on WhatsApp, with a photo of the model label if you can, and we'll give you a time window." },
+      { q: "What if my appliance isn't worth repairing?", a: "The engineer will tell you honestly if a repair isn't worth it. If you decide not to go ahead with a part, you only pay the fixed price." },
+      { q: "My appliance is still under the manufacturer's warranty. What should I do?", a: "Contact the manufacturer first, because a repair by someone else may affect their warranty. Once it's out of warranty, we can repair it." },
+      { q: "Can you work with my landlord or letting agent?", a: "Yes. Tenants can book directly, and we can send the invoice to the landlord or letting agent." },
     ],
   },
   {
@@ -326,16 +376,34 @@ export const AREAS: AreaPage[] = [
     intro: [
       "Stanwell is our home. Our engineers are based here, so Stanwell, Stanwell Moor and the streets around Heathrow's southern edge get the fastest response we can offer.",
       "Whether it's a washing machine that won't drain, a fridge that has stopped cooling or an oven that won't heat, we'll aim to be with you the same day if you call before 9pm.",
+      "Stanwell, Stanwell Moor and Wraysbury share the TW19 postcode, and all of it is covered. Tell us the make, model and fault when you book, and the engineer can bring the most likely parts.",
     ],
-    neighbourhoods: ["Stanwell village", "Stanwell Moor", "Town Lane", "Long Lane", "Bedfont Road area"],
+    neighbourhoods: ["Stanwell village", "Stanwell Moor", "Wraysbury", "Town Lane", "Long Lane", "Bedfont Road area"],
     local: {
       heading: "Your local repair team",
       body: "Being based in Stanwell means short travel times, so we can often fit in an urgent visit between other jobs. You get the same fixed price, the same genuine parts and the same 60-day warranty, from engineers who live and work locally.",
     },
+    more: [
+      {
+        heading: "What we repair in Stanwell",
+        body: "Washing machines, washer dryers, fridge freezers, American-style fridge freezers, electric ovens, cookers and hobs, dishwashers, tumble dryers and microwaves, freestanding or integrated. We repair all the major brands. We work on electric appliances only; for gas, please use a Gas Safe registered engineer.",
+      },
+    ],
+    guides: HOME_TOWN_GUIDES,
     faqs: [
       { q: "Where are you based?", a: "Our engineers are based in Stanwell, TW19, and cover up to 50 miles around." },
       { q: "Can you come within a few hours?", a: "In Stanwell we often can. Call before 9pm and we'll give you a time window." },
       { q: "Do you repair appliances in Stanwell Moor?", a: "Yes, Stanwell Moor and the whole of TW19 are covered." },
+      { q: "Do you cover Wraysbury?", a: "Yes. Wraysbury is in TW19, a short drive from our base." },
+      { q: "Is there a call-out fee?", a: "No separate call-out fee. The fixed price, £75 for freestanding and £90 for integrated appliances, covers the visit, diagnosis and labour." },
+      { q: "Do you repair gas cookers?", a: "No. We repair electric appliances only. For gas, please use a Gas Safe registered engineer." },
+      { q: "How do I pay?", a: "Pay the engineer at the start of the visit, by cash or card. Parts are priced and agreed with you first, and paid for before they are ordered or fitted." },
+      { q: "Do you repair integrated appliances?", a: "Yes. Integrated washing machines, dishwashers and fridge freezers are repaired in place for a fixed £90, without taking the kitchen units apart." },
+      { q: "Is the repair guaranteed?", a: "Yes. Every repair carries a 60-day warranty on the parts we fit. If a part fails in that time, we replace it free of charge." },
+      { q: "What if a part has to be ordered?", a: "We tell you the price first. Once you agree and pay for it, we order it. If you cancel before it is ordered or fitted, you get the part payment back in full." },
+      { q: "Do you repair American-style fridge freezers?", a: "Yes. The fixed price for an American-style fridge freezer is £110, covering the visit, diagnosis and labour." },
+      { q: "Can you work with my landlord or letting agent?", a: "Yes. Tenants can book directly, and we can send the invoice to the landlord or letting agent." },
+      { q: "How do I book a repair in Stanwell?", a: "Call or WhatsApp 07827 045534, or book online on this website. Tell us the make, model and fault when you book." },
     ],
   },
   {
@@ -351,16 +419,34 @@ export const AREAS: AreaPage[] = [
     intro: [
       "Our engineers drive through Bedfont and Feltham every day, so Feltham, Hanworth and Hounslow are well covered for same-day and next-day repairs.",
       "We repair washing machines, fridge freezers, ovens, cookers, dishwashers and tumble dryers in houses and flats across TW13, TW14 and the Hounslow postcodes, with a fixed price agreed before any work.",
+      "When you book, send the make, model and fault, with a photo of the model label if you can. The engineer can then bring the likely parts and finish most jobs in a single visit.",
     ],
-    neighbourhoods: ["Feltham", "Bedfont", "East Bedfont", "Hanworth", "Hounslow", "Hounslow West", "Cranford", "Heston"],
+    neighbourhoods: ["Feltham", "Bedfont", "East Bedfont", "Hanworth", "Hatton", "Hounslow", "Hounslow West", "Cranford", "Heston"],
     local: {
       heading: "Repairs near Heathrow",
       body: "Washing machine drain pumps, fridge freezer fans and oven elements are common repairs, and most are finished in a single visit.",
     },
+    more: [
+      {
+        heading: "What we repair in Feltham and Hounslow",
+        body: "Washing machines and washer dryers, fridge freezers including American-style models, electric ovens, cookers and hobs, dishwashers, tumble dryers and microwaves. Integrated appliances are repaired in place for a fixed £90, without taking the kitchen units apart. We work on electric appliances only; for gas, use a Gas Safe registered engineer.",
+      },
+    ],
+    guides: HOME_TOWN_GUIDES,
     faqs: [
       { q: "Which Hounslow postcodes do you cover?", a: "All of them, including TW3, TW4 and TW5, plus Feltham (TW13) and Bedfont (TW14)." },
       { q: "How much is a repair in Feltham?", a: "The same as everywhere we cover: £75 for freestanding, £90 for integrated and £110 for American-style fridge freezers." },
       { q: "Do you offer weekend visits?", a: "Call us to check availability. We aim to fit urgent repairs in as soon as we can." },
+      { q: "Do you cover Hatton and Cranford?", a: "Yes. Hatton (TW14) and Cranford are covered, along with Bedfont, Hanworth and Heston." },
+      { q: "Is there a call-out fee?", a: "No separate call-out fee. The fixed price covers the visit, diagnosis and labour, and any part is priced and agreed before it is fitted." },
+      { q: "Do you repair gas cookers?", a: "No. We repair electric appliances only. For gas, please use a Gas Safe registered engineer." },
+      { q: "When do I pay?", a: "The fixed price is paid at the start of the visit, by cash or card. Any part is paid for once you have agreed its price, before it is ordered or fitted." },
+      { q: "How do I book a repair in Feltham or Hounslow?", a: "Call or WhatsApp 07827 045534, or book online on this website. If you call before 9pm, we aim to visit the same day." },
+      { q: "What does the warranty cover?", a: "The parts we fit, for 60 days. If one fails in that time, we replace it free of charge. A new, unrelated fault is a new repair at our usual fixed price." },
+      { q: "My appliance is under the manufacturer's warranty. Should I call you?", a: "Contact the manufacturer first, because a repair by someone else may affect their warranty. Once it's out of warranty, we can help." },
+      { q: "Can you work with my landlord or letting agent?", a: "Yes. Tenants can book directly, and we can send the invoice to the landlord or letting agent." },
+      { q: "What if my appliance isn't worth repairing?", a: "The engineer will tell you honestly. If you decide not to go ahead with a part, you only pay the fixed price for the visit." },
+      { q: "What if a part needs ordering?", a: "We give you the price first and order the part once you've agreed and paid for it. If you cancel before it is ordered or fitted, the part payment is refunded in full." },
     ],
   },
   {
