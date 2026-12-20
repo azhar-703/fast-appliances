@@ -53,9 +53,8 @@ export function SeoPageLayout({
       <ChristmasOffer />
       <header className="sticky top-0 z-50 border-b border-border bg-white/95 backdrop-blur-xl">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-2 sm:px-6">
-          <a href="/" className="flex shrink-0 items-center gap-3" aria-label="Fast Appliances Repair 4U, home">
-            <img src={logo} alt="Fast Appliances Repair 4U" width={256} height={256} className="h-20 w-20 rounded-full shadow-lg ring-2 ring-orange-500/40 transition-transform duration-200 hover:scale-105 sm:h-28 sm:w-28 lg:h-32 lg:w-32" />
-            <span className="flex flex-col leading-none"><span className="text-2xl font-black uppercase tracking-tight text-slate-900 sm:text-3xl lg:text-4xl">Fast</span><span className="mt-1 text-[13px] font-extrabold uppercase tracking-wide text-orange-600 sm:text-base lg:text-lg">Appliances Repair 4U</span></span>
+          <a href="/" className="flex shrink-0 items-center" aria-label="Fast Appliances Repair 4U, home">
+            <img src={logo} alt="Fast Appliances Repair 4U" width={256} height={256} className="h-24 w-24 rounded-full shadow-lg ring-2 ring-orange-500/40 transition-transform duration-200 hover:scale-105 sm:h-32 sm:w-32 lg:h-36 lg:w-36" />
           </a>
           <nav className="hidden items-center gap-7 text-sm font-medium text-muted-foreground lg:flex">
             <a href="/#services" className="transition-colors hover:text-foreground">Services</a>
