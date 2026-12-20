@@ -2,6 +2,7 @@ import { createFileRoute, notFound } from "@tanstack/react-router";
 import { MapPin } from "lucide-react";
 import { SeoPageLayout, LinkGrid } from "@/components/SeoPageLayout";
 import { findPostForArea } from "@/lib/blog-posts";
+import { GUIDES } from "@/lib/seo-brands";
 import { AREAS, PROVIDER_REF, SERVICES, SITE_URL, comboHref, findArea, isComboPage } from "@/lib/seo-pages";
 
 export const Route = createFileRoute("/areas/$area")({
@@ -73,6 +74,13 @@ function AreaPageView() {
         <p className="mt-3 leading-relaxed text-muted-foreground">{page.local.body}</p>
       </section>
 
+      {page.more?.map((s) => (
+        <section key={s.heading} className="mt-12">
+          <h2 className="display text-2xl">{s.heading}</h2>
+          <p className="mt-3 leading-relaxed text-muted-foreground">{s.body}</p>
+        </section>
+      ))}
+
       {(() => {
         const post = findPostForArea(page.slug);
         return post ? (
@@ -113,6 +121,15 @@ function AreaPageView() {
           label: `${s.name} repair ${page.short}`,
         }))}
       />
+      {page.guides && page.guides.length > 0 && (
+        <LinkGrid
+          title="Quick checks before you book"
+          links={page.guides.flatMap((slug) => {
+            const g = GUIDES.find((x) => x.slug === slug);
+            return g ? [{ href: `/guides/${g.slug}`, label: g.h1.split(":")[0] }] : [];
+          })}
+        />
+      )}
       <LinkGrid
         title="Nearby areas"
         links={AREAS.filter((a) => a.slug !== page.slug).map((a) => ({ href: `/areas/${a.slug}`, label: a.name }))}
