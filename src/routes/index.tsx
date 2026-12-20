@@ -222,7 +222,7 @@ function Index() {
       <header className="sticky top-0 z-50 border-b border-border bg-white/95 backdrop-blur-xl">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-2 sm:px-6">
           <a href="#top" className="flex shrink-0 items-center" aria-label="Fast Appliances Repair 4U, home">
-            <img src={logo} alt="Fast Appliances Repair 4U" width={520} height={276} className="h-12 w-auto sm:h-14 lg:h-16" />
+            <img src={logo} alt="Fast Appliances Repair 4U" width={256} height={256} className="h-16 w-16 sm:h-20 sm:w-20 lg:h-[88px] lg:w-[88px]" />
           </a>
           <nav className="hidden items-center gap-7 text-[15px] font-medium text-muted-foreground lg:flex">
             <a href="#services" className="hover:text-foreground">Services &amp; prices</a>
