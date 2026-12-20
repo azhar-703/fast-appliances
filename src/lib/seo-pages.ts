@@ -2,6 +2,7 @@
 // Each page has its own wording so search engines treat it as a real page,
 // not a copy of the homepage with a different town name.
 import { EXTRA_AREAS } from "./seo-areas-extra";
+import { SERVICE_HERO } from "./job-photos";
 
 export const SITE_URL = "https://www.fastappliancesrepair.co.uk";
 export const PHONE_DISPLAY = "07827 045534";
@@ -932,11 +933,7 @@ export const isComboPage = (serviceSlug: string, areaSlug: string) =>
   COMBO_SERVICE_SLUGS.includes(serviceSlug) && CORE_AREA_SLUGS.includes(areaSlug);
 export const comboHref = (serviceSlug: string, areaSlug: string) => `/${serviceSlug}/${areaSlug}`;
 
-export const SERVICE_IMAGES: Record<string, string> = {
-  "washing-machine-repair": "/images/appliances/washer.webp",
-  "fridge-freezer-repair": "/images/appliances/fridge.webp",
-  "oven-cooker-repair": "/images/appliances/oven.webp",
-  "dishwasher-repair": "/images/appliances/dishwasher.webp",
-  "tumble-dryer-repair": "/images/appliances/dryer.webp",
-  "microwave-repair": "/images/appliances/microwave.webp",
-};
+// Photo at the top of each service page: a real photo from one of our jobs (see job-photos.ts).
+export const SERVICE_IMAGES: Record<string, string> = Object.fromEntries(
+  Object.entries(SERVICE_HERO).map(([slug, p]) => [slug, p.src]),
+);
