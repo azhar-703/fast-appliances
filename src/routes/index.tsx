@@ -14,7 +14,8 @@ import {
   ChefHat,
   ArrowRight,
   CheckCircle2,
-  Snowflake,
+  Wind,
+  Droplets,
   ChevronLeft,
   Award,
   MapPin,
@@ -160,16 +161,22 @@ const services: Service[] = [
     pages: [{ href: "/oven-cooker-repair", label: "Oven and cooker repair" }],
   },
   {
-    icon: Snowflake,
-    title: "Dryers & Dishwashers",
-    desc: "Dryers that won't heat or turn, and dishwashers that won't drain or leave the plates dirty.",
+    icon: Wind,
+    title: "Tumble Dryers",
+    desc: "Not heating, drum not turning, taking hours to dry or stopping part-way through.",
+    installOptions: ["Freestanding", "Integrated"],
+    pricing: { Freestanding: 75, Integrated: 90 },
+    photo: JOB_PHOTOS.boschTumbleDryer,
+    pages: [{ href: "/tumble-dryer-repair", label: "Tumble dryer repair" }],
+  },
+  {
+    icon: Droplets,
+    title: "Dishwashers",
+    desc: "Won't drain, leaking, not cleaning the plates or showing an error code.",
     installOptions: ["Freestanding", "Integrated"],
     pricing: { Freestanding: 75, Integrated: 90 },
     photo: JOB_PHOTOS.integratedDishwasher,
-    pages: [
-      { href: "/tumble-dryer-repair", label: "Tumble dryer repair" },
-      { href: "/dishwasher-repair", label: "Dishwasher repair" },
-    ],
+    pages: [{ href: "/dishwasher-repair", label: "Dishwasher repair" }],
   },
   {
     icon: Microwave,
@@ -185,8 +192,8 @@ const BOOK_SLUG_TO_SERVICE: Record<string, string> = {
   "washing-machine-repair": "Washing Machines",
   "fridge-freezer-repair": "Fridges & Freezers",
   "oven-cooker-repair": "Ovens & cookers",
-  "dishwasher-repair": "Dryers & Dishwashers",
-  "tumble-dryer-repair": "Dryers & Dishwashers",
+  "dishwasher-repair": "Dishwashers",
+  "tumble-dryer-repair": "Tumble Dryers",
   "microwave-repair": "Microwaves",
 };
 const steps = [
@@ -531,7 +538,8 @@ const APPLIANCE_CHOICES: Record<string, ApplianceChoice[]> = {
   "Washing Machines": [{ label: "Washing machine", code: "W" }],
   "Fridges & Freezers": [{ label: "Fridge or freezer", code: "F" }],
   "Ovens & cookers": [{ label: "Oven", code: "O" }, { label: "Cooker", code: "C" }],
-  "Dryers & Dishwashers": [{ label: "Tumble dryer", code: "D" }, { label: "Dishwasher", code: "DH" }],
+  "Tumble Dryers": [{ label: "Tumble dryer", code: "D" }],
+  Dishwashers: [{ label: "Dishwasher", code: "DH" }],
   Microwaves: [{ label: "Microwave", code: "M" }],
 };
 type BookingData = {
