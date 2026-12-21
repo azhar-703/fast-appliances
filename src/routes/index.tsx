@@ -94,7 +94,12 @@ const localBusinessJsonLd = {
     { "@type": "GeoCircle", geoMidpoint: BASE_GEO, geoRadius: "80000" },
     ...AREAS.map((name) => ({ "@type": "Place", name })),
   ],
-  sameAs: ["https://find-and-update.company-information.service.gov.uk/company/14722203"],
+  sameAs: [
+    "https://find-and-update.company-information.service.gov.uk/company/14722203",
+    "https://g.page/r/CUUe1SDtnxxYEAE",
+    "https://www.facebook.com/profile.php?id=61598084720707",
+    "https://www.instagram.com/fastappliancesrepair4u/",
+  ],
   makesOffer: [
     { name: "Freestanding appliance repair", price: "75" },
     { name: "Integrated appliance repair", price: "90" },
