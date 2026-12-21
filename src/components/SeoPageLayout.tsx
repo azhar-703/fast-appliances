@@ -236,6 +236,14 @@ export function SiteFooter() {
             <li><a href="/blog" className="hover:text-foreground">Blog</a></li>
             <li><a href="/privacy" className="hover:text-foreground">Privacy notice</a></li>
           </ul>
+          <h2 className="mt-6 text-sm font-semibold text-foreground">Find us on</h2>
+          <ul className="mt-3 space-y-1.5">
+            <li><a href="https://g.page/r/CUUe1SDtnxxYEAE" target="_blank" rel="noopener" className="hover:text-foreground">Google profile &amp; reviews ★ 4.8</a></li>
+            <li><a href="https://g.page/r/CUUe1SDtnxxYEAE/review" target="_blank" rel="noopener" className="font-medium text-foreground hover:underline">★ Leave us a Google review</a></li>
+            <li><a href="https://www.facebook.com/profile.php?id=61598084720707" target="_blank" rel="noopener" className="hover:text-foreground">Facebook</a></li>
+            <li><a href="https://www.instagram.com/fastappliancesrepair4u/" target="_blank" rel="noopener" className="hover:text-foreground">Instagram</a></li>
+            <li><a href="https://find-and-update.company-information.service.gov.uk/company/14722203" target="_blank" rel="noopener" className="hover:text-foreground">Companies House</a></li>
+          </ul>
         </div>
       </div>
       <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-6 py-8 text-xs text-muted-foreground sm:flex-row">
