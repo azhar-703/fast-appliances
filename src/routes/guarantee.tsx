@@ -4,7 +4,7 @@ import { SITE_URL, PHONE_DISPLAY } from "@/lib/seo-pages";
 
 const TITLE = "Our 60-Day Repair Warranty | Fast Appliances Repair 4U";
 const DESCRIPTION =
-  "Every appliance repair comes with a 60-day warranty on the parts we fit. If a part we fitted fails, we replace it free of charge. Fixed prices, genuine parts.";
+  "Every repair comes with a 60-day warranty on the parts we fit. If a part we fitted fails, we replace it free of charge. Fixed prices, genuine parts.";
 
 export const Route = createFileRoute("/guarantee")({
   head: () => ({

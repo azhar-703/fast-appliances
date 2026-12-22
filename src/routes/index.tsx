@@ -109,13 +109,13 @@ const localBusinessJsonLd = {
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Appliance Repair Staines & Ashford | Same-Day | Fast Appliances" },
+      { title: "Appliance Repair Staines & Ashford | Same-Day Engineers" },
       {
         name: "description",
         content:
           "Same-day appliance repair in Staines, Ashford, Stanwell, Hayes and West London. Washers, fridges, ovens, dishwashers. £75 fixed price, 60-day warranty.",
       },
-      { property: "og:title", content: "Appliance Repair Staines & Ashford | Same-Day | Fast Appliances" },
+      { property: "og:title", content: "Appliance Repair Staines & Ashford | Same-Day Engineers" },
       {
         property: "og:description",
         content:
