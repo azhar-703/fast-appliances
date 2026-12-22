@@ -4,7 +4,7 @@ import { AREAS, SERVICES, SITE_URL } from "@/lib/seo-pages";
 
 const TITLE = "Areas We Cover | Appliance Repair Staines & West London";
 const DESCRIPTION =
-  "Appliance repair across Staines, West London, Surrey, Berkshire and Bucks. Find your town for local prices, postcodes and same-day slots. Call 07827 045534.";
+  "Appliance repair across Staines, West London, Surrey, Berkshire and Bucks. Find your town for postcodes and same-day slots. Call 07827 045534.";
 
 export const Route = createFileRoute("/areas/")({
   head: () => ({
