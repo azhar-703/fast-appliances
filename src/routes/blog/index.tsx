@@ -4,7 +4,7 @@ import { SeoPageLayout } from "@/components/SeoPageLayout";
 import { SITE_URL, findArea } from "@/lib/seo-pages";
 import { BLOG_POSTS } from "@/lib/blog-posts";
 
-const TITLE = "Oven & Cooker Repair Blog: Local Christmas Tips | Fast Appliances";
+const TITLE = "Oven & Cooker Repair Blog: Christmas Tips | Fast Appliances";
 const DESCRIPTION =
   "Festive oven and cooker advice from our engineers for every town we cover, from Staines and Ashford to Reading, Watford and Guildford.";
 
