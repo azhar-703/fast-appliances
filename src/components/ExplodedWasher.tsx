@@ -180,9 +180,9 @@ export function ExplodedWasher() {
               transition: `transform ${MOVE}ms cubic-bezier(.65,0,.35,1) ${apart ? 0 : REFIT.length * STEP}ms`,
             }}
           >
-          <img src={`${IMG}plate.webp`} alt="" width={W} height={H} className="absolute inset-0 h-full w-full" draggable={false} />
+          <img src={`${IMG}plate.webp`} alt="" width={W} height={H} loading="lazy" className="absolute inset-0 h-full w-full" draggable={false} />
           {/* The cabinet on its own, above the parts that slide inside it */}
-          <img src={`${IMG}plate-cab.webp`} alt="" width={W} height={H} className="pointer-events-none absolute inset-0 h-full w-full" style={{ zIndex: 20 }} draggable={false} />
+          <img src={`${IMG}plate-cab.webp`} alt="" width={W} height={H} loading="lazy" className="pointer-events-none absolute inset-0 h-full w-full" style={{ zIndex: 20 }} draggable={false} />
 
           {SPRITES.map(([name, file, x, y, w, h, tx, ty, s, o]) => {
             const cx = x + w / 2;
@@ -216,7 +216,7 @@ export function ExplodedWasher() {
                   className="pointer-events-auto absolute cursor-pointer rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                   style={{ left: pctX(bx), top: pctY(y), width: pctX(bw), height: pctY(h), filter: isSel ? "drop-shadow(0 0 2px #f07a1a) drop-shadow(0 0 8px rgba(240,122,26,.8))" : undefined }}
                 >
-                  <img src={`${IMG}${fitted ? "door-fitted" : file}.webp`} alt="" className="h-full w-full" draggable={false} />
+                  <img src={`${IMG}${fitted ? "door-fitted" : file}.webp`} alt="" width={w} height={h} loading="lazy" className="h-full w-full" draggable={false} />
                 </button>
               </div>
             );
@@ -225,6 +225,7 @@ export function ExplodedWasher() {
           {/* The assembled machine as one seamless picture, shown once every part is in place */}
           <img
             src={`${IMG}assembled.webp`}
+            loading="lazy"
             alt=""
             width={W}
             height={H}
