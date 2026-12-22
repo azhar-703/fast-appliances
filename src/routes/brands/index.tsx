@@ -5,7 +5,7 @@ import { BRANDS } from "@/lib/seo-brands";
 
 const TITLE = "Brands We Repair | Bosch, Hotpoint, Samsung, LG & More";
 const DESCRIPTION =
-  "We repair all major appliance brands in Staines and West London, including Bosch, Hotpoint, Samsung, Beko, LG, Indesit, Neff, Siemens, AEG and Whirlpool. From £75.";
+  "We repair all major brands in Staines and West London, including Bosch, Hotpoint, Samsung, Beko, LG, Indesit, Neff, Siemens, AEG and Whirlpool. From £75.";
 
 export const Route = createFileRoute("/brands/")({
   head: () => ({
