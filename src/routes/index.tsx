@@ -380,7 +380,7 @@ function Index() {
                 {i < a.length - 1 ? ", " : ""}
               </span>
             ))}
-            {" "}and <a href="/brands" className="font-medium text-foreground underline decoration-border underline-offset-4 hover:decoration-accent">more</a>.
+            {" "}and <a href="/brands" className="font-medium text-foreground underline decoration-border underline-offset-4 hover:decoration-accent">more brands</a>.
           </p>
         </div>
       </section>
