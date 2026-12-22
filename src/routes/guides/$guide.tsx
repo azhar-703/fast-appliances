@@ -39,7 +39,7 @@ function GuidePageView() {
     description: page.description,
     url: `${SITE_URL}/guides/${page.slug}`,
     datePublished: "2026-12-14",
-    author: { "@id": BUSINESS_ID },
+    author: { "@type": "Person", name: "Muhammad Azhar Iqbal", worksFor: { "@id": BUSINESS_ID }, url: `${SITE_URL}/about` },
     publisher: { "@id": BUSINESS_ID },
   };
   return (
@@ -54,6 +54,7 @@ function GuidePageView() {
       jsonLd={[articleLd]}
       bookHref={`/?book=${page.service}`}
     >
+      <p className="mb-6 text-sm text-muted-foreground">Written by Muhammad Azhar Iqbal, Fast Appliances Repair 4U</p>
       {page.safety && (
         <div className="flex gap-3 rounded-2xl border border-amber-500/40 bg-amber-500/10 p-5 text-sm leading-relaxed">
           <ShieldAlert className="mt-0.5 h-5 w-5 shrink-0 text-amber-600" />
