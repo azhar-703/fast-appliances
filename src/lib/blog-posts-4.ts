@@ -62,7 +62,7 @@ export const BLOG_POSTS_4: BlogPost[] = [
     date: D,
     title: "Worn Oven Door Seal? St Albans & Hemel Guide",
     description:
-      "Heat escaping from the oven door and cooking taking ages? How to check the door seal, why it matters at Christmas, and replacement costs in St Albans and Hemel.",
+      "Heat escaping from the oven door and cooking taking ages? How to check the door seal, and replacement costs in St Albans and Hemel.",
     h1: "Worn oven door seal: a small part that makes a big difference",
     lead: "If your oven takes longer to heat than it used to and you can feel heat coming out round the door, a worn door seal is often to blame. It's one of the cheaper fixes.",
     sections: [
@@ -159,7 +159,7 @@ export const BLOG_POSTS_4: BlogPost[] = [
     date: D,
     title: "Oven Touch Controls Not Responding? Ascot Guide",
     description:
-      "High-end oven touch controls frozen, beeping or ignoring you before Christmas? Common causes, safe resets and control board repairs in Ascot and Sunningdale.",
+      "Oven touch controls frozen, beeping or ignoring you before Christmas? Common causes, safe resets and control board repairs in Ascot and Sunningdale.",
     h1: "Oven touch controls not responding",
     lead: "Glass touch-control panels look smart, but when they stop responding just before Christmas it can feel like the whole oven has failed. Often it hasn't.",
     sections: [
@@ -207,7 +207,7 @@ export const BLOG_POSTS_4: BlogPost[] = [
     date: D,
     title: "Foil on the Oven Floor? Why to Stop, Henley",
     description:
-      "Lining the oven floor with foil to catch Christmas drips? Why manufacturers warn against it, the damage it can do, and what to use instead. Henley-on-Thames.",
+      "Lining the oven floor with foil to catch Christmas drips? Why makers warn against it, the damage it can do, and what to use instead. Henley-on-Thames.",
     h1: "Lining the oven floor with foil: why it can cause problems",
     lead: "A sheet of foil on the oven floor seems a sensible way to catch drips during the Christmas cooking. But it can damage the oven. Here's why it's worth avoiding.",
     sections: [
@@ -304,7 +304,7 @@ export const BLOG_POSTS_4: BlogPost[] = [
     date: D,
     title: "Oven Taking Ages to Preheat? Newbury & Thatcham",
     description:
-      "Oven taking 30 minutes or more to reach temperature? The usual causes, from elements to seals, and how to test yours before Christmas. Newbury and Thatcham.",
+      "Oven taking 30 minutes or more to reach temperature? The usual causes, from elements to seals, and how to test yours before Christmas. Newbury and Thatcham",
     h1: "Oven taking ages to preheat: what's slowing it down",
     lead: "Most fan ovens reach 180°C in about 10 to 15 minutes. If yours now takes twice as long, Christmas dinner timings go out of the window. Newbury, Thatcham, Theale and Burghfield are on our planned M4 visits, so it helps to know the likely cause before we come out.",
     sections: [
@@ -401,7 +401,7 @@ export const BLOG_POSTS_4: BlogPost[] = [
     date: D,
     title: "How to Replace an Oven Light Bulb Safely, Aylesbury",
     description:
-      "Oven light gone just before Christmas? How to replace the bulb safely, which bulb to buy, and when a dead light means a bigger fault. Aylesbury and Wendover.",
+      "Oven light gone just before Christmas? How to replace the bulb safely, which bulb to buy, and when a dead light means a bigger fault. Aylesbury & Wendover.",
     h1: "Oven light not working? How to replace the bulb safely",
     lead: "Not every oven problem needs an engineer. If your oven light has gone out in the run-up to Christmas, it's usually a bulb you can change yourself in a few minutes. We plan our visits through Aylesbury, Wendover and the Chilterns, so here's the DIY version, and when to call us instead.",
     safety:

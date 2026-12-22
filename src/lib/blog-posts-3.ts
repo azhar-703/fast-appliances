@@ -315,7 +315,7 @@ export const BLOG_POSTS_3: BlogPost[] = [
     date: D,
     title: "Premium Oven Repair at Christmas: Gerrards Cross",
     description:
-      "Miele, Neff, Siemens or AEG oven faulty before Christmas? How parts ordering works over the holidays and how to avoid a wait. Gerrards Cross & Beaconsfield.",
+      "Miele, Neff, Siemens or AEG oven faulty before Christmas? How parts ordering works over the holidays and how to avoid a wait. Gerrards Cross & Beaconsfield",
     h1: "Premium oven faults at Christmas: how parts and timing work",
     lead: "Premium built-in ovens from Miele, Neff, Siemens, Bosch and AEG are well made and worth repairing, but some of their parts are specific to the model. Here's what that means for a repair close to Christmas.",
     sections: [
@@ -462,7 +462,7 @@ export const BLOG_POSTS_3: BlogPost[] = [
     date: D,
     title: "Oven Went Bang & Tripped? Berkhamsted & Tring",
     description:
-      "Heard a bang from the oven and the power went off? What happens when an element blows, how to spot it, and what to do next. Berkhamsted, Tring and Northchurch.",
+      "Heard a bang from the oven and the power went off? What happens when an element blows, how to spot it, and what to do next. Berkhamsted, Tring.",
     h1: "The oven went bang and the power tripped: a blown element explained",
     lead: "A loud pop or bang from the oven, maybe a flash behind the back panel, and the power goes off. It tends to happen mid-roast. We plan Berkhamsted and Tring visits up the A41, so knowing what happened helps us bring the right part.",
     safety:

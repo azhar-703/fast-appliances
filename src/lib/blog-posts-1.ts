@@ -233,7 +233,7 @@ export const BLOG_POSTS_1: BlogPost[] = [
     date: D,
     title: "Double Oven: One Side Not Working? Hayes & Southall",
     description:
-      "Main oven dead but the top oven works, or the other way round? Why one cavity fails, how to cook for a big family meanwhile, and repair costs. Hayes & Southall.",
+      "Main oven dead but the top oven works, or the other way round? Why one cavity fails, cooking meanwhile, and repair costs Hayes & Southall.",
     h1: "Double oven or range cooker with one side not working",
     lead: "If one side of your double oven or range cooker stops working, you can usually keep cooking with the other. Here's why it happens and what to do.",
     sections: [

@@ -21,7 +21,7 @@ export const BRANDS: BrandPage[] = [
     name: "Bosch",
     title: "Bosch Appliance Repair Staines & West London | From £75",
     description:
-      "Bosch washing machine, dishwasher, oven and fridge repair in Staines, Ashford, Hayes and West London. Local engineers, fixed price from £75, 60-day warranty.",
+      "Bosch washer, dishwasher, oven and fridge repair in Staines, Ashford, Hayes and West London. Local engineers, fixed price from £75, 60-day warranty.",
     intro: [
       "Bosch makes some of the most common appliances in local kitchens, especially integrated dishwashers and washing machines in newer flats and houses. Our engineers repair Bosch appliances every week across Staines, Ashford, Stanwell, Hayes and West London.",
       "We're an independent repairer, not Bosch's own service team. That means a fixed price agreed upfront, a same-day visit when you call before 9pm, and a 60-day warranty on parts.",
@@ -47,9 +47,9 @@ export const BRANDS: BrandPage[] = [
   {
     slug: "hotpoint",
     name: "Hotpoint",
-    title: "Hotpoint Repair Staines & West London | Washing Machines, Ovens",
+    title: "Hotpoint Repair Staines & West London | From £75",
     description:
-      "Hotpoint washing machine, tumble dryer, oven, dishwasher and fridge freezer repair in Staines, Ashford, Hayes and West London. Fixed price from £75, 60-day warranty.",
+      "Hotpoint washer, dryer, oven, dishwasher and fridge freezer repair in Staines, Ashford, Hayes & West London. From £75, 60-day warranty.",
     intro: [
       "Hotpoint is one of the most common brands we repair, from washing machines and tumble dryers to built-in ovens and fridge freezers. Our local engineers carry common Hotpoint parts, so many repairs are finished in one visit.",
       "Call before 9pm for a same-day visit in Staines, Ashford, Stanwell, Feltham, Hayes and nearby towns. The price is fixed and agreed before we start.",
@@ -75,9 +75,9 @@ export const BRANDS: BrandPage[] = [
   {
     slug: "samsung",
     name: "Samsung",
-    title: "Samsung Appliance Repair Staines | American Fridges & Washers",
+    title: "Samsung Repair Staines | American Fridges & Washers",
     description:
-      "Samsung washing machine and American fridge freezer repair in Staines, Ashford, Hayes and West London. Local engineers, fixed price from £75, 60-day warranty.",
+      "Samsung washing machine and American fridge freezer repair in Staines, Ashford, Hayes & West London. Local engineers, from £75, 60-day warranty.",
     intro: [
       "Samsung washing machines and American-style fridge freezers are common in homes across West London. We repair cooling faults, ice and water dispenser problems, and washing machine errors, usually in one visit.",
       "American-style fridge freezers have a fixed £110 repair price; freestanding washing machines are £75. Every repair has a 60-day warranty.",
@@ -242,7 +242,7 @@ export const GUIDES: GuidePage[] = [
   },
   {
     slug: "bosch-dishwasher-e24-e25",
-    title: "Bosch Dishwasher E24 or E25 Error: What It Means & How to Fix",
+    title: "Bosch Dishwasher E24 / E25 Error: Meaning & Fix",
     description:
       "Bosch, Neff or Siemens dishwasher showing E24 or E25? It means water isn't draining. Safe checks to try first, and when to book a repair (from £75).",
     h1: "Bosch dishwasher E24 or E25 error",
@@ -538,9 +538,9 @@ export const GUIDES: GuidePage[] = [
   },
   {
     slug: "washing-machine-noisy-when-spinning",
-    title: "Washing Machine Noisy When Spinning? Grinding, Rattling & Squeaking",
+    title: "Washing Machine Noisy When Spinning? Causes & Fixes",
     description:
-      "Washing machine making a grinding, rattling or loud noise when spinning? What each sound usually means, what to check first, and when to book a repair (from £75).",
+      "Washing machine making a grinding, rattling or loud noise when spinning? What each sound usually means, what to check first, and when to book (from £75)",
     h1: "Washing machine noisy when spinning",
     lead: "A loud spin is usually one of three things: something loose in the drum, the machine not standing level, or worn drum bearings. The kind of noise is a good clue to which one it is.",
     service: "washing-machine-repair",
@@ -638,7 +638,7 @@ export const GUIDES: GuidePage[] = [
   },
   {
     slug: "appliance-keeps-tripping-electrics",
-    title: "Washing Machine or Oven Keeps Tripping the Electrics? What To Do",
+    title: "Appliance Keeps Tripping the Electrics? What To Do",
     description:
       "Washing machine, oven or tumble dryer tripping the fuse box? Why it happens, the safe checks to make, and when to book an engineer (from £75).",
     h1: "Appliance keeps tripping the electrics",
@@ -729,9 +729,9 @@ export const GUIDES: GuidePage[] = [
   },
   {
     slug: "washing-machine-shaking",
-    title: "Washing Machine Shaking or Moving Across the Floor? How To Fix It",
+    title: "Washing Machine Shaking or Moving on Spin? How To Fix",
     description:
-      "Washing machine shaking violently, banging or walking across the floor on spin? The causes, the fixes you can do yourself, and when to book a repair (from £75).",
+      "Washing machine shaking violently, banging or walking across the floor on spin? The causes, the fixes you can do yourself, and when to book (from £75)",
     h1: "Washing machine shaking or moving",
     lead: "Some movement on a fast spin is normal. Violent shaking, banging or the machine walking across the floor usually means an unbalanced load, uneven feet, transit bolts left in, or worn shock absorbers.",
     service: "washing-machine-repair",
@@ -777,7 +777,7 @@ export const GUIDES: GuidePage[] = [
   },
   {
     slug: "washing-machine-keeps-stopping",
-    title: "Washing Machine Keeps Stopping, Beeping or Adding Time? Causes & Fixes",
+    title: "Washing Machine Keeps Stopping or Beeping? Causes & Fixes",
     description:
       "Washing machine stopping mid-cycle, beeping, adding time, or filling and draining over and over? What it means and when to book a repair (from £75).",
     h1: "Washing machine keeps stopping mid-cycle",
@@ -826,7 +826,7 @@ export const GUIDES: GuidePage[] = [
   },
   {
     slug: "fridge-leaking-water",
-    title: "Fridge Leaking Water Inside or Onto the Floor? Causes & Fixes",
+    title: "Fridge Leaking Water Inside or on the Floor? Fixes",
     description:
       "Water pooling under your fridge's salad drawers or on the floor? The usual causes, the fixes you can try, and when to book a fridge repair (from £75).",
     h1: "Fridge leaking water",
@@ -875,7 +875,7 @@ export const GUIDES: GuidePage[] = [
   },
   {
     slug: "fridge-making-noise",
-    title: "Fridge Making a Loud Buzzing, Clicking or Knocking Noise? What It Means",
+    title: "Fridge Making a Buzzing, Clicking or Knocking Noise?",
     description:
       "Fridge suddenly noisy? Which sounds are normal, which mean a fault, what to check, and when to book a fridge repair (from £75).",
     h1: "Fridge making a loud noise",
@@ -928,7 +928,7 @@ export const GUIDES: GuidePage[] = [
   },
   {
     slug: "fridge-freezing-everything",
-    title: "Fridge Freezing Food, or Freezer Not Freezing? Causes & Fixes",
+    title: "Fridge Freezing Food or Freezer Not Freezing? Fixes",
     description:
       "Fridge freezing your food, or the freezer not cold enough while the fridge works? Why it happens, what to check, and when to book a repair (from £75).",
     h1: "Fridge freezing food or freezer not freezing",
@@ -1034,9 +1034,9 @@ export const GUIDES: GuidePage[] = [
   },
   {
     slug: "oven-keeps-turning-off",
-    title: "Oven Keeps Turning Off or Won't Hold Temperature? Causes & Fixes",
+    title: "Oven Keeps Turning Off or Losing Heat? Causes & Fixes",
     description:
-      "Electric oven turning itself off, not getting up to temperature or cooking unevenly? Why it happens, what to check, and when to book an oven repair (from £75).",
+      "Electric oven turning itself off, not reaching temperature or cooking unevenly? Why it happens, what to check, and when to book an oven repair (from £75).",
     h1: "Oven keeps turning off or won't hold temperature",
     lead: "An electric oven that switches itself off, or never gets properly hot, usually has a fault in the parts that control the heat: the thermostat, the temperature sensor, the cooling fan or the safety cut-out. The clock and timer settings cause some of it too.",
     service: "oven-cooker-repair",
@@ -1089,7 +1089,7 @@ export const GUIDES: GuidePage[] = [
     slug: "oven-smoking",
     title: "Oven Smoking When You Turn It On? Causes & What To Do",
     description:
-      "Oven smoking, smelling of burning or setting off the smoke alarm? The common causes, how to clean it safely, and when it's a fault that needs a repair (from £75).",
+      "Oven smoking, smelling of burning or setting off the smoke alarm? The common causes, how to clean it safely, and when it needs a repair (from £75)",
     h1: "Oven smoking when you turn it on",
     lead: "Most oven smoke comes from grease and food spills burning off, and a new oven smokes a little the first few times. Smoke from behind the controls, a burning plastic smell or sparks are different: switch off and book a repair.",
     service: "oven-cooker-repair",
@@ -1141,9 +1141,9 @@ export const GUIDES: GuidePage[] = [
   },
   {
     slug: "dishwasher-leaving-white-residue",
-    title: "Dishwasher Leaving White Film or Residue on Dishes? Causes & Fixes",
+    title: "Dishwasher Leaving White Residue on Dishes? Fixes",
     description:
-      "Glasses cloudy and plates gritty after a wash? The usual causes of white film or soap residue from a dishwasher, the fixes to try, and when to book a repair (from £75).",
+      "Glasses cloudy and plates gritty after a wash? The usual causes of white film or soap residue from a dishwasher, what to try, and when to book (from £75)",
     h1: "Dishwasher leaving white film or residue",
     lead: "A white film on glasses and dishes is usually limescale from hard water, which is common round Staines, Ashford and Stanwell. Gritty or soapy residue is more often too much detergent or a tablet that hasn't dissolved. Most of it you can fix yourself.",
     service: "dishwasher-repair",
@@ -1190,9 +1190,9 @@ export const GUIDES: GuidePage[] = [
   },
   {
     slug: "dishwasher-not-filling-or-leaking",
-    title: "Dishwasher Won't Fill, Won't Turn On or Leaking From the Bottom?",
+    title: "Dishwasher Not Filling or Leaking From the Bottom?",
     description:
-      "Dishwasher not filling with water, not turning on, or leaking from underneath? The common causes, what is safe to check, and when to book a repair (from £75).",
+      "Dishwasher not filling with water, not turning on, or leaking from underneath? The common causes, what is safe to check, and when to book (from £75)",
     h1: "Dishwasher won't fill, won't turn on or leaks from the bottom",
     lead: "These three faults often have simple causes: a closed tap, a door not catching, too much foam, or a blocked filter. If those aren't it, the usual culprits are the inlet valve, the door switch or a worn seal, all of which an engineer can replace in one visit.",
     service: "dishwasher-repair",
@@ -1242,7 +1242,7 @@ export const GUIDES: GuidePage[] = [
     slug: "condenser-dryer-not-collecting-water",
     title: "Condenser Dryer Not Collecting Water or Taking Hours to Dry?",
     description:
-      "Condenser tumble dryer not filling its water tank, or clothes still damp after hours? Why it happens, the cleaning that usually fixes it, and when to book a repair (from £75).",
+      "Condenser dryer not filling its water tank, or clothes still damp? Why it happens, the cleaning that usually fixes it, and when to book (from £75).",
     h1: "Condenser dryer not collecting water or taking hours to dry",
     lead: "A condenser dryer takes the water out of your clothes and collects it in a tank. When the tank stays empty or drying takes far too long, the condenser or filters are usually blocked with fluff. Cleaning them fixes most cases.",
     service: "tumble-dryer-repair",

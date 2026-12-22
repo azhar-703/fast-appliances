@@ -14,7 +14,7 @@ export const EXTRA_AREAS: AreaPage[] = [
     short: "Walton & Weybridge",
     title: "Appliance Repair Walton & Weybridge (KT12, KT13) | £75 Fixed",
     description:
-      "Same-day appliance repair in Walton-on-Thames, Weybridge, Hersham and Addlestone. Washing machines, fridges, ovens and dishwashers. £75 fixed price, 60-day warranty.",
+      "Same-day appliance repair in Walton-on-Thames, Weybridge, Hersham and Addlestone. Washers, fridges, ovens and dishwashers. £75 fixed, 60-day warranty.",
     h1: "Appliance repair in Walton-on-Thames and Weybridge",
     postcodes: ["KT12", "KT13", "KT15"],
     distance: "about 8 miles from our Stanwell base",
@@ -39,7 +39,7 @@ export const EXTRA_AREAS: AreaPage[] = [
     short: "Woking",
     title: "Appliance Repair Woking (GU21, GU22) | Same-Day | £75",
     description:
-      "Appliance repair in Woking, Byfleet, West Byfleet, Knaphill and Horsell. Washing machines, fridges, ovens, dishwashers and dryers. £75 fixed price, 60-day warranty.",
+      "Appliance repair in Woking, Byfleet, West Byfleet, Knaphill and Horsell. Washers, fridges, ovens, dishwashers and dryers. £75 fixed, 60-day warranty.",
     h1: "Appliance repair in Woking",
     postcodes: ["GU21", "GU22", "KT14"],
     distance: "about 12 miles from our Stanwell base",
@@ -64,7 +64,7 @@ export const EXTRA_AREAS: AreaPage[] = [
     short: "Guildford",
     title: "Appliance Repair Guildford (GU1, GU2, GU4) | Same-Day | £75",
     description:
-      "Appliance repair in Guildford, Merrow, Burpham and Stoughton. Washing machine, fridge freezer, oven and dishwasher repairs. £75 fixed price, 60-day warranty.",
+      "Appliance repair in Guildford, Merrow, Burpham and Stoughton. Washing machine, fridge freezer, oven and dishwasher repairs. £75 fixed, 60-day warranty.",
     h1: "Appliance repair in Guildford",
     postcodes: ["GU1", "GU2", "GU4"],
     distance: "about 20 miles from our Stanwell base, down the A3",
@@ -89,7 +89,7 @@ export const EXTRA_AREAS: AreaPage[] = [
     short: "Epsom & Leatherhead",
     title: "Appliance Repair Epsom & Leatherhead (KT17–KT19, KT22) | £75",
     description:
-      "Appliance repair in Epsom, Ewell, Leatherhead, Ashtead and Cobham. Washing machines, fridges, ovens, dishwashers and dryers. £75 fixed price, 60-day warranty.",
+      "Appliance repair in Epsom, Ewell, Leatherhead, Ashtead and Cobham. Washing machines, fridges, ovens, dishwashers and dryers. £75 fixed, 60-day warranty.",
     h1: "Appliance repair in Epsom and Leatherhead",
     postcodes: ["KT17", "KT18", "KT19", "KT21", "KT22", "KT11"],
     distance: "about 13 to 16 miles from our Stanwell base",
@@ -139,7 +139,7 @@ export const EXTRA_AREAS: AreaPage[] = [
     short: "Croydon & Sutton",
     title: "Appliance Repair Croydon & Sutton | Same-Day | £75 Fixed",
     description:
-      "Appliance repair in Croydon, Sutton, Cheam, Carshalton and Purley. Washing machines, fridge freezers, ovens and dishwashers. £75 fixed price, 60-day warranty.",
+      "Appliance repair in Croydon, Sutton, Cheam, Carshalton and Purley. Washing machines, fridge freezers, ovens and dishwashers. £75 fixed, 60-day warranty.",
     h1: "Appliance repair in Croydon and Sutton",
     postcodes: ["CR0", "CR2", "CR8", "SM1", "SM2", "SM3", "SM5"],
     distance: "about 14 to 18 miles from our Stanwell base",
@@ -164,7 +164,7 @@ export const EXTRA_AREAS: AreaPage[] = [
     short: "Wembley",
     title: "Appliance Repair Wembley (HA0, HA9) & Brent | Same-Day | £75",
     description:
-      "Appliance repair in Wembley, Sudbury, Alperton, Kingsbury and Neasden. Washing machine, fridge, oven and dishwasher repairs. £75 fixed price, 60-day warranty.",
+      "Appliance repair in Wembley, Sudbury, Alperton, Kingsbury and Neasden. Washing machine, fridge, oven and dishwasher repairs. £75 fixed, 60-day warranty.",
     h1: "Appliance repair in Wembley",
     postcodes: ["HA0", "HA9", "NW9", "NW10"],
     distance: "about 13 miles from our Stanwell base",
@@ -212,7 +212,7 @@ export const EXTRA_AREAS: AreaPage[] = [
     slug: "high-wycombe",
     name: "High Wycombe & Marlow",
     short: "High Wycombe & Marlow",
-    title: "Appliance Repair High Wycombe & Marlow (HP10–HP13, SL7) | £75",
+    title: "Appliance Repair High Wycombe & Marlow | Same-Day | £75",
     description:
       "Appliance repair in High Wycombe, Marlow, Loudwater and Hazlemere. Washing machine, fridge, oven and dishwasher repairs. £75 fixed price, 60-day warranty.",
     h1: "Appliance repair in High Wycombe and Marlow",
@@ -237,7 +237,7 @@ export const EXTRA_AREAS: AreaPage[] = [
     slug: "amersham-chesham",
     name: "Amersham, Chesham & Chalfont St Giles",
     short: "Amersham & Chesham",
-    title: "Appliance Repair Amersham & Chesham (HP5, HP6, HP7, HP8) | £75",
+    title: "Appliance Repair Amersham & Chesham | Same-Day | £75",
     description:
       "Appliance repair in Amersham, Chesham, Little Chalfont and Chalfont St Giles. Washing machine, fridge, oven and dishwasher repairs. 60-day warranty.",
     h1: "Appliance repair in Amersham and Chesham",
@@ -287,9 +287,9 @@ export const EXTRA_AREAS: AreaPage[] = [
     slug: "princes-risborough-stokenchurch",
     name: "Princes Risborough, Stokenchurch & Haddenham",
     short: "Princes Risborough",
-    title: "Appliance Repair Princes Risborough & Stokenchurch (HP14, HP27) | £75",
+    title: "Appliance Repair Princes Risborough & Stokenchurch | £75",
     description:
-      "Appliance repair in Princes Risborough, Stokenchurch, Lane End, Naphill and Haddenham. Washing machine, fridge, oven and dishwasher repairs. 60-day warranty.",
+      "Appliance repair in Princes Risborough, Stokenchurch, Lane End, Naphill and Haddenham. Washer, fridge, oven and dishwasher repairs. 60-day warranty.",
     h1: "Appliance repair in Princes Risborough and Stokenchurch",
     postcodes: ["HP14", "HP27"],
     distance: "about 25 to 30 miles from our Stanwell base, up the M40",
@@ -312,9 +312,9 @@ export const EXTRA_AREAS: AreaPage[] = [
     slug: "watford",
     name: "Watford & Rickmansworth",
     short: "Watford",
-    title: "Appliance Repair Watford & Rickmansworth (WD17–WD25, WD3) | £75",
+    title: "Appliance Repair Watford & Rickmansworth | Same-Day | £75",
     description:
-      "Appliance repair in Watford, Bushey, Rickmansworth and Croxley Green. Washing machines, fridges, ovens, dishwashers and dryers. £75 fixed price, 60-day warranty.",
+      "Appliance repair in Watford, Bushey, Rickmansworth and Croxley Green. Washing machines, fridges, ovens, dishwashers and dryers. £75 fixed, 60-day warranty.",
     h1: "Appliance repair in Watford and Rickmansworth",
     postcodes: ["WD17", "WD18", "WD19", "WD23", "WD24", "WD25", "WD3"],
     distance: "about 18 miles from our Stanwell base, up the M25",
@@ -337,9 +337,9 @@ export const EXTRA_AREAS: AreaPage[] = [
     slug: "st-albans-hemel-hempstead",
     name: "St Albans & Hemel Hempstead",
     short: "St Albans & Hemel",
-    title: "Appliance Repair St Albans & Hemel Hempstead (AL1–AL4, HP1–HP3)",
+    title: "Appliance Repair St Albans & Hemel Hempstead | Same-Day",
     description:
-      "Appliance repair in St Albans, Hemel Hempstead, Kings Langley and Harpenden. Washing machines, fridges, ovens and dishwashers. £75 fixed price, 60-day warranty.",
+      "Appliance repair in St Albans, Hemel Hempstead, Kings Langley and Harpenden. Washing machines, fridges, ovens and dishwashers. £75 fixed, 60-day warranty.",
     h1: "Appliance repair in St Albans and Hemel Hempstead",
     postcodes: ["AL1", "AL2", "AL3", "AL4", "AL5", "HP1", "HP2", "HP3", "WD4"],
     distance: "about 25 miles from our Stanwell base, up the M25",
@@ -389,7 +389,7 @@ export const EXTRA_AREAS: AreaPage[] = [
     short: "Ascot & Sunningdale",
     title: "Appliance Repair Ascot & Sunningdale | Same-Day | £75",
     description:
-      "Same-day appliance repair in Ascot, Sunningdale, Sunninghill, Virginia Water and Chertsey. Washing machines, fridges, ovens and dishwashers. 60-day warranty.",
+      "Same-day appliance repair in Ascot, Sunningdale, Sunninghill, Virginia Water and Chertsey. Washers, fridges, ovens and dishwashers. 60-day warranty.",
     h1: "Appliance repair in Ascot and Sunningdale",
     postcodes: ["SL5", "GU25", "KT16"],
     distance: "about 6 to 10 miles from our Stanwell base",
@@ -414,7 +414,7 @@ export const EXTRA_AREAS: AreaPage[] = [
     short: "Henley",
     title: "Appliance Repair Henley-on-Thames (RG9) | Same-Day | £75",
     description:
-      "Appliance repair in Henley-on-Thames, Wargrave and Shiplake. Washing machines, fridge freezers, ovens, dishwashers and dryers. £75 fixed price, 60-day warranty.",
+      "Appliance repair in Henley-on-Thames, Wargrave and Shiplake. Washing machines, fridge freezers, ovens, dishwashers and dryers. £75 fixed, 60-day warranty.",
     h1: "Appliance repair in Henley-on-Thames",
     postcodes: ["RG9", "RG10"],
     distance: "about 25 miles from our Stanwell base",
@@ -439,7 +439,7 @@ export const EXTRA_AREAS: AreaPage[] = [
     short: "Basingstoke",
     title: "Appliance Repair Basingstoke (RG21-RG24) | Same-Day | £75",
     description:
-      "Appliance repair in Basingstoke, Chineham, Hatch Warren, Brighton Hill and Hook. Washing machines, fridges, ovens and dishwashers. £75 fixed price, 60-day warranty.",
+      "Appliance repair in Basingstoke, Chineham, Hatch Warren, Brighton Hill and Hook. Washers, fridges, ovens and dishwashers. £75 fixed, 60-day warranty.",
     h1: "Appliance repair in Basingstoke",
     postcodes: ["RG21", "RG22", "RG23", "RG24", "RG27"],
     distance: "about 32 miles from our Stanwell base, down the M3",
