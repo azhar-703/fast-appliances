@@ -44,7 +44,7 @@ function BlogPostView() {
     mainEntityOfPage: url,
     datePublished: page.date,
     dateModified: page.date,
-    author: { "@id": BUSINESS_ID },
+    author: { "@type": "Person", name: "Muhammad Azhar Iqbal", worksFor: { "@id": BUSINESS_ID }, url: `${SITE_URL}/about` },
     publisher: { "@id": BUSINESS_ID },
     ...(area ? { about: { "@type": "Place", name: area.name } } : {}),
   };
@@ -67,8 +67,8 @@ function BlogPostView() {
       bookHref={`/?book=${page.service}`}
     >
       <p className="text-sm text-muted-foreground">
-        Published {new Date(page.date).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })} by the Fast
-        Appliances Repair engineers{area ? ` · ${area.name}` : ""}
+        Published {new Date(page.date).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })} by Muhammad Azhar Iqbal,
+        Fast Appliances Repair 4U{area ? ` · ${area.name}` : ""}
       </p>
 
       {xmasOfferOn() && (
