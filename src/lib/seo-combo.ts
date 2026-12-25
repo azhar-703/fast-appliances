@@ -10,6 +10,7 @@ import {
   type Faq,
   type ServicePage,
 } from "./seo-pages";
+import { findLocalExtra, type LocalExtra } from "./seo-local";
 
 export type ComboPage = {
   service: ServicePage;
@@ -20,6 +21,7 @@ export type ComboPage = {
   lead: string;
   coverage: string;
   faqs: Faq[];
+  extra?: LocalExtra; // sections written for this page only
 };
 
 const titleCase = (s: string) =>
@@ -66,6 +68,7 @@ export function buildCombo(serviceSlug: string, areaSlug: string): ComboPage | u
   const lc = (t: string) => (t.startsWith("American") ? t : t.toLowerCase());
   const prices = service.prices.map((p) => `£${p.price} (${lc(p.label)})`);
   const isBase = area.slug === "stanwell";
+  const extra = findLocalExtra(serviceSlug, areaSlug);
 
   return {
     service,
@@ -77,6 +80,7 @@ export function buildCombo(serviceSlug: string, areaSlug: string): ComboPage | u
       ? `Our engineers are based in Stanwell, so ${lower} repairs in ${area.postcodes.join(", ")} are among the quickest we do. Call before 9pm for a same-day visit.`
       : `Local ${lower} repair across ${area.postcodes.join(", ")}, ${area.distance}. Call before 9pm and we aim to be with you the same day.`,
     coverage: `We repair ${lower}s in homes, flats and rented properties across ${listJoin(area.neighbourhoods)}. Our fixed repair price is ${listJoin(prices)}, and every repair has a 60-day warranty on parts.`,
+    extra,
     faqs: [
       {
         q: `How much is a ${lower} repair in ${area.short}?`,
@@ -88,7 +92,8 @@ export function buildCombo(serviceSlug: string, areaSlug: string): ComboPage | u
           ? "Yes, in most cases. We're based in Stanwell, so call before 9pm and we can usually reach you the same day. Next-day slots are always available."
           : `${area.short} is ${area.distance}. Call before 9pm and we aim to reach you the same day; next-day slots are always available.`,
       },
-      ...service.faqs.slice(0, 2),
+      // Pages with their own questions use those instead of the shared ones.
+      ...(extra ? extra.faqs : service.faqs.slice(0, 2)),
       {
         q: "Can you work with my landlord or letting agent?",
         a: "Yes. We can invoice a landlord or letting agent directly; just tell us when you book.",

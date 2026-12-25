@@ -191,6 +191,7 @@ export type GuidePage = {
   lead: string;
   service: string; // related service slug
   safety?: string;
+  published?: string; // YYYY-MM-DD; older guides default to 2026-12-14
   sections: { heading: string; body: string[] }[];
   faqs: Faq[];
 };
@@ -776,10 +777,100 @@ export const GUIDES: GuidePage[] = [
     ],
   },
   {
-    slug: "washing-machine-keeps-stopping",
-    title: "Washing Machine Keeps Stopping or Beeping? Causes & Fixes",
+    slug: "washing-machine-keeps-beeping",
+    published: "2026-12-24",
+    title: "Washing Machine Keeps Beeping? Causes and Safe Checks",
     description:
-      "Washing machine stopping mid-cycle, beeping, adding time, or filling and draining over and over? What it means and when to book a repair (from £75).",
+      "Washing machine beeping during a cycle, with or without an error code? See what it usually means, the safe checks to try and when to book a repair.",
+    h1: "Why does my washing machine keep beeping?",
+    lead: "A washing machine that keeps beeping is usually telling you one of two things: the wash has finished, or it has stopped because it can't complete a step. The most common reasons are a door that isn't fully shut, water that isn't getting in or draining out, or an unbalanced load.",
+    service: "washing-machine-repair",
+    safety: "Write down any code on the display, then switch the machine off and unplug it before you check anything. Let hot water cool. If you can't reach the plug on a built-in machine, use its wall switch if it has one, or leave the checks to us. Never remove the back, top or any fixed panel.",
+    sections: [
+      {
+        heading: "When does it beep?",
+        body: [
+          "At the end of the wash: often just the finished signal. Some machines repeat it until you open the door or turn the dial to off. Many let you turn the sound down or off; your manual shows how.",
+          "When you press start: check the door and the child lock first.",
+          "Early in the wash: the machine may not be filling with water.",
+          "Before or during the spin: it may not be draining, or the load may be unbalanced.",
+          "With a code or flashing lights: the machine has found a problem. Look the code up in your manual.",
+        ],
+      },
+      {
+        heading: "1. Write down the code or flashing lights",
+        body: [
+          "Take a photo of the display before you switch off, as the code may disappear. If your machine has no display, note which lights are flashing.",
+          "Codes differ between makes, so use the manual for your exact model. For example, E18 is a drainage fault on Bosch washing machines, but the same code can mean something else on another make.",
+        ],
+      },
+      {
+        heading: "2. Check the door and child lock",
+        body: [
+          "Open the door if it will release, move any clothing caught in the seal, and close it firmly until it clicks. Don't force a locked door. There may still be water inside.",
+          "A key or padlock symbol usually means the child lock is on. It can stop the buttons working and make the machine beep when you press them. Your manual shows which buttons turn it off once the machine is plugged back in.",
+        ],
+      },
+      {
+        heading: "3. Check the water supply",
+        body: [
+          "Make sure the tap behind the machine is fully open and the fill hose isn't kinked or squashed. If your kitchen cold tap is also weak, the problem may be your water supply rather than the machine.",
+        ],
+      },
+      {
+        heading: "4. Check it can drain",
+        body: [
+          "If there is water in the drum, the pump filter may be blocked. It is usually behind a small flap at the bottom front. Put down towels and a shallow tray, unscrew the filter slowly, and clear out any coins, fluff or hair grips. Screw it back in firmly.",
+          "Check that the drain hose isn't kinked too. Our guide to a [washing machine that's not draining](/guides/washing-machine-not-draining) covers this step by step.",
+        ],
+      },
+      {
+        heading: "5. Spread out the load",
+        body: [
+          "One heavy item, such as a bath mat or a duvet cover full of socks, can bunch up on one side. The machine may then stop and beep instead of spinning. Once the door releases, separate the washing, take some out if the drum is packed, or add a towel or two to a very small load.",
+        ],
+      },
+      {
+        heading: "6. Restart it once",
+        body: [
+          "Leave the machine unplugged for a few minutes, plug it back in and run a short rinse and spin. If the beeping has gone, it was probably a one-off. If the same code or beep returns, don't keep resetting it.",
+        ],
+      },
+      {
+        heading: "When to call an engineer",
+        body: [
+          "Book a repair if the same code or beeping comes back after these checks, if the pump hums but the water doesn't drain, if there is no pump sound at all, if the tap is open but the machine won't fill, or if the door won't lock or stays locked after the water has gone.",
+          "Stop using the machine and leave it switched off if it trips the electrics, smells of burning or leaks.",
+          "Possible faults include the drain pump, water inlet valve, door lock or a sensor. An engineer needs to test the machine to find out which.",
+        ],
+      },
+      {
+        heading: "What does the repair cost?",
+        body: [
+          "Our fixed price is £75 for a freestanding washing machine and £90 for an integrated one. That covers the visit, finding the fault and the labour. Parts are extra, and we quote for them after finding the fault. Parts we fit have a 60-day warranty. See our [repair prices](/pricing).",
+        ],
+      },
+      {
+        heading: "Areas we cover",
+        body: [
+          "We repair washing machines in Staines, Ashford, Stanwell, Feltham, Hounslow, Hayes, Southall, West Drayton, Uxbridge, Ealing, Hanwell and Slough. Call before 9pm for a same-day visit.",
+          "Call or WhatsApp 07827 045534 with the make, model number and any code on the display. You can also read more about our [washing machine repair service](/washing-machine-repair).",
+        ],
+      },
+    ],
+    faqs: [
+      { q: "Why is my washing machine beeping with no error code?", a: "It may just be the end-of-wash signal, the child lock or a door that isn't fully shut. Some machines use flashing lights instead of a code, so check which lights are on and look them up in your manual." },
+      { q: "Why does my washing machine beep in the middle of a cycle?", a: "It has usually paused because it can't finish a step. Check that the tap is open, the pump filter is clear and the load is spread evenly." },
+      { q: "Can I turn off the beeping?", a: "On many machines you can turn the end-of-wash sound down or off. Your manual shows how. Warning beeps may still sound, and they need checking rather than silencing." },
+      { q: "Is it safe to keep using a washing machine that beeps?", a: "If it's only the end-of-wash signal, yes. If the machine stops, shows a code, leaks, trips the electrics or smells of burning, switch it off and don't use it until it has been checked." },
+      { q: "How much does it cost to repair a beeping washing machine?", a: "Our fixed price is £75 for a freestanding machine and £90 for an integrated one. Parts are extra and quoted after we find the fault." },
+    ],
+  },
+  {
+    slug: "washing-machine-keeps-stopping",
+    title: "Washing Machine Keeps Stopping or Adding Time? Common Fixes",
+    description:
+      "Washing machine stopping mid-cycle, adding time, or filling and draining over and over? What it means and when to book a repair (from £75).",
     h1: "Washing machine keeps stopping mid-cycle",
     lead: "A machine that stops, beeps or keeps adding time is usually telling you it can't finish a step: it can't drain, can't balance the load, or isn't getting enough water. Sorting out that step usually fixes the whole cycle.",
     service: "washing-machine-repair",
@@ -795,7 +886,7 @@ export const GUIDES: GuidePage[] = [
       {
         heading: "2. It beeps and stops",
         body: [
-          "Most machines beep and show an error code when something is wrong. Write the code down and look it up in your manual. Common simple causes are a door that isn't fully shut, a water tap turned off or low water pressure, and the child lock being on.",
+          "Most machines beep and show an error code when something is wrong. Write the code down and look it up in your manual. Common simple causes are a door that isn't fully shut, a water tap turned off or low water pressure, and the child lock being on. See our guide to a [washing machine that keeps beeping](/guides/washing-machine-keeps-beeping).",
         ],
       },
       {

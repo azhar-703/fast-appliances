@@ -469,11 +469,20 @@ export const AREAS: AreaPage[] = [
       heading: "Integrated and freestanding appliances",
       body: "We repair integrated washer dryers, dishwashers and fridges in place, without taking the kitchen apart, for a fixed £90. Freestanding washing machines, cookers and fridge freezers are a fixed £75.",
     },
+    more: [
+      {
+        heading: "What we repair in Hayes",
+        body: "Washing machines and washer dryers, fridge freezers including American-style models, electric ovens, cookers and hobs, dishwashers, tumble dryers and microwaves. We repair the major brands, including Bosch, Samsung, Hotpoint, Beko, LG and Indesit. We work on electric appliances only; for gas, please use a Gas Safe registered engineer.",
+      },
+    ],
+    guides: HOME_TOWN_GUIDES,
     faqs: [
       { q: "How quickly can you get to Hayes?", a: "We're about 20 minutes away in Stanwell. Call before 9pm and we aim to visit the same day; next-day slots are almost always available." },
       { q: "Do you cover Harlington, Yeading and Hayes End?", a: "Yes, all of UB3 and UB4, including Botwell, Wood End, Cranford and Hayes Park." },
       { q: "Can you repair integrated appliances in new-build flats?", a: "Yes. Integrated washing machines, washer dryers, dishwashers and fridges are a fixed £90 repair price, and we work without damaging the kitchen units." },
       { q: "Do you work for landlords in Hayes?", a: "Yes. Tenants can book directly, and we can send the invoice to the landlord or letting agent." },
+      { q: "How much is an appliance repair in Hayes?", a: "£75 for a freestanding appliance, £90 for an integrated one and £110 for an American-style fridge freezer. That covers the visit, diagnosis and labour. Any part is priced and agreed with you first." },
+      { q: "What should I have ready when I call?", a: "The make, the model number, what the appliance is doing and your postcode. A photo of the model label on WhatsApp helps us bring the right parts." },
     ],
   },
   {
@@ -493,13 +502,21 @@ export const AREAS: AreaPage[] = [
     neighbourhoods: ["Southall Broadway", "Old Southall", "Norwood Green", "Dormers Wells", "Havelock", "Mount Pleasant", "Southall Green", "Featherstone"],
     local: {
       heading: "Large washers, range cookers and American fridges",
-      body: "We repair large-capacity washing machines, range cookers, double ovens and gas and electric hobs, plus American-style fridge freezers with water and ice dispensers for a fixed £110.",
+      body: "We repair large-capacity washing machines, electric range cookers, double ovens and electric hobs, plus American-style fridge freezers with water and ice dispensers for a fixed £110.",
     },
+    more: [
+      {
+        heading: "What we repair in Southall",
+        body: "Washing machines and washer dryers, fridge freezers, electric ovens, cookers and hobs, dishwashers, tumble dryers and microwaves, freestanding or integrated. The engineer finds the fault first, then gives you the price of any part before fitting it. We work on electric appliances only; for gas, please use a Gas Safe registered engineer.",
+      },
+    ],
+    guides: HOME_TOWN_GUIDES,
     faqs: [
       { q: "Do you cover all of Southall?", a: "Yes, all of UB1 and UB2, including Norwood Green, Dormers Wells, Havelock and Southall Green." },
-      { q: "Can you repair range cookers and double ovens?", a: "Yes. We repair range cookers, double ovens and hobs, including fan, element and thermostat faults." },
+      { q: "Can you repair range cookers and double ovens?", a: "Yes, electric ones. We repair electric range cookers, double ovens and hobs, including fan, element and thermostat faults. For gas, please use a Gas Safe registered engineer." },
       { q: "Do you repair American-style fridge freezers in Southall?", a: "Yes, for a fixed £110, including ice makers and water dispensers." },
       { q: "Is the price the same in Southall?", a: "Yes. Our fixed repair price is the same everywhere we cover: £75 freestanding, £90 integrated and £110 American-style." },
+      { q: "How do I book a repair in Southall?", a: "Call or WhatsApp 07827 045534, or book online on this website. Tell us the make, model, fault and your postcode, and we'll give you a time window." },
     ],
   },
   {
@@ -521,10 +538,19 @@ export const AREAS: AreaPage[] = [
       heading: "Student lets and shared houses",
       body: "We repair washing machines and fridges in shared and rented houses for tenants, landlords and letting agents, and we can invoice the landlord or agent directly.",
     },
+    more: [
+      {
+        heading: "What we repair in Uxbridge",
+        body: "Electric ovens, cookers and hobs, washing machines and washer dryers, fridge freezers including American-style models, dishwashers, tumble dryers and microwaves. Built-in appliances are repaired in place for a fixed £90. We work on electric appliances only; for gas, please use a Gas Safe registered engineer.",
+      },
+    ],
+    guides: HOME_TOWN_GUIDES,
     faqs: [
       { q: "Do you cover Hillingdon and Ickenham?", a: "Yes, along with Cowley, Hillingdon Heath, Swakeleys and all of UB8 and UB10." },
       { q: "Can a tenant book a repair?", a: "Yes. Tenants can book directly. If your landlord is paying, let us know and we'll invoice them." },
       { q: "How fast can you come to Uxbridge?", a: "Call before 9pm and we aim to visit the same day; next-day appointments are almost always available." },
+      { q: "How much is an appliance repair in Uxbridge?", a: "£75 for a freestanding appliance, £90 for an integrated one and £110 for an American-style fridge freezer. That covers the visit, diagnosis and labour. Any part is priced and agreed with you first." },
+      { q: "What if my appliance isn't worth repairing?", a: "The engineer will tell you honestly. If you decide not to go ahead with a part, you only pay the fixed price for the visit." },
     ],
   },
   {
@@ -546,6 +572,13 @@ export const AREAS: AreaPage[] = [
       heading: "Close to our base",
       body: "We're about 15 minutes away in Stanwell, so we can often offer early or evening slots. Tell us when you're home and we'll give you a time window that fits.",
     },
+    more: [
+      {
+        heading: "What we repair in West Drayton",
+        body: "Washing machines, washer dryers, fridge freezers, electric ovens, cookers and hobs, dishwashers, tumble dryers and microwaves. Freestanding appliances are £75, integrated ones £90 and American-style fridge freezers £110, with parts priced and agreed first. We work on electric appliances only; for gas, please use a Gas Safe registered engineer.",
+      },
+    ],
+    guides: HOME_TOWN_GUIDES,
     faqs: [
       { q: "Do you cover Yiewsley, Harmondsworth and Sipson?", a: "Yes, all of UB7, including Longford and Drayton Garden Village." },
       { q: "How quickly can you get to West Drayton?", a: "We're around 15 minutes away in Stanwell, so same-day visits are usually possible when you call before 9pm." },
