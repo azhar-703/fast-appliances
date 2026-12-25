@@ -2,6 +2,7 @@ import { useState, type FormEvent } from "react";
 import { CheckCircle2, Send } from "lucide-react";
 import { PHONE_DISPLAY, PHONE_TEL } from "@/lib/seo-pages";
 import { sendContactMessage } from "@/lib/api/contact.functions";
+import { trackEvent } from "@/components/Analytics";
 
 const EMAIL = "fastappliancesrepair4u@gmail.com";
 const FIELD =
@@ -22,6 +23,7 @@ export function ContactForm() {
     try {
       const res = await sendContactMessage({ data: form });
       setState(res?.ok ? "sent" : "failed");
+      if (res?.ok) trackEvent("generate_lead", { form: "contact" });
     } catch {
       setState("failed");
     }

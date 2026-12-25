@@ -30,6 +30,13 @@ function saveConsent(v: "granted" | "denied") {
 }
 
 let loaded = false;
+
+// Records an event only if the visitor accepted analytics. Never pass customer details.
+export function trackEvent(name: string, params: Record<string, string> = {}) {
+  if (!loaded) return;
+  window.gtag("event", name, { ...params, page_path: location.pathname });
+}
+
 function loadGa() {
   if (loaded || !GA_MEASUREMENT_ID) return;
   loaded = true;
