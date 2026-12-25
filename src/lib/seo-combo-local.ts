@@ -191,7 +191,7 @@ export const LOCAL_COMBOS: Record<string, LocalCombo> = {
         heading: "Freezers in a cold garage",
         body: [
           "Some fridge freezers have one thermostat, and it's in the fridge half. When the garage is cold, the fridge is already cool enough, so the motor hardly runs and the freezer slowly thaws. Nothing is broken.",
-          "Check the manual for the lowest room temperature it's made for. If yours is within that range and still thawing, or it does the same in warm weather, there's a fault we can look for.",
+          "Check the manual for the lowest room temperature it's made for. If yours is within that range and still thawing, or it does the same in warm weather, there's a fault we can look for. Our guide to a [freezer that stops working in the garage](/guides/freezer-not-working-in-garage) has the checks to try first.",
         ],
       },
       {

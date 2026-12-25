@@ -1051,7 +1051,7 @@ export const GUIDES: GuidePage[] = [
       {
         heading: "4. Fridges in a garage or a cold room",
         body: [
-          "Many fridge freezers aren't designed to work below about 10°C. In a cold garage the fridge part may barely run, so the freezer warms up, or the controls behave oddly. Check your model's climate class in the manual.",
+          "Many fridge freezers aren't designed to work below about 10°C. In a cold garage the fridge part may barely run, so the freezer warms up, or the controls behave oddly. Our guide to a [freezer that stops working in the garage](/guides/freezer-not-working-in-garage) explains how to tell this from a fault.",
         ],
       },
       {

@@ -198,6 +198,53 @@ export const MORE_GUIDES: GuidePage[] = [
     ],
   },
   {
+    slug: "freezer-not-working-in-garage",
+    title: "Freezer Stopped Working in the Garage? Cold Weather Causes",
+    description:
+      "Freezer in the garage stopped freezing in cold weather? It may not be broken. How to tell, what to do with the food and when to book a repair.",
+    h1: "Why has my freezer stopped working in the garage?",
+    lead: "If a fridge freezer in your garage stops freezing in cold weather, it may not be broken. When the garage is as cold as the fridge, the appliance can switch its cooling off. The fridge stays cold, but the freezer slowly warms up.",
+    service: "fridge-freezer-repair",
+    safety: "Don't put a heater next to the appliance or cover it with blankets to keep it warm. Both are a fire risk. Switch it off at the wall if it trips the electrics or smells of burning.",
+    published: "2026-12-26",
+    sections: [
+      { heading: "Why the cold stops it", body: [
+        "Many fridge freezers have one thermostat, usually in the fridge half. It turns the cooling on when the fridge gets warm. In a garage at 3°C the fridge never gets warm, so the cooling hardly runs, and the freezer needs that cooling to stay at -18°C.",
+        "A separate freezer, such as a chest freezer, has its own thermostat set to about -18°C. It normally keeps going in the cold, so if yours has stopped, a fault is more likely.",
+      ] },
+      { heading: "1. Check the climate class", body: [
+        "Look for the letters SN, N, ST or T on the label inside the fridge or in the manual. They show the room temperatures it was made for. SN starts at 10°C. N and the warmer classes start at about 16°C. An unheated garage can fall below both in winter.",
+        "Some models can work in colder rooms than their class shows, so check the manual for yours.",
+      ] },
+      { heading: "2. Work out if it's the cold or a fault", body: [
+        "The cold is more likely if it's a fridge freezer, the trouble started when the weather turned cold, and the fridge is cold but the freezer is warm.",
+        "A fault is more likely if it's just as bad on a mild day, there is no light or sound at all, it clicks or trips the electrics, or ice has built up on the back wall inside a frost-free freezer. Our guide to a [freezer that keeps icing up](/guides/freezer-icing-up) covers the ice.",
+      ] },
+      { heading: "3. What to do now", body: [
+        "Move the food to another freezer or a cool box. Then check the plug, the socket and the fuse box, because a garage socket can trip without you noticing. Check the door closes fully and the seal isn't split.",
+        "If you can, move the appliance somewhere above 10°C. Keep it upright, and let it stand for as long as the manual says before you switch it on. Give it 24 hours, then check the freezer with a thermometer. It should be about -18°C.",
+      ] },
+      { heading: "4. Is the food safe?", body: [
+        "Food that is still frozen solid can go straight into another freezer. Once food has fully defrosted, GOV.UK advice is to use it within 24 hours. You can freeze it again after you have cooked it, then reheat it only once.",
+        "If you don't know how long the food has been warm, throw it away.",
+      ] },
+      { heading: "If it has to live in the garage", body: [
+        "Choose a separate freezer, or a fridge freezer whose maker says it can be used in a garage or outbuilding. Ask for the lowest room temperature it can work in, and check that the guarantee covers a garage.",
+      ] },
+      { heading: "When to call an engineer", body: [
+        "Book a repair if it still isn't freezing after 24 hours in a warmer room, or if you see any of the fault signs above. If the freezer is fine but the fridge is warm, read our guide to a [fridge that's not cooling](/guides/fridge-not-cooling).",
+        "Our fixed repair price is £75 for a freestanding fridge freezer, £90 for an integrated one and £110 for an American-style model. That covers the visit, finding the fault and the labour on most repairs. Parts cost extra, and we tell you the price before we fit anything.",
+        "When you call or WhatsApp 07827 045534, tell us it's in a garage and send a photo of the model label.",
+      ] },
+    ],
+    faqs: [
+      { q: "Can I keep a fridge freezer in the garage?", a: "Only if its maker says it can work at the temperatures your garage reaches. Many are made for rooms of 10°C or warmer." },
+      { q: "Will my freezer work again when the weather warms up?", a: "If the cold was the only problem, usually yes. If it still doesn't freeze in a mild room, it needs checking." },
+      { q: "Does a chest freezer work in a cold garage?", a: "Usually, because its thermostat measures the freezer itself. Still check the manual for the lowest room temperature." },
+      { q: "Do I pay for the visit if it was only the cold?", a: "Yes. The fixed price covers the visit and finding the cause, so try the appliance in a warmer room first if you can." },
+    ],
+  },
+  {
     slug: "fridge-freezer-beeping",
     title: "Fridge Freezer Beeping? How to Stop It and Why",
     description:
