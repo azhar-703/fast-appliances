@@ -1,5 +1,6 @@
 // Brand repair pages (/brands/<slug>) and fault guides (/guides/<slug>).
 import type { Faq } from "./seo-pages";
+import { MORE_GUIDES } from "./guides-more";
 
 export type BrandPage = {
   slug: string;
@@ -1377,6 +1378,7 @@ export const GUIDES: GuidePage[] = [
       { q: "Why is my tumble dryer taking so long to dry?", a: "Fluff in the filters or condenser is the most common cause. Overloading, poorly spun clothes, or a faulty heater or sensor can also make it slow." },
     ],
   },
+  ...MORE_GUIDES,
 ];
 
 export const findBrand = (slug: string) => BRANDS.find((b) => b.slug === slug);

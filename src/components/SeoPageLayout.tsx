@@ -72,9 +72,9 @@ export function SeoPageLayout({
             <div className="mt-8 flex flex-wrap gap-3">
               <a
                 href={PHONE_TEL}
-                className="inline-flex items-center gap-2 rounded-lg bg-primary px-6 py-3.5 text-base font-bold text-white hover:bg-black"
+                className="display inline-flex items-center gap-2.5 rounded-lg bg-primary px-6 py-3 text-2xl tabular-nums text-white hover:bg-black"
               >
-                <Phone className="h-4 w-4" /> Call {PHONE_DISPLAY}
+                <Phone aria-hidden className="h-[0.9em] w-[0.9em] fill-current" strokeWidth={0} /> <span className="sr-only">Call</span> {PHONE_DISPLAY}
               </a>
               <a
                 href={bookHref}
@@ -135,9 +135,9 @@ export function SeoPageLayout({
             </div>
             <a
               href={PHONE_TEL}
-              className="inline-flex shrink-0 items-center gap-2 rounded-lg bg-primary px-7 py-4 text-lg font-bold text-white hover:bg-black"
+              className="display inline-flex shrink-0 items-center gap-3 rounded-xl bg-primary px-7 py-5 text-[1.6rem] tabular-nums text-white hover:bg-black sm:text-4xl"
             >
-              <Phone className="h-4 w-4" /> {PHONE_DISPLAY}
+              <Phone aria-hidden className="h-[0.9em] w-[0.9em] fill-current" strokeWidth={0} /> {PHONE_DISPLAY}
             </a>
           </div>
         </section>
@@ -196,68 +196,98 @@ export function FaultList({ faults }: { faults: { name: string; detail: string }
   );
 }
 
+type FooterLink = { href: string; label: string };
+
+const FOOTER_COLUMNS: { title: string; links: FooterLink[] }[] = [
+  { title: "Repairs", links: SERVICES.map((s) => ({ href: `/${s.slug}`, label: `${s.name} repair` })) },
+  {
+    title: "Help and prices",
+    links: [
+      { href: "/pricing", label: "Prices" },
+      { href: "/guides", label: "Troubleshooting" },
+      { href: "/guarantee", label: "60-day warranty" },
+      { href: "/brands", label: "Brands we repair" },
+      { href: "/blog", label: "Repair advice" },
+    ],
+  },
+  {
+    title: "Company",
+    links: [
+      { href: "/about", label: "About us" },
+      { href: "/#reviews", label: "Reviews" },
+      { href: "/areas", label: "Areas we cover" },
+      { href: "/contact", label: "Contact" },
+      { href: "https://find-and-update.company-information.service.gov.uk/company/14722203", label: "Companies House" },
+    ],
+  },
+  {
+    title: "Find us on",
+    links: [
+      { href: "https://g.page/r/CUUe1SDtnxxYEAE", label: "Google" },
+      { href: "https://www.facebook.com/profile.php?id=61598084720707", label: "Facebook" },
+      { href: "https://www.instagram.com/fastappliancesrepair4u/", label: "Instagram" },
+      { href: "https://g.page/r/CUUe1SDtnxxYEAE/review", label: "Leave us a review" },
+    ],
+  },
+];
+
+const FOOTER_LINK = "inline-block py-1.5 text-white/75 decoration-accent decoration-2 underline-offset-4 hover:text-white hover:underline";
+const external = (href: string) => (href.startsWith("http") ? { target: "_blank", rel: "noopener" } : {});
+
 export function SiteFooter() {
   return (
-    <footer className="border-t border-white/10 bg-primary text-white/70">
-      <div className="mx-auto max-w-6xl px-5 pt-12 sm:px-6">
-        <a href="/" className="inline-flex flex-wrap items-center gap-5">
-          <img src={logo} alt="" width={256} height={256} loading="lazy" className="h-28 w-28" />
-          <span className="display text-2xl text-white">Fast Appliances Repair 4U Ltd</span>
-        </a>
-      </div>
-      <div className="mx-auto grid max-w-6xl gap-10 px-5 pt-8 text-sm sm:px-6 md:grid-cols-[1fr_2.4fr_1fr]">
-        <div>
-          <h2 className="text-base font-semibold text-white">Appliance repairs</h2>
-          <ul className="mt-3 space-y-2">
-            {SERVICES.map((s) => (
-              <li key={s.slug}>
-                <a href={`/${s.slug}`} className="hover:text-white hover:underline">{s.name} repair</a>
-              </li>
-            ))}
-          </ul>
+    <footer className="bg-primary text-[15px] text-white">
+      <div className="mx-auto max-w-6xl px-5 sm:px-6">
+        <div className="grid gap-8 py-12 lg:grid-cols-[1.6fr_1fr] lg:items-center lg:gap-10 lg:py-14">
+          <a href="/" className="flex items-center gap-5 sm:gap-6">
+            <img src={logo} alt="" width={256} height={256} loading="lazy" className="h-24 w-24 shrink-0 sm:h-28 sm:w-28" />
+            <span>
+              <span className="display block text-xl sm:text-[1.7rem]">Fast Appliances Repair 4U Ltd</span>
+              <span className="mt-2 block leading-relaxed text-white/75">Home appliance repairs across Staines, Ashford, Hayes and West London.</span>
+            </span>
+          </a>
+          <div className="flex flex-col gap-1 lg:items-end">
+            <a href={PHONE_TEL} className="display inline-flex items-center justify-center gap-3 self-stretch rounded-xl bg-accent px-6 py-4 text-[1.75rem] tabular-nums text-accent-foreground hover:bg-accent-hover sm:self-start sm:text-4xl lg:self-end">
+              <Phone aria-hidden className="h-[0.9em] w-[0.9em] fill-current" strokeWidth={0} /> {PHONE_DISPLAY}
+            </a>
+            <a href="mailto:fastappliancesrepair4u@gmail.com" className={`${FOOTER_LINK} mt-1`}>fastappliancesrepair4u@gmail.com</a>
+          </div>
         </div>
-        <div>
-          <h2 className="text-base font-semibold text-white">
-            <MapPin className="mr-1 inline h-3.5 w-3.5" />
-            Areas we cover
-          </h2>
-          <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-2">
+
+        <div className="grid grid-cols-2 gap-x-6 gap-y-10 border-t border-white/15 py-12 lg:grid-cols-4">
+          {FOOTER_COLUMNS.map((c) => (
+            <nav key={c.title} aria-label={c.title}>
+              <h2 className="text-lg font-bold">{c.title}</h2>
+              <ul className="mt-3">
+                {c.links.map((l) => (
+                  <li key={l.href}><a href={l.href} {...external(l.href)} className={FOOTER_LINK}>{l.label}</a></li>
+                ))}
+              </ul>
+            </nav>
+          ))}
+        </div>
+
+        <nav aria-label="Areas we cover" className="border-t border-white/15 py-12">
+          <h2 className="flex items-center gap-2 text-lg font-bold"><MapPin aria-hidden className="h-5 w-5 text-accent" /> Areas we cover</h2>
+          <ul className="mt-4 columns-2 gap-x-6 text-sm md:columns-3 lg:columns-4">
             {AREAS.map((a) => (
-              <li key={a.slug}>
-                <a href={`/areas/${a.slug}`} className="hover:text-white hover:underline">{a.name}</a>
-              </li>
+              <li key={a.slug} className="break-inside-avoid"><a href={`/areas/${a.slug}`} className={FOOTER_LINK}>{a.name}</a></li>
             ))}
           </ul>
-        </div>
-        <div>
-          <h2 className="text-base font-semibold text-white">Company</h2>
-          <ul className="mt-3 space-y-2">
-            <li><a href="/about" className="hover:text-white hover:underline">About us</a></li>
-            <li><a href="/contact" className="hover:text-white hover:underline">Contact</a></li>
-            <li><a href="/areas" className="hover:text-white hover:underline">Areas we cover</a></li>
-            <li><a href="/pricing" className="hover:text-white hover:underline">Prices</a></li>
-            <li><a href="/guarantee" className="hover:text-white hover:underline">60-day warranty</a></li>
-            <li><a href="/brands" className="hover:text-white hover:underline">Brands we repair</a></li>
-            <li><a href="/guides" className="hover:text-white hover:underline">Fault guides</a></li>
-            <li><a href="/blog" className="hover:text-white hover:underline">Blog</a></li>
-            <li><a href="/privacy" className="hover:text-white hover:underline">Privacy notice</a></li>
-          </ul>
-          <h2 className="mt-6 text-base font-semibold text-white">Find us on</h2>
-          <ul className="mt-3 space-y-2">
-            <li><a href="https://g.page/r/CUUe1SDtnxxYEAE" target="_blank" rel="noopener" className="hover:text-white hover:underline">Google profile &amp; reviews ★ 4.8</a></li>
-            <li><a href="https://g.page/r/CUUe1SDtnxxYEAE/review" target="_blank" rel="noopener" className="font-medium text-white hover:underline">★ Leave us a Google review</a></li>
-            <li><a href="https://www.facebook.com/profile.php?id=61598084720707" target="_blank" rel="noopener" className="hover:text-white hover:underline">Facebook</a></li>
-            <li><a href="https://www.instagram.com/fastappliancesrepair4u/" target="_blank" rel="noopener" className="hover:text-white hover:underline">Instagram</a></li>
-            <li><a href="https://find-and-update.company-information.service.gov.uk/company/14722203" target="_blank" rel="noopener" className="hover:text-white hover:underline">Companies House</a></li>
-          </ul>
-        </div>
+        </nav>
       </div>
-      <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-4 px-5 pb-8 pt-10 text-sm text-white/60 sm:px-6 md:flex-row md:items-end">
-        <p className="max-w-[70ch]">
-          © {new Date().getFullYear()} Fast Appliances Repair 4U Ltd. Registered in England and Wales, company no.
-          14722203. Registered office: Suite 203 Crown House, North Circular Road, London, NW10 7NP.
-        </p>
-        <p>Same-day local appliance repair · 4.8★ on Google</p>
+
+      <div className="border-t border-white/15 bg-black">
+        <div className="mx-auto flex max-w-6xl flex-col gap-4 px-5 py-7 text-sm sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:gap-12">
+          <p className="max-w-[75ch] leading-relaxed text-white/70">
+            © {new Date().getFullYear()} Fast Appliances Repair 4U Ltd. Registered in England and Wales, company no. 14722203.
+            Registered office: Suite 203 Crown House, North Circular Road, London NW10 7NP.
+          </p>
+          <ul className="flex shrink-0 gap-6 font-semibold">
+            <li><a href="/privacy" className="underline-offset-4 hover:underline">Privacy notice</a></li>
+            <li><a href="/privacy#cookies" className="underline-offset-4 hover:underline">Cookies</a></li>
+          </ul>
+        </div>
       </div>
     </footer>
   );

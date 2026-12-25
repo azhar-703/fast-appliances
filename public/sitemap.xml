@@ -94,7 +94,7 @@
   <url><loc>https://www.fastappliancesrepair.co.uk/areas/luton-dunstable</loc><lastmod>2026-12-14</lastmod><priority>0.7</priority></url>
   <url><loc>https://www.fastappliancesrepair.co.uk/about</loc><lastmod>2026-12-25</lastmod><priority>0.5</priority></url>
   <url><loc>https://www.fastappliancesrepair.co.uk/contact</loc><lastmod>2026-12-14</lastmod><priority>0.5</priority></url>
-  <url><loc>https://www.fastappliancesrepair.co.uk/privacy</loc><lastmod>2026-12-14</lastmod><priority>0.2</priority></url>
+  <url><loc>https://www.fastappliancesrepair.co.uk/privacy</loc><lastmod>2026-12-25</lastmod><priority>0.2</priority></url>
   <url><loc>https://www.fastappliancesrepair.co.uk/brands</loc><lastmod>2026-12-14</lastmod><priority>0.6</priority></url>
   <url><loc>https://www.fastappliancesrepair.co.uk/brands/bosch</loc><lastmod>2026-12-14</lastmod><priority>0.6</priority></url>
   <url><loc>https://www.fastappliancesrepair.co.uk/brands/hotpoint</loc><lastmod>2026-12-14</lastmod><priority>0.6</priority></url>
@@ -102,7 +102,7 @@
   <url><loc>https://www.fastappliancesrepair.co.uk/brands/beko</loc><lastmod>2026-12-14</lastmod><priority>0.6</priority></url>
   <url><loc>https://www.fastappliancesrepair.co.uk/brands/lg</loc><lastmod>2026-12-14</lastmod><priority>0.6</priority></url>
   <url><loc>https://www.fastappliancesrepair.co.uk/brands/indesit</loc><lastmod>2026-12-14</lastmod><priority>0.6</priority></url>
-  <url><loc>https://www.fastappliancesrepair.co.uk/guides</loc><lastmod>2026-12-14</lastmod><priority>0.6</priority></url>
+  <url><loc>https://www.fastappliancesrepair.co.uk/guides</loc><lastmod>2026-12-25</lastmod><priority>0.6</priority></url>
   <url><loc>https://www.fastappliancesrepair.co.uk/guides/washing-machine-not-draining</loc><lastmod>2026-12-14</lastmod><priority>0.6</priority></url>
   <url><loc>https://www.fastappliancesrepair.co.uk/guides/bosch-dishwasher-e24-e25</loc><lastmod>2026-12-14</lastmod><priority>0.6</priority></url>
   <url><loc>https://www.fastappliancesrepair.co.uk/guides/hotpoint-washing-machine-f05</loc><lastmod>2026-12-14</lastmod><priority>0.6</priority></url>
@@ -129,6 +129,20 @@
   <url><loc>https://www.fastappliancesrepair.co.uk/guides/dishwasher-leaving-white-residue</loc><lastmod>2026-12-19</lastmod><priority>0.6</priority></url>
   <url><loc>https://www.fastappliancesrepair.co.uk/guides/dishwasher-not-filling-or-leaking</loc><lastmod>2026-12-19</lastmod><priority>0.6</priority></url>
   <url><loc>https://www.fastappliancesrepair.co.uk/guides/condenser-dryer-not-collecting-water</loc><lastmod>2026-12-19</lastmod><priority>0.6</priority></url>
+  <url><loc>https://www.fastappliancesrepair.co.uk/guides/washing-machine-wont-turn-on</loc><lastmod>2026-12-25</lastmod><priority>0.6</priority></url>
+  <url><loc>https://www.fastappliancesrepair.co.uk/guides/washing-machine-not-filling</loc><lastmod>2026-12-25</lastmod><priority>0.6</priority></url>
+  <url><loc>https://www.fastappliancesrepair.co.uk/guides/washing-machine-not-heating</loc><lastmod>2026-12-25</lastmod><priority>0.6</priority></url>
+  <url><loc>https://www.fastappliancesrepair.co.uk/guides/washing-machine-burning-smell</loc><lastmod>2026-12-25</lastmod><priority>0.6</priority></url>
+  <url><loc>https://www.fastappliancesrepair.co.uk/guides/washer-dryer-not-drying</loc><lastmod>2026-12-25</lastmod><priority>0.6</priority></url>
+  <url><loc>https://www.fastappliancesrepair.co.uk/guides/freezer-icing-up</loc><lastmod>2026-12-25</lastmod><priority>0.6</priority></url>
+  <url><loc>https://www.fastappliancesrepair.co.uk/guides/fridge-freezer-beeping</loc><lastmod>2026-12-25</lastmod><priority>0.6</priority></url>
+  <url><loc>https://www.fastappliancesrepair.co.uk/guides/induction-hob-beeping</loc><lastmod>2026-12-25</lastmod><priority>0.6</priority></url>
+  <url><loc>https://www.fastappliancesrepair.co.uk/guides/dishwasher-not-draining</loc><lastmod>2026-12-25</lastmod><priority>0.6</priority></url>
+  <url><loc>https://www.fastappliancesrepair.co.uk/guides/dishwasher-not-drying</loc><lastmod>2026-12-25</lastmod><priority>0.6</priority></url>
+  <url><loc>https://www.fastappliancesrepair.co.uk/guides/tumble-dryer-wont-start</loc><lastmod>2026-12-25</lastmod><priority>0.6</priority></url>
+  <url><loc>https://www.fastappliancesrepair.co.uk/guides/tumble-dryer-burning-smell</loc><lastmod>2026-12-25</lastmod><priority>0.6</priority></url>
+  <url><loc>https://www.fastappliancesrepair.co.uk/guides/microwave-not-heating</loc><lastmod>2026-12-25</lastmod><priority>0.6</priority></url>
+  <url><loc>https://www.fastappliancesrepair.co.uk/guides/microwave-sparking-or-plate-not-turning</loc><lastmod>2026-12-25</lastmod><priority>0.6</priority></url>
   <url><loc>https://www.fastappliancesrepair.co.uk/areas/amersham-chesham</loc><lastmod>2026-12-18</lastmod><priority>0.7</priority></url>
   <url><loc>https://www.fastappliancesrepair.co.uk/areas/berkhamsted-tring</loc><lastmod>2026-12-18</lastmod><priority>0.7</priority></url>
   <url><loc>https://www.fastappliancesrepair.co.uk/areas/princes-risborough-stokenchurch</loc><lastmod>2026-12-18</lastmod><priority>0.7</priority></url>

@@ -48,7 +48,7 @@ function GuidePageView() {
       h1={page.h1}
       lead={page.lead}
       crumbs={[
-        { name: "Guides", href: "/guides" },
+        { name: "Troubleshooting", href: "/guides" },
         { name: page.h1, href: `/guides/${page.slug}` },
       ]}
       faqs={page.faqs}
@@ -81,7 +81,13 @@ function GuidePageView() {
           )}
         </p>
       </section>
-      <LinkGrid title="More fault guides" links={GUIDES.filter((g) => g.slug !== page.slug).map((g) => ({ href: `/guides/${g.slug}`, label: g.h1 }))} />
+      <LinkGrid
+        title={`More ${service ? service.name.toLowerCase() : "fault"} guides`}
+        links={[
+          ...GUIDES.filter((g) => g.slug !== page.slug && g.service === page.service).map((g) => ({ href: `/guides/${g.slug}`, label: g.h1.split(":")[0] })),
+          { href: "/guides", label: "All troubleshooting guides" },
+        ]}
+      />
     </SeoPageLayout>
   );
 }

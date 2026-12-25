@@ -1,5 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { MapPin, PoundSterling, ShieldCheck, Star } from "lucide-react";
 import { JOB_PHOTOS, corrected } from "@/lib/job-photos";
+import { XMAS_DISCOUNT, xmasOfferOn } from "@/components/ChristmasOffer";
+import { REVIEWS } from "@/lib/reviews";
 import { SeoPageLayout, LinkGrid } from "@/components/SeoPageLayout";
 import { CORE_AREA_SLUGS, AREAS, SERVICES, SITE_URL } from "@/lib/seo-pages";
 
@@ -21,6 +24,35 @@ export const Route = createFileRoute("/about")({
   component: AboutPage,
 });
 
+const FACTS = [
+  { value: "20+ years", label: "of appliance repair experience" },
+  { value: "4.8", label: "out of 5 from 294 Google reviews" },
+  { value: "60-day", label: "warranty on the parts we fit" },
+  { value: "50 miles", label: "covered around Stanwell" },
+];
+
+const PROMISES = [
+  {
+    icon: MapPin,
+    title: "Experienced local engineers",
+    text: "We bring more than 20 years of appliance repair experience to every job. Our engineers are based locally, not in a distant call centre, so when you call before 9pm we can usually be with you the same day. Next-day slots are always available.",
+  },
+  {
+    icon: PoundSterling,
+    title: "You know the price first",
+    showsOffer: true,
+    text: "One fixed price covers the call-out and the labour: £75 for a freestanding appliance, £90 for an integrated one and £110 for an American-style fridge freezer. Parts cost extra. We tell you the price first, and only fit them if you say yes.",
+  },
+  {
+    icon: ShieldCheck,
+    title: "Parts you can trust",
+    text: "We fit manufacturer-approved parts wherever possible, and every repair is covered by a 60-day warranty on parts. If a part we fitted fails in that time, we replace it free of charge. We're fully insured with public liability cover.",
+  },
+];
+
+// Short reviews, in full and word for word.
+const ABOUT_REVIEWS = REVIEWS.filter((r) => ["Jagroop S.", "Gabriel R.", "Shaheena S."].includes(r.name));
+
 function AboutPage() {
   return (
     <SeoPageLayout
@@ -32,27 +64,64 @@ function AboutPage() {
       heroImage={corrected(JOB_PHOTOS.aegIntegratedWasher).src}
       heroAlt={JOB_PHOTOS.aegIntegratedWasher.alt}
     >
-      <section>
-        <h2 className="display text-3xl sm:text-4xl">How we work</h2>
-        <div className="mt-4 space-y-4 leading-relaxed text-muted-foreground">
-          <p>
-            Our engineers are based locally, not in a distant call centre, so when you call before 9pm we can usually be
-            with you the same day. Next-day slots are always available.
-          </p>
-          <p>
-            You know the price before we start. The repair price is fixed: £75 for a freestanding appliance, £90 for an
-            integrated one and £110 for an American-style fridge freezer.
-          </p>
-          <p>
-            We fit manufacturer-approved parts wherever possible, and every repair is covered by a 60-day warranty on
-            parts. If a part we fitted fails in that time, we replace it free of charge. We're fully insured with
-            public liability cover.
-          </p>
-          <p>
-            Customers rate us 4.8 out of 5 from 294 Google reviews. They mention our speed, honesty and tidy
-            workmanship most often.
-          </p>
+      <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-xl bg-neutral-600 text-white lg:grid-cols-4">
+        {FACTS.map((f) => (
+          <div key={f.value} className="flex flex-col-reverse justify-end gap-1.5 bg-primary p-5 sm:p-7">
+            <dt className="text-[15px] leading-snug text-white/80">{f.label}</dt>
+            <dd className="display whitespace-nowrap text-2xl text-accent sm:text-4xl">{f.value}</dd>
+          </div>
+        ))}
+      </dl>
+
+      <section className="mt-14 grid gap-8 lg:mt-20 lg:grid-cols-[1fr_1.35fr] lg:gap-14">
+        <img
+          src={corrected(JOB_PHOTOS.stovesRangeCooker).src}
+          alt={JOB_PHOTOS.stovesRangeCooker.alt}
+          width={640}
+          height={640}
+          loading="lazy"
+          className="aspect-[4/3] w-full rounded-xl object-cover lg:aspect-auto lg:h-full"
+        />
+        <div>
+          <h2 className="display text-3xl sm:text-5xl">How we work</h2>
+          <ul className="mt-6 divide-y divide-border border-y border-border">
+            {PROMISES.map(({ icon: Icon, title, text, showsOffer }) => (
+              <li key={title} className="grid grid-cols-[2.75rem_1fr] gap-4 py-6">
+                <span className="grid h-11 w-11 place-items-center rounded-lg bg-accent text-accent-foreground">
+                  <Icon aria-hidden="true" className="h-5 w-5" />
+                </span>
+                <div>
+                  <h3 className="text-xl font-bold tracking-tight">{title}</h3>
+                  <p className="mt-1.5 leading-relaxed text-muted-foreground">{text}</p>
+                  {showsOffer && xmasOfferOn() && (
+                    <p className="mt-2 font-semibold leading-relaxed">
+                      Christmas offer: £{XMAS_DISCOUNT} off until 6 January, so you pay £{75 - XMAS_DISCOUNT}, £{90 - XMAS_DISCOUNT} or £{110 - XMAS_DISCOUNT}.
+                    </p>
+                  )}
+                </div>
+              </li>
+            ))}
+          </ul>
         </div>
+      </section>
+
+      <section className="mt-14 rounded-xl bg-accent p-5 text-accent-foreground sm:p-8 lg:mt-20 lg:p-10">
+        <h2 className="display text-3xl sm:text-5xl">What customers say</h2>
+        <p className="mt-3 text-lg">Customers rate us 4.8 out of 5 from 294 Google reviews. They mention our speed, honesty and tidy workmanship most often.</p>
+        <div className="mt-7 grid gap-3.5 md:grid-cols-3">
+          {ABOUT_REVIEWS.map((r) => (
+            <figure key={r.name} className="flex flex-col rounded-xl bg-white p-6">
+              <div className="flex" aria-label="5 out of 5 stars" role="img">
+                {Array.from({ length: 5 }).map((_, i) => (
+                  <Star key={i} aria-hidden="true" className="h-4 w-4 fill-[#FBBC04] text-[#FBBC04]" />
+                ))}
+              </div>
+              <blockquote className="mt-3 flex-1 text-[17px] leading-relaxed">“{r.text}”</blockquote>
+              <figcaption className="mt-5 text-sm font-bold">{r.name}</figcaption>
+            </figure>
+          ))}
+        </div>
+        <a href="/#reviews" className="mt-6 inline-block font-bold underline underline-offset-4">Read more reviews</a>
       </section>
 
       <section className="mt-14 lg:mt-16">

@@ -28,13 +28,15 @@ import {
   Check,
 } from "lucide-react";
 import { SiteHeader } from "@/components/SiteHeader";
-import { CoverageChecker } from "@/components/CoverageChecker";
+import { CoverageMap, PostcodeCheck } from "@/components/CoverageChecker";
 import { SiteFooter } from "@/components/SeoPageLayout";
 import { MobileCallBar, sameDayStatus } from "@/components/MobileCallBar";
 import { ExplodedWasher } from "@/components/ExplodedWasher";
 import { JobPhotoGallery } from "@/components/JobPhotoGallery";
 import { HOME_GALLERY, JOB_PHOTOS, corrected, type JobPhoto } from "@/lib/job-photos";
 import { BUSINESS_ID, SERVICES as SERVICE_PAGES } from "@/lib/seo-pages";
+import { REVIEWS } from "@/lib/reviews";
+import { findGuide } from "@/lib/seo-brands";
 import { trackEvent } from "@/components/Analytics";
 import {
   Dialog,
@@ -200,6 +202,43 @@ const FIXED_PRICES = [
   { label: "Integrated", price: 90 },
   { label: "American-style fridge freezer", price: 110 },
 ];
+const PRICE_POINTS = [
+  { title: "The visit, the fault-finding and the labour", desc: "All included in one fixed price. No hourly rate, and no call-out fee on top." },
+  { title: "Parts cost extra", desc: "If it needs a new part, we tell you the price first and only fit it if you say yes." },
+  { title: "If you decide not to go ahead", desc: "You just pay the fixed price for the visit, and nothing more." },
+  { title: "If the same part fails", desc: "Every part we fit has a 60-day warranty." },
+];
+const HOME_GUIDES = [
+  { slug: "washing-machine-not-draining", label: "Washing machine not draining" },
+  { slug: "washing-machine-not-spinning", label: "Washing machine not spinning" },
+  { slug: "washing-machine-door-wont-open", label: "Washing machine door won't open" },
+  { slug: "fridge-not-cooling", label: "Fridge not cooling" },
+  { slug: "freezer-icing-up", label: "Freezer icing up" },
+  { slug: "dishwasher-not-draining", label: "Dishwasher not draining" },
+  { slug: "tumble-dryer-not-heating", label: "Tumble dryer not heating" },
+  { slug: "induction-hob-beeping", label: "Induction hob beeping" },
+  { slug: "appliance-keeps-tripping-electrics", label: "Tripping the electrics" },
+].filter((g) => findGuide(g.slug));
+const POPULAR_REPAIRS = [
+  ["washing-machine", "Washing machine", "staines-upon-thames", "Staines"],
+  ["fridge-freezer", "Fridge freezer", "staines-upon-thames", "Staines"],
+  ["oven-cooker", "Oven and cooker", "ashford", "Ashford"],
+  ["washing-machine", "Washing machine", "ashford", "Ashford"],
+  ["dishwasher", "Dishwasher", "stanwell", "Stanwell"],
+  ["tumble-dryer", "Tumble dryer", "feltham-hounslow", "Feltham"],
+  ["washing-machine", "Washing machine", "hayes", "Hayes"],
+  ["oven-cooker", "Oven and cooker", "hayes", "Hayes"],
+  ["fridge-freezer", "Fridge freezer", "southall", "Southall"],
+  ["washing-machine", "Washing machine", "uxbridge", "Uxbridge"],
+  ["dishwasher", "Dishwasher", "uxbridge", "Uxbridge"],
+  ["tumble-dryer", "Tumble dryer", "west-drayton", "West Drayton"],
+].map(([s, name, area, town]) => ({ href: `/${s}-repair/${area}`, label: `${name} repair in ${town}` }));
+const WE_DONT = [
+  { title: "No gas work", desc: "We repair electric appliances only. For gas, please use a Gas Safe registered engineer." },
+  { title: "No surprise charges", desc: "You agree the price before we start, and the price of any part before we fit it." },
+  { title: "No pushing repairs you don't need", desc: "If it isn't worth repairing, we tell you." },
+  { title: "No made-up reviews", desc: "The reviews here are copied from Google word for word." },
+];
 const BOOK_SLUG_TO_SERVICE: Record<string, string> = {
   "washing-machine-repair": "Washing Machines",
   "fridge-freezer-repair": "Fridges & Freezers",
@@ -212,15 +251,6 @@ const steps = [
   { title: "Call us or book online", desc: "Tell us what the appliance is and what it's doing. That's all we need to get started." },
   { title: "We come out today or tomorrow", desc: "You get a time slot, not an all-day wait. Call before 9pm for a same-day visit." },
   { title: "We fix it there and then", desc: "Most repairs are done on the first visit, and any part we fit is covered for 60 days." },
-];
-const reviews = [
-  // Copied word for word from our Google Business Profile reviews (December 2026).
-  { name: "Kofi A.", text: "Excellent response and advise. Mohammed privided cogent and important advice that saved a lot of money. I recommend him thoroughly.", tag: "Google review" },
-  { name: "Jagroop S.", text: "Fast and reliable service, called and came on the same day in Uxbridge, will use again", tag: "Uxbridge" },
-  { name: "Adam K.", text: "Muhammad very quick and fast with the job. Would recommend highly!", tag: "Google review" },
-  { name: "Gabriel R.", text: "Very prompt and fairly priced service. Quite professinal", tag: "Google review" },
-  { name: "Shaheena S.", text: "Wonderful service..very reasonable and reliable.", tag: "Google review" },
-  { name: "Keith M.", text: "Best oven repairs in Egham Surrey", tag: "Oven, Egham" },
 ];
 function Index() {
   const [activeService, setActiveService] = useState<Service | null>(null);
@@ -248,29 +278,26 @@ function Index() {
               {status ? status.text : "Same-day visits when you call before 9pm."}
             </p>
             <h1 className="display mt-5 text-[2.6rem] sm:text-6xl xl:text-[4.25rem]">
-              <span className="mb-3 block text-base font-semibold leading-snug tracking-normal text-accent sm:text-xl">
-                Appliance repair in Staines, Ashford, Hayes &amp; West London
-              </span>{" "}
-              Appliance packed up? Let's get it fixed.
+              Appliance repairs in Staines, Ashford, Hayes and West London
             </h1>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-primary-foreground/80">
-              We're a local repair company in Stanwell. We fix washing machines, fridges, ovens and
-              dishwashers in Staines, Ashford, Hayes and across West London. One fixed price, and any part we fit has a 60-day warranty.
+              Washing machines, fridge freezers, ovens, dishwashers, tumble dryers and microwaves, fixed at your home by a local engineer with 20+ years' experience.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-3">
               <a
                 href={PHONE_TEL}
-                className="inline-flex items-center gap-2.5 rounded-lg bg-accent px-6 py-4 text-base font-bold text-accent-foreground hover:bg-accent-hover"
+                className="display inline-flex items-center gap-3 rounded-xl bg-accent px-6 py-4 text-[1.6rem] tabular-nums text-accent-foreground hover:bg-accent-hover sm:text-3xl"
               >
-                <Phone className="h-5 w-5" /> Call {PHONE_DISPLAY}
+                <Phone aria-hidden className="h-[0.9em] w-[0.9em] fill-current" strokeWidth={0} /> <span className="sr-only">Call</span> {PHONE_DISPLAY}
               </a>
               <a
                 href="#services"
-                className="inline-flex items-center gap-2 rounded-lg border border-primary-foreground/25 px-6 py-4 text-base font-semibold text-primary-foreground hover:bg-primary-foreground/10"
+                className="inline-flex items-center gap-2 rounded-xl border-2 border-primary-foreground/30 px-6 py-[1.15rem] text-base font-semibold text-primary-foreground hover:bg-primary-foreground/10"
               >
                 Book a visit online
               </a>
             </div>
+            <PostcodeCheck />
             <a
               href="#reviews"
               className="mt-8 inline-flex items-center gap-3 rounded-lg bg-white px-4 py-3 text-foreground"
@@ -296,30 +323,47 @@ function Index() {
         />
       </section>
 
-      <section aria-label="Why customers trust us" className="border-b border-border bg-white">
-        <ul className="mx-auto grid max-w-6xl grid-cols-2 gap-x-6 gap-y-5 px-5 py-7 text-[15px] sm:px-6 lg:grid-cols-3">
+      <section aria-label="Our fixed prices" className="bg-accent text-accent-foreground">
+        <div className="mx-auto max-w-6xl px-5 py-8 sm:px-6 lg:flex lg:items-center lg:justify-between lg:gap-10">
+          <p className="text-lg font-bold leading-snug lg:max-w-52">One fixed price. Call-out and labour included.</p>
+          <dl className="mt-5 grid grid-cols-1 divide-y divide-primary/25 sm:grid-cols-3 sm:divide-x sm:divide-y-0 lg:mt-0">
+            {FIXED_PRICES.map(({ label, price }) => (
+              <div key={label} className="flex items-center justify-between gap-4 py-3 sm:flex-col-reverse sm:items-start sm:justify-end sm:gap-1 sm:px-6 sm:py-0 sm:first:pl-0 lg:first:pl-6">
+                <dt className="font-medium leading-tight">{label}</dt>
+                <dd className="display whitespace-nowrap text-4xl tabular-nums lg:text-5xl"><OfferPrice price={price} /></dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
+
+      <section aria-label="Why customers trust us" className="bg-white">
+        <div className="mx-auto max-w-6xl px-5 py-14 sm:px-6 lg:py-20">
+        <h2 className="display text-4xl sm:text-5xl">What you can rely on</h2>
+        <ul className="mt-8 grid gap-x-10 border-t-2 border-primary text-[17px] sm:grid-cols-2 lg:grid-cols-3">
           {[
-            { icon: ShieldCheck, t: "60-day warranty", d: "on parts" },
-            { icon: PoundSterling, t: "Fixed price", d: "agreed before we start" },
+            { icon: Award, t: "20+ years' experience", d: "repairing home appliances" },
+            { icon: PoundSterling, t: "One fixed price", d: "call-out and labour included" },
+            { icon: ShieldCheck, t: "60-day warranty", d: "on every part we fit" },
+            { icon: ShieldCheck, t: "Fully insured", d: "public liability cover" },
+            { icon: Clock, t: "Same-day visits", d: "when you call before 9pm" },
             { icon: MapPin, t: "Based in Stanwell", d: "minutes from Staines" },
-            { icon: Award, t: "Genuine parts", d: "manufacturer-approved" },
-            { icon: Award, t: "Registered company", d: "Companies House 14722203" },
-            { icon: ShieldCheck, t: "Public liability", d: "fully insured" },
           ].map(({ icon: Icon, t, d }) => (
-            <li key={t} className="flex items-center gap-3">
-              <Icon className="h-6 w-6 shrink-0 text-accent-ink" />
+            <li key={t} className="flex items-center gap-4 border-b border-border py-5">
+              <Icon className="h-7 w-7 shrink-0 text-accent-ink" />
               <span><strong className="block text-foreground">{t}</strong><span className="text-muted-foreground">{d}</span></span>
             </li>
           ))}
         </ul>
+        </div>
       </section>
 
       <section id="services" className="bg-accent py-16 text-accent-foreground lg:py-20">
         <div className="mx-auto max-w-6xl px-5 sm:px-6">
           <div className="grid gap-5 lg:grid-cols-2 lg:items-end lg:gap-16">
-            <h2 className="display text-4xl leading-none sm:text-5xl lg:text-6xl lg:leading-none">What we fix, and what it costs</h2>
+            <h2 className="display text-4xl leading-none sm:text-5xl lg:text-6xl lg:leading-none">What we repair</h2>
             <p className="leading-relaxed">
-              No hourly rate and no call-out fee on top. You pay one fixed price for the visit, finding the fault and the labour, at the start of the visit. If it needs a new part, we'll tell you the price first and only fit it if you say yes. If you'd rather not, you just pay the fixed price and that's it.
+              Pick your appliance to book, or read more about the repair. We work on freestanding and integrated models from all the major brands.
             </p>
           </div>
           <ul className="mt-10 grid gap-3.5 sm:grid-cols-2 lg:mt-12 lg:grid-cols-3">
@@ -345,14 +389,6 @@ function Index() {
               </li>
             ))}
           </ul>
-          <dl className="mt-3.5 grid divide-y divide-white/15 rounded-xl bg-primary text-white lg:grid-cols-3 lg:divide-x lg:divide-y-0">
-            {FIXED_PRICES.map(({ label, price }) => (
-              <div key={label} className="flex items-center justify-between gap-4 px-6 py-5 lg:py-6">
-                <dt className="max-w-36 leading-tight sm:max-lg:max-w-none">{label}</dt>
-                <dd className="display whitespace-nowrap text-3xl tabular-nums sm:text-4xl"><OfferPrice price={price} /></dd>
-              </div>
-            ))}
-          </dl>
           <p className="mt-7 text-[15px]">
             We repair all major brands, including{" "}
             {["Bosch", "Hotpoint", "Samsung", "Beko", "LG", "Indesit"].map((b, i, a) => (
@@ -366,11 +402,54 @@ function Index() {
         </div>
       </section>
 
-      <section id="inside" className="bg-white py-16 lg:py-24">
+      <section id="reviews" className="bg-muted py-16 lg:py-24">
         <div className="mx-auto max-w-6xl px-5 sm:px-6">
-          <h2 className="display max-w-3xl text-4xl sm:text-5xl">Usually it's one part, not the whole machine</h2>
-          <p className="mt-4 max-w-2xl text-lg text-muted-foreground">This is what's inside a normal washing machine. When one breaks down, it's usually just one of these parts. We carry the common ones in the van, so a lot of jobs get finished on the first visit and you don't have to buy a new machine.</p>
-          <div className="mt-12"><ExplodedWasher /></div>
+          <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
+            <h2 className="display max-w-2xl text-4xl sm:text-5xl">Rated 4.8 from 294 Google reviews</h2>
+            <a
+              href="https://www.google.com/maps/search/?api=1&query=Fast+Appliances+Repair+Services"
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-2 rounded-lg border border-border bg-white px-4 py-2.5 text-sm font-semibold hover:border-foreground/30"
+            >
+              <GoogleG className="h-5 w-5" /> Read all reviews on Google
+            </a>
+          </div>
+          <p className="mt-6 text-sm text-muted-foreground">A few of our Google reviews, copied exactly as they were written, typos and all. You can read every one of them, good and bad, on Google.</p>
+          <div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+            {REVIEWS.map((r) => (
+              <figure key={r.name} className="flex flex-col rounded-xl bg-white p-6">
+                <div className="flex">
+                  {Array.from({ length: 5 }).map((_, j) => (
+                    <Star key={j} className="h-4 w-4 fill-[#FBBC04] text-[#FBBC04]" />
+                  ))}
+                </div>
+                <blockquote className="mt-4 flex-1 text-[17px] leading-relaxed">
+                  “{r.text}”
+                </blockquote>
+                <figcaption className="mt-6 text-sm">
+                  <strong className="block">{r.name}</strong> <span className="text-muted-foreground">{r.tag}</span>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section id="prices" className="bg-primary text-primary-foreground">
+        <div className="mx-auto grid max-w-6xl gap-10 px-5 py-16 sm:px-6 lg:grid-cols-[1fr_1.35fr] lg:gap-16 lg:py-24">
+          <div>
+            <h2 className="display text-4xl sm:text-6xl">You know the price before we start</h2>
+            <a href="/pricing" className="mt-8 inline-flex rounded-lg bg-accent px-6 py-3.5 font-bold text-accent-foreground hover:bg-accent-hover">See all our prices</a>
+          </div>
+          <dl className="divide-y divide-white/15 border-y border-white/15">
+            {PRICE_POINTS.map((p) => (
+              <div key={p.title} className="py-5">
+                <dt className="text-xl font-bold">{p.title}</dt>
+                <dd className="mt-1.5 max-w-[60ch] leading-relaxed text-white/75">{p.desc}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </section>
 
@@ -413,43 +492,38 @@ function Index() {
         </div>
       </section>
 
-      <section id="reviews" className="bg-muted py-16 lg:py-24">
+      <section id="advice" className="bg-white py-16 lg:py-24">
         <div className="mx-auto max-w-6xl px-5 sm:px-6">
-          <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
-            <h2 className="display max-w-2xl text-4xl sm:text-5xl">Rated 4.8 from 294 Google reviews</h2>
-            <a
-              href="https://www.google.com/maps/search/?api=1&query=Fast+Appliances+Repair+Services"
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-2 rounded-lg border border-border bg-white px-4 py-2.5 text-sm font-semibold hover:border-foreground/30"
-            >
-              <GoogleG className="h-5 w-5" /> Read all reviews on Google
-            </a>
+          <div className="grid gap-5 lg:grid-cols-2 lg:items-end lg:gap-16">
+            <h2 className="display text-4xl sm:text-5xl">Try a quick check first</h2>
+            <p className="text-lg text-muted-foreground">Some faults you can fix yourself in ten minutes. These are safe checks written for people at home, not engineers.</p>
           </div>
-          <p className="mt-6 text-sm text-muted-foreground">A few of our Google reviews, copied exactly as they were written, typos and all. You can read every one of them, good and bad, on Google.</p>
-          <div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-            {reviews.map((r) => (
-              <figure key={r.name} className="flex flex-col rounded-xl bg-white p-6">
-                <div className="flex">
-                  {Array.from({ length: 5 }).map((_, j) => (
-                    <Star key={j} className="h-4 w-4 fill-[#FBBC04] text-[#FBBC04]" />
-                  ))}
-                </div>
-                <blockquote className="mt-4 flex-1 text-[17px] leading-relaxed">
-                  “{r.text}”
-                </blockquote>
-                <figcaption className="mt-6 text-sm">
-                  <strong className="block">{r.name}</strong> <span className="text-muted-foreground">{r.tag}</span>
-                </figcaption>
-              </figure>
+          <ul className="mt-8 grid gap-x-10 border-t-2 border-primary sm:grid-cols-2 lg:grid-cols-3">
+            {HOME_GUIDES.map(({ slug, label }) => (
+              <li key={slug} className="border-b border-border">
+                <a href={`/guides/${slug}`} className="flex min-h-14 items-center justify-between gap-3 py-3 text-[17px] font-semibold decoration-accent decoration-2 underline-offset-4 hover:underline">
+                  {label} <ArrowRight aria-hidden className="h-4 w-4 shrink-0 text-accent-ink" />
+                </a>
+              </li>
             ))}
-          </div>
+          </ul>
+          <a href="/guides" className="mt-8 inline-flex rounded-lg bg-primary px-6 py-3.5 font-bold text-white hover:bg-black">See all troubleshooting guides</a>
         </div>
       </section>
 
-      <section aria-label="Areas we cover" className="bg-white pb-10 pt-16 lg:pt-20">
+      <section id="inside" className="bg-white py-16 lg:py-24">
         <div className="mx-auto max-w-6xl px-5 sm:px-6">
-          <h2 className="display text-4xl sm:text-5xl">Areas we cover</h2>
+          <h2 className="display max-w-3xl text-4xl sm:text-5xl">Usually it's one part, not the whole machine</h2>
+          <p className="mt-4 max-w-2xl text-lg text-muted-foreground">This is what's inside a normal washing machine. When one breaks down, it's usually just one of these parts. We carry the common ones in the van, so a lot of jobs get finished on the first visit and you don't have to buy a new machine.</p>
+          <div className="mt-12"><ExplodedWasher /></div>
+        </div>
+      </section>
+
+      <section aria-label="Areas we cover" className="bg-white py-16 lg:py-24">
+        <div className="mx-auto max-w-6xl px-5 sm:px-6">
+          <div className="grid gap-10 lg:grid-cols-2 lg:gap-14">
+          <div>
+          <h2 className="display text-4xl sm:text-5xl">Where we work</h2>
           <p className="mt-2 text-muted-foreground">
             We're based in <a href="/areas/stanwell" className="font-medium text-foreground underline underline-offset-2 hover:text-accent-ink">Stanwell</a>, close to{" "}
             <a href="/areas/staines-upon-thames" className="font-medium text-foreground underline underline-offset-2 hover:text-accent-ink">Staines-upon-Thames</a>,{" "}
@@ -457,7 +531,7 @@ function Index() {
             <a href="/areas/feltham-hounslow" className="font-medium text-foreground underline underline-offset-2 hover:text-accent-ink">Feltham</a> and{" "}
             <a href="/areas/hounslow" className="font-medium text-foreground underline underline-offset-2 hover:text-accent-ink">Hounslow</a>, and cover West London, Surrey, Berkshire and Buckinghamshire, out as far as Reading and High Wycombe.
           </p>
-          <ul className="mt-6 columns-2 gap-x-8 sm:columns-3 lg:columns-4">
+          <ul className="mt-6 columns-2 gap-x-8 sm:columns-3 lg:columns-2 xl:columns-3">
             {AREA_PAGES.map((a) => (
               <li key={a.slug} className="break-inside-avoid">
                 <a href={`/areas/${a.slug}`} className="block py-1.5 text-[15px] decoration-accent underline-offset-4 hover:underline">
@@ -466,9 +540,48 @@ function Index() {
               </li>
             ))}
           </ul>
+          </div>
+          <CoverageMap />
+          </div>
+          <h3 className="mt-14 text-2xl font-bold tracking-tight">Popular repairs near you</h3>
+          <ul className="mt-4 grid gap-x-10 border-t-2 border-primary sm:grid-cols-2 lg:grid-cols-3">
+            {POPULAR_REPAIRS.map((r) => (
+              <li key={r.href} className="border-b border-border">
+                <a href={r.href} className="flex min-h-12 items-center py-2.5 font-medium decoration-accent decoration-2 underline-offset-4 hover:underline">{r.label}</a>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
-      <CoverageChecker />
+
+      <section id="promises" className="bg-muted py-16 lg:py-24">
+        <div className="mx-auto grid max-w-6xl gap-14 px-5 sm:px-6 lg:grid-cols-[1.35fr_1fr] lg:gap-16">
+          <div>
+            <h2 className="display text-4xl sm:text-5xl">What we don't do</h2>
+            <ul className="mt-8 grid gap-x-10 sm:grid-cols-2">
+              {WE_DONT.map((w) => (
+                <li key={w.title} className="border-t-2 border-primary py-5">
+                  <h3 className="text-xl font-bold">{w.title}</h3>
+                  <p className="mt-1.5 leading-relaxed text-muted-foreground">{w.desc}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="self-start rounded-xl bg-white p-6 sm:p-8">
+            <h2 className="text-2xl font-bold tracking-tight">Check who we are</h2>
+            <p className="mt-3 leading-relaxed text-muted-foreground">
+              We're a registered company, Fast Appliances Repair 4U Ltd, number 14722203. You can look us up before you book.
+            </p>
+            <ul className="mt-5 space-y-3 font-semibold">
+              <li><a className="underline decoration-accent decoration-2 underline-offset-4" href="https://find-and-update.company-information.service.gov.uk/company/14722203" target="_blank" rel="noopener">See us on Companies House</a></li>
+              <li><a className="underline decoration-accent decoration-2 underline-offset-4" href="https://g.page/r/CUUe1SDtnxxYEAE" target="_blank" rel="noopener">See us on Google</a></li>
+              <li><a className="underline decoration-accent decoration-2 underline-offset-4" href="/about">Read more about us</a></li>
+              <li><a className="underline decoration-accent decoration-2 underline-offset-4" href="/guarantee">How the 60-day warranty works</a></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
       <section id="contact" className="bg-accent text-accent-foreground">
         <div className="mx-auto grid max-w-6xl gap-10 px-5 py-16 sm:px-6 lg:grid-cols-[1.2fr_1fr] lg:items-center lg:py-24">
           <div>
@@ -508,6 +621,7 @@ function Index() {
           </ul>
         </div>
       </section>
+
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessJsonLd) }}
@@ -1057,6 +1171,11 @@ function BookingDialog({
                     </p>
                   )}
                 </div>
+              )}
+              {step === 4 && (
+                <p className="text-xs text-muted-foreground">
+                  We only use your details to arrange and carry out your repair. <a href="/privacy" target="_blank" rel="noopener" className="underline underline-offset-2 hover:text-foreground">Privacy notice</a>
+                </p>
               )}
               <div className="flex items-center justify-between gap-2 pt-2">
                 {step >= 1 ? (
