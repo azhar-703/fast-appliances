@@ -24,14 +24,24 @@ export const JOB_PHOTOS = {
   samsungMicrowave: photo("samsung-microwave-repair", "Samsung microwave repair"),
 };
 
+const team = (file: string, alt: string): JobPhoto => ({ src: `/images/team/${file}.jpg`, alt });
+
+// Our engineer at work.
+export const TEAM_PHOTOS = {
+  oven: team("engineer-oven-repair", "Our engineer repairing a built-in oven"),
+  dishwasher: team("engineer-dishwasher-repair", "Our engineer checking a dishwasher"),
+  testing: team("engineer-electrical-test", "Our engineer testing an appliance with a meter"),
+  screwdriver: team("engineer-with-screwdriver", "Our engineer working on an appliance with a screwdriver"),
+};
+
 const J = JOB_PHOTOS;
 
 // Photo at the top of each service page, and of the service pages for each town.
 export const SERVICE_HERO: Record<string, JobPhoto> = {
   "washing-machine-repair": J.boschIntegratedWasher,
   "fridge-freezer-repair": J.americanFridgeFreezer,
-  "oven-cooker-repair": J.stovesRangeCooker,
-  "dishwasher-repair": J.integratedDishwasher,
+  "oven-cooker-repair": TEAM_PHOTOS.oven,
+  "dishwasher-repair": TEAM_PHOTOS.dishwasher,
   "tumble-dryer-repair": J.boschTumbleDryer,
   "microwave-repair": J.samsungMicrowave,
 };

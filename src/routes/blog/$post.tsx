@@ -68,11 +68,11 @@ function BlogPostView() {
     >
       <p className="text-sm text-muted-foreground">
         Published {new Date(page.date).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })} by Muhammad Azhar Iqbal,
-        Fast Appliances Repair 4U{area ? ` · ${area.name}` : ""}
+        Fast Appliances Repair 4U Ltd{area ? ` · ${area.name}` : ""}
       </p>
 
       {xmasOfferOn() && (
-        <div className="mt-6 flex gap-3 rounded-2xl border border-[#B3261E]/30 bg-[#B3261E]/5 p-5 text-sm leading-relaxed">
+        <div className="mt-6 flex gap-3 rounded-xl border border-[#B3261E]/30 bg-[#B3261E]/5 p-5 text-sm leading-relaxed">
           <Gift className="mt-0.5 h-5 w-5 shrink-0 text-[#B3261E]" />
           <p>
             <strong>Christmas offer:</strong> £{XMAS_DISCOUNT} off all appliance repairs until 6 January, so a freestanding cooker repair
@@ -82,7 +82,7 @@ function BlogPostView() {
       )}
 
       {page.safety && (
-        <div className="mt-6 flex gap-3 rounded-2xl border border-amber-500/40 bg-amber-500/10 p-5 text-sm leading-relaxed">
+        <div className="mt-6 flex gap-3 rounded-xl border border-amber-500/40 bg-amber-500/10 p-5 text-sm leading-relaxed">
           <ShieldAlert className="mt-0.5 h-5 w-5 shrink-0 text-amber-600" />
           <p><strong>Safety first:</strong> {page.safety}</p>
         </div>
@@ -90,7 +90,7 @@ function BlogPostView() {
 
       {page.sections.map((s) => (
         <section key={s.heading} className="mt-10">
-          <h2 className="display text-2xl">{s.heading}</h2>
+          <h2 className="display text-2xl sm:text-3xl">{s.heading}</h2>
           {s.body.map((p) => (
             <p key={p} className="mt-3 leading-relaxed text-muted-foreground">{p}</p>
           ))}
@@ -98,7 +98,7 @@ function BlogPostView() {
       ))}
 
       {page.checklist && (
-        <section className="mt-10 rounded-2xl border border-border bg-card p-6">
+        <section className="mt-10 rounded-xl border border-border bg-card p-6">
           <h2 className="text-xl font-semibold tracking-tight">{page.checklist.heading}</h2>
           <ul className="mt-4 space-y-2">
             {page.checklist.items.map((i) => (
@@ -110,18 +110,18 @@ function BlogPostView() {
         </section>
       )}
 
-      <section className="mt-12 rounded-2xl border border-accent/30 bg-accent/5 p-6">
+      <section className="mt-12 rounded-xl border border-accent/30 bg-accent/5 p-6">
         <h2 className="text-xl font-semibold tracking-tight">Oven or cooker playing up{area ? ` in ${area.short}` : ""}?</h2>
         <p className="mt-2 leading-relaxed text-muted-foreground">
           We repair electric ovens, cookers and hobs (not gas). Fixed price £75 for a freestanding cooker or £90 for a built-in oven,
           covering the visit, diagnosis and labour, with a 60-day warranty. Call before 9pm and we can often visit the same day.{" "}
-          <a href={serviceHref} className="font-medium text-accent hover:underline">
+          <a href={serviceHref} className="font-medium text-accent-ink underline decoration-accent-ink/30 underline-offset-4 hover:decoration-accent-ink">
             Oven and cooker repair{area ? ` in ${area.short}` : ""}
           </a>
           {area && (
             <>
               {" · "}
-              <a href={`/areas/${area.slug}`} className="font-medium text-accent hover:underline">
+              <a href={`/areas/${area.slug}`} className="font-medium text-accent-ink underline decoration-accent-ink/30 underline-offset-4 hover:decoration-accent-ink">
                 All appliance repairs in {area.short}
               </a>
             </>

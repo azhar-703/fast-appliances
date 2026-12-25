@@ -1,6 +1,6 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
 import { MapPin } from "lucide-react";
-import { SeoPageLayout, LinkGrid } from "@/components/SeoPageLayout";
+import { SeoPageLayout, LinkGrid, PriceTable } from "@/components/SeoPageLayout";
 import { findPostForArea } from "@/lib/blog-posts";
 import { GUIDES } from "@/lib/seo-brands";
 import { withLinks } from "@/lib/with-links";
@@ -71,13 +71,13 @@ function AreaPageView() {
       </section>
 
       <section className="mt-12">
-        <h2 className="display text-2xl">{page.local.heading}</h2>
+        <h2 className="display text-2xl sm:text-3xl">{page.local.heading}</h2>
         <p className="mt-3 leading-relaxed text-muted-foreground">{page.local.body}</p>
       </section>
 
       {page.more?.map((s) => (
         <section key={s.heading} className="mt-12">
-          <h2 className="display text-2xl">{s.heading}</h2>
+          <h2 className="display text-2xl sm:text-3xl">{s.heading}</h2>
           {[s.body].flat().map((p) => (
             <p key={p} className="mt-3 leading-relaxed text-muted-foreground">{withLinks(p)}</p>
           ))}
@@ -89,9 +89,9 @@ function AreaPageView() {
         return post ? (
           <a
             href={`/blog/${post.slug}`}
-            className="mt-8 block rounded-2xl border border-accent/30 bg-accent/5 p-6 transition-colors hover:border-accent/60"
+            className="mt-8 block rounded-xl border border-accent/30 bg-accent/5 p-6 transition-colors hover:border-accent/60"
           >
-            <span className="text-xs font-semibold uppercase tracking-wide text-accent">From our {page.short} blog</span>
+            <span className="text-xs font-semibold text-accent-ink">From our {page.short} blog</span>
             <span className="mt-1 block text-lg font-semibold">{post.h1}</span>
             <span className="mt-1 block text-sm text-muted-foreground">{post.description}</span>
           </a>
@@ -99,22 +99,17 @@ function AreaPageView() {
       })()}
 
       <section className="mt-12">
-        <h2 className="display text-2xl">Repair prices in {page.short}</h2>
-        <div className="mt-5 grid gap-3 sm:grid-cols-3">
-          {[
+        <h2 className="display text-2xl sm:text-3xl">Repair prices in {page.short}</h2>
+        <PriceTable
+          prices={[
             { label: "Freestanding appliances", price: 75 },
             { label: "Integrated appliances", price: 90 },
             { label: "American-style fridge freezers", price: 110 },
-          ].map((p) => (
-            <div key={p.label} className="rounded-xl border border-border bg-card p-6">
-              <p className="text-3xl font-semibold">£{p.price}</p>
-              <p className="mt-1 text-sm text-muted-foreground">{p.label}</p>
-            </div>
-          ))}
-        </div>
+          ]}
+        />
         <p className="mt-3 text-sm text-muted-foreground">
           Covers the visit, diagnosis and labour. Parts are extra and agreed with you first.{" "}
-          <a href="/pricing" className="font-medium text-accent hover:underline">How our prices work</a>
+          <a href="/pricing" className="font-medium text-accent-ink underline decoration-accent-ink/30 underline-offset-4 hover:decoration-accent-ink">How our prices work</a>
         </p>
       </section>
 

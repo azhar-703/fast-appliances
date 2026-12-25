@@ -34,7 +34,7 @@ function GuaranteePage() {
       jsonLd={[]}
     >
       <section>
-        <h2 className="display text-2xl">What's covered</h2>
+        <h2 className="display text-2xl sm:text-3xl">What's covered</h2>
         <ul className="mt-4 list-disc space-y-2 pl-5 leading-relaxed text-muted-foreground">
           <li>Parts we fitted, for 60 days from the repair date</li>
           <li>Labour is not covered: a return visit is charged at our usual fixed price</li>
@@ -42,15 +42,15 @@ function GuaranteePage() {
         </ul>
       </section>
       <section className="mt-12">
-        <h2 className="display text-2xl">Fully insured</h2>
+        <h2 className="display text-2xl sm:text-3xl">Fully insured</h2>
         <p className="mt-4 leading-relaxed text-muted-foreground">
           We're fully insured with public liability cover.
         </p>
       </section>
       <section className="mt-12">
-        <h2 className="display text-2xl">Not happy with something?</h2>
+        <h2 className="display text-2xl sm:text-3xl">Not happy with something?</h2>
         <p className="mt-4 leading-relaxed text-muted-foreground">
-          Tell us straight away on {PHONE_DISPLAY} or through our <a href="/contact" className="text-accent hover:underline">contact page</a>. We aim to reply the same day and to sort any problem on a return visit.
+          Tell us straight away on {PHONE_DISPLAY} or through our <a href="/contact" className="text-accent-ink underline decoration-accent-ink/30 underline-offset-4 hover:decoration-accent-ink">contact page</a>. We aim to reply the same day and to sort any problem on a return visit.
         </p>
       </section>
     </SeoPageLayout>
