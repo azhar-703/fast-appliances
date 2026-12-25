@@ -27,13 +27,13 @@ import {
   Copy,
   Check,
 } from "lucide-react";
-import logo from "@/assets/logo.png";
+import { SiteHeader } from "@/components/SiteHeader";
 import { CoverageChecker } from "@/components/CoverageChecker";
 import { SiteFooter } from "@/components/SeoPageLayout";
 import { MobileCallBar, sameDayStatus } from "@/components/MobileCallBar";
 import { ExplodedWasher } from "@/components/ExplodedWasher";
 import { JobPhotoGallery } from "@/components/JobPhotoGallery";
-import { HOME_GALLERY, JOB_PHOTOS, smallSrc, type JobPhoto } from "@/lib/job-photos";
+import { HOME_GALLERY, JOB_PHOTOS, corrected, type JobPhoto } from "@/lib/job-photos";
 import { BUSINESS_ID, SERVICES as SERVICE_PAGES } from "@/lib/seo-pages";
 import { trackEvent } from "@/components/Analytics";
 import {
@@ -194,6 +194,12 @@ const services: Service[] = [
     pages: [{ href: "/microwave-repair", label: "Microwave repair" }],
   },
 ];
+// The same three prices apply to every appliance, so the repairs section shows them once.
+const FIXED_PRICES = [
+  { label: "Freestanding", price: 75 },
+  { label: "Integrated", price: 90 },
+  { label: "American-style fridge freezer", price: 110 },
+];
 const BOOK_SLUG_TO_SERVICE: Record<string, string> = {
   "washing-machine-repair": "Washing Machines",
   "fridge-freezer-repair": "Fridges & Freezers",
@@ -203,9 +209,9 @@ const BOOK_SLUG_TO_SERVICE: Record<string, string> = {
   "microwave-repair": "Microwaves",
 };
 const steps = [
-  { n: "01", title: "Call us or book online", desc: "Tell us what the appliance is and what it's doing. That's all we need to get started." },
-  { n: "02", title: "We come out today or tomorrow", desc: "You get a time slot, not an all-day wait. Call before 9pm for a same-day visit." },
-  { n: "03", title: "We fix it there and then", desc: "Most repairs are done on the first visit, and any part we fit is covered for 60 days." },
+  { title: "Call us or book online", desc: "Tell us what the appliance is and what it's doing. That's all we need to get started." },
+  { title: "We come out today or tomorrow", desc: "You get a time slot, not an all-day wait. Call before 9pm for a same-day visit." },
+  { title: "We fix it there and then", desc: "Most repairs are done on the first visit, and any part we fit is covered for 60 days." },
 ];
 const reviews = [
   // Copied word for word from our Google Business Profile reviews (December 2026).
@@ -232,47 +238,17 @@ function Index() {
   return (
     <div className="min-h-screen bg-background pb-20 text-foreground antialiased lg:pb-0">
       <ChristmasOffer />
-      <header className="sticky top-0 z-50 border-b border-border bg-white/95 backdrop-blur-xl">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-2 sm:px-6">
-          <a href="#top" className="flex shrink-0 items-center" aria-label="Fast Appliances Repair 4U, home">
-            <img src={logo} alt="Fast Appliances Repair 4U" width={256} height={256} className="h-24 w-24 rounded-full shadow-lg ring-2 ring-orange-500/40 transition-transform duration-200 hover:scale-105 sm:h-32 sm:w-32 lg:h-36 lg:w-36" />
-          </a>
-          <nav className="hidden items-center gap-7 text-[15px] font-medium text-muted-foreground lg:flex">
-            <a href="#services" className="hover:text-foreground">Services &amp; prices</a>
-            <a href="#how" className="hover:text-foreground">How it works</a>
-            <a href="#reviews" className="hover:text-foreground">Reviews</a>
-            <a href="/pricing" className="hover:text-foreground">Prices</a>
-            <a href="/areas" className="hover:text-foreground">Areas</a>
-            <a href="/contact" className="hover:text-foreground">Contact</a>
-          </nav>
-          <div className="flex items-center gap-2">
-            <a
-              href={PHONE_TEL}
-              className="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-sm font-bold text-primary-foreground"
-              aria-label={`Call ${PHONE_DISPLAY}`}
-            >
-              <Phone className="h-4 w-4" /> <span className="hidden sm:inline">{PHONE_DISPLAY}</span><span className="sm:hidden">Call</span>
-            </a>
-            <a
-              href="#services"
-              className="hidden items-center gap-2 rounded-lg bg-accent px-4 py-2.5 text-sm font-bold text-accent-foreground sm:inline-flex"
-            >
-              Book online
-            </a>
-          </div>
-        </div>
-      </header>
+      <SiteHeader bookHref="#services" />
 
       <section id="top" className="relative overflow-hidden bg-primary text-primary-foreground">
-        <div aria-hidden className="hero-grid pointer-events-none absolute inset-0 opacity-[0.07]" />
-        <div className="relative mx-auto grid max-w-7xl gap-12 px-5 pb-16 pt-12 sm:px-6 lg:grid-cols-[1.15fr_0.85fr] lg:items-center lg:pb-24 lg:pt-20">
-          <div>
+        <div className="relative mx-auto max-w-6xl px-5 pb-10 pt-12 sm:px-6 lg:flex lg:min-h-[42rem] lg:items-center lg:py-20">
+          <div className="lg:w-[56%]">
             <p className="flex items-center gap-2.5 text-sm text-primary-foreground/80" aria-live="polite">
               <span className={`inline-block h-2.5 w-2.5 rounded-full ${status && !status.open ? "bg-primary-foreground/50" : "bg-[#3ccf7a] shadow-[0_0_0_4px_rgb(60_207_122/0.2)]"}`} />
               {status ? status.text : "Same-day visits when you call before 9pm."}
             </p>
-            <h1 className="display mt-6 text-[2.6rem] leading-[1.02] sm:text-6xl lg:text-[4.6rem]">
-              <span className="mb-3 block text-lg font-semibold leading-snug tracking-normal text-accent sm:text-xl">
+            <h1 className="display mt-5 text-[2.6rem] sm:text-6xl xl:text-[4.25rem]">
+              <span className="mb-3 block text-base font-semibold leading-snug tracking-normal text-accent sm:text-xl">
                 Appliance repair in Staines, Ashford, Hayes &amp; West London
               </span>{" "}
               Appliance packed up? Let's get it fixed.
@@ -284,7 +260,7 @@ function Index() {
             <div className="mt-8 flex flex-wrap items-center gap-3">
               <a
                 href={PHONE_TEL}
-                className="inline-flex items-center gap-2.5 rounded-lg bg-accent px-6 py-4 text-base font-bold text-accent-foreground shadow-[0_10px_30px_-10px_rgb(240_122_26/0.7)]"
+                className="inline-flex items-center gap-2.5 rounded-lg bg-accent px-6 py-4 text-base font-bold text-accent-foreground hover:bg-accent-hover"
               >
                 <Phone className="h-5 w-5" /> Call {PHONE_DISPLAY}
               </a>
@@ -309,12 +285,19 @@ function Index() {
             </a>
           </div>
 
-          <PriceTicket />
         </div>
+        <img
+          src={corrected(JOB_PHOTOS.stovesRangeCooker).src}
+          alt={JOB_PHOTOS.stovesRangeCooker.alt}
+          width={1200}
+          height={1200}
+          fetchPriority="high"
+          className="aspect-[4/3] w-full object-cover lg:absolute lg:inset-y-0 lg:right-0 lg:aspect-auto lg:h-full lg:w-[42%]"
+        />
       </section>
 
       <section aria-label="Why customers trust us" className="border-b border-border bg-white">
-        <ul className="mx-auto grid max-w-7xl grid-cols-2 gap-x-6 gap-y-4 px-5 py-6 text-sm sm:px-6 lg:grid-cols-3">
+        <ul className="mx-auto grid max-w-6xl grid-cols-2 gap-x-6 gap-y-5 px-5 py-7 text-[15px] sm:px-6 lg:grid-cols-3">
           {[
             { icon: ShieldCheck, t: "60-day warranty", d: "on parts" },
             { icon: PoundSterling, t: "Fixed price", d: "agreed before we start" },
@@ -324,121 +307,102 @@ function Index() {
             { icon: ShieldCheck, t: "Public liability", d: "fully insured" },
           ].map(({ icon: Icon, t, d }) => (
             <li key={t} className="flex items-center gap-3">
-              <Icon className="h-6 w-6 shrink-0 text-accent" />
+              <Icon className="h-6 w-6 shrink-0 text-accent-ink" />
               <span><strong className="block text-foreground">{t}</strong><span className="text-muted-foreground">{d}</span></span>
             </li>
           ))}
         </ul>
       </section>
 
-      <section id="services" className="bg-muted py-20 lg:py-28">
-        <div className="mx-auto max-w-7xl px-5 sm:px-6">
-          <div className="max-w-2xl">
-            <h2 className="display text-4xl sm:text-5xl">What we fix, and what it costs</h2>
-            <p className="mt-4 text-lg text-muted-foreground">
+      <section id="services" className="bg-accent py-16 text-accent-foreground lg:py-20">
+        <div className="mx-auto max-w-6xl px-5 sm:px-6">
+          <div className="grid gap-5 lg:grid-cols-2 lg:items-end lg:gap-16">
+            <h2 className="display text-4xl leading-none sm:text-5xl lg:text-6xl lg:leading-none">What we fix, and what it costs</h2>
+            <p className="leading-relaxed">
               No hourly rate and no call-out fee on top. You pay one fixed price for the visit, finding the fault and the labour, at the start of the visit. If it needs a new part, we'll tell you the price first and only fit it if you say yes. If you'd rather not, you just pay the fixed price and that's it.
             </p>
           </div>
-          <ul className="mt-12 divide-y divide-border overflow-hidden rounded-xl border border-border bg-white">
+          <ul className="mt-10 grid gap-3.5 sm:grid-cols-2 lg:mt-12 lg:grid-cols-3">
             {services.map((service) => (
-              <li key={service.title} className="grid grid-cols-[88px_1fr] items-center gap-x-5 gap-y-3 p-4 sm:grid-cols-[120px_1fr_auto] sm:p-5">
-                <img
-                  src={smallSrc(service.photo)}
-                  alt={service.photo.alt}
-                  width={120}
-                  height={120}
-                  loading="lazy"
-                  className="h-[88px] w-[88px] rounded-lg object-cover sm:h-[120px] sm:w-[120px]"
-                />
-                <div>
-                  <h3 className="text-xl font-bold tracking-tight">{service.title}</h3>
-                  <p className="mt-1 text-[15px] text-muted-foreground">{service.desc}</p>
-                  <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm">
-                    {service.pages.map((p) => (
-                      <a key={p.href} href={p.href} className="font-medium text-primary underline decoration-border underline-offset-4 hover:decoration-accent">
-                        {p.label}
-                      </a>
-                    ))}
-                  </p>
-                </div>
-                <div className="col-span-2 flex items-center justify-between gap-4 sm:col-span-1 sm:flex-col sm:items-end">
-                  <p className="text-sm text-muted-foreground">
-                    from <span className="display text-3xl text-foreground"><OfferPrice price={Math.min(...(Object.values(service.pricing) as number[]))} /></span>
-                  </p>
-                  <button
-                    type="button"
-                    onClick={() => setActiveService(service)}
-                    className="rounded-lg bg-primary px-5 py-2.5 text-sm font-bold text-primary-foreground hover:bg-primary/90 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
-                  >
-                    Book this repair
-                  </button>
-                </div>
+              <li key={service.title} className="flex flex-col rounded-xl bg-white p-6">
+                <service.icon aria-hidden="true" strokeWidth={1.5} className="h-12 w-12 text-accent" />
+                <h3 className="mt-4 text-2xl font-bold tracking-tight">{service.title}</h3>
+                <p className="mt-2 text-[15px] leading-relaxed text-muted-foreground">{service.desc}</p>
+                <p className="mb-5 mt-3 text-sm">
+                  {service.pages.map((p) => (
+                    <a key={p.href} href={p.href} className="font-medium underline decoration-border underline-offset-4 hover:decoration-accent">
+                      {p.label}
+                    </a>
+                  ))}
+                </p>
+                <button
+                  type="button"
+                  onClick={() => setActiveService(service)}
+                  className="mt-auto w-full rounded-lg bg-primary px-5 py-3 text-[15px] font-bold text-white hover:bg-black focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
+                >
+                  Book this repair
+                </button>
               </li>
             ))}
           </ul>
-          <p className="mt-6 text-sm text-muted-foreground">
+          <dl className="mt-3.5 grid divide-y divide-white/15 rounded-xl bg-primary text-white lg:grid-cols-3 lg:divide-x lg:divide-y-0">
+            {FIXED_PRICES.map(({ label, price }) => (
+              <div key={label} className="flex items-center justify-between gap-4 px-6 py-5 lg:py-6">
+                <dt className="max-w-36 leading-tight sm:max-lg:max-w-none">{label}</dt>
+                <dd className="display whitespace-nowrap text-3xl tabular-nums sm:text-4xl"><OfferPrice price={price} /></dd>
+              </div>
+            ))}
+          </dl>
+          <p className="mt-7 text-[15px]">
             We repair all major brands, including{" "}
             {["Bosch", "Hotpoint", "Samsung", "Beko", "LG", "Indesit"].map((b, i, a) => (
               <span key={b}>
-                <a href={`/brands/${b.toLowerCase()}`} className="font-medium text-foreground underline decoration-border underline-offset-4 hover:decoration-accent">{b}</a>
+                <a href={`/brands/${b.toLowerCase()}`} className="font-bold underline decoration-primary/40 underline-offset-4 hover:decoration-primary">{b}</a>
                 {i < a.length - 1 ? ", " : ""}
               </span>
             ))}
-            {" "}and <a href="/brands" className="font-medium text-foreground underline decoration-border underline-offset-4 hover:decoration-accent">more brands</a>.
+            {" "}and <a href="/brands" className="font-bold underline decoration-primary/40 underline-offset-4 hover:decoration-primary">more brands</a>.
           </p>
         </div>
       </section>
 
-      <section id="inside" className="bg-white py-20 lg:py-28">
-        <div className="mx-auto max-w-7xl px-5 sm:px-6">
-          <h2 className="display max-w-2xl text-4xl sm:text-5xl">Usually it's one part, not the whole machine</h2>
+      <section id="inside" className="bg-white py-16 lg:py-24">
+        <div className="mx-auto max-w-6xl px-5 sm:px-6">
+          <h2 className="display max-w-3xl text-4xl sm:text-5xl">Usually it's one part, not the whole machine</h2>
           <p className="mt-4 max-w-2xl text-lg text-muted-foreground">This is what's inside a normal washing machine. When one breaks down, it's usually just one of these parts. We carry the common ones in the van, so a lot of jobs get finished on the first visit and you don't have to buy a new machine.</p>
           <div className="mt-12"><ExplodedWasher /></div>
         </div>
       </section>
 
-      <section id="how" className="bg-muted py-20 lg:py-28">
-        <div className="mx-auto max-w-7xl px-5 sm:px-6">
-          <h2 className="display max-w-2xl text-4xl sm:text-5xl">Most jobs are done in one visit</h2>
-          <ol className="mt-14 grid gap-10 md:grid-cols-3 md:gap-8">
-            {steps.map((s, i) => (
-              <li key={s.n} className="relative md:pr-6">
-                <div className="flex items-center gap-4">
-                  <span className="display grid h-12 w-12 shrink-0 place-items-center rounded-full bg-primary text-lg text-primary-foreground">{i + 1}</span>
-                  {i < steps.length - 1 && <span aria-hidden className="hidden h-px flex-1 bg-border md:block" />}
-                </div>
-                <h3 className="mt-5 text-xl font-bold tracking-tight">{s.title}</h3>
-                <p className="mt-2 text-muted-foreground">{s.desc}</p>
-              </li>
-            ))}
-          </ol>
+      <section id="how" className="relative bg-primary text-primary-foreground">
+        <img
+          src={corrected(JOB_PHOTOS.integratedDishwasher).src}
+          alt={JOB_PHOTOS.integratedDishwasher.alt}
+          width={1200}
+          height={800}
+          loading="lazy"
+          className="aspect-[3/2] w-full object-cover lg:absolute lg:inset-y-0 lg:left-0 lg:aspect-auto lg:h-full lg:w-[44%]"
+        />
+        <div className="mx-auto max-w-6xl px-5 py-14 sm:px-6 lg:py-24">
+          <div className="lg:ml-[50%]">
+            <h2 className="display text-4xl sm:text-5xl">Most jobs are done in one visit</h2>
+            <ol className="mt-10 divide-y divide-white/15 border-y border-white/15">
+              {steps.map((s, i) => (
+                <li key={s.title} className="grid grid-cols-[3.25rem_1fr] gap-4 py-6">
+                  <span className="display text-5xl leading-none text-accent">{i + 1}</span>
+                  <div>
+                    <h3 className="text-xl font-bold">{s.title}</h3>
+                    <p className="mt-1.5 leading-relaxed text-white/75">{s.desc}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
         </div>
       </section>
 
-      <section aria-label="Areas we cover" className="border-y border-border bg-white py-12">
-        <div className="mx-auto max-w-7xl px-5 sm:px-6">
-          <h2 className="display text-3xl">Areas we cover</h2>
-          <p className="mt-2 text-muted-foreground">
-            We're based in <a href="/areas/stanwell" className="font-medium text-foreground underline underline-offset-2 hover:text-accent">Stanwell</a>, close to{" "}
-            <a href="/areas/staines-upon-thames" className="font-medium text-foreground underline underline-offset-2 hover:text-accent">Staines-upon-Thames</a>,{" "}
-            <a href="/areas/ashford" className="font-medium text-foreground underline underline-offset-2 hover:text-accent">Ashford</a>,{" "}
-            <a href="/areas/feltham-hounslow" className="font-medium text-foreground underline underline-offset-2 hover:text-accent">Feltham</a> and{" "}
-            <a href="/areas/hounslow" className="font-medium text-foreground underline underline-offset-2 hover:text-accent">Hounslow</a>, and cover West London, Surrey, Berkshire and Buckinghamshire, out as far as Reading and High Wycombe.
-          </p>
-          <ul className="mt-6 flex flex-wrap gap-2">
-            {AREA_PAGES.map((a) => (
-              <li key={a.slug}>
-                <a href={`/areas/${a.slug}`} className="inline-block rounded-lg border border-border bg-card px-3 py-1.5 text-sm font-medium hover:border-accent">
-                  {a.name}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      <section id="our-work" className="bg-muted py-20 lg:py-28">
-        <div className="mx-auto max-w-7xl px-5 sm:px-6">
+      <section id="our-work" className="bg-white py-16 lg:py-24">
+        <div className="mx-auto max-w-6xl px-5 sm:px-6">
           <div className="max-w-2xl">
             <h2 className="display text-4xl sm:text-5xl">Photos from our repair jobs</h2>
             <p className="mt-4 text-lg text-muted-foreground">
@@ -449,10 +413,10 @@ function Index() {
         </div>
       </section>
 
-      <section id="reviews" className="bg-white py-20 lg:py-28">
-        <div className="mx-auto max-w-7xl px-5 sm:px-6">
+      <section id="reviews" className="bg-muted py-16 lg:py-24">
+        <div className="mx-auto max-w-6xl px-5 sm:px-6">
           <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
-            <h2 className="display max-w-xl text-4xl sm:text-5xl">Rated 4.8 from 294 Google reviews</h2>
+            <h2 className="display max-w-2xl text-4xl sm:text-5xl">Rated 4.8 from 294 Google reviews</h2>
             <a
               href="https://www.google.com/maps/search/?api=1&query=Fast+Appliances+Repair+Services"
               target="_blank"
@@ -464,18 +428,18 @@ function Index() {
           </div>
           <p className="mt-6 text-sm text-muted-foreground">A few of our Google reviews, copied exactly as they were written, typos and all. You can read every one of them, good and bad, on Google.</p>
           <div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-            {reviews.map((r, i) => (
-              <figure key={r.name} className={`flex flex-col rounded-xl bg-white p-7 ${i === 0 ? "md:row-span-2 md:p-9" : ""}`}>
+            {reviews.map((r) => (
+              <figure key={r.name} className="flex flex-col rounded-xl bg-white p-6">
                 <div className="flex">
                   {Array.from({ length: 5 }).map((_, j) => (
                     <Star key={j} className="h-4 w-4 fill-[#FBBC04] text-[#FBBC04]" />
                   ))}
                 </div>
-                <blockquote className={`mt-4 flex-1 leading-relaxed text-foreground ${i === 0 ? "text-xl sm:text-2xl" : "text-[16px]"}`}>
+                <blockquote className="mt-4 flex-1 text-[17px] leading-relaxed">
                   “{r.text}”
                 </blockquote>
                 <figcaption className="mt-6 text-sm">
-                  <strong>{r.name}</strong> <span className="text-muted-foreground">· {r.tag} repair</span>
+                  <strong className="block">{r.name}</strong> <span className="text-muted-foreground">{r.tag}</span>
                 </figcaption>
               </figure>
             ))}
@@ -483,28 +447,49 @@ function Index() {
         </div>
       </section>
 
+      <section aria-label="Areas we cover" className="bg-white pb-10 pt-16 lg:pt-20">
+        <div className="mx-auto max-w-6xl px-5 sm:px-6">
+          <h2 className="display text-4xl sm:text-5xl">Areas we cover</h2>
+          <p className="mt-2 text-muted-foreground">
+            We're based in <a href="/areas/stanwell" className="font-medium text-foreground underline underline-offset-2 hover:text-accent-ink">Stanwell</a>, close to{" "}
+            <a href="/areas/staines-upon-thames" className="font-medium text-foreground underline underline-offset-2 hover:text-accent-ink">Staines-upon-Thames</a>,{" "}
+            <a href="/areas/ashford" className="font-medium text-foreground underline underline-offset-2 hover:text-accent-ink">Ashford</a>,{" "}
+            <a href="/areas/feltham-hounslow" className="font-medium text-foreground underline underline-offset-2 hover:text-accent-ink">Feltham</a> and{" "}
+            <a href="/areas/hounslow" className="font-medium text-foreground underline underline-offset-2 hover:text-accent-ink">Hounslow</a>, and cover West London, Surrey, Berkshire and Buckinghamshire, out as far as Reading and High Wycombe.
+          </p>
+          <ul className="mt-6 columns-2 gap-x-8 sm:columns-3 lg:columns-4">
+            {AREA_PAGES.map((a) => (
+              <li key={a.slug} className="break-inside-avoid">
+                <a href={`/areas/${a.slug}`} className="block py-1.5 text-[15px] decoration-accent underline-offset-4 hover:underline">
+                  {a.name}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
       <CoverageChecker />
-      <section id="contact" className="bg-primary text-primary-foreground">
-        <div className="mx-auto grid max-w-7xl gap-10 px-5 py-16 sm:px-6 lg:grid-cols-[1.2fr_1fr] lg:items-center lg:py-24">
+      <section id="contact" className="bg-accent text-accent-foreground">
+        <div className="mx-auto grid max-w-6xl gap-10 px-5 py-16 sm:px-6 lg:grid-cols-[1.2fr_1fr] lg:items-center lg:py-24">
           <div>
-            <h2 className="display text-4xl sm:text-5xl">Need it fixed today?</h2>
-            <p className="mt-4 max-w-xl text-lg text-primary-foreground/80">
+            <h2 className="display text-4xl sm:text-6xl">Need it fixed today?</h2>
+            <p className="mt-4 max-w-xl text-lg">
               Call before 9pm and we'll do our best to get someone out the same day. You'll know the price before we
               start, and any part we fit is covered for 60 days.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <a href={PHONE_TEL} className="inline-flex items-center gap-2.5 rounded-lg bg-accent px-6 py-4 text-base font-bold text-accent-foreground">
+              <a href={PHONE_TEL} className="inline-flex items-center gap-2.5 rounded-lg bg-primary px-6 py-4 text-base font-bold text-white hover:bg-black">
                 <Phone className="h-5 w-5" /> Call {PHONE_DISPLAY}
               </a>
-              <a href="https://wa.me/447827045534" target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-lg bg-[#25D366] px-5 py-4 text-base font-semibold text-white">
+              <a href="https://wa.me/447827045534" target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-lg border-2 border-primary px-5 py-4 text-base font-bold hover:bg-primary hover:text-white">
                 <WhatsAppIcon className="h-5 w-5" /> WhatsApp
               </a>
-              <a href="sms:+447827045534" className="inline-flex items-center gap-2 rounded-lg border border-primary-foreground/25 px-5 py-4 text-base font-semibold hover:bg-primary-foreground/10">
+              <a href="sms:+447827045534" className="inline-flex items-center gap-2 rounded-lg border-2 border-primary px-5 py-4 text-base font-bold hover:bg-primary hover:text-white">
                 <MessageSquare className="h-5 w-5" /> Text us
               </a>
               <CopyPhoneButton />
             </div>
-            <a href="mailto:fastappliancesrepair4u@gmail.com" className="mt-5 inline-flex items-center gap-2 text-sm text-primary-foreground/70 hover:text-primary-foreground">
+            <a href="mailto:fastappliancesrepair4u@gmail.com" className="mt-5 inline-flex items-center gap-2 font-medium underline underline-offset-4">
               <Mail className="h-4 w-4" /> fastappliancesrepair4u@gmail.com
             </a>
           </div>
@@ -515,8 +500,8 @@ function Index() {
               "Genuine parts, 60-day warranty",
               "Qualified and insured engineers",
             ].map((p) => (
-              <li key={p} className="flex items-center gap-3 border-b border-primary-foreground/15 pb-3">
-                <CheckCircle2 className="h-5 w-5 shrink-0 text-accent" />
+              <li key={p} className="flex items-center gap-3 border-b border-primary/25 pb-3 text-lg font-semibold">
+                <CheckCircle2 className="h-5 w-5 shrink-0" />
                 <span>{p}</span>
               </li>
             ))}
@@ -883,7 +868,7 @@ function BookingDialog({
                           }`}
                         >
                           <span className="block">{opt}</span>
-                          <span className="mt-1 block text-xs font-semibold text-accent">
+                          <span className="mt-1 block text-xs font-semibold text-accent-ink">
                             <OfferPrice price={Number(service.pricing[opt])} />
                           </span>
                         </button>
@@ -1053,7 +1038,7 @@ function BookingDialog({
                   )}
                   {data.installType && (
                     <div className="rounded-xl border border-border bg-muted/40 p-4">
-                      <p className="text-xs font-medium uppercase tracking-[0.14em] text-muted-foreground">
+                      <p className="text-sm font-medium text-muted-foreground">
                         Fixed price: visit, diagnosis and labour (paid to the engineer on arrival)
                       </p>
                       <p className="mt-1 flex items-baseline gap-2">
@@ -1078,7 +1063,7 @@ function BookingDialog({
                   <button
                     type="button"
                     onClick={() => setStep((s) => s - 1)}
-                    className="inline-flex items-center gap-1 rounded-full border border-border bg-card px-4 py-2.5 text-sm font-medium text-foreground hover:bg-muted"
+                    className="inline-flex items-center gap-1 rounded-lg border border-border bg-card px-4 py-2.5 text-sm font-medium text-foreground hover:bg-muted"
                   >
                     <ChevronLeft className="h-4 w-4" /> Back
                   </button>
@@ -1090,7 +1075,7 @@ function BookingDialog({
                     type="button"
                     disabled={!canNext}
                     onClick={() => setStep((s) => s + 1)}
-                    className="inline-flex items-center gap-1 rounded-full bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground transition-transform hover:scale-[1.02] disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:scale-100"
+                    className="inline-flex items-center gap-1 rounded-lg bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground disabled:cursor-not-allowed disabled:opacity-40"
                   >
                     Continue <ArrowRight className="h-4 w-4" />
                   </button>
@@ -1098,7 +1083,7 @@ function BookingDialog({
                   <button
                     type="submit"
                     disabled={!canNext || submitting}
-                    className="inline-flex items-center gap-1 rounded-full bg-accent px-5 py-2.5 text-sm font-medium text-accent-foreground transition-transform hover:scale-[1.02] disabled:cursor-not-allowed disabled:opacity-40  disabled:hover:scale-100"
+                    className="inline-flex items-center gap-1 rounded-lg bg-accent px-5 py-2.5 text-sm font-medium text-accent-foreground disabled:cursor-not-allowed disabled:opacity-40 "
                   >
                     {submitting ? "Preparing…" : "Continue to send booking"}
                   </button>
@@ -1131,7 +1116,7 @@ function BookingDialog({
             </DialogDescription>
             {jobRef && (
               <div className="mx-auto mt-5 max-w-sm rounded-xl border border-accent/40 bg-accent/10 p-4">
-                <p className="text-xs font-medium uppercase tracking-[0.14em] text-muted-foreground">
+                <p className="text-sm font-medium text-muted-foreground">
                   Your job reference
                 </p>
                 <p className="mt-1 text-2xl font-semibold tracking-wider text-foreground">{jobRef}</p>
@@ -1150,19 +1135,19 @@ function BookingDialog({
                 href={whatsappHref}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-6 py-3 text-sm font-semibold text-white transition-transform hover:scale-[1.02]"
+                className="inline-flex items-center gap-2 rounded-lg bg-[#25D366] px-6 py-3 text-sm font-semibold text-white"
               >
                 <WhatsAppIcon className="h-4 w-4" /> Send on WhatsApp
               </a>
               <a
                 href={smsHref}
-                className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-6 py-3 text-sm font-semibold text-foreground hover:bg-muted"
+                className="inline-flex items-center gap-2 rounded-lg border border-border bg-card px-6 py-3 text-sm font-semibold text-foreground hover:bg-muted"
               >
                 <MessageSquare className="h-4 w-4" /> Send by text
               </a>
               <a
                 href={emailHref}
-                className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-6 py-3 text-sm font-semibold text-foreground hover:bg-muted"
+                className="inline-flex items-center gap-2 rounded-lg border border-border bg-card px-6 py-3 text-sm font-semibold text-foreground hover:bg-muted"
               >
                 <Mail className="h-4 w-4" /> Send by email
               </a>
@@ -1191,7 +1176,7 @@ const inputCls =
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <label className="block">
-      <span className="mb-1.5 block text-xs font-medium uppercase tracking-[0.14em] text-muted-foreground">
+      <span className="mb-1.5 block text-sm font-medium text-muted-foreground">
         {label}
       </span>
       {children}
@@ -1204,7 +1189,7 @@ function DetailsView({ service, onBook }: { service: Service; onBook: () => void
     <div className="py-2">
       <DialogHeader>
         <div className="flex items-center gap-4">
-          <div className="grid h-16 w-16 place-items-center rounded-2xl bg-primary text-primary-foreground">
+          <div className="grid h-16 w-16 place-items-center rounded-xl bg-primary text-primary-foreground">
             <Icon className="h-8 w-8" />
           </div>
           <div className="text-left">
@@ -1218,7 +1203,7 @@ function DetailsView({ service, onBook }: { service: Service; onBook: () => void
         </div>
       </DialogHeader>
       <div className="mt-8">
-        <p className="text-xs font-medium uppercase tracking-[0.18em] text-accent">
+        <p className="text-sm font-medium text-accent-ink">
           Repair pricing
         </p>
         <div className={`mt-4 grid gap-3 ${service.installOptions.length === 3 ? "sm:grid-cols-3" : "sm:grid-cols-2"}`}>
@@ -1254,14 +1239,14 @@ function DetailsView({ service, onBook }: { service: Service; onBook: () => void
       <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-border pt-6">
         <a
           href={PHONE_TEL}
-          className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-5 py-3 text-sm font-medium text-foreground hover:bg-muted"
+          className="inline-flex items-center gap-2 rounded-lg border border-border bg-card px-5 py-3 text-sm font-medium text-foreground hover:bg-muted"
         >
           <Phone className="h-4 w-4" /> {PHONE_DISPLAY}
         </a>
         <button
           type="button"
           onClick={onBook}
-          className="inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3 text-sm font-medium text-accent-foreground transition-transform hover:scale-[1.02]"
+          className="inline-flex items-center gap-2 rounded-lg bg-accent px-6 py-3 text-sm font-medium text-accent-foreground"
         >
           Book this repair <ArrowRight className="h-4 w-4" />
         </button>
@@ -1319,7 +1304,7 @@ function CopyPhoneButton() {
     <button
       type="button"
       onClick={handleCopy}
-      className="inline-flex items-center gap-2 rounded-full border border-primary-foreground/20 bg-primary-foreground/5 px-5 py-3 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary-foreground/10"
+      className="inline-flex items-center gap-2 rounded-lg border-2 border-primary bg-primary-foreground/5 px-5 py-3 text-sm font-medium text-primary transition-colors hover:bg-primary hover:text-white"
       aria-label={copied ? "Phone number copied" : "Copy phone number"}
     >
       {copied ? (
@@ -1346,48 +1331,4 @@ function GoogleG({ className }: { className?: string }) {
   );
 }
 
-// The fixed-price "job ticket" shown in the hero.
-function PriceTicket() {
-  const rows = [
-    { label: "Freestanding appliance", note: "washing machine, dryer, cooker, fridge", price: 75 },
-    { label: "Integrated appliance", note: "built in behind a kitchen door", price: 90 },
-    { label: "American-style fridge freezer", note: "side-by-side and French door", price: 110 },
-  ];
-  return (
-    <div className="ticket relative mx-auto w-full max-w-md text-foreground lg:mx-0 lg:justify-self-end">
-      <div className="relative rounded-t-xl bg-white px-6 pb-5 pt-6 sm:px-7">
-        <div className="flex items-start justify-between gap-4">
-          <div>
-            <p className="text-sm font-semibold text-muted-foreground">Fixed repair price</p>
-            <p className="display mt-1 text-2xl">One price, agreed before we start</p>
-          </div>
-          <img src={smallSrc(JOB_PHOTOS.boschIntegratedWasher)} alt="" width={84} height={84} className="-mt-2 h-[84px] w-[84px] rounded-lg object-cover" />
-        </div>
-        <dl className="mt-5 divide-y divide-dashed divide-border">
-          {rows.map((r) => (
-            <div key={r.label} className="flex items-baseline justify-between gap-4 py-3.5">
-              <dt>
-                <span className="block font-bold">{r.label}</span>
-                <span className="text-sm text-muted-foreground">{r.note}</span>
-              </dt>
-              <dd className="display text-3xl"><OfferPrice price={r.price} /></dd>
-            </div>
-          ))}
-        </dl>
-      </div>
-      <div aria-hidden className="ticket-tear relative h-5 bg-white" />
-      <div className="rounded-b-xl bg-white px-6 pb-6 pt-2 sm:px-7">
-        <ul className="space-y-2 text-sm">
-          {["No hidden extras", "60-day warranty on parts"].map((t) => (
-            <li key={t} className="flex items-center gap-2.5">
-              <CheckCircle2 className="h-4 w-4 shrink-0 text-[#1f9d55]" /> {t}
-            </li>
-          ))}
-        </ul>
-        <a href="#services" className="mt-5 flex w-full items-center justify-center gap-2 rounded-lg bg-primary py-3.5 text-sm font-bold text-primary-foreground hover:bg-primary/90">
-          Choose your appliance <ArrowRight className="h-4 w-4" />
-        </a>
-      </div>
-    </div>
-  );
-}
+// The fixed-price "job ticket" across the bottom of the hero.

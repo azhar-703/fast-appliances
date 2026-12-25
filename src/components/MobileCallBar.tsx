@@ -3,7 +3,7 @@ import { CalendarCheck, MessageCircle, Phone } from "lucide-react";
 // Fixed bar at the bottom of small screens: the three ways customers book.
 export function MobileCallBar({ bookHref = "/#services" }: { bookHref?: string }) {
   return (
-    <div className="fixed inset-x-0 bottom-0 z-50 border-t border-white/10 bg-primary px-3 pb-[max(0.5rem,env(safe-area-inset-bottom))] pt-2 shadow-[0_-8px_24px_-12px_rgb(15_30_51/0.5)] lg:hidden">
+    <div className="fixed inset-x-0 bottom-0 z-50 border-t border-white/10 bg-primary px-3 pb-[max(0.5rem,env(safe-area-inset-bottom))] pt-2 shadow-[0_-8px_24px_-12px_rgb(0_0_0/0.5)] lg:hidden">
       <div className="mx-auto grid max-w-md grid-cols-[1.4fr_1fr_1fr] gap-2">
         <a
           href="tel:+447827045534"

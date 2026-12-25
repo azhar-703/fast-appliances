@@ -41,7 +41,7 @@ export function DialogContent({
 
   return (
     <div
-      className="fixed inset-0 z-[100] flex items-center justify-center bg-black/50 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-[100] flex items-center justify-center bg-black/60 p-4"
       role="presentation"
       onMouseDown={(event) => {
         if (event.target === event.currentTarget) onOpenChange?.(false);
@@ -50,7 +50,7 @@ export function DialogContent({
       <div
         role="dialog"
         aria-modal="true"
-        className={`relative w-full overflow-hidden rounded-3xl border border-border bg-background p-6 text-foreground shadow-2xl ${className}`}
+        className={`relative w-full overflow-hidden rounded-xl border border-border bg-background p-6 text-foreground shadow-2xl ${className}`}
         onMouseDown={(event) => event.stopPropagation()}
       >
         <button

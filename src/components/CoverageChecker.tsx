@@ -64,36 +64,18 @@ export function CoverageChecker() {
     }
   }
   return (
-    <section id="coverage" className="bg-white px-5 py-20 sm:px-6 lg:py-28">
-      <div className="mx-auto max-w-7xl">
-        <div className="mb-12 max-w-2xl">
-          <h2 className="display text-4xl sm:text-5xl">
+    <section id="coverage" className="bg-white pb-16 lg:pb-20">
+      <div className="mx-auto max-w-6xl px-5 sm:px-6">
+        <div className="grid grid-cols-1 overflow-hidden rounded-xl border border-border lg:grid-cols-[1fr_1.1fr]">
+          <div className="flex min-w-0 flex-col justify-center bg-muted p-6 sm:p-10">
+
+          <h2 className="display text-3xl sm:text-4xl">
             Are we in your area?
           </h2>
-          <p className="mt-4 text-muted-foreground">
+          <p className="mb-6 mt-3 text-muted-foreground">
             We cover a <strong>50-mile radius</strong> around Stanwell, Staines-upon-Thames.
             Pop in your postcode to check.
           </p>
-        </div>
-        <div className="grid grid-cols-1 gap-8 lg:grid-cols-[1.1fr_1fr]">
-          <div className="relative min-w-0 overflow-hidden rounded-xl border border-border bg-muted">
-            <iframe
-              title="Coverage area map"
-              src={OSM_SRC}
-              className="h-[420px] w-full"
-              loading="lazy"
-            />
-            <div
-              aria-hidden
-              className="pointer-events-none absolute inset-0 flex items-center justify-center"
-            >
-              <div className="h-64 w-64 rounded-full border-2 border-accent/70 bg-accent/10 sm:h-80 sm:w-80" />
-            </div>
-            <div className="pointer-events-none absolute bottom-3 left-3 rounded-full bg-background/90 px-3 py-1 text-xs text-muted-foreground shadow">
-              Approx. 50-mile radius from Stanwell
-            </div>
-          </div>
-          <div className="flex min-w-0 flex-col justify-center rounded-xl border border-border bg-card p-6 sm:p-8">
             <form onSubmit={handleSubmit} className="space-y-4">
               <label htmlFor="postcode" className="text-sm font-medium">
                 Enter your postcode
@@ -117,13 +99,13 @@ export function CoverageChecker() {
               </div>
             </form>
             {result && result.kind === "error" && (
-              <div className="mt-6 flex items-start gap-3 rounded-2xl border border-destructive/30 bg-destructive/5 p-4 text-sm">
+              <div className="mt-6 flex items-start gap-3 rounded-xl border border-destructive/30 bg-destructive/5 p-4 text-sm">
                 <XCircle className="mt-0.5 h-5 w-5 text-destructive" />
                 <p>{result.message}</p>
               </div>
             )}
             {result && result.kind === "ok" && result.eligible && (
-              <div className="mt-6 rounded-2xl border border-accent/30 bg-accent/10 p-5">
+              <div className="mt-6 rounded-xl border border-accent/30 bg-accent/10 p-5">
                 <div className="flex items-start gap-3">
                   <CheckCircle2 className="mt-0.5 h-6 w-6 text-accent" />
                   <div>
@@ -138,7 +120,7 @@ export function CoverageChecker() {
               </div>
             )}
             {result && result.kind === "ok" && !result.eligible && (
-              <div className="mt-6 rounded-2xl border border-destructive/30 bg-destructive/5 p-5">
+              <div className="mt-6 rounded-xl border border-destructive/30 bg-destructive/5 p-5">
                 <div className="flex items-start gap-3">
                   <XCircle className="mt-0.5 h-6 w-6 text-destructive" />
                   <div>
@@ -156,6 +138,23 @@ export function CoverageChecker() {
             <p className="mt-6 text-xs text-muted-foreground">
               Powered by postcodes.io · Distances are straight-line approximations.
             </p>
+          </div>
+          <div className="relative min-w-0 overflow-hidden bg-muted">
+            <iframe
+              title="Coverage area map"
+              src={OSM_SRC}
+              className="h-[320px] lg:h-[420px] w-full"
+              loading="lazy"
+            />
+            <div
+              aria-hidden
+              className="pointer-events-none absolute inset-0 flex items-center justify-center"
+            >
+              <div className="h-64 w-64 rounded-full border-2 border-accent/70 bg-accent/10 sm:h-80 sm:w-80" />
+            </div>
+            <div className="pointer-events-none absolute bottom-3 left-3 rounded-full bg-background/90 px-3 py-1 text-xs text-muted-foreground shadow">
+              Approx. 50-mile radius from Stanwell
+            </div>
           </div>
         </div>
       </div>
