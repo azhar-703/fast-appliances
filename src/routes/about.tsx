@@ -24,17 +24,17 @@ export const Route = createFileRoute("/about")({
 });
 
 const FACTS = [
+  { value: "20+ years", label: "of appliance repair experience" },
   { value: "4.8", label: "out of 5 from 294 Google reviews" },
   { value: "60-day", label: "warranty on the parts we fit" },
   { value: "50 miles", label: "covered around Stanwell" },
-  { value: "2023", label: "company registered in March" },
 ];
 
 const PROMISES = [
   {
     icon: MapPin,
-    title: "Local engineers",
-    text: "Our engineers are based locally, not in a distant call centre, so when you call before 9pm we can usually be with you the same day. Next-day slots are always available.",
+    title: "Experienced local engineers",
+    text: "We bring more than 20 years of appliance repair experience to every job. Our engineers are based locally, not in a distant call centre, so when you call before 9pm we can usually be with you the same day. Next-day slots are always available.",
   },
   {
     icon: PoundSterling,
