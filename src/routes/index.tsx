@@ -33,7 +33,7 @@ import { SiteFooter } from "@/components/SeoPageLayout";
 import { MobileCallBar, sameDayStatus } from "@/components/MobileCallBar";
 import { ExplodedWasher } from "@/components/ExplodedWasher";
 import { JobPhotoGallery } from "@/components/JobPhotoGallery";
-import { HOME_GALLERY, JOB_PHOTOS, TEAM_PHOTOS, smallSrc, type JobPhoto } from "@/lib/job-photos";
+import { HOME_GALLERY, JOB_PHOTOS, TEAM_PHOTOS, cardSrc, type JobPhoto } from "@/lib/job-photos";
 import { BUSINESS_ID, SERVICES as SERVICE_PAGES } from "@/lib/seo-pages";
 import { trackEvent } from "@/components/Analytics";
 import {
@@ -318,39 +318,40 @@ function Index() {
               No hourly rate and no call-out fee on top. You pay one fixed price for the visit, finding the fault and the labour, at the start of the visit. If it needs a new part, we'll tell you the price first and only fit it if you say yes. If you'd rather not, you just pay the fixed price and that's it.
             </p>
           </div>
-          <ul className="mt-12 divide-y divide-border overflow-hidden rounded-xl border border-border bg-white">
+          <ul className="mt-12 grid gap-px overflow-hidden rounded-xl border border-border bg-border sm:grid-cols-2 lg:grid-cols-3">
             {services.map((service) => (
-              <li key={service.title} className="grid grid-cols-[88px_1fr] items-center gap-x-5 gap-y-3 p-4 sm:grid-cols-[88px_1fr_auto] sm:p-5">
+              <li key={service.title} className="flex flex-col bg-white">
                 <img
-                  src={smallSrc(service.photo)}
+                  src={cardSrc(service.photo)}
                   alt={service.photo.alt}
-                  width={120}
-                  height={120}
+                  width={640}
+                  height={427}
                   loading="lazy"
-                  className="h-[88px] w-[88px] rounded-lg object-cover"
+                  className="aspect-[3/2] w-full object-cover"
                 />
-                <div>
+                <div className="flex flex-1 flex-col p-5 sm:p-6">
                   <h3 className="text-xl font-bold tracking-tight">{service.title}</h3>
-                  <p className="mt-1 text-[15px] text-muted-foreground">{service.desc}</p>
-                  <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm">
+                  <p className="mt-2 text-[15px] leading-relaxed text-muted-foreground">{service.desc}</p>
+                  <p className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm">
                     {service.pages.map((p) => (
                       <a key={p.href} href={p.href} className="font-medium text-primary underline decoration-border underline-offset-4 hover:decoration-accent">
                         {p.label}
                       </a>
                     ))}
                   </p>
-                </div>
-                <div className="col-span-2 flex items-center justify-between gap-4 sm:col-span-1 sm:gap-8">
-                  <p className="text-sm text-muted-foreground">
-                    from <span className="display text-3xl text-foreground"><OfferPrice price={Math.min(...(Object.values(service.pricing) as number[]))} /></span>
-                  </p>
-                  <button
-                    type="button"
-                    onClick={() => setActiveService(service)}
-                    className="rounded-lg bg-primary px-5 py-2.5 text-sm font-bold text-primary-foreground hover:bg-primary/90 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
-                  >
-                    Book this repair
-                  </button>
+                  <div className="mt-auto flex items-end justify-between gap-3 pt-6">
+                    <p className="text-sm leading-none text-muted-foreground">
+                      <span className="mb-1.5 block">from</span>
+                      <span className="display whitespace-nowrap text-3xl leading-none text-foreground"><OfferPrice price={Math.min(...(Object.values(service.pricing) as number[]))} /></span>
+                    </p>
+                    <button
+                      type="button"
+                      onClick={() => setActiveService(service)}
+                      className="whitespace-nowrap rounded-lg bg-accent px-5 py-3 text-sm font-bold text-accent-foreground hover:bg-accent-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
+                    >
+                      Book this repair
+                    </button>
+                  </div>
                 </div>
               </li>
             ))}

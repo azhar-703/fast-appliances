@@ -6,8 +6,8 @@ export type JobPhoto = { src: string; alt: string };
 
 const photo = (file: string, alt: string): JobPhoto => ({ src: `/images/jobs/${file}.jpg`, alt });
 
-// The 240px copy. Only the photos used as homepage thumbnails have one.
-export const smallSrc = (p: JobPhoto) => p.src.replace(/\.jpg$/, "-sm.jpg");
+// The 3:2 colour-corrected copy. Only the photos in the homepage repairs section have one.
+export const cardSrc = (p: JobPhoto) => p.src.replace(/\.jpg$/, "-card.jpg");
 
 export const JOB_PHOTOS = {
   boschIntegratedWasher: photo("bosch-integrated-washing-machine-repair", "Bosch integrated washing machine repair"),
