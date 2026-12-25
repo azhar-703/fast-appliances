@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from "react";
-import { MapPin, CheckCircle2, XCircle, Loader2 } from "lucide-react";
+import { CheckCircle2, Loader2, XCircle } from "lucide-react";
 // Stanwell, Staines-upon-Thames (approx)
 const CENTER = { lat: 51.4569, lng: -0.4675 };
 const RADIUS_MILES = 50;
@@ -29,7 +29,8 @@ const bbox = [
 ].join(",");
 const OSM_SRC = `https://www.openstreetmap.org/export/embed.html?bbox=${bbox}&layer=mapnik&marker=${CENTER.lat},${CENTER.lng}
   `;
-export function CoverageChecker() {
+// The postcode check at the top of the homepage.
+export function PostcodeCheck() {
   const [postcode, setPostcode] = useState("");
   const [loading, setLoading] = useState(false);
   const [result, setResult] = useState<Result | null>(null);
@@ -63,101 +64,48 @@ export function CoverageChecker() {
       setLoading(false);
     }
   }
+  const ok = result?.kind === "ok" && result.eligible;
   return (
-    <section id="coverage" className="bg-white pb-16 lg:pb-20">
-      <div className="mx-auto max-w-6xl px-5 sm:px-6">
-        <div className="grid grid-cols-1 overflow-hidden rounded-xl border border-border lg:grid-cols-[1fr_1.1fr]">
-          <div className="flex min-w-0 flex-col justify-center bg-muted p-6 sm:p-10">
-
-          <h2 className="display text-3xl sm:text-4xl">
-            Are we in your area?
-          </h2>
-          <p className="mb-6 mt-3 text-muted-foreground">
-            We cover a <strong>50-mile radius</strong> around Stanwell, Staines-upon-Thames.
-            Pop in your postcode to check.
-          </p>
-            <form onSubmit={handleSubmit} className="space-y-4">
-              <label htmlFor="postcode" className="text-sm font-medium">
-                Enter your postcode
-              </label>
-              <div className="flex gap-2">
-                <input
-                  id="postcode"
-                  value={postcode}
-                  onChange={(e) => setPostcode(e.target.value)}
-                  placeholder="e.g. TW19 7AA"
-                  maxLength={10}
-                  className="min-w-0 flex-1 rounded-lg border border-input bg-background px-5 py-3 text-sm outline-none focus:ring-2 focus:ring-accent"
-                />
-                <button
-                  type="submit"
-                  disabled={loading}
-                  className="inline-flex items-center gap-2 rounded-lg bg-accent px-6 py-3 text-sm font-bold text-accent-foreground disabled:opacity-60"
-                >
-                  {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : "Check"}
-                </button>
-              </div>
-            </form>
-            {result && result.kind === "error" && (
-              <div className="mt-6 flex items-start gap-3 rounded-xl border border-destructive/30 bg-destructive/5 p-4 text-sm">
-                <XCircle className="mt-0.5 h-5 w-5 text-destructive" />
-                <p>{result.message}</p>
-              </div>
-            )}
-            {result && result.kind === "ok" && result.eligible && (
-              <div className="mt-6 rounded-xl border border-accent/30 bg-accent/10 p-5">
-                <div className="flex items-start gap-3">
-                  <CheckCircle2 className="mt-0.5 h-6 w-6 text-accent" />
-                  <div>
-                    <p className="font-semibold">You're in our coverage area</p>
-                    <p className="mt-1 text-sm text-muted-foreground">
-                      {result.postcode} is approximately{" "}
-                      <strong>{result.distance.toFixed(1)} miles</strong> from Stanwell. Book
-                      a repair below.
-                    </p>
-                  </div>
-                </div>
-              </div>
-            )}
-            {result && result.kind === "ok" && !result.eligible && (
-              <div className="mt-6 rounded-xl border border-destructive/30 bg-destructive/5 p-5">
-                <div className="flex items-start gap-3">
-                  <XCircle className="mt-0.5 h-6 w-6 text-destructive" />
-                  <div>
-                    <p className="font-semibold">Just outside our area</p>
-                    <p className="mt-1 text-sm text-muted-foreground">
-                      {result.postcode} is about{" "}
-                      <strong>{result.distance.toFixed(1)} miles</strong> from Stanwell —
-                      beyond our 50-mile service radius. Give us a call, we may still be
-                      able to help.
-                    </p>
-                  </div>
-                </div>
-              </div>
-            )}
-            <p className="mt-6 text-xs text-muted-foreground">
-              Powered by postcodes.io · Distances are straight-line approximations.
-            </p>
-          </div>
-          <div className="relative min-w-0 overflow-hidden bg-muted">
-            <iframe
-              title="Coverage area map"
-              src={OSM_SRC}
-              className="h-[320px] lg:h-[420px] w-full"
-              loading="lazy"
-            />
-            <div
-              aria-hidden
-              className="pointer-events-none absolute inset-0 flex items-center justify-center"
-            >
-              <div className="h-64 w-64 rounded-full border-2 border-accent/70 bg-accent/10 sm:h-80 sm:w-80" />
-            </div>
-            <div className="pointer-events-none absolute bottom-3 left-3 rounded-full bg-background/90 px-3 py-1 text-xs text-muted-foreground shadow">
-              Approx. 50-mile radius from Stanwell
-            </div>
-          </div>
+    <div className="mt-8 max-w-xl">
+      <form onSubmit={handleSubmit}>
+        <label htmlFor="postcode" className="font-semibold">Do we come to you? Check your postcode</label>
+        <div className="mt-2.5 flex gap-2">
+          <input
+            id="postcode"
+            value={postcode}
+            onChange={(e) => setPostcode(e.target.value)}
+            placeholder="e.g. TW19 7AA"
+            autoComplete="postal-code"
+            maxLength={10}
+            className="min-w-0 flex-1 rounded-lg border-2 border-white bg-white px-4 py-3 text-base text-foreground outline-none focus:border-accent"
+          />
+          <button type="submit" disabled={loading} className="inline-flex min-w-24 items-center justify-center rounded-lg border-2 border-white px-5 font-bold text-white hover:bg-white hover:text-foreground disabled:opacity-60">
+            {loading ? <Loader2 aria-label="Checking" className="h-5 w-5 animate-spin" /> : "Check"}
+          </button>
         </div>
+      </form>
+      <div aria-live="polite">
+        {result && (
+          <p className="mt-3 flex items-start gap-2.5 rounded-lg bg-white px-4 py-3 text-[15px] text-foreground">
+            {ok ? <CheckCircle2 aria-hidden className="mt-0.5 h-5 w-5 shrink-0 text-green-700" /> : <XCircle aria-hidden className="mt-0.5 h-5 w-5 shrink-0 text-destructive" />}
+            <span>
+              {result.kind === "error" && result.message}
+              {result.kind === "ok" && result.eligible && <><strong>Yes, we cover {result.postcode}.</strong> {result.distance < 1.5 ? "You're close to us in Stanwell." : `It's about ${result.distance.toFixed(0)} miles from us in Stanwell.`}</>}
+              {result.kind === "ok" && !result.eligible && <><strong>{result.postcode} is outside our 50 miles.</strong> Give us a call, as we may still be able to help.</>}
+            </span>
+          </p>
+        )}
       </div>
-    </section>
+    </div>
+  );
+}
+
+// Map of the 50 miles around Stanwell, shown beside the list of areas.
+export function CoverageMap() {
+  return (
+    <div className="relative overflow-hidden rounded-xl bg-muted">
+      <iframe title="Map of the area we cover" src={OSM_SRC} className="h-80 w-full lg:h-full lg:min-h-[26rem]" loading="lazy" />
+      <p className="pointer-events-none absolute bottom-3 left-3 rounded-lg bg-primary px-3 py-1.5 text-sm font-semibold text-white">About 50 miles around Stanwell</p>
+    </div>
   );
 }

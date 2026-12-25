@@ -7,7 +7,7 @@ const NAV = [
   { href: "/pricing", label: "Prices" },
   { href: "/areas", label: "Areas" },
   { href: "/#reviews", label: "Reviews" },
-  { href: "/guides", label: "Fault guides" },
+  { href: "/guides", label: "Troubleshooting" },
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
 ];
