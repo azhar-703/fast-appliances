@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { MapPin, PoundSterling, ShieldCheck, Star } from "lucide-react";
 import { JOB_PHOTOS, corrected } from "@/lib/job-photos";
+import { XMAS_DISCOUNT, xmasOfferOn } from "@/components/ChristmasOffer";
 import { REVIEWS } from "@/lib/reviews";
 import { SeoPageLayout, LinkGrid } from "@/components/SeoPageLayout";
 import { CORE_AREA_SLUGS, AREAS, SERVICES, SITE_URL } from "@/lib/seo-pages";
@@ -39,6 +40,7 @@ const PROMISES = [
   {
     icon: PoundSterling,
     title: "You know the price first",
+    showsOffer: true,
     text: "One fixed price covers the call-out and the labour: £75 for a freestanding appliance, £90 for an integrated one and £110 for an American-style fridge freezer. Parts cost extra. We tell you the price first, and only fit them if you say yes.",
   },
   {
@@ -83,7 +85,7 @@ function AboutPage() {
         <div>
           <h2 className="display text-3xl sm:text-5xl">How we work</h2>
           <ul className="mt-6 divide-y divide-border border-y border-border">
-            {PROMISES.map(({ icon: Icon, title, text }) => (
+            {PROMISES.map(({ icon: Icon, title, text, showsOffer }) => (
               <li key={title} className="grid grid-cols-[2.75rem_1fr] gap-4 py-6">
                 <span className="grid h-11 w-11 place-items-center rounded-lg bg-accent text-accent-foreground">
                   <Icon aria-hidden="true" className="h-5 w-5" />
@@ -91,6 +93,11 @@ function AboutPage() {
                 <div>
                   <h3 className="text-xl font-bold tracking-tight">{title}</h3>
                   <p className="mt-1.5 leading-relaxed text-muted-foreground">{text}</p>
+                  {showsOffer && xmasOfferOn() && (
+                    <p className="mt-2 font-semibold leading-relaxed">
+                      Christmas offer: £{XMAS_DISCOUNT} off until 6 January, so you pay £{75 - XMAS_DISCOUNT}, £{90 - XMAS_DISCOUNT} or £{110 - XMAS_DISCOUNT}.
+                    </p>
+                  )}
                 </div>
               </li>
             ))}
