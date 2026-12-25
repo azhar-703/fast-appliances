@@ -56,8 +56,8 @@ function ServicePageView() {
         <p key={p} className="text-lg leading-relaxed text-foreground/90">{p}</p>
       ))}
 
-      <section className="mt-12">
-        <h2 className="display text-2xl sm:text-3xl">{page.name} repair prices</h2>
+      <section className="mt-14 lg:mt-16">
+        <h2 className="display text-3xl sm:text-4xl">{page.name} repair prices</h2>
         <PriceTable prices={page.prices} />
         <p className="mt-3 text-sm text-muted-foreground">
           Covers the visit, diagnosis and labour. Parts are extra and agreed with you first.{" "}
@@ -65,20 +65,20 @@ function ServicePageView() {
         </p>
       </section>
 
-      <section className="mt-12">
-        <h2 className="display text-2xl sm:text-3xl">Common {page.name.toLowerCase()} faults we fix</h2>
+      <section className="mt-14 lg:mt-16">
+        <h2 className="display text-3xl sm:text-4xl">Common {page.name.toLowerCase()} faults we fix</h2>
         <FaultList faults={page.faults} />
       </section>
 
       {(SERVICE_GALLERY[page.slug]?.length ?? 0) > 1 && (
-        <section className="mt-12">
-          <h2 className="display text-2xl sm:text-3xl">Photos from our {page.name.toLowerCase()} repairs</h2>
+        <section className="mt-14 lg:mt-16">
+          <h2 className="display text-3xl sm:text-4xl">Photos from our {page.name.toLowerCase()} repairs</h2>
           <JobPhotoGallery photos={SERVICE_GALLERY[page.slug]} className="mt-5" />
         </section>
       )}
 
-      <section className="mt-12">
-        <h2 className="display text-2xl sm:text-3xl">Brands we repair</h2>
+      <section className="mt-14 lg:mt-16">
+        <h2 className="display text-3xl sm:text-4xl">Brands we repair</h2>
         <p className="mt-3 leading-relaxed text-muted-foreground">
           We repair {page.name.toLowerCase()}s from all major brands, including {page.brands.join(", ")}.
         </p>
@@ -90,8 +90,8 @@ function ServicePageView() {
       </section>
 
       {page.slug === "washing-machine-repair" && (
-        <section className="mt-12">
-          <h2 className="display text-2xl sm:text-3xl">Common washing machine faults, part by part</h2>
+        <section className="mt-14 lg:mt-16">
+          <h2 className="display text-3xl sm:text-4xl">Common washing machine faults, part by part</h2>
           <div className="mt-6"><ExplodedWasher /></div>
         </section>
       )}

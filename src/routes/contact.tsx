@@ -56,21 +56,21 @@ function ContactPage() {
           <a
             key={label}
             href={href}
-            className="flex items-center gap-4 rounded-xl border border-border bg-card p-6 transition-colors hover:border-accent/50"
+            className="flex items-center gap-4 rounded-xl border border-border bg-card p-5 transition-colors hover:border-accent/50"
           >
             <span className="grid h-11 w-11 place-items-center rounded-xl bg-primary text-primary-foreground">
               <Icon className="h-5 w-5" />
             </span>
             <span className="min-w-0">
               <span className="block text-sm text-muted-foreground">{label}</span>
-              <span className="block font-semibold [overflow-wrap:anywhere]">{value}</span>
+              <span className="block text-[15px] font-semibold sm:text-base [overflow-wrap:anywhere]">{value}</span>
             </span>
           </a>
         ))}
       </section>
 
-      <section className="mt-12">
-        <h2 className="flex items-center gap-2 display text-2xl sm:text-3xl">
+      <section className="mt-14 lg:mt-16">
+        <h2 className="flex items-center gap-2 display text-3xl sm:text-4xl">
           <MapPin className="h-5 w-5 text-accent" /> Where we work
         </h2>
         <div className="mt-4 space-y-4 leading-relaxed text-muted-foreground">

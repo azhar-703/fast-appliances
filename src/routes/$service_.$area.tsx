@@ -68,7 +68,7 @@ function ComboPageView() {
 
       {sections.map((s) => (
         <section key={s.heading} className="mt-12">
-          <h2 className="display text-2xl sm:text-3xl">{s.heading}</h2>
+          <h2 className="display text-3xl sm:text-4xl">{s.heading}</h2>
           {s.body.map((p) => (
             <p key={p} className="mt-3 leading-relaxed text-muted-foreground">{withLinks(p)}</p>
           ))}
@@ -83,8 +83,8 @@ function ComboPageView() {
       )}
 
       {local && (
-        <section className="mt-12">
-          <h2 className="display text-2xl sm:text-3xl">Photos from our repair jobs</h2>
+        <section className="mt-14 lg:mt-16">
+          <h2 className="display text-3xl sm:text-4xl">Photos from our repair jobs</h2>
           <JobPhotoGallery photos={local.photos} className="mt-5" />
         </section>
       )}
@@ -104,8 +104,8 @@ function ComboPageView() {
         </div>
       </section>
 
-      <section className="mt-12">
-        <h2 className="display text-2xl sm:text-3xl">
+      <section className="mt-14 lg:mt-16">
+        <h2 className="display text-3xl sm:text-4xl">
           {service.name} repair prices in {area.short}
         </h2>
         <PriceTable prices={service.prices} />
@@ -134,15 +134,15 @@ function ComboPageView() {
         />
       ) : (
         <>
-          <section className="mt-12">
-            <h2 className="display text-2xl sm:text-3xl">
+          <section className="mt-14 lg:mt-16">
+            <h2 className="display text-3xl sm:text-4xl">
               {service.name} faults we fix in {area.short}
             </h2>
             <FaultList faults={service.faults} />
           </section>
 
-          <section className="mt-12">
-            <h2 className="display text-2xl sm:text-3xl">{area.local.heading}</h2>
+          <section className="mt-14 lg:mt-16">
+            <h2 className="display text-3xl sm:text-4xl">{area.local.heading}</h2>
             <p className="mt-3 leading-relaxed text-muted-foreground">{area.local.body}</p>
           </section>
 

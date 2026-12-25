@@ -60,35 +60,29 @@ export function SeoPageLayout({
       <SiteHeader bookHref={bookHref} />
 
       <main>
-        <section className="relative overflow-hidden bg-primary text-primary-foreground">
-          <div className="relative mx-auto max-w-6xl px-5 pb-12 pt-12 sm:px-6 lg:pb-16 lg:pt-14">
-            {heroImage && (
-              <div className="pointer-events-none absolute right-6 top-1/2 hidden h-[360px] w-[360px] -translate-y-1/2 lg:block">
-                <img src={heroImage} alt={heroAlt ?? ""} width={640} height={640} className="h-full w-full rounded-xl object-cover" />
-                {!isTeamPhoto && <LogoBadge />}
-              </div>
-            )}
-            <nav aria-label="Breadcrumb" className="text-sm text-primary-foreground/70">
-              <a href="/" className="hover:text-primary-foreground">Home</a>
+        <section className="relative overflow-hidden bg-accent text-accent-foreground">
+          <div className="relative mx-auto max-w-6xl px-5 pb-12 pt-12 sm:px-6 lg:py-20">
+            <nav aria-label="Breadcrumb" className="text-sm font-medium">
+              <a href="/" className="underline-offset-4 hover:underline">Home</a>
               {crumbs.map((c) => (
                 <span key={c.href}>
                   {" / "}
-                  <a href={c.href} className="hover:text-primary-foreground">{c.name}</a>
+                  <a href={c.href} className="underline-offset-4 hover:underline">{c.name}</a>
                 </span>
               ))}
             </nav>
-            <h1 className="display mt-6 max-w-3xl text-[2.1rem] sm:text-5xl lg:max-w-[38rem]">{h1}</h1>
-            <p className="mt-5 max-w-2xl text-lg text-primary-foreground/80 lg:max-w-[36rem]">{lead}</p>
+            <h1 className={`display mt-6 max-w-3xl text-[2.4rem] sm:text-6xl ${heroImage ? "lg:max-w-[38rem]" : "lg:max-w-4xl"}`}>{h1}</h1>
+            <p className="mt-5 max-w-2xl text-lg leading-relaxed lg:max-w-[36rem]">{lead}</p>
             <div className="mt-8 flex flex-wrap gap-3">
               <a
                 href={PHONE_TEL}
-                className="inline-flex items-center gap-2 rounded-lg bg-accent px-6 py-3.5 text-base font-bold text-accent-foreground hover:bg-accent-hover"
+                className="inline-flex items-center gap-2 rounded-lg bg-primary px-6 py-3.5 text-base font-bold text-white hover:bg-black"
               >
                 <Phone className="h-4 w-4" /> Call {PHONE_DISPLAY}
               </a>
               <a
                 href={bookHref}
-                className="inline-flex items-center gap-2 rounded-lg border border-primary-foreground/30 px-6 py-3.5 text-base font-semibold text-primary-foreground hover:bg-primary-foreground/10"
+                className="inline-flex items-center gap-2 rounded-lg border-2 border-primary px-6 py-3 text-base font-bold hover:bg-primary hover:text-white"
               >
                 <CalendarCheck className="h-4 w-4" /> Book online
               </a>
@@ -96,17 +90,23 @@ export function SeoPageLayout({
                 href={WHATSAPP_URL}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-2 rounded-lg border border-primary-foreground/30 px-6 py-3.5 text-base font-semibold text-primary-foreground hover:bg-primary-foreground/10"
+                className="inline-flex items-center gap-2 rounded-lg border-2 border-primary px-6 py-3 text-base font-bold hover:bg-primary hover:text-white"
               >
-                <MessageCircle className="h-4 w-4 text-[#25D366]" /> WhatsApp us
+                <MessageCircle className="h-4 w-4" /> WhatsApp us
               </a>
             </div>
-            <ul className="mt-8 grid gap-3 text-sm sm:grid-cols-3 lg:max-w-[38rem]">
-              <li className="flex items-center gap-2 text-primary-foreground/85"><Clock className="h-4 w-4 text-accent" /> Same-day visits available</li>
-              <li className="flex items-center gap-2 text-primary-foreground/85"><PoundSterling className="h-4 w-4 text-accent" /> From £75 fixed repair price</li>
-              <li className="flex items-center gap-2 text-primary-foreground/85"><ShieldCheck className="h-4 w-4 text-accent" /> 60-day warranty</li>
+            <ul className="mt-8 grid gap-3 text-sm font-semibold sm:grid-cols-3 lg:max-w-[38rem]">
+              <li className="flex items-center gap-2"><Clock className="h-4 w-4" /> Same-day visits available</li>
+              <li className="flex items-center gap-2"><PoundSterling className="h-4 w-4" /> From £75 fixed repair price</li>
+              <li className="flex items-center gap-2"><ShieldCheck className="h-4 w-4" /> 60-day warranty</li>
             </ul>
           </div>
+          {heroImage && (
+            <div className="relative lg:absolute lg:inset-y-0 lg:right-0 lg:w-[40%]">
+              <img src={heroImage} alt={heroAlt ?? ""} width={1200} height={1200} className="aspect-[4/3] w-full object-cover object-[25%_0%] lg:aspect-auto lg:h-full" />
+              {!isTeamPhoto && <LogoBadge />}
+            </div>
+          )}
         </section>
 
         <div className="mx-auto max-w-6xl px-5 py-12 sm:px-6 lg:py-16 [&>p]:max-w-[70ch] [&_section_p]:max-w-[70ch]">{children}</div>
@@ -114,7 +114,7 @@ export function SeoPageLayout({
         {faqs.length > 0 && (
         <section className="border-t border-border bg-muted">
           <div className="mx-auto max-w-6xl px-5 py-12 sm:px-6 lg:grid lg:grid-cols-[1fr_2fr] lg:gap-12 lg:py-16">
-            <h2 className="display text-3xl">Frequently asked questions</h2>
+            <h2 className="display text-3xl sm:text-4xl">Frequently asked questions</h2>
             <div className="mt-6 divide-y divide-border border-y border-border lg:mt-0">
               {faqs.map((f) => (
                 <details key={f.q} className="group">
@@ -129,17 +129,17 @@ export function SeoPageLayout({
         </section>
         )}
 
-        <section className="bg-primary text-primary-foreground">
-          <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 px-5 py-12 sm:px-6 lg:flex-row lg:items-center">
+        <section className="bg-accent text-accent-foreground">
+          <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 px-5 py-14 lg:py-20 sm:px-6 lg:flex-row lg:items-center">
             <div>
-              <h2 className="display text-3xl sm:text-4xl">Get it fixed today.</h2>
-              <p className="mt-3 max-w-xl text-primary-foreground/80">
+              <h2 className="display text-4xl sm:text-6xl">Get it fixed today.</h2>
+              <p className="mt-3 max-w-xl text-lg">
                 Call before 9pm for a same-day visit. Fixed price agreed upfront, and any part we fit is covered for 60 days.
               </p>
             </div>
             <a
               href={PHONE_TEL}
-              className="inline-flex shrink-0 items-center gap-2 rounded-lg bg-accent px-6 py-3.5 text-base font-bold text-accent-foreground hover:bg-accent-hover"
+              className="inline-flex shrink-0 items-center gap-2 rounded-lg bg-primary px-7 py-4 text-lg font-bold text-white hover:bg-black"
             >
               <Phone className="h-4 w-4" /> {PHONE_DISPLAY}
             </a>
@@ -158,8 +158,8 @@ export function SeoPageLayout({
 
 export function LinkGrid({ title, links }: { title: string; links: { href: string; label: string }[] }) {
   return (
-    <section className="mt-12">
-      <h2 className="display text-2xl sm:text-3xl">{title}</h2>
+    <section className="mt-14 lg:mt-16">
+      <h2 className="display text-3xl sm:text-4xl">{title}</h2>
       <ul className="mt-4 grid gap-x-8 sm:grid-cols-2 lg:grid-cols-3">
         {links.map((l) => (
           <li key={l.href + l.label} className="border-b border-border">
@@ -176,10 +176,10 @@ export function LinkGrid({ title, links }: { title: string; links: { href: strin
 // The fixed prices, side by side in one panel.
 export function PriceTable({ prices }: { prices: { label: string; price: number }[] }) {
   return (
-    <dl className="mt-5 grid divide-y divide-border rounded-xl border border-border bg-muted sm:auto-cols-fr sm:grid-flow-col sm:divide-x sm:divide-y-0">
+    <dl className="mt-5 grid divide-y divide-white/15 rounded-xl bg-primary text-primary-foreground sm:auto-cols-fr sm:grid-flow-col sm:divide-x sm:divide-y-0">
       {prices.map((p) => (
         <div key={p.label} className="flex flex-row-reverse items-center justify-between gap-4 px-5 py-4 sm:flex-col-reverse sm:items-start sm:justify-end sm:gap-1 sm:p-6">
-          <dt className="mr-auto text-[15px] text-muted-foreground sm:mr-0">{p.label}</dt>
+          <dt className="mr-auto text-[15px] text-white/75 sm:mr-0">{p.label}</dt>
           <dd className="display order-first text-3xl sm:order-none sm:text-4xl">£{p.price}</dd>
         </div>
       ))}
@@ -191,7 +191,7 @@ export function FaultList({ faults }: { faults: { name: string; detail: string }
   return (
     <div className="mt-5 grid gap-x-12 sm:grid-cols-2">
       {faults.map((f) => (
-        <div key={f.name} className="border-t border-border py-5">
+        <div key={f.name} className="border-t-2 border-primary py-5">
           <h3 className="text-lg font-bold">{f.name}</h3>
           <p className="mt-1.5 leading-relaxed text-muted-foreground">{f.detail}</p>
         </div>
@@ -202,7 +202,7 @@ export function FaultList({ faults }: { faults: { name: string; detail: string }
 
 export function SiteFooter() {
   return (
-    <footer className="border-t border-white/10 bg-[#0a1626] text-white/70">
+    <footer className="border-t border-white/10 bg-primary text-white/70">
       <div className="mx-auto max-w-6xl px-5 pt-12 sm:px-6">
         <a href="/" className="inline-flex flex-wrap items-center gap-5">
           <img src={logo} alt="" width={256} height={256} loading="lazy" className="h-28 w-28" />

@@ -241,13 +241,13 @@ function Index() {
       <SiteHeader bookHref="#services" />
 
       <section id="top" className="relative overflow-hidden bg-primary text-primary-foreground">
-        <div className="relative mx-auto grid max-w-6xl gap-10 px-5 pb-24 pt-12 sm:px-6 lg:grid-cols-[1.25fr_0.9fr] lg:items-center lg:pb-32 lg:pt-14">
-          <div>
+        <div className="relative mx-auto max-w-6xl px-5 pb-10 pt-12 sm:px-6 lg:flex lg:min-h-[42rem] lg:items-center lg:py-20">
+          <div className="lg:w-[56%]">
             <p className="flex items-center gap-2.5 text-sm text-primary-foreground/80" aria-live="polite">
               <span className={`inline-block h-2.5 w-2.5 rounded-full ${status && !status.open ? "bg-primary-foreground/50" : "bg-[#3ccf7a] shadow-[0_0_0_4px_rgb(60_207_122/0.2)]"}`} />
               {status ? status.text : "Same-day visits when you call before 9pm."}
             </p>
-            <h1 className="display mt-5 text-[2.35rem] sm:text-5xl lg:text-[3.5rem]">
+            <h1 className="display mt-5 text-[2.6rem] sm:text-6xl xl:text-[4.25rem]">
               <span className="mb-3 block text-base font-semibold leading-snug tracking-normal text-accent sm:text-xl">
                 Appliance repair in Staines, Ashford, Hayes &amp; West London
               </span>{" "}
@@ -285,18 +285,16 @@ function Index() {
             </a>
           </div>
 
-          <img
-            src={TEAM_PHOTOS.testing.src}
-            alt={TEAM_PHOTOS.testing.alt}
-            width={1200}
-            height={1200}
-            fetchPriority="high"
-            className="aspect-[4/3] w-full rounded-xl object-cover object-top lg:aspect-auto lg:h-[500px]"
-          />
         </div>
+        <img
+          src={TEAM_PHOTOS.testing.src}
+          alt={TEAM_PHOTOS.testing.alt}
+          width={1200}
+          height={1200}
+          fetchPriority="high"
+          className="aspect-[4/3] w-full object-cover object-top lg:absolute lg:inset-y-0 lg:right-0 lg:aspect-auto lg:h-full lg:w-[42%]"
+        />
       </section>
-
-      <PriceTicket />
 
       <section aria-label="Why customers trust us" className="border-b border-border bg-white">
         <ul className="mx-auto grid max-w-6xl grid-cols-2 gap-x-6 gap-y-5 px-5 py-7 text-[15px] sm:px-6 lg:grid-cols-3">
@@ -340,14 +338,14 @@ function Index() {
                 <button
                   type="button"
                   onClick={() => setActiveService(service)}
-                  className="mt-auto w-full rounded-lg bg-[#15171b] px-5 py-3 text-[15px] font-bold text-white hover:bg-black focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
+                  className="mt-auto w-full rounded-lg bg-primary px-5 py-3 text-[15px] font-bold text-white hover:bg-black focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
                 >
                   Book this repair
                 </button>
               </li>
             ))}
           </ul>
-          <dl className="mt-3.5 grid divide-y divide-white/15 rounded-xl bg-[#15171b] text-white lg:grid-cols-3 lg:divide-x lg:divide-y-0">
+          <dl className="mt-3.5 grid divide-y divide-white/15 rounded-xl bg-primary text-white lg:grid-cols-3 lg:divide-x lg:divide-y-0">
             {FIXED_PRICES.map(({ label, price }) => (
               <div key={label} className="flex items-center justify-between gap-4 px-6 py-5 lg:py-6">
                 <dt className="max-w-36 leading-tight sm:max-lg:max-w-none">{label}</dt>
@@ -368,47 +366,45 @@ function Index() {
         </div>
       </section>
 
-      <section id="inside" className="bg-white py-16 lg:py-20">
+      <section id="inside" className="bg-white py-16 lg:py-24">
         <div className="mx-auto max-w-6xl px-5 sm:px-6">
-          <h2 className="display max-w-2xl text-3xl sm:text-4xl">Usually it's one part, not the whole machine</h2>
+          <h2 className="display max-w-3xl text-4xl sm:text-5xl">Usually it's one part, not the whole machine</h2>
           <p className="mt-4 max-w-2xl text-lg text-muted-foreground">This is what's inside a normal washing machine. When one breaks down, it's usually just one of these parts. We carry the common ones in the van, so a lot of jobs get finished on the first visit and you don't have to buy a new machine.</p>
           <div className="mt-12"><ExplodedWasher /></div>
         </div>
       </section>
 
-      <section id="how" className="bg-muted py-16 lg:py-20">
-        <div className="mx-auto max-w-6xl px-5 sm:px-6">
-          <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
-            <img
-              src={TEAM_PHOTOS.dishwasher.src}
-              alt={TEAM_PHOTOS.dishwasher.alt}
-              width={1200}
-              height={800}
-              loading="lazy"
-              className="aspect-[3/2] w-full rounded-xl object-cover"
-            />
-            <div>
-              <h2 className="display text-3xl sm:text-4xl">Most jobs are done in one visit</h2>
-              <ol className="mt-8 space-y-7">
-                {steps.map((s, i) => (
-                  <li key={s.title} className="flex gap-4">
-                    <span className="display grid h-10 w-10 shrink-0 place-items-center rounded-full bg-primary text-primary-foreground">{i + 1}</span>
-                    <div>
-                      <h3 className="pt-1.5 text-lg font-bold">{s.title}</h3>
-                      <p className="mt-1 text-muted-foreground">{s.desc}</p>
-                    </div>
-                  </li>
-                ))}
-              </ol>
-            </div>
+      <section id="how" className="relative bg-primary text-primary-foreground">
+        <img
+          src={TEAM_PHOTOS.dishwasher.src}
+          alt={TEAM_PHOTOS.dishwasher.alt}
+          width={1200}
+          height={800}
+          loading="lazy"
+          className="aspect-[3/2] w-full object-cover lg:absolute lg:inset-y-0 lg:left-0 lg:aspect-auto lg:h-full lg:w-[44%]"
+        />
+        <div className="mx-auto max-w-6xl px-5 py-14 sm:px-6 lg:py-24">
+          <div className="lg:ml-[50%]">
+            <h2 className="display text-4xl sm:text-5xl">Most jobs are done in one visit</h2>
+            <ol className="mt-10 divide-y divide-white/15 border-y border-white/15">
+              {steps.map((s, i) => (
+                <li key={s.title} className="grid grid-cols-[3.25rem_1fr] gap-4 py-6">
+                  <span className="display text-5xl leading-none text-accent">{i + 1}</span>
+                  <div>
+                    <h3 className="text-xl font-bold">{s.title}</h3>
+                    <p className="mt-1.5 leading-relaxed text-white/75">{s.desc}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
           </div>
         </div>
       </section>
 
-      <section id="our-work" className="bg-white py-16 lg:py-20">
+      <section id="our-work" className="bg-white py-16 lg:py-24">
         <div className="mx-auto max-w-6xl px-5 sm:px-6">
           <div className="max-w-2xl">
-            <h2 className="display text-3xl sm:text-4xl">Photos from our repair jobs</h2>
+            <h2 className="display text-4xl sm:text-5xl">Photos from our repair jobs</h2>
             <p className="mt-4 text-lg text-muted-foreground">
               Real photos from our own jobs: washing machines, fridge freezers, ovens and hobs, dishwashers and tumble dryers.
             </p>
@@ -417,10 +413,10 @@ function Index() {
         </div>
       </section>
 
-      <section id="reviews" className="bg-muted py-16 lg:py-20">
+      <section id="reviews" className="bg-muted py-16 lg:py-24">
         <div className="mx-auto max-w-6xl px-5 sm:px-6">
           <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
-            <h2 className="display max-w-xl text-3xl sm:text-4xl">Rated 4.8 from 294 Google reviews</h2>
+            <h2 className="display max-w-2xl text-4xl sm:text-5xl">Rated 4.8 from 294 Google reviews</h2>
             <a
               href="https://www.google.com/maps/search/?api=1&query=Fast+Appliances+Repair+Services"
               target="_blank"
@@ -433,7 +429,7 @@ function Index() {
           <p className="mt-6 text-sm text-muted-foreground">A few of our Google reviews, copied exactly as they were written, typos and all. You can read every one of them, good and bad, on Google.</p>
           <div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
             {reviews.map((r) => (
-              <figure key={r.name} className="flex flex-col rounded-xl border border-border bg-white p-6">
+              <figure key={r.name} className="flex flex-col rounded-xl bg-white p-6">
                 <div className="flex">
                   {Array.from({ length: 5 }).map((_, j) => (
                     <Star key={j} className="h-4 w-4 fill-[#FBBC04] text-[#FBBC04]" />
@@ -453,7 +449,7 @@ function Index() {
 
       <section aria-label="Areas we cover" className="bg-white pb-10 pt-16 lg:pt-20">
         <div className="mx-auto max-w-6xl px-5 sm:px-6">
-          <h2 className="display text-3xl sm:text-4xl">Areas we cover</h2>
+          <h2 className="display text-4xl sm:text-5xl">Areas we cover</h2>
           <p className="mt-2 text-muted-foreground">
             We're based in <a href="/areas/stanwell" className="font-medium text-foreground underline underline-offset-2 hover:text-accent-ink">Stanwell</a>, close to{" "}
             <a href="/areas/staines-upon-thames" className="font-medium text-foreground underline underline-offset-2 hover:text-accent-ink">Staines-upon-Thames</a>,{" "}
@@ -473,27 +469,27 @@ function Index() {
         </div>
       </section>
       <CoverageChecker />
-      <section id="contact" className="bg-primary text-primary-foreground">
+      <section id="contact" className="bg-accent text-accent-foreground">
         <div className="mx-auto grid max-w-6xl gap-10 px-5 py-16 sm:px-6 lg:grid-cols-[1.2fr_1fr] lg:items-center lg:py-24">
           <div>
-            <h2 className="display text-3xl sm:text-4xl">Need it fixed today?</h2>
-            <p className="mt-4 max-w-xl text-lg text-primary-foreground/80">
+            <h2 className="display text-4xl sm:text-6xl">Need it fixed today?</h2>
+            <p className="mt-4 max-w-xl text-lg">
               Call before 9pm and we'll do our best to get someone out the same day. You'll know the price before we
               start, and any part we fit is covered for 60 days.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <a href={PHONE_TEL} className="inline-flex items-center gap-2.5 rounded-lg bg-accent px-6 py-4 text-base font-bold text-accent-foreground">
+              <a href={PHONE_TEL} className="inline-flex items-center gap-2.5 rounded-lg bg-primary px-6 py-4 text-base font-bold text-white hover:bg-black">
                 <Phone className="h-5 w-5" /> Call {PHONE_DISPLAY}
               </a>
-              <a href="https://wa.me/447827045534" target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-lg bg-[#25D366] px-5 py-4 text-base font-semibold text-white">
+              <a href="https://wa.me/447827045534" target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-lg border-2 border-primary px-5 py-4 text-base font-bold hover:bg-primary hover:text-white">
                 <WhatsAppIcon className="h-5 w-5" /> WhatsApp
               </a>
-              <a href="sms:+447827045534" className="inline-flex items-center gap-2 rounded-lg border border-primary-foreground/25 px-5 py-4 text-base font-semibold hover:bg-primary-foreground/10">
+              <a href="sms:+447827045534" className="inline-flex items-center gap-2 rounded-lg border-2 border-primary px-5 py-4 text-base font-bold hover:bg-primary hover:text-white">
                 <MessageSquare className="h-5 w-5" /> Text us
               </a>
               <CopyPhoneButton />
             </div>
-            <a href="mailto:fastappliancesrepair4u@gmail.com" className="mt-5 inline-flex items-center gap-2 text-sm text-primary-foreground/70 hover:text-primary-foreground">
+            <a href="mailto:fastappliancesrepair4u@gmail.com" className="mt-5 inline-flex items-center gap-2 font-medium underline underline-offset-4">
               <Mail className="h-4 w-4" /> fastappliancesrepair4u@gmail.com
             </a>
           </div>
@@ -504,8 +500,8 @@ function Index() {
               "Genuine parts, 60-day warranty",
               "Qualified and insured engineers",
             ].map((p) => (
-              <li key={p} className="flex items-center gap-3 border-b border-primary-foreground/15 pb-3">
-                <CheckCircle2 className="h-5 w-5 shrink-0 text-accent" />
+              <li key={p} className="flex items-center gap-3 border-b border-primary/25 pb-3 text-lg font-semibold">
+                <CheckCircle2 className="h-5 w-5 shrink-0" />
                 <span>{p}</span>
               </li>
             ))}
@@ -1308,7 +1304,7 @@ function CopyPhoneButton() {
     <button
       type="button"
       onClick={handleCopy}
-      className="inline-flex items-center gap-2 rounded-lg border border-primary-foreground/20 bg-primary-foreground/5 px-5 py-3 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary-foreground/10"
+      className="inline-flex items-center gap-2 rounded-lg border-2 border-primary bg-primary-foreground/5 px-5 py-3 text-sm font-medium text-primary transition-colors hover:bg-primary hover:text-white"
       aria-label={copied ? "Phone number copied" : "Copy phone number"}
     >
       {copied ? (
@@ -1336,43 +1332,3 @@ function GoogleG({ className }: { className?: string }) {
 }
 
 // The fixed-price "job ticket" across the bottom of the hero.
-function PriceTicket() {
-  const rows = [
-    { label: "Freestanding appliance", note: "washing machine, dryer, cooker, fridge", price: 75 },
-    { label: "Integrated appliance", note: "built in behind a kitchen door", price: 90 },
-    { label: "American-style fridge freezer", note: "side-by-side and French door", price: 110 },
-  ];
-  return (
-    <div className="relative z-10 mx-auto -mt-14 max-w-6xl px-5 sm:px-6 lg:-mt-20">
-      <div className="ticket grid text-foreground lg:grid-cols-[1fr_20px_17rem]">
-        <div className="rounded-t-xl bg-white p-6 lg:rounded-l-xl lg:rounded-tr-none lg:p-7">
-          <p className="display text-2xl">One price, agreed before we start</p>
-          <dl className="mt-4 grid gap-x-8 divide-y divide-border md:grid-cols-3 md:divide-y-0">
-            {rows.map((r) => (
-              <div key={r.label} className="flex items-center justify-between gap-4 py-3 md:flex-col md:items-start md:py-0">
-                <dt>
-                  <span className="block font-bold">{r.label}</span>
-                  <span className="block text-sm text-muted-foreground">{r.note}</span>
-                </dt>
-                <dd className="display shrink-0 text-3xl md:mt-auto"><OfferPrice price={r.price} /></dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-        <div aria-hidden className="ticket-tear relative h-5 lg:h-auto" />
-        <div className="flex flex-col justify-center rounded-b-xl bg-white p-6 pt-3 lg:rounded-r-xl lg:rounded-bl-none lg:p-7 lg:pl-3">
-          <ul className="space-y-2 text-[15px]">
-            {["No hidden extras", "60-day warranty on parts"].map((t) => (
-              <li key={t} className="flex items-center gap-2.5">
-                <CheckCircle2 className="h-4 w-4 shrink-0 text-[#1f9d55]" /> {t}
-              </li>
-            ))}
-          </ul>
-          <a href="#services" className="mt-5 flex w-full items-center justify-center rounded-lg bg-primary py-3.5 text-[15px] font-bold text-primary-foreground hover:bg-primary/90">
-            Choose your appliance
-          </a>
-        </div>
-      </div>
-    </div>
-  );
-}

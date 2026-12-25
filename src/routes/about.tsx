@@ -33,7 +33,7 @@ function AboutPage() {
       heroAlt={TEAM_PHOTOS.screwdriver.alt}
     >
       <section>
-        <h2 className="display text-2xl sm:text-3xl">How we work</h2>
+        <h2 className="display text-3xl sm:text-4xl">How we work</h2>
         <div className="mt-4 space-y-4 leading-relaxed text-muted-foreground">
           <p>
             Our engineers are based locally, not in a distant call centre, so when you call before 9pm we can usually be
@@ -55,8 +55,8 @@ function AboutPage() {
         </div>
       </section>
 
-      <section className="mt-12">
-        <h2 className="display text-2xl sm:text-3xl">Company details</h2>
+      <section className="mt-14 lg:mt-16">
+        <h2 className="display text-3xl sm:text-4xl">Company details</h2>
         <dl className="mt-4 grid gap-3 text-sm sm:grid-cols-2">
           <div className="rounded-xl border border-border bg-card p-5">
             <dt className="text-muted-foreground">Registered company</dt>

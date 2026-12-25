@@ -50,25 +50,25 @@
 :root {
   --radius: 0.625rem;
   --background: #ffffff;
-  --foreground: #0f1e33;
+  --foreground: #15171b;
   --card: oklch(1 0 0);
-  --card-foreground: #0f1e33;
+  --card-foreground: #15171b;
   --popover: oklch(1 0 0);
-  --popover-foreground: #0f1e33;
-  --primary: #0f1e33;
+  --popover-foreground: #15171b;
+  --primary: #15171b;
   --primary-foreground: #ffffff;
-  --secondary: #f1f4f7;
-  --secondary-foreground: oklch(0.22 0.04 250);
-  --muted: #f1f4f7;
-  --muted-foreground: #52627a;
+  --secondary: #f3f3f4;
+  --secondary-foreground: #15171b;
+  --muted: #f3f3f4;
+  --muted-foreground: #565b64;
   --accent: #f07a1a;
-  --accent-foreground: #0f1e33;
+  --accent-foreground: #15171b;
   --accent-hover: #ff8f33;
   --accent-ink: #b04c07;
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: #dbe2ea;
-  --input: #cfd8e3;
+  --border: #dcdee2;
+  --input: #c9ccd2;
   --ring: #f07a1a;
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
@@ -144,39 +144,10 @@
 
 /* Headings: Archivo, bold and a touch wider than the body text. */
 .display {
-  font-weight: 720;
-  font-variation-settings: "wdth" 105;
-  letter-spacing: -0.022em;
-  line-height: 1.12;
-}
-/* Price ticket: drop shadow on the whole ticket and a perforated tear line. */
-.ticket {
-  filter: drop-shadow(0 18px 28px rgb(0 0 0 / 0.28));
-}
-.ticket-tear {
-  background:
-    radial-gradient(circle at 0 50%, transparent 10px, #fff 10.5px) left / 51% 100% no-repeat,
-    radial-gradient(circle at 100% 50%, transparent 10px, #fff 10.5px) right / 51% 100% no-repeat;
-}
-.ticket-tear::after {
-  content: "";
-  position: absolute;
-  left: 18px;
-  right: 18px;
-  top: 50%;
-  border-top: 2px dashed #dbe2ea;
-}
-@media (min-width: 64rem) {
-  .ticket-tear {
-    background:
-      radial-gradient(circle at 50% 0, transparent 10px, #fff 10.5px) top / 100% 51% no-repeat,
-      radial-gradient(circle at 50% 100%, transparent 10px, #fff 10.5px) bottom / 100% 51% no-repeat;
-  }
-  .ticket-tear::after {
-    inset: 18px auto 18px 50%;
-    border-top: 0;
-    border-left: 2px dashed #dbe2ea;
-  }
+  font-weight: 760;
+  font-variation-settings: "wdth" 112;
+  letter-spacing: -0.03em;
+  line-height: 1.06;
 }
 
 @keyframes wash-shake {

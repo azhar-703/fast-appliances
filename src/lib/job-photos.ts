@@ -6,8 +6,8 @@ export type JobPhoto = { src: string; alt: string };
 
 const photo = (file: string, alt: string): JobPhoto => ({ src: `/images/jobs/${file}.jpg`, alt });
 
-// The 3:2 colour-corrected copy. Only the photos in the homepage repairs section have one.
-export const cardSrc = (p: JobPhoto) => p.src.replace(/\.jpg$/, "-card.jpg");
+// The copy with corrected colours, used at the top of the service pages.
+const corrected = (p: JobPhoto): JobPhoto => ({ ...p, src: p.src.replace(/\.jpg$/, "-corrected.jpg") });
 
 export const JOB_PHOTOS = {
   boschIntegratedWasher: photo("bosch-integrated-washing-machine-repair", "Bosch integrated washing machine repair"),
@@ -38,12 +38,12 @@ const J = JOB_PHOTOS;
 
 // Photo at the top of each service page, and of the service pages for each town.
 export const SERVICE_HERO: Record<string, JobPhoto> = {
-  "washing-machine-repair": J.boschIntegratedWasher,
-  "fridge-freezer-repair": J.americanFridgeFreezer,
+  "washing-machine-repair": corrected(J.boschIntegratedWasher),
+  "fridge-freezer-repair": corrected(J.americanFridgeFreezer),
   "oven-cooker-repair": TEAM_PHOTOS.oven,
   "dishwasher-repair": TEAM_PHOTOS.dishwasher,
-  "tumble-dryer-repair": J.boschTumbleDryer,
-  "microwave-repair": J.samsungMicrowave,
+  "tumble-dryer-repair": corrected(J.boschTumbleDryer),
+  "microwave-repair": corrected(J.samsungMicrowave),
 };
 
 // Gallery on each service page. Tumble dryers and microwaves have one photo, shown at the top.

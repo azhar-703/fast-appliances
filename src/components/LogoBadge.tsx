@@ -10,7 +10,7 @@ export function LogoBadge({ className = "" }: { className?: string }) {
       width={256}
       height={256}
       loading="lazy"
-      className={`pointer-events-none absolute -bottom-6 left-4 h-24 w-24 rounded-full shadow-lg ring-4 ring-white lg:-left-9 lg:bottom-6 lg:h-28 lg:w-28 ${className}`}
+      className={`pointer-events-none absolute -top-10 right-5 h-20 w-20 rounded-full shadow-lg ring-4 ring-white lg:bottom-6 lg:top-auto xl:-left-14 xl:right-auto xl:h-28 xl:w-28 ${className}`}
     />
   );
 }
