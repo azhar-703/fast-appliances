@@ -4,6 +4,8 @@ import { SeoPageLayout, LinkGrid } from "@/components/SeoPageLayout";
 import { AREAS, CORE_AREA_SLUGS, PROVIDER_REF, SERVICES, SITE_URL, SERVICE_IMAGES, comboHref, isComboPage } from "@/lib/seo-pages";
 import { buildCombo } from "@/lib/seo-combo";
 import { SERVICE_HERO } from "@/lib/job-photos";
+import { JobPhotoGallery } from "@/components/JobPhotoGallery";
+import { GUIDES } from "@/lib/seo-brands";
 
 // /$service/$area, e.g. /washing-machine-repair/staines-upon-thames.
 // The trailing underscore keeps this page separate from the /$service page layout.
@@ -33,7 +35,7 @@ export const Route = createFileRoute("/$service_/$area")({
 function ComboPageView() {
   const { serviceSlug, areaSlug } = Route.useLoaderData();
   const page = buildCombo(serviceSlug, areaSlug)!;
-  const { service, area } = page;
+  const { service, area, local } = page;
   const url = `${SITE_URL}${comboHref(service.slug, area.slug)}`;
   const serviceLd = {
     "@context": "https://schema.org",
@@ -62,6 +64,29 @@ function ComboPageView() {
     >
       <p className="text-lg leading-relaxed text-foreground/90">{page.coverage}</p>
 
+      {local?.sections.map((s) => (
+        <section key={s.heading} className="mt-12">
+          <h2 className="display text-2xl">{s.heading}</h2>
+          {s.body.map((p) => (
+            <p key={p} className="mt-3 leading-relaxed text-muted-foreground">{p}</p>
+          ))}
+        </section>
+      ))}
+
+      {local?.job && (
+        <section className="mt-12 rounded-2xl border border-accent/30 bg-accent/5 p-6">
+          <h2 className="text-xl font-semibold tracking-tight">{local.job.heading}</h2>
+          <p className="mt-2 leading-relaxed text-muted-foreground">{local.job.body}</p>
+        </section>
+      )}
+
+      {local && (
+        <section className="mt-12">
+          <h2 className="display text-2xl">Photos from our repair jobs</h2>
+          <JobPhotoGallery photos={local.photos} className="mt-5" />
+        </section>
+      )}
+
       <section className="mt-10 grid gap-4 sm:grid-cols-2">
         <div className="rounded-xl border border-border bg-card p-6">
           <h2 className="flex items-center gap-2 font-semibold">
@@ -89,36 +114,58 @@ function ComboPageView() {
             </div>
           ))}
         </div>
-        <p className="mt-3 text-sm text-muted-foreground">
-          Our fixed price covers the visit, diagnosis and labour, with no extra travel charge. If a replacement part is needed, we will tell you the price and ask for your agreement before fitting it. Parts are charged separately. The fixed price is paid at the start of the visit. If you decide not to go ahead with a part, you only pay the fixed price. All repairs carry a 60-day warranty on parts.
-        </p>
+        {local ? (
+          <p className="mt-3 text-sm text-muted-foreground">
+            Covers the visit, diagnosis and labour. Parts are extra and agreed with you first.{" "}
+            <a href="/pricing" className="font-medium text-accent hover:underline">How our prices work</a>
+          </p>
+        ) : (
+          <p className="mt-3 text-sm text-muted-foreground">
+            Our fixed price covers the visit, diagnosis and labour, with no extra travel charge. If a replacement part is needed, we will tell you the price and ask for your agreement before fitting it. Parts are charged separately. The fixed price is paid at the start of the visit. If you decide not to go ahead with a part, you only pay the fixed price. All repairs carry a 60-day warranty on parts.
+          </p>
+        )}
       </section>
 
-      <section className="mt-12">
-        <h2 className="display text-2xl">
-          {service.name} faults we fix in {area.short}
-        </h2>
-        <div className="mt-5 grid gap-4 sm:grid-cols-2">
-          {service.faults.map((f) => (
-            <div key={f.name} className="rounded-xl border border-border bg-card p-6">
-              <h3 className="flex items-center gap-2 font-semibold">
-                <CheckCircle2 className="h-4 w-4 text-accent" /> {f.name}
-              </h3>
-              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{f.detail}</p>
+      {local ? (
+        <LinkGrid
+          title="Fault guides that may help"
+          links={[
+            ...local.guides.flatMap((slug) => {
+              const g = GUIDES.find((x) => x.slug === slug);
+              return g ? [{ href: `/guides/${g.slug}`, label: g.h1.split(":")[0] }] : [];
+            }),
+            { href: `/${service.slug}`, label: `All ${service.name.toLowerCase()} faults we fix` },
+          ]}
+        />
+      ) : (
+        <>
+          <section className="mt-12">
+            <h2 className="display text-2xl">
+              {service.name} faults we fix in {area.short}
+            </h2>
+            <div className="mt-5 grid gap-4 sm:grid-cols-2">
+              {service.faults.map((f) => (
+                <div key={f.name} className="rounded-xl border border-border bg-card p-6">
+                  <h3 className="flex items-center gap-2 font-semibold">
+                    <CheckCircle2 className="h-4 w-4 text-accent" /> {f.name}
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{f.detail}</p>
+                </div>
+              ))}
             </div>
-          ))}
-        </div>
-      </section>
+          </section>
 
-      <section className="mt-12">
-        <h2 className="display text-2xl">{area.local.heading}</h2>
-        <p className="mt-3 leading-relaxed text-muted-foreground">{area.local.body}</p>
-      </section>
+          <section className="mt-12">
+            <h2 className="display text-2xl">{area.local.heading}</h2>
+            <p className="mt-3 leading-relaxed text-muted-foreground">{area.local.body}</p>
+          </section>
 
-      <section className="mt-12 rounded-2xl border border-accent/30 bg-accent/5 p-6">
-        <h2 className="text-xl font-semibold tracking-tight">{service.tips.heading}</h2>
-        <p className="mt-2 leading-relaxed text-muted-foreground">{service.tips.body}</p>
-      </section>
+          <section className="mt-12 rounded-2xl border border-accent/30 bg-accent/5 p-6">
+            <h2 className="text-xl font-semibold tracking-tight">{service.tips.heading}</h2>
+            <p className="mt-2 leading-relaxed text-muted-foreground">{service.tips.body}</p>
+          </section>
+        </>
+      )}
 
       <LinkGrid
         title={`Other repairs in ${area.short}`}

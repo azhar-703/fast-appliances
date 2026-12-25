@@ -10,6 +10,7 @@ import {
   type Faq,
   type ServicePage,
 } from "./seo-pages";
+import { LOCAL_COMBOS, localKey, type LocalCombo } from "./seo-combo-local";
 
 export type ComboPage = {
   service: ServicePage;
@@ -20,6 +21,8 @@ export type ComboPage = {
   lead: string;
   coverage: string;
   faqs: Faq[];
+  // Hand-written content for our main towns (see seo-combo-local.ts).
+  local?: LocalCombo;
 };
 
 const titleCase = (s: string) =>
@@ -66,6 +69,7 @@ export function buildCombo(serviceSlug: string, areaSlug: string): ComboPage | u
   const lc = (t: string) => (t.startsWith("American") ? t : t.toLowerCase());
   const prices = service.prices.map((p) => `£${p.price} (${lc(p.label)})`);
   const isBase = area.slug === "stanwell";
+  const local = LOCAL_COMBOS[localKey(serviceSlug, areaSlug)];
 
   return {
     service,
@@ -73,11 +77,14 @@ export function buildCombo(serviceSlug: string, areaSlug: string): ComboPage | u
     title: pickTitle(service, area),
     description: pickDescription(service, area),
     h1: `${service.name} repair in ${area.name}`,
-    lead: isBase
+    local,
+    lead: local
+      ? local.lead
+      : isBase
       ? `Our engineers are based in Stanwell, so ${lower} repairs in ${area.postcodes.join(", ")} are among the quickest we do. Call before 9pm for a same-day visit.`
       : `Local ${lower} repair across ${area.postcodes.join(", ")}, ${area.distance}. Call before 9pm and we aim to be with you the same day.`,
-    coverage: `We repair ${lower}s in homes, flats and rented properties across ${listJoin(area.neighbourhoods)}. Our fixed repair price is ${listJoin(prices)}, and every repair has a 60-day warranty on parts.`,
-    faqs: [
+    coverage: local?.intro ?? `We repair ${lower}s in homes, flats and rented properties across ${listJoin(area.neighbourhoods)}. Our fixed repair price is ${listJoin(prices)}, and every repair has a 60-day warranty on parts.`,
+    faqs: local?.faqs ?? [
       {
         q: `How much is a ${lower} repair in ${area.short}?`,
         a: `The same fixed price as everywhere we cover: ${listJoin(prices)}. There is no extra travel charge for ${area.short}.`,
