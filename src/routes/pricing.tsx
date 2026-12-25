@@ -36,13 +36,25 @@ function PricingPage() {
     >
       <section>
         <h2 className="display text-3xl sm:text-4xl">What the price includes</h2>
+        <p className="mt-4 leading-relaxed text-muted-foreground">
+          £75 for a freestanding appliance, £90 for an integrated one and £110 for an American-style fridge freezer. One payment covers:
+        </p>
         <ul className="mt-4 list-disc space-y-2 pl-5 leading-relaxed text-muted-foreground">
-          <li>The visit, finding the fault and the labour to fix it</li>
-          <li>If a replacement part is needed, we will tell you the price and ask for your agreement before fitting it. Parts are charged separately. The fixed price is paid at the start of the visit. If you decide not to go ahead with a part, you only pay the fixed price.</li>
-          <li>A 60-day warranty on parts</li>
-          <li>Fully insured with public liability cover</li>
-          <li>Same-day visits when you call before 9pm, and next-day slots every day</li>
+          <li>The engineer's visit to your home, with no call-out fee on top</li>
+          <li>Testing the appliance to find the fault</li>
+          <li>The labour to fix it</li>
+          <li>Honest advice if the appliance isn't worth repairing</li>
+          <li>A 60-day warranty on any part we fit</li>
         </ul>
+
+        <h2 className="display mt-14 text-3xl sm:text-4xl">What costs extra</h2>
+        <ul className="mt-4 list-disc space-y-2 pl-5 leading-relaxed text-muted-foreground">
+          <li>Replacement parts. We tell you the price first, and only fit a part if you agree.</li>
+          <li>Repairs to a different fault, or a warranty return visit. Each is charged at the fixed price.</li>
+        </ul>
+        <p className="mt-4 leading-relaxed text-muted-foreground">
+          If you decide not to go ahead with a part, you only pay the fixed price.
+        </p>
         <p className="mt-6 rounded-xl border border-border bg-muted p-4 text-sm"><strong>Electric appliances only.</strong> We don't repair gas cookers, ovens or hobs. For gas, please use a Gas Safe registered engineer.</p>
         <p className="mt-6 text-muted-foreground">Not sure which price applies? Call {PHONE_DISPLAY} and we'll tell you on the phone.</p>
       </section>
