@@ -3,6 +3,7 @@ import { ShieldAlert } from "lucide-react";
 import { SeoPageLayout, LinkGrid } from "@/components/SeoPageLayout";
 import { BUSINESS_ID, SITE_URL, findService } from "@/lib/seo-pages";
 import { GUIDES, findGuide } from "@/lib/seo-brands";
+import { withLinks } from "@/lib/with-links";
 
 export const Route = createFileRoute("/guides/$guide")({
   loader: ({ params }) => {
@@ -38,7 +39,7 @@ function GuidePageView() {
     headline: page.h1,
     description: page.description,
     url: `${SITE_URL}/guides/${page.slug}`,
-    datePublished: "2026-12-14",
+    datePublished: page.published ?? "2026-12-14",
     author: { "@type": "Person", name: "Muhammad Azhar Iqbal", worksFor: { "@id": BUSINESS_ID }, url: `${SITE_URL}/about` },
     publisher: { "@id": BUSINESS_ID },
   };
@@ -65,7 +66,7 @@ function GuidePageView() {
         <section key={s.heading} className="mt-10">
           <h2 className="display text-2xl">{s.heading}</h2>
           {s.body.map((p) => (
-            <p key={p} className="mt-3 leading-relaxed text-muted-foreground">{p}</p>
+            <p key={p} className="mt-3 leading-relaxed text-muted-foreground">{withLinks(p)}</p>
           ))}
         </section>
       ))}
