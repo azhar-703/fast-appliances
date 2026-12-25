@@ -19,9 +19,7 @@ import {
   ChevronLeft,
   Award,
   MapPin,
-  Users,
   PoundSterling,
-  Sparkles,
   MessageSquare,
   Mail,
   Copy,
@@ -31,7 +29,6 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { CoverageMap, PostcodeCheck } from "@/components/CoverageChecker";
 import { SiteFooter } from "@/components/SeoPageLayout";
 import { MobileCallBar, sameDayStatus } from "@/components/MobileCallBar";
-import { ExplodedWasher } from "@/components/ExplodedWasher";
 import { JobPhotoGallery } from "@/components/JobPhotoGallery";
 import { HOME_GALLERY, JOB_PHOTOS, corrected, type JobPhoto } from "@/lib/job-photos";
 import { BUSINESS_ID, SERVICES as SERVICE_PAGES } from "@/lib/seo-pages";
@@ -133,7 +130,8 @@ export const Route = createFileRoute("/")({
 type InstallOption = "Freestanding" | "Integrated" | "American style";
 type Service = {
   icon: typeof WashingMachine;
-  title: string;
+  title: string; // saved with each booking, so don't reword it
+  name: string; // shown on the page
   desc: string;
   installOptions: InstallOption[];
   pricing: Partial<Record<InstallOption, number>>;
@@ -144,6 +142,7 @@ const services: Service[] = [
   {
     icon: WashingMachine,
     title: "Washing Machines",
+    name: "Washing machines",
     desc: "Won't drain, won't spin, leaking, banging about or showing an error code.",
     installOptions: ["Freestanding", "Integrated"],
     pricing: { Freestanding: 75, Integrated: 90 },
@@ -153,6 +152,7 @@ const services: Service[] = [
   {
     icon: Refrigerator,
     title: "Fridges & Freezers",
+    name: "Fridges and freezers",
     desc: "Not getting cold, frosting up or leaking water. American-style ones too.",
     installOptions: ["Freestanding", "Integrated", "American style"],
     pricing: { Freestanding: 75, Integrated: 90, "American style": 110 },
@@ -162,6 +162,7 @@ const services: Service[] = [
   {
     icon: ChefHat,
     title: "Ovens & cookers",
+    name: "Ovens and cookers",
     desc: "Not heating up, fan stopped, tripping the electrics or burning everything on one side.",
     installOptions: ["Freestanding", "Integrated"],
     pricing: { Freestanding: 75, Integrated: 90 },
@@ -171,6 +172,7 @@ const services: Service[] = [
   {
     icon: Wind,
     title: "Tumble Dryers",
+    name: "Tumble dryers",
     desc: "Not heating, drum not turning, taking hours to dry or stopping part-way through.",
     installOptions: ["Freestanding", "Integrated"],
     pricing: { Freestanding: 75, Integrated: 90 },
@@ -180,6 +182,7 @@ const services: Service[] = [
   {
     icon: Droplets,
     title: "Dishwashers",
+    name: "Dishwashers",
     desc: "Won't drain, leaking, not cleaning the plates or showing an error code.",
     installOptions: ["Freestanding", "Integrated"],
     pricing: { Freestanding: 75, Integrated: 90 },
@@ -189,6 +192,7 @@ const services: Service[] = [
   {
     icon: Microwave,
     title: "Microwaves",
+    name: "Microwaves",
     desc: "Not heating, sparking, plate not turning or the door won't shut properly. Built-in and freestanding.",
     installOptions: ["Freestanding", "Integrated"],
     pricing: { Freestanding: 75, Integrated: 90 },
@@ -202,6 +206,7 @@ const FIXED_PRICES = [
   { label: "Integrated", price: 90 },
   { label: "American-style fridge freezer", price: 110 },
 ];
+const HOME_REVIEWS = ["Jagroop S.", "Adam K.", "Shaheena S."].flatMap((n) => REVIEWS.filter((r) => r.name === n));
 const PRICE_POINTS = [
   { title: "The visit, the fault-finding and the labour", desc: "All included in one fixed price. No hourly rate, and no call-out fee on top." },
   { title: "Parts cost extra", desc: "If it needs a new part, we tell you the price first and only fit it if you say yes." },
@@ -233,6 +238,7 @@ const POPULAR_REPAIRS = [
   ["dishwasher", "Dishwasher", "uxbridge", "Uxbridge"],
   ["tumble-dryer", "Tumble dryer", "west-drayton", "West Drayton"],
 ].map(([s, name, area, town]) => ({ href: `/${s}-repair/${area}`, label: `${name} repair in ${town}` }));
+const MAIN_AREAS = AREA_PAGES.slice(0, 12);
 const WE_DONT = [
   { title: "No gas work", desc: "We repair electric appliances only. For gas, please use a Gas Safe registered engineer." },
   { title: "No surprise charges", desc: "You agree the price before we start, and the price of any part before we fit it." },
@@ -270,57 +276,47 @@ function Index() {
       <ChristmasOffer />
       <SiteHeader bookHref="#services" />
 
-      <section id="top" className="relative overflow-hidden bg-primary text-primary-foreground">
-        <div className="relative mx-auto max-w-6xl px-5 pb-10 pt-12 sm:px-6 lg:flex lg:min-h-[42rem] lg:items-center lg:py-20">
-          <div className="lg:w-[56%]">
-            <p className="flex items-center gap-2.5 text-sm text-primary-foreground/80" aria-live="polite">
-              <span className={`inline-block h-2.5 w-2.5 rounded-full ${status && !status.open ? "bg-primary-foreground/50" : "bg-[#3ccf7a] shadow-[0_0_0_4px_rgb(60_207_122/0.2)]"}`} />
+      <section id="top" className="bg-primary text-primary-foreground">
+        <div className="mx-auto grid max-w-6xl gap-10 px-5 pb-12 pt-12 sm:px-6 lg:grid-cols-[1.12fr_1fr] lg:items-center lg:gap-14 lg:pb-16 lg:pt-20">
+          <div>
+            <p className="flex items-center gap-2.5 text-[15px] text-white/80" aria-live="polite">
+              <span className={`inline-block h-2.5 w-2.5 rounded-full ${status && !status.open ? "bg-white/50" : "bg-[#3ccf7a]"}`} />
               {status ? status.text : "Same-day visits when you call before 9pm."}
             </p>
-            <h1 className="display mt-5 text-[2.6rem] sm:text-6xl xl:text-[4.25rem]">
-              Appliance repairs in Staines, Ashford, Hayes and West London
-            </h1>
-            <p className="mt-6 max-w-xl text-lg leading-relaxed text-primary-foreground/80">
+            <h1 className="display mt-5 text-[2.35rem] sm:text-5xl xl:text-[3.4rem]">Appliance repairs in Staines, Ashford, Hayes and West London</h1>
+            <p className="mt-5 max-w-[34rem] text-lg leading-relaxed text-white/80">
               Washing machines, fridge freezers, ovens, dishwashers, tumble dryers and microwaves, fixed at your home by a local engineer with 20+ years' experience.
             </p>
-            <div className="mt-8 flex flex-wrap items-center gap-3">
-              <a
-                href={PHONE_TEL}
-                className="display inline-flex items-center gap-3 rounded-xl bg-accent px-6 py-4 text-[1.6rem] tabular-nums text-accent-foreground hover:bg-accent-hover sm:text-3xl"
-              >
+            <div className="mt-8 flex flex-wrap items-stretch gap-3">
+              <a href={PHONE_TEL} className="display inline-flex items-center gap-3 rounded-lg bg-accent px-6 py-4 text-[1.6rem] tabular-nums text-accent-foreground hover:bg-accent-hover sm:text-3xl">
                 <Phone aria-hidden className="h-[0.9em] w-[0.9em] fill-current" strokeWidth={0} /> <span className="sr-only">Call</span> {PHONE_DISPLAY}
               </a>
-              <a
-                href="#services"
-                className="inline-flex items-center gap-2 rounded-xl border-2 border-primary-foreground/30 px-6 py-[1.15rem] text-base font-semibold text-primary-foreground hover:bg-primary-foreground/10"
-              >
-                Book a visit online
+              <a href="#services" className="inline-flex min-h-14 items-center rounded-lg bg-white px-6 text-lg font-bold text-foreground hover:bg-white/90">
+                Book online
               </a>
             </div>
-            <PostcodeCheck />
-            <a
-              href="#reviews"
-              className="mt-8 inline-flex items-center gap-3 rounded-lg bg-white px-4 py-3 text-foreground"
-            >
-              <GoogleG className="h-6 w-6" />
-              <span className="flex">
+            <a href="#reviews" className="mt-8 inline-flex flex-wrap items-center gap-x-3 gap-y-1 text-[15px] underline-offset-4 hover:underline">
+              <GoogleG className="h-6 w-6 rounded-full bg-white p-1" />
+              <span className="flex" aria-hidden>
                 {Array.from({ length: 5 }).map((_, i) => (
-                  <Star key={i} className="h-4 w-4 fill-[#FBBC04] text-[#FBBC04]" />
+                  <Star key={i} className="h-[18px] w-[18px] fill-[#FBBC04] text-[#FBBC04]" />
                 ))}
               </span>
-              <span className="text-sm"><strong>4.8</strong> from 294 Google reviews</span>
+              <span><strong>4.8</strong> from 294 Google reviews</span>
             </a>
           </div>
-
+          <div className="overflow-hidden rounded-xl bg-white text-foreground">
+            <img
+              src={corrected(JOB_PHOTOS.stovesRangeCooker).src}
+              alt={JOB_PHOTOS.stovesRangeCooker.alt}
+              width={640}
+              height={640}
+              fetchPriority="high"
+              className="aspect-[4/3] w-full object-cover object-[50%_60%] lg:aspect-[10/9]"
+            />
+            <PostcodeCheck />
+          </div>
         </div>
-        <img
-          src={corrected(JOB_PHOTOS.stovesRangeCooker).src}
-          alt={JOB_PHOTOS.stovesRangeCooker.alt}
-          width={1200}
-          height={1200}
-          fetchPriority="high"
-          className="aspect-[4/3] w-full object-cover lg:absolute lg:inset-y-0 lg:right-0 lg:aspect-auto lg:h-full lg:w-[42%]"
-        />
       </section>
 
       <section aria-label="Our fixed prices" className="bg-accent text-accent-foreground">
@@ -338,9 +334,9 @@ function Index() {
       </section>
 
       <section aria-label="Why customers trust us" className="bg-white">
-        <div className="mx-auto max-w-6xl px-5 py-14 sm:px-6 lg:py-20">
+        <div className="mx-auto max-w-6xl px-5 py-16 sm:px-6 lg:grid lg:grid-cols-[1fr_2.2fr] lg:gap-16 lg:py-24">
         <h2 className="display text-4xl sm:text-5xl">What you can rely on</h2>
-        <ul className="mt-8 grid gap-x-10 border-t-2 border-primary text-[17px] sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="mt-8 grid gap-x-10 border-t-2 border-primary text-[17px] sm:grid-cols-2 lg:mt-1">
           {[
             { icon: Award, t: "20+ years' experience", d: "repairing home appliances" },
             { icon: PoundSterling, t: "One fixed price", d: "call-out and labour included" },
@@ -358,34 +354,31 @@ function Index() {
         </div>
       </section>
 
-      <section id="services" className="bg-accent py-16 text-accent-foreground lg:py-20">
+      <section id="services" className="scroll-mt-16 bg-accent py-16 text-accent-foreground lg:py-24">
         <div className="mx-auto max-w-6xl px-5 sm:px-6">
-          <div className="grid gap-5 lg:grid-cols-2 lg:items-end lg:gap-16">
-            <h2 className="display text-4xl leading-none sm:text-5xl lg:text-6xl lg:leading-none">What we repair</h2>
-            <p className="leading-relaxed">
-              Pick your appliance to book, or read more about the repair. We work on freestanding and integrated models from all the major brands.
-            </p>
-          </div>
-          <ul className="mt-10 grid gap-3.5 sm:grid-cols-2 lg:mt-12 lg:grid-cols-3">
+          <h2 className="display text-4xl sm:text-6xl">What we repair</h2>
+          <p className="mt-4 max-w-2xl text-lg leading-relaxed">Pick your appliance to book a visit. We work on freestanding and integrated models from all the major brands.</p>
+          <ul className="mt-10 grid overflow-hidden rounded-xl bg-white sm:grid-cols-2 lg:grid-cols-3">
             {services.map((service) => (
-              <li key={service.title} className="flex flex-col rounded-xl bg-white p-6">
-                <service.icon aria-hidden="true" strokeWidth={1.5} className="h-12 w-12 text-accent" />
-                <h3 className="mt-4 text-2xl font-bold tracking-tight">{service.title}</h3>
-                <p className="mt-2 text-[15px] leading-relaxed text-muted-foreground">{service.desc}</p>
-                <p className="mb-5 mt-3 text-sm">
+              <li key={service.title} className="-mb-px -mr-px flex flex-col border-b border-r border-border p-6 sm:p-8">
+                <service.icon aria-hidden="true" strokeWidth={1.5} className="h-11 w-11 text-accent" />
+                <h3 className="mt-5 text-2xl font-bold tracking-tight">{service.name}</h3>
+                <p className="mb-6 mt-2 leading-relaxed text-muted-foreground">{service.desc}</p>
+                <div className="mt-auto flex flex-wrap items-center gap-x-5 gap-y-2">
+                  <button
+                    type="button"
+                    onClick={() => setActiveService(service)}
+                    aria-label={`Book a repair: ${service.name}`}
+                    className="min-h-11 rounded-lg bg-primary px-5 text-[15px] font-bold text-white hover:bg-black focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
+                  >
+                    Book a repair
+                  </button>
                   {service.pages.map((p) => (
-                    <a key={p.href} href={p.href} className="font-medium underline decoration-border underline-offset-4 hover:decoration-accent">
-                      {p.label}
+                    <a key={p.href} href={p.href} aria-label={p.label} className="py-2 text-[15px] font-semibold underline decoration-accent decoration-2 underline-offset-4">
+                      Read more
                     </a>
                   ))}
-                </p>
-                <button
-                  type="button"
-                  onClick={() => setActiveService(service)}
-                  className="mt-auto w-full rounded-lg bg-primary px-5 py-3 text-[15px] font-bold text-white hover:bg-black focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
-                >
-                  Book this repair
-                </button>
+                </div>
               </li>
             ))}
           </ul>
@@ -415,16 +408,16 @@ function Index() {
               <GoogleG className="h-5 w-5" /> Read all reviews on Google
             </a>
           </div>
-          <p className="mt-6 text-sm text-muted-foreground">A few of our Google reviews, copied exactly as they were written, typos and all. You can read every one of them, good and bad, on Google.</p>
+          <p className="mt-6 text-sm text-muted-foreground">Three of our Google reviews, exactly as customers wrote them. You can read them all on Google.</p>
           <div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-            {REVIEWS.map((r) => (
+            {HOME_REVIEWS.map((r) => (
               <figure key={r.name} className="flex flex-col rounded-xl bg-white p-6">
                 <div className="flex">
                   {Array.from({ length: 5 }).map((_, j) => (
                     <Star key={j} className="h-4 w-4 fill-[#FBBC04] text-[#FBBC04]" />
                   ))}
                 </div>
-                <blockquote className="mt-4 flex-1 text-[17px] leading-relaxed">
+                <blockquote className="mt-4 flex-1 text-xl font-medium leading-snug">
                   “{r.text}”
                 </blockquote>
                 <figcaption className="mt-6 text-sm">
@@ -453,42 +446,42 @@ function Index() {
         </div>
       </section>
 
-      <section id="how" className="relative bg-primary text-primary-foreground">
-        <img
-          src={corrected(JOB_PHOTOS.integratedDishwasher).src}
-          alt={JOB_PHOTOS.integratedDishwasher.alt}
-          width={1200}
-          height={800}
-          loading="lazy"
-          className="aspect-[3/2] w-full object-cover lg:absolute lg:inset-y-0 lg:left-0 lg:aspect-auto lg:h-full lg:w-[44%]"
-        />
-        <div className="mx-auto max-w-6xl px-5 py-14 sm:px-6 lg:py-24">
-          <div className="lg:ml-[50%]">
+      <section id="how" className="bg-white py-16 lg:py-24">
+        <div className="mx-auto grid max-w-6xl gap-10 px-5 sm:px-6 lg:grid-cols-2 lg:items-center lg:gap-16">
+          <div>
             <h2 className="display text-4xl sm:text-5xl">Most jobs are done in one visit</h2>
-            <ol className="mt-10 divide-y divide-white/15 border-y border-white/15">
+            <ol className="mt-8 border-t-2 border-primary">
               {steps.map((s, i) => (
-                <li key={s.title} className="grid grid-cols-[3.25rem_1fr] gap-4 py-6">
+                <li key={s.title} className="grid grid-cols-[3rem_1fr] gap-4 border-b border-border py-6">
                   <span className="display text-5xl leading-none text-accent">{i + 1}</span>
                   <div>
                     <h3 className="text-xl font-bold">{s.title}</h3>
-                    <p className="mt-1.5 leading-relaxed text-white/75">{s.desc}</p>
+                    <p className="mt-1.5 leading-relaxed text-muted-foreground">{s.desc}</p>
                   </div>
                 </li>
               ))}
             </ol>
           </div>
+          <img
+            src={corrected(JOB_PHOTOS.ceramicHob).src}
+            alt={JOB_PHOTOS.ceramicHob.alt}
+            width={640}
+            height={640}
+            loading="lazy"
+            className="aspect-square w-full rounded-xl object-cover"
+          />
         </div>
       </section>
 
-      <section id="our-work" className="bg-white py-16 lg:py-24">
+      <section id="our-work" className="bg-muted py-16 lg:py-24">
         <div className="mx-auto max-w-6xl px-5 sm:px-6">
           <div className="max-w-2xl">
             <h2 className="display text-4xl sm:text-5xl">Photos from our repair jobs</h2>
             <p className="mt-4 text-lg text-muted-foreground">
-              Real photos from our own jobs: washing machines, fridge freezers, ovens and hobs, dishwashers and tumble dryers.
+              Real photos, taken on our own jobs in customers' homes.
             </p>
           </div>
-          <JobPhotoGallery photos={HOME_GALLERY} className="mt-10" />
+          <JobPhotoGallery photos={HOME_GALLERY} className="mt-10 sm:grid-cols-4" />
         </div>
       </section>
 
@@ -511,14 +504,6 @@ function Index() {
         </div>
       </section>
 
-      <section id="inside" className="bg-white py-16 lg:py-24">
-        <div className="mx-auto max-w-6xl px-5 sm:px-6">
-          <h2 className="display max-w-3xl text-4xl sm:text-5xl">Usually it's one part, not the whole machine</h2>
-          <p className="mt-4 max-w-2xl text-lg text-muted-foreground">This is what's inside a normal washing machine. When one breaks down, it's usually just one of these parts. We carry the common ones in the van, so a lot of jobs get finished on the first visit and you don't have to buy a new machine.</p>
-          <div className="mt-12"><ExplodedWasher /></div>
-        </div>
-      </section>
-
       <section aria-label="Areas we cover" className="bg-white py-16 lg:py-24">
         <div className="mx-auto max-w-6xl px-5 sm:px-6">
           <div className="grid gap-10 lg:grid-cols-2 lg:gap-14">
@@ -531,15 +516,16 @@ function Index() {
             <a href="/areas/feltham-hounslow" className="font-medium text-foreground underline underline-offset-2 hover:text-accent-ink">Feltham</a> and{" "}
             <a href="/areas/hounslow" className="font-medium text-foreground underline underline-offset-2 hover:text-accent-ink">Hounslow</a>, and cover West London, Surrey, Berkshire and Buckinghamshire, out as far as Reading and High Wycombe.
           </p>
-          <ul className="mt-6 columns-2 gap-x-8 sm:columns-3 lg:columns-2 xl:columns-3">
-            {AREA_PAGES.map((a) => (
+          <ul className="mt-6 columns-2 gap-x-8 text-[17px]">
+            {MAIN_AREAS.map((a) => (
               <li key={a.slug} className="break-inside-avoid">
-                <a href={`/areas/${a.slug}`} className="block py-1.5 text-[15px] decoration-accent underline-offset-4 hover:underline">
+                <a href={`/areas/${a.slug}`} className="block py-1.5 font-medium decoration-accent underline-offset-4 hover:underline">
                   {a.name}
                 </a>
               </li>
             ))}
           </ul>
+          <a href="/areas" className="mt-6 inline-flex rounded-lg bg-primary px-6 py-3.5 font-bold text-white hover:bg-black">See all the areas we cover</a>
           </div>
           <CoverageMap />
           </div>
@@ -591,8 +577,8 @@ function Index() {
               start, and any part we fit is covered for 60 days.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <a href={PHONE_TEL} className="inline-flex items-center gap-2.5 rounded-lg bg-primary px-6 py-4 text-base font-bold text-white hover:bg-black">
-                <Phone className="h-5 w-5" /> Call {PHONE_DISPLAY}
+              <a href={PHONE_TEL} className="display inline-flex items-center gap-3 rounded-lg bg-primary px-6 py-4 text-[1.6rem] tabular-nums text-white hover:bg-black sm:text-4xl">
+                <Phone aria-hidden className="h-[0.9em] w-[0.9em] fill-current" strokeWidth={0} /> <span className="sr-only">Call</span> {PHONE_DISPLAY}
               </a>
               <a href="https://wa.me/447827045534" target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-lg border-2 border-primary px-5 py-4 text-base font-bold hover:bg-primary hover:text-white">
                 <WhatsAppIcon className="h-5 w-5" /> WhatsApp

@@ -66,9 +66,9 @@ export function PostcodeCheck() {
   }
   const ok = result?.kind === "ok" && result.eligible;
   return (
-    <div className="mt-8 max-w-xl">
+    <div className="p-5 sm:p-6">
       <form onSubmit={handleSubmit}>
-        <label htmlFor="postcode" className="font-semibold">Do we come to you? Check your postcode</label>
+        <label htmlFor="postcode" className="text-lg font-bold">Do we come to you? Check your postcode</label>
         <div className="mt-2.5 flex gap-2">
           <input
             id="postcode"
@@ -77,16 +77,16 @@ export function PostcodeCheck() {
             placeholder="e.g. TW19 7AA"
             autoComplete="postal-code"
             maxLength={10}
-            className="min-w-0 flex-1 rounded-lg border-2 border-white bg-white px-4 py-3 text-base text-foreground outline-none focus:border-accent"
+            className="min-w-0 flex-1 rounded-lg border border-foreground/40 bg-white px-4 py-3 text-base outline-none focus:border-primary focus:ring-2 focus:ring-accent"
           />
-          <button type="submit" disabled={loading} className="inline-flex min-w-24 items-center justify-center rounded-lg border-2 border-white px-5 font-bold text-white hover:bg-white hover:text-foreground disabled:opacity-60">
+          <button type="submit" disabled={loading} className="inline-flex min-w-24 items-center justify-center rounded-lg bg-primary px-5 font-bold text-white hover:bg-black disabled:opacity-60">
             {loading ? <Loader2 aria-label="Checking" className="h-5 w-5 animate-spin" /> : "Check"}
           </button>
         </div>
       </form>
       <div aria-live="polite">
         {result && (
-          <p className="mt-3 flex items-start gap-2.5 rounded-lg bg-white px-4 py-3 text-[15px] text-foreground">
+          <p className="mt-3 flex items-start gap-2.5 rounded-lg bg-muted px-4 py-3 text-[15px]">
             {ok ? <CheckCircle2 aria-hidden className="mt-0.5 h-5 w-5 shrink-0 text-green-700" /> : <XCircle aria-hidden className="mt-0.5 h-5 w-5 shrink-0 text-destructive" />}
             <span>
               {result.kind === "error" && result.message}

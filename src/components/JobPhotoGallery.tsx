@@ -3,7 +3,7 @@ import type { JobPhoto } from "@/lib/job-photos";
 // Grid of photos from our own repair jobs, each with a short caption.
 export function JobPhotoGallery({ photos, className = "" }: { photos: JobPhoto[]; className?: string }) {
   return (
-    <ul className={`grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 ${className}`}>
+    <ul className={`grid grid-cols-2 gap-3 sm:gap-4 ${className}`}>
       {photos.map((p) => (
         <li key={p.src}>
           <figure>

@@ -73,7 +73,7 @@ function ServicePageView() {
       {(SERVICE_GALLERY[page.slug]?.length ?? 0) > 1 && (
         <section className="mt-14 lg:mt-16">
           <h2 className="display text-3xl sm:text-4xl">Photos from our {page.name.toLowerCase()} repairs</h2>
-          <JobPhotoGallery photos={SERVICE_GALLERY[page.slug]} className="mt-5" />
+          <JobPhotoGallery photos={SERVICE_GALLERY[page.slug]} className="mt-5 sm:grid-cols-3" />
         </section>
       )}
 

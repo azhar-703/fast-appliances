@@ -44,12 +44,10 @@ export const SERVICE_GALLERY: Record<string, JobPhoto[]> = {
   "dishwasher-repair": [J.integratedDishwasher, J.hotpointDishwasher],
 };
 
-// Gallery on the homepage. The service list above it already shows the other photos.
+// The row of four photos on the homepage.
 export const HOME_GALLERY: JobPhoto[] = [
-  J.ceramicHob,
-  J.aegIntegratedWasher,
+  corrected(J.aegIntegratedWasher),
+  corrected(J.americanFridgeFreezer),
   J.builtInDoubleOven,
-  J.fridgeEvaporator,
-  J.boschTumbleDryer,
-  J.hotpointDishwasher,
+  corrected(J.samsungMicrowave),
 ];

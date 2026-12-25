@@ -85,7 +85,7 @@ function ComboPageView() {
       {local && (
         <section className="mt-14 lg:mt-16">
           <h2 className="display text-3xl sm:text-4xl">Photos from our repair jobs</h2>
-          <JobPhotoGallery photos={local.photos} className="mt-5" />
+          <JobPhotoGallery photos={local.photos} className="mt-5 sm:grid-cols-3" />
         </section>
       )}
 
