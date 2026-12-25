@@ -35,6 +35,7 @@ import { ExplodedWasher } from "@/components/ExplodedWasher";
 import { JobPhotoGallery } from "@/components/JobPhotoGallery";
 import { HOME_GALLERY, JOB_PHOTOS, corrected, type JobPhoto } from "@/lib/job-photos";
 import { BUSINESS_ID, SERVICES as SERVICE_PAGES } from "@/lib/seo-pages";
+import { REVIEWS } from "@/lib/reviews";
 import { trackEvent } from "@/components/Analytics";
 import {
   Dialog,
@@ -212,15 +213,6 @@ const steps = [
   { title: "Call us or book online", desc: "Tell us what the appliance is and what it's doing. That's all we need to get started." },
   { title: "We come out today or tomorrow", desc: "You get a time slot, not an all-day wait. Call before 9pm for a same-day visit." },
   { title: "We fix it there and then", desc: "Most repairs are done on the first visit, and any part we fit is covered for 60 days." },
-];
-const reviews = [
-  // Copied word for word from our Google Business Profile reviews (December 2026).
-  { name: "Kofi A.", text: "Excellent response and advise. Mohammed privided cogent and important advice that saved a lot of money. I recommend him thoroughly.", tag: "Google review" },
-  { name: "Jagroop S.", text: "Fast and reliable service, called and came on the same day in Uxbridge, will use again", tag: "Uxbridge" },
-  { name: "Adam K.", text: "Muhammad very quick and fast with the job. Would recommend highly!", tag: "Google review" },
-  { name: "Gabriel R.", text: "Very prompt and fairly priced service. Quite professinal", tag: "Google review" },
-  { name: "Shaheena S.", text: "Wonderful service..very reasonable and reliable.", tag: "Google review" },
-  { name: "Keith M.", text: "Best oven repairs in Egham Surrey", tag: "Oven, Egham" },
 ];
 function Index() {
   const [activeService, setActiveService] = useState<Service | null>(null);
@@ -428,7 +420,7 @@ function Index() {
           </div>
           <p className="mt-6 text-sm text-muted-foreground">A few of our Google reviews, copied exactly as they were written, typos and all. You can read every one of them, good and bad, on Google.</p>
           <div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-            {reviews.map((r) => (
+            {REVIEWS.map((r) => (
               <figure key={r.name} className="flex flex-col rounded-xl bg-white p-6">
                 <div className="flex">
                   {Array.from({ length: 5 }).map((_, j) => (

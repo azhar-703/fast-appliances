@@ -8,6 +8,7 @@ const NAV = [
   { href: "/areas", label: "Areas" },
   { href: "/#reviews", label: "Reviews" },
   { href: "/guides", label: "Fault guides" },
+  { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
 ];
 
@@ -20,7 +21,7 @@ export function SiteHeader({ bookHref = "/#services" }: { bookHref?: string }) {
         <a href="/" className="relative z-10 shrink-0 self-start pt-1.5 lg:pt-2" aria-label="Fast Appliances Repair 4U Ltd, home">
           <img src={logo} alt="Fast Appliances Repair 4U Ltd" width={256} height={256} className="h-20 w-20 rounded-full ring-4 ring-white lg:h-28 lg:w-28" />
         </a>
-        <nav aria-label="Main" className="hidden items-center gap-7 text-[15px] font-medium text-foreground/80 lg:flex">
+        <nav aria-label="Main" className="hidden items-center gap-5 text-[15px] xl:gap-7 font-medium text-foreground/80 lg:flex">
           {NAV.map((n) => (
             <a key={n.href} href={n.href} className="py-2 decoration-accent decoration-2 underline-offset-8 hover:text-foreground hover:underline">
               {n.label}
