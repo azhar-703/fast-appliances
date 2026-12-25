@@ -4,6 +4,8 @@ import { SeoPageLayout, LinkGrid } from "@/components/SeoPageLayout";
 import { AREAS, CORE_AREA_SLUGS, PROVIDER_REF, SERVICES, SITE_URL, SERVICE_IMAGES, comboHref, isComboPage } from "@/lib/seo-pages";
 import { buildCombo } from "@/lib/seo-combo";
 import { SERVICE_HERO } from "@/lib/job-photos";
+import { GUIDES } from "@/lib/seo-brands";
+import { withLinks } from "@/lib/with-links";
 
 // /$service/$area, e.g. /washing-machine-repair/staines-upon-thames.
 // The trailing underscore keeps this page separate from the /$service page layout.
@@ -94,6 +96,15 @@ function ComboPageView() {
         </p>
       </section>
 
+      {page.extra?.sections.map((s) => (
+        <section key={s.heading} className="mt-12">
+          <h2 className="display text-2xl">{s.heading}</h2>
+          {s.body.map((p) => (
+            <p key={p} className="mt-3 leading-relaxed text-muted-foreground">{withLinks(p)}</p>
+          ))}
+        </section>
+      ))}
+
       <section className="mt-12">
         <h2 className="display text-2xl">
           {service.name} faults we fix in {area.short}
@@ -120,6 +131,12 @@ function ComboPageView() {
         <p className="mt-2 leading-relaxed text-muted-foreground">{service.tips.body}</p>
       </section>
 
+      <LinkGrid
+        title="Quick checks before you book"
+        links={GUIDES.filter((g) => g.service === service.slug)
+          .slice(0, 6)
+          .map((g) => ({ href: `/guides/${g.slug}`, label: g.h1.split(":")[0] }))}
+      />
       <LinkGrid
         title={`Other repairs in ${area.short}`}
         links={[

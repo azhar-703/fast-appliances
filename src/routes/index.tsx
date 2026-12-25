@@ -35,6 +35,7 @@ import { ExplodedWasher } from "@/components/ExplodedWasher";
 import { JobPhotoGallery } from "@/components/JobPhotoGallery";
 import { HOME_GALLERY, JOB_PHOTOS, smallSrc, type JobPhoto } from "@/lib/job-photos";
 import { BUSINESS_ID, SERVICES as SERVICE_PAGES } from "@/lib/seo-pages";
+import { trackEvent } from "@/components/Analytics";
 import {
   Dialog,
   DialogContent,
@@ -271,6 +272,9 @@ function Index() {
               {status ? status.text : "Same-day visits when you call before 9pm."}
             </p>
             <h1 className="display mt-6 text-[2.6rem] leading-[1.02] sm:text-6xl lg:text-[4.6rem]">
+              <span className="mb-3 block text-lg font-semibold leading-snug tracking-normal text-accent sm:text-xl">
+                Appliance repair in Staines, Ashford, Hayes &amp; West London
+              </span>{" "}
               Appliance packed up? Let's get it fixed.
             </h1>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-primary-foreground/80">
@@ -301,7 +305,7 @@ function Index() {
                   <Star key={i} className="h-4 w-4 fill-[#FBBC04] text-[#FBBC04]" />
                 ))}
               </span>
-              <span className="text-sm"><strong>4.8</strong> from 289 Google reviews</span>
+              <span className="text-sm"><strong>4.8</strong> from 294 Google reviews</span>
             </a>
           </div>
 
@@ -447,7 +451,7 @@ function Index() {
       <section id="reviews" className="bg-white py-20 lg:py-28">
         <div className="mx-auto max-w-7xl px-5 sm:px-6">
           <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
-            <h2 className="display max-w-xl text-4xl sm:text-5xl">Rated 4.8 by 289 local customers</h2>
+            <h2 className="display max-w-xl text-4xl sm:text-5xl">Rated 4.8 from 294 Google reviews</h2>
             <a
               href="https://www.google.com/maps/search/?api=1&query=Fast+Appliances+Repair+Services"
               target="_blank"
@@ -759,6 +763,8 @@ function BookingDialog({
       ]);
     }
     setEmailed(sent);
+    // Count the booking (appliance only, no customer details).
+    if (sent) trackEvent("generate_lead", { form: "booking", appliance: applianceLabel });
     setSubmitting(false);
     setDone(true);
   };

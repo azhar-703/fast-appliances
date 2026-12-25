@@ -46,7 +46,7 @@ function AboutPage() {
             public liability cover.
           </p>
           <p>
-            Customers rate us 4.8 out of 5 from 289 Google reviews. They mention our speed, honesty and tidy
+            Customers rate us 4.8 out of 5 from 294 Google reviews. They mention our speed, honesty and tidy
             workmanship most often.
           </p>
         </div>
