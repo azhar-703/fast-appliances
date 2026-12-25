@@ -33,7 +33,7 @@ import { SiteFooter } from "@/components/SeoPageLayout";
 import { MobileCallBar, sameDayStatus } from "@/components/MobileCallBar";
 import { ExplodedWasher } from "@/components/ExplodedWasher";
 import { JobPhotoGallery } from "@/components/JobPhotoGallery";
-import { HOME_GALLERY, JOB_PHOTOS, TEAM_PHOTOS, cardSrc, type JobPhoto } from "@/lib/job-photos";
+import { HOME_GALLERY, JOB_PHOTOS, TEAM_PHOTOS, type JobPhoto } from "@/lib/job-photos";
 import { BUSINESS_ID, SERVICES as SERVICE_PAGES } from "@/lib/seo-pages";
 import { trackEvent } from "@/components/Analytics";
 import {
@@ -316,42 +316,43 @@ function Index() {
         </ul>
       </section>
 
-      <section id="services" className="bg-muted py-16 lg:py-24">
+      <section id="services" className="bg-white py-16 lg:py-24">
         <div className="mx-auto max-w-6xl px-5 sm:px-6">
-          <div className="grid items-center gap-8 lg:grid-cols-[1fr_26rem] lg:gap-16">
-            <div>
+          <div className="grid overflow-hidden rounded-xl bg-[#15171b] text-white lg:grid-cols-2">
+            <img
+              src={TEAM_PHOTOS.oven.src}
+              alt={TEAM_PHOTOS.oven.alt}
+              width={1200}
+              height={1200}
+              loading="lazy"
+              className="aspect-[4/3] h-full w-full object-cover object-[50%_20%] lg:aspect-auto"
+            />
+            <div className="p-6 sm:p-10 lg:p-12">
               <h2 className="display text-3xl sm:text-4xl">What we fix, and what it costs</h2>
-              <p className="mt-4 text-lg text-muted-foreground">
+              <p className="mt-4 leading-relaxed text-white/75">
                 No hourly rate and no call-out fee on top. You pay one fixed price for the visit, finding the fault and the labour, at the start of the visit. If it needs a new part, we'll tell you the price first and only fit it if you say yes. If you'd rather not, you just pay the fixed price and that's it.
               </p>
+              <dl className="mt-6 divide-y divide-white/15 border-t border-white/15">
+                {FIXED_PRICES.map(({ label, price }) => (
+                  <div key={label} className="flex items-baseline justify-between gap-4 py-4 last:pb-0">
+                    <dt className="text-white/85">{label}</dt>
+                    <dd className="display whitespace-nowrap text-3xl tabular-nums text-accent"><OfferPrice price={price} /></dd>
+                  </div>
+                ))}
+              </dl>
             </div>
-            <dl className="divide-y divide-white/15 rounded-xl bg-primary text-primary-foreground px-6 py-2 sm:px-7">
-              {FIXED_PRICES.map(({ label, price }) => (
-                <div key={label} className="flex items-baseline justify-between gap-4 py-4">
-                  <dt className="text-base text-white/80">{label}</dt>
-                  <dd className="display whitespace-nowrap text-3xl tabular-nums"><OfferPrice price={price} /></dd>
-                </div>
-              ))}
-            </dl>
           </div>
-          <ul className="mt-14 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="mt-14 grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
             {services.map((service) => (
               <li key={service.title} className="flex flex-col">
-                <img
-                  src={cardSrc(service.photo)}
-                  alt={service.photo.alt}
-                  width={640}
-                  height={427}
-                  loading="lazy"
-                  className="aspect-[3/2] w-full rounded-xl object-cover"
-                />
-                <h3 className="mt-5 text-2xl font-bold tracking-tight">{service.title}</h3>
+                <service.icon aria-hidden="true" strokeWidth={1.5} className="h-11 w-11 text-accent" />
+                <h3 className="mt-4 text-2xl font-bold tracking-tight">{service.title}</h3>
                 <p className="mb-5 mt-2 leading-relaxed text-muted-foreground">{service.desc}</p>
                 <div className="mt-auto flex flex-wrap items-center gap-x-5 gap-y-3">
                   <button
                     type="button"
                     onClick={() => setActiveService(service)}
-                    className="rounded-lg bg-accent px-5 py-3 text-sm font-bold text-accent-foreground hover:bg-accent-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
+                    className="rounded-lg bg-[#15171b] px-5 py-3 text-sm font-bold text-white hover:bg-accent hover:text-accent-foreground focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
                   >
                     Book this repair
                   </button>
@@ -364,7 +365,7 @@ function Index() {
               </li>
             ))}
           </ul>
-          <p className="mt-10 text-sm text-muted-foreground">
+          <p className="mt-12 border-t border-border pt-6 text-sm text-muted-foreground">
             We repair all major brands, including{" "}
             {["Bosch", "Hotpoint", "Samsung", "Beko", "LG", "Indesit"].map((b, i, a) => (
               <span key={b}>
