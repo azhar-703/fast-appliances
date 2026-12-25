@@ -68,7 +68,8 @@ function ServicePageView() {
           ))}
         </div>
         <p className="mt-3 text-sm text-muted-foreground">
-          Our fixed price covers the visit, diagnosis and labour. If a replacement part is needed, we will tell you the price and ask for your agreement before fitting it. Parts are charged separately. The fixed price is paid at the start of the visit. If you decide not to go ahead with a part, you only pay the fixed price. All repairs carry a 60-day warranty on parts.
+          Covers the visit, diagnosis and labour. Parts are extra and agreed with you first.{" "}
+          <a href="/pricing" className="font-medium text-accent hover:underline">How our prices work</a>
         </p>
       </section>
 

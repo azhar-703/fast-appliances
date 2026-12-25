@@ -42,9 +42,13 @@ export type AreaPage = {
   neighbourhoods: string[];
   local: { heading: string; body: string };
   // Extra sections, used on the home-town pages closest to the Stanwell base.
-  more?: { heading: string; body: string }[];
+  more?: { heading: string; body: string | string[] }[];
   // Fault guide slugs listed under "Quick checks before you book".
   guides?: string[];
+  // Wider name and postcodes for the service + town pages, when they cover more than this page does.
+  combo?: Pick<AreaPage, "name" | "short" | "postcodes" | "neighbourhoods" | "distance">;
+  // Link to another town's service + town pages, when this town shares them.
+  comboSlug?: string;
   faqs: Faq[];
 };
 
@@ -409,45 +413,87 @@ export const AREAS: AreaPage[] = [
   },
   {
     slug: "feltham-hounslow",
-    name: "Feltham & Hounslow",
-    short: "Feltham & Hounslow",
-    title: "Appliance Repair Feltham & Hounslow | Same-Day | £75 Fixed",
+    name: "Feltham, Bedfont & Hanworth",
+    short: "Feltham",
+    title: "Appliance Repair Feltham, Bedfont & Hanworth | £75 Fixed",
     description:
-      "Same-day appliance repair in Feltham, Bedfont and Hounslow (TW13, TW14, TW3, TW4, TW5). Washing machines, fridges, ovens and dishwashers. 60-day warranty.",
-    h1: "Appliance repair in Feltham and Hounslow",
-    postcodes: ["TW13", "TW14", "TW3", "TW4", "TW5"],
-    distance: "about 4 to 6 miles from our Stanwell base",
+      "Appliance repair in Feltham, Bedfont, Hanworth and Hatton (TW13, TW14). Washing machines, fridges, ovens and dishwashers. £75 fixed, parts agreed first.",
+    h1: "Appliance repair in Feltham, Bedfont and Hanworth",
+    postcodes: ["TW13", "TW14"],
+    distance: "about 4 miles from our Stanwell base",
     intro: [
-      "Our engineers drive through Bedfont and Feltham every day, so Feltham, Hanworth and Hounslow are well covered for same-day and next-day repairs.",
-      "We repair washing machines, fridge freezers, ovens, cookers, dishwashers and tumble dryers in houses and flats across TW13, TW14 and the Hounslow postcodes, with a fixed price agreed before any work.",
+      "Our engineers drive through Bedfont and Feltham every day, so repairs in TW13 and TW14 fit easily into our route.",
+      "We repair washing machines, fridge freezers, ovens, cookers, dishwashers and tumble dryers in houses and flats, with the price agreed before any work.",
       "When you book, send the make, model and fault, with a photo of the model label if you can. The engineer can then bring the likely parts and finish most jobs in a single visit.",
     ],
-    neighbourhoods: ["Feltham", "Bedfont", "East Bedfont", "Hanworth", "Hatton", "Hounslow", "Hounslow West", "Cranford", "Heston"],
+    neighbourhoods: ["Feltham", "Bedfont", "East Bedfont", "Hanworth", "Hatton"],
     local: {
       heading: "Repairs near Heathrow",
       body: "Washing machine drain pumps, fridge freezer fans and oven elements are common repairs, and most are finished in a single visit.",
     },
     more: [
       {
-        heading: "What we repair in Feltham and Hounslow",
-        body: "Washing machines and washer dryers, fridge freezers including American-style models, electric ovens, cookers and hobs, dishwashers, tumble dryers and microwaves. Integrated appliances are repaired in place for a fixed £90, without taking the kitchen units apart. We work on electric appliances only; for gas, use a Gas Safe registered engineer.",
+        heading: "Working shifts?",
+        body: "Tell us when you're home and awake, and we'll suggest a visit around it. If someone else will be letting us in, give us their name and number when you book.",
+      },
+      {
+        heading: "Looking for Hounslow?",
+        body: "Hounslow, Heston and Cranford have [their own page](/areas/hounslow).",
       },
     ],
     guides: HOME_TOWN_GUIDES,
+    combo: {
+      name: "Feltham & Hounslow",
+      short: "Feltham & Hounslow",
+      postcodes: ["TW13", "TW14", "TW3", "TW4", "TW5"],
+      neighbourhoods: ["Feltham", "Bedfont", "East Bedfont", "Hanworth", "Hatton", "Hounslow", "Hounslow West", "Cranford", "Heston"],
+      distance: "about 4 to 6 miles from our Stanwell base",
+    },
     faqs: [
-      { q: "Which Hounslow postcodes do you cover?", a: "All of them, including TW3, TW4 and TW5, plus Feltham (TW13) and Bedfont (TW14)." },
-      { q: "How much is a repair in Feltham?", a: "The same as everywhere we cover: £75 for freestanding, £90 for integrated and £110 for American-style fridge freezers." },
+      { q: "Do you cover Hatton and Hanworth?", a: "Yes. Both are covered, along with Feltham, Bedfont and East Bedfont." },
       { q: "Do you offer weekend visits?", a: "Call us to check availability. We aim to fit urgent repairs in as soon as we can." },
-      { q: "Do you cover Hatton and Cranford?", a: "Yes. Hatton (TW14) and Cranford are covered, along with Bedfont, Hanworth and Heston." },
-      { q: "Is there a call-out fee?", a: "No separate call-out fee. The fixed price covers the visit, diagnosis and labour, and any part is priced and agreed before it is fitted." },
-      { q: "Do you repair gas cookers?", a: "No. We repair electric appliances only. For gas, please use a Gas Safe registered engineer." },
-      { q: "When do I pay?", a: "The fixed price is paid at the start of the visit, by cash or card. Any part is paid for once you have agreed its price, before it is ordered or fitted." },
-      { q: "How do I book a repair in Feltham or Hounslow?", a: "Call or WhatsApp 07827 045534, or book online on this website. If you call before 9pm, we aim to visit the same day." },
-      { q: "What does the warranty cover?", a: "The parts we fit, for 60 days. If one fails in that time, we replace it free of charge. A new, unrelated fault is a new repair at our usual fixed price." },
-      { q: "My appliance is under the manufacturer's warranty. Should I call you?", a: "Contact the manufacturer first, because a repair by someone else may affect their warranty. Once it's out of warranty, we can help." },
-      { q: "Can you work with my landlord or letting agent?", a: "Yes. Tenants can book directly, and we can send the invoice to the landlord or letting agent." },
-      { q: "What if my appliance isn't worth repairing?", a: "The engineer will tell you honestly. If you decide not to go ahead with a part, you only pay the fixed price for the visit." },
-      { q: "What if a part needs ordering?", a: "We give you the price first and order the part once you've agreed and paid for it. If you cancel before it is ordered or fitted, the part payment is refunded in full." },
+      { q: "How do I book a repair in Feltham?", a: "Call or WhatsApp 07827 045534, or book online on this website." },
+    ],
+  },
+  {
+    slug: "hounslow",
+    name: "Hounslow",
+    short: "Hounslow",
+    title: "Appliance Repair Hounslow (TW3, TW4, TW5) | £75 Fixed",
+    description:
+      "Appliance repair in Hounslow, Heston and Cranford. Washing machines, fridges, ovens and more from £75 fixed. Call before 9pm for a same-day visit.",
+    h1: "Appliance repair in Hounslow",
+    postcodes: ["TW3", "TW4", "TW5"],
+    distance: "about 5 miles from our Stanwell base",
+    intro: [
+      "Washing machine stuck full of water, or an oven that won't heat? We repair appliances in homes across Hounslow, from flats near the High Street to family houses in Heston.",
+    ],
+    neighbourhoods: ["Hounslow town centre", "Hounslow East", "Hounslow West", "Lampton", "Heston", "Cranford"],
+    local: {
+      heading: "Repairs in flats and apartments",
+      body: "A little information before the visit saves time. Tell us the floor, the entry code or buzzer number, and whether there is a lift. Let us know if parking needs a permit. If the appliance sits behind a kitchen door, say so when you book, because integrated repairs are £90 rather than £75.",
+    },
+    more: [
+      {
+        heading: "Washer dryers: washing but not drying?",
+        body: [
+          "If yours washes properly but leaves clothes damp, try a smaller load first. Most can't dry as much as they can wash, so a full wash often needs drying in two halves.",
+          "If a half load still comes out wet, the cause may be a build-up of fluff, a failed heater or a faulty fan. That needs an engineer.",
+        ],
+      },
+      {
+        heading: "Appliance tripping the electrics?",
+        body: [
+          "Switch the appliance off, unplug it if you can reach the plug safely, and reset the switch at the fuse box. If the power stays on, leave that appliance unplugged until it has been checked.",
+          "If the switch trips again with the appliance unplugged, call an electrician, because the fault may be in the wiring. Our guide to [an appliance that keeps tripping the electrics](/guides/appliance-keeps-tripping-electrics) explains more.",
+        ],
+      },
+    ],
+    comboSlug: "feltham-hounslow",
+    faqs: [
+      { q: "Do you cover all of Hounslow?", a: "Yes. We cover TW3, TW4 and TW5, including Heston, Cranford and Hounslow West." },
+      { q: "Can you repair a washing machine in an upstairs flat?", a: "Yes. Tell us the floor and how to get in when you book, so the engineer is ready." },
+      { q: "I rent my flat. Who should book?", a: "You can book it yourself, but check with your landlord or agent first if they are paying. We can send them the invoice." },
     ],
   },
   {
@@ -612,27 +658,106 @@ export const AREAS: AreaPage[] = [
   },
   {
     slug: "egham-windsor-slough",
-    name: "Egham, Windsor & Slough",
-    short: "Egham, Windsor & Slough",
-    title: "Appliance Repair Egham, Windsor & Slough | Same-Day | £75",
+    name: "Egham & Virginia Water",
+    short: "Egham",
+    title: "Appliance Repair Egham & Virginia Water (TW20) | £75 Fixed",
     description:
-      "Same-day appliance repair in Egham, Windsor and Slough. Washers, fridges, ovens and dishwashers. £75 fixed price, 60-day warranty.",
-    h1: "Appliance repair in Egham, Windsor and Slough",
-    postcodes: ["TW20", "SL4", "SL3", "SL1", "SL2"],
-    distance: "about 4 to 8 miles from our Stanwell base",
+      "Appliance repair in Egham, Englefield Green, Thorpe and Virginia Water. Washers, fridges, ovens and dishwashers from £75 fixed. Student lets welcome.",
+    h1: "Appliance repair in Egham and Virginia Water",
+    postcodes: ["TW20"],
+    distance: "about 4 miles from our Stanwell base",
     intro: [
-      "Across the river from Staines, Egham and Englefield Green are minutes away, and Windsor, Datchet, Langley and Slough are within easy reach for our engineers.",
-      "We repair washing machines, fridge freezers, ovens, dishwashers and tumble dryers in homes and rented properties across TW20 and the Slough and Windsor postcodes, with same-day visits when you call before 9pm.",
+      "Egham and Englefield Green are just across the river from Staines, so they're only minutes from our usual route.",
+      "We repair washing machines, fridge freezers, ovens, dishwashers and tumble dryers in family homes and rented properties across TW20.",
     ],
-    neighbourhoods: ["Egham", "Englefield Green", "Thorpe", "Virginia Water", "Old Windsor", "Windsor", "Datchet", "Langley", "Slough"],
+    neighbourhoods: ["Egham", "Englefield Green", "Thorpe", "Virginia Water"],
     local: {
-      heading: "Student houses and family homes",
-      body: "We repair appliances in shared houses near Royal Holloway and in homes and flats across Windsor and Slough, and we can invoice landlords directly.",
+      heading: "Student houses near Royal Holloway",
+      body: "In a shared house, check who owns the appliance before you book. If it belongs to the landlord, ask them to approve the visit, and we can invoice them directly.",
     },
+    more: [
+      {
+        heading: "Windsor and Slough",
+        body: "Both towns have their own page: [appliance repair in Windsor](/areas/windsor) and [appliance repair in Slough](/areas/slough).",
+      },
+    ],
     faqs: [
-      { q: "Do you cover Virginia Water and Thorpe?", a: "Yes, along with Egham, Englefield Green, Old Windsor, Windsor, Datchet, Langley and Slough." },
-      { q: "How much does a repair cost in Windsor?", a: "Our prices are the same across the whole area: £75 freestanding, £90 integrated and £110 American-style fridge freezers." },
-      { q: "Can you come today?", a: "Call before 9pm and we aim to reach you the same day." },
+      { q: "Do you cover Virginia Water and Thorpe?", a: "Yes, along with Egham and Englefield Green." },
+      { q: "Can housemates split the bill?", a: "One person pays the engineer at the visit, by cash or card, and you can share the cost between you afterwards." },
+    ],
+  },
+  {
+    slug: "slough",
+    name: "Slough",
+    short: "Slough",
+    title: "Appliance Repair Slough (SL1, SL2, SL3) | £75 Fixed Price",
+    description:
+      "Appliance repair in Slough, Langley and Cippenham. Fridges, washing machines, ovens and more from £75 fixed. Homeowners, tenants and landlords.",
+    h1: "Appliance repair in Slough",
+    postcodes: ["SL1", "SL2", "SL3"],
+    distance: "about 6 miles from our Stanwell base",
+    intro: [
+      "When the fridge stops cooling or the washing machine gives up in a busy house, you need it sorted quickly. We repair household appliances across Slough, Langley and Cippenham for homeowners, tenants and landlords.",
+    ],
+    neighbourhoods: ["Central Slough", "Chalvey", "Cippenham", "Britwell", "Manor Park", "Wexham", "Langley", "Colnbrook"],
+    local: {
+      heading: "For landlords and letting agents",
+      body: "Send us the property address, the tenant's phone number, the make, model and fault, and who can approve the cost of a part. We can arrange the visit with your tenant and invoice you. If a part is needed, we'll ask the person you named before fitting it.",
+    },
+    more: [
+      {
+        heading: "Fridge or freezer not cold? Do this first",
+        body: [
+          "Keep the doors shut, because a closed freezer holds its temperature far longer. Check that the plug, socket and temperature setting haven't been knocked, and look for thick ice on the back wall. Move milk, meat and cooked food to another fridge or a cool box.",
+          "Then tell us what you found. A fridge that has warmed up while the freezer still works points to different parts from one that is completely dead. Our guide to [a fridge that isn't cooling](/guides/fridge-not-cooling) goes further.",
+        ],
+      },
+      {
+        heading: "When one machine washes for the whole house",
+        body: "Don't pack the drum tight, as overloading strains the bearings and suspension. Clean the filter regularly, since coins, hair grips and fluff often cause poor draining. Stop using the machine if it starts to bang or grind, because one worn part can damage others.",
+      },
+    ],
+    faqs: [
+      { q: "Do you charge more to come to Slough?", a: "No. The price is the same in every town we cover, with no travel charge." },
+      { q: "Do you come out to Langley and Colnbrook?", a: "Yes, we cover both, along with the rest of SL3." },
+      { q: "Is my old fridge worth repairing?", a: "It depends on the fault, the part price and the fridge's age. The engineer will give you an honest view before you pay for any part." },
+    ],
+  },
+  {
+    slug: "windsor",
+    name: "Windsor",
+    short: "Windsor",
+    title: "Appliance Repair Windsor (SL4) | Built-In & Freestanding",
+    description:
+      "Oven, dishwasher, washing machine and fridge repair in Windsor, Old Windsor and Eton. Built-in appliances £90, freestanding £75. Call 07827 045534.",
+    h1: "Appliance repair in Windsor",
+    postcodes: ["SL4"],
+    distance: "about 6 miles from our Stanwell base",
+    intro: [
+      "We repair ovens, dishwashers, washing machines, fridges and dryers in Windsor homes, including appliances built into fitted kitchens. We cover Windsor, Old Windsor and Eton, and nearby Datchet.",
+    ],
+    neighbourhoods: ["Windsor town centre", "Clewer", "Dedworth", "Old Windsor", "Eton", "Eton Wick", "Datchet"],
+    local: {
+      heading: "Built-in ovens, dishwashers and fridges",
+      body: "Before we visit, send a photo of the whole appliance, including the cupboard doors around it, and one of the model label. Clear the worktop and the cupboards on either side, and tell us about delicate flooring so we can take care when moving the appliance.",
+    },
+    more: [
+      {
+        heading: "Hard water and your dishwasher",
+        body: [
+          "Windsor is in a hard water area. Over time, limescale can coat heating elements, block spray arms and leave a white film on glasses. Top up the dishwasher salt, even if you use all-in-one tablets, and check the hardness setting against your manual.",
+          "If plates are still dirty, or the water stays cold, there could be a fault with the heater, pump or water supply. See our guide to [a dishwasher leaving white residue](/guides/dishwasher-leaving-white-residue).",
+        ],
+      },
+      {
+        heading: "Parking near the town centre",
+        body: "Parking is limited on many central Windsor streets. If you have a driveway, a visitor permit or a good place to stop, mention it when you book. It also helps to warn us about road closures for events near the castle.",
+      },
+    ],
+    faqs: [
+      { q: "Will you need to take my kitchen apart?", a: "No. We repair integrated appliances in place, without taking the kitchen units apart." },
+      { q: "Do you visit Old Windsor and Eton?", a: "Yes, both are in our Windsor area." },
+      { q: "Can you repair a range cooker?", a: "We repair electric range cookers. We don't work on gas or the gas side of dual-fuel models, so please use a Gas Safe registered engineer for those." },
     ],
   },
   {

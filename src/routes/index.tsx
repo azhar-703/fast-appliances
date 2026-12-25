@@ -421,8 +421,9 @@ function Index() {
           <p className="mt-2 text-muted-foreground">
             We're based in <a href="/areas/stanwell" className="font-medium text-foreground underline underline-offset-2 hover:text-accent">Stanwell</a>, close to{" "}
             <a href="/areas/staines-upon-thames" className="font-medium text-foreground underline underline-offset-2 hover:text-accent">Staines-upon-Thames</a>,{" "}
-            <a href="/areas/ashford" className="font-medium text-foreground underline underline-offset-2 hover:text-accent">Ashford</a> and{" "}
-            <a href="/areas/feltham-hounslow" className="font-medium text-foreground underline underline-offset-2 hover:text-accent">Feltham and Hounslow</a>, and cover West London, Surrey, Berkshire and Buckinghamshire, out as far as Reading and High Wycombe.
+            <a href="/areas/ashford" className="font-medium text-foreground underline underline-offset-2 hover:text-accent">Ashford</a>,{" "}
+            <a href="/areas/feltham-hounslow" className="font-medium text-foreground underline underline-offset-2 hover:text-accent">Feltham</a> and{" "}
+            <a href="/areas/hounslow" className="font-medium text-foreground underline underline-offset-2 hover:text-accent">Hounslow</a>, and cover West London, Surrey, Berkshire and Buckinghamshire, out as far as Reading and High Wycombe.
           </p>
           <ul className="mt-6 flex flex-wrap gap-2">
             {AREA_PAGES.map((a) => (

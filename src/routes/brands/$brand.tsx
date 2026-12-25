@@ -83,7 +83,8 @@ function BrandPageView() {
       <section className="mt-12">
         <h2 className="display text-2xl">{page.name} repair prices</h2>
         <p className="mt-3 leading-relaxed text-muted-foreground">
-          £75 for freestanding appliances, £90 for integrated and £110 for American-style fridge freezers. If a replacement part is needed, we will tell you the price and ask for your agreement before fitting it. Parts are charged separately. The fixed price is paid at the start of the visit. If you decide not to go ahead with a part, you only pay the fixed price. Every repair has a 60-day warranty on parts.
+          £75 for freestanding appliances, £90 for integrated and £110 for American-style fridge freezers. Parts are extra and agreed with you first.{" "}
+          <a href="/pricing" className="font-medium text-accent hover:underline">How our prices work</a>
         </p>
         <p className="mt-3 text-sm text-muted-foreground">
           We are an independent repair company and are not affiliated with {page.name}.
