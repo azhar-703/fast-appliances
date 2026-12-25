@@ -1,13 +1,13 @@
 // Photos from our own repair jobs, used on the homepage and the service pages.
 // Only the best, clearest shots. Files are in public/images/jobs: 640px squares,
-// plus 240px "-sm" copies for small thumbnails.
+// plus "-corrected" copies for the large photos.
 // Electric appliances only: no gas hobs or cookers, because we don't repair gas.
 export type JobPhoto = { src: string; alt: string };
 
 const photo = (file: string, alt: string): JobPhoto => ({ src: `/images/jobs/${file}.jpg`, alt });
 
-// The copy with corrected colours, used at the top of the service pages.
-const corrected = (p: JobPhoto): JobPhoto => ({ ...p, src: p.src.replace(/\.jpg$/, "-corrected.jpg") });
+// The copy with corrected colours, used for the large photos.
+export const corrected = (p: JobPhoto): JobPhoto => ({ ...p, src: p.src.replace(/\.jpg$/, "-corrected.jpg") });
 
 export const JOB_PHOTOS = {
   boschIntegratedWasher: photo("bosch-integrated-washing-machine-repair", "Bosch integrated washing machine repair"),
@@ -24,24 +24,14 @@ export const JOB_PHOTOS = {
   samsungMicrowave: photo("samsung-microwave-repair", "Samsung microwave repair"),
 };
 
-const team = (file: string, alt: string): JobPhoto => ({ src: `/images/team/${file}.jpg`, alt });
-
-// Our engineer at work.
-export const TEAM_PHOTOS = {
-  oven: team("engineer-oven-repair", "Our engineer repairing a built-in oven"),
-  dishwasher: team("engineer-dishwasher-repair", "Our engineer checking a dishwasher"),
-  testing: team("engineer-electrical-test", "Our engineer testing an appliance with a meter"),
-  screwdriver: team("engineer-with-screwdriver", "Our engineer working on an appliance with a screwdriver"),
-};
-
 const J = JOB_PHOTOS;
 
 // Photo at the top of each service page, and of the service pages for each town.
 export const SERVICE_HERO: Record<string, JobPhoto> = {
   "washing-machine-repair": corrected(J.boschIntegratedWasher),
   "fridge-freezer-repair": corrected(J.americanFridgeFreezer),
-  "oven-cooker-repair": TEAM_PHOTOS.oven,
-  "dishwasher-repair": TEAM_PHOTOS.dishwasher,
+  "oven-cooker-repair": corrected(J.ceramicHob),
+  "dishwasher-repair": corrected(J.integratedDishwasher),
   "tumble-dryer-repair": corrected(J.boschTumbleDryer),
   "microwave-repair": corrected(J.samsungMicrowave),
 };

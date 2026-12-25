@@ -1,5 +1,4 @@
 import { LogoBadge } from "@/components/LogoBadge";
-import { TEAM_PHOTOS } from "@/lib/job-photos";
 import { ChristmasOffer } from "@/components/ChristmasOffer";
 import type { ReactNode } from "react";
 import { CalendarCheck, Phone, ShieldCheck, Clock, PoundSterling, ChevronDown, MessageCircle, MapPin } from "lucide-react";
@@ -51,9 +50,6 @@ export function SeoPageLayout({
     })),
   };
 
-  // The photos of our engineer get no badge. The logo is on the uniform where it shows.
-  const isTeamPhoto = Object.values(TEAM_PHOTOS).some((p) => p.src === heroImage);
-
   return (
     <div className="min-h-screen bg-background pb-20 text-foreground antialiased lg:pb-0">
       <ChristmasOffer />
@@ -103,8 +99,8 @@ export function SeoPageLayout({
           </div>
           {heroImage && (
             <div className="relative lg:absolute lg:inset-y-0 lg:right-0 lg:w-[40%]">
-              <img src={heroImage} alt={heroAlt ?? ""} width={1200} height={1200} className="aspect-[4/3] w-full object-cover object-[25%_0%] lg:aspect-auto lg:h-full" />
-              {!isTeamPhoto && <LogoBadge />}
+              <img src={heroImage} alt={heroAlt ?? ""} width={1200} height={1200} className="aspect-[4/3] w-full object-cover lg:aspect-auto lg:h-full" />
+              <LogoBadge />
             </div>
           )}
         </section>

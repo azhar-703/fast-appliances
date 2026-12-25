@@ -33,7 +33,7 @@ import { SiteFooter } from "@/components/SeoPageLayout";
 import { MobileCallBar, sameDayStatus } from "@/components/MobileCallBar";
 import { ExplodedWasher } from "@/components/ExplodedWasher";
 import { JobPhotoGallery } from "@/components/JobPhotoGallery";
-import { HOME_GALLERY, JOB_PHOTOS, TEAM_PHOTOS, type JobPhoto } from "@/lib/job-photos";
+import { HOME_GALLERY, JOB_PHOTOS, corrected, type JobPhoto } from "@/lib/job-photos";
 import { BUSINESS_ID, SERVICES as SERVICE_PAGES } from "@/lib/seo-pages";
 import { trackEvent } from "@/components/Analytics";
 import {
@@ -287,12 +287,12 @@ function Index() {
 
         </div>
         <img
-          src={TEAM_PHOTOS.testing.src}
-          alt={TEAM_PHOTOS.testing.alt}
+          src={corrected(JOB_PHOTOS.stovesRangeCooker).src}
+          alt={JOB_PHOTOS.stovesRangeCooker.alt}
           width={1200}
           height={1200}
           fetchPriority="high"
-          className="aspect-[4/3] w-full object-cover object-top lg:absolute lg:inset-y-0 lg:right-0 lg:aspect-auto lg:h-full lg:w-[42%]"
+          className="aspect-[4/3] w-full object-cover lg:absolute lg:inset-y-0 lg:right-0 lg:aspect-auto lg:h-full lg:w-[42%]"
         />
       </section>
 
@@ -376,8 +376,8 @@ function Index() {
 
       <section id="how" className="relative bg-primary text-primary-foreground">
         <img
-          src={TEAM_PHOTOS.dishwasher.src}
-          alt={TEAM_PHOTOS.dishwasher.alt}
+          src={corrected(JOB_PHOTOS.integratedDishwasher).src}
+          alt={JOB_PHOTOS.integratedDishwasher.alt}
           width={1200}
           height={800}
           loading="lazy"

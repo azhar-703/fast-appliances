@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { TEAM_PHOTOS } from "@/lib/job-photos";
+import { JOB_PHOTOS, corrected } from "@/lib/job-photos";
 import { SeoPageLayout, LinkGrid } from "@/components/SeoPageLayout";
 import { CORE_AREA_SLUGS, AREAS, SERVICES, SITE_URL } from "@/lib/seo-pages";
 
@@ -29,8 +29,8 @@ function AboutPage() {
       crumbs={[{ name: "About us", href: "/about" }]}
       faqs={[]}
       jsonLd={[]}
-      heroImage={TEAM_PHOTOS.screwdriver.src}
-      heroAlt={TEAM_PHOTOS.screwdriver.alt}
+      heroImage={corrected(JOB_PHOTOS.aegIntegratedWasher).src}
+      heroAlt={JOB_PHOTOS.aegIntegratedWasher.alt}
     >
       <section>
         <h2 className="display text-3xl sm:text-4xl">How we work</h2>
