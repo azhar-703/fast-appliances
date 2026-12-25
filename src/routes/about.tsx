@@ -66,7 +66,7 @@ function AboutPage() {
         {FACTS.map((f) => (
           <div key={f.value} className="flex flex-col-reverse justify-end gap-1.5 bg-primary p-5 sm:p-7">
             <dt className="text-[15px] leading-snug text-white/80">{f.label}</dt>
-            <dd className="display whitespace-nowrap text-3xl text-accent sm:text-4xl">{f.value}</dd>
+            <dd className="display whitespace-nowrap text-2xl text-accent sm:text-4xl">{f.value}</dd>
           </div>
         ))}
       </dl>
