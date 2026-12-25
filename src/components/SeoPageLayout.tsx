@@ -204,6 +204,7 @@ const FOOTER_COLUMNS: { title: string; links: FooterLink[] }[] = [
     title: "Help and prices",
     links: [
       { href: "/pricing", label: "Prices" },
+      { href: "/faqs", label: "FAQs" },
       { href: "/guides", label: "Troubleshooting" },
       { href: "/guarantee", label: "60-day warranty" },
       { href: "/brands", label: "Brands we repair" },
