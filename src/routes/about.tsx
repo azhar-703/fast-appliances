@@ -39,7 +39,7 @@ const PROMISES = [
   {
     icon: PoundSterling,
     title: "You know the price first",
-    text: "You know the price before we start. The repair price is fixed: £75 for a freestanding appliance, £90 for an integrated one and £110 for an American-style fridge freezer. Call-out and labour are included on most repairs.",
+    text: "You know the price before we start. The repair price is fixed: £75 for a freestanding appliance, £90 for an integrated one and £110 for an American-style fridge freezer. Call-out and labour are included. Parts are extra, and we agree the price with you before we fit them.",
   },
   {
     icon: ShieldCheck,
