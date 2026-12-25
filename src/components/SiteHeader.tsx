@@ -17,28 +17,28 @@ const NAV = [
 export function SiteHeader({ bookHref = "/#services" }: { bookHref?: string }) {
   return (
     <header className="sticky top-0 z-50 border-b border-border bg-white">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-6 px-5 sm:px-6 lg:h-20">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5 sm:px-6 lg:h-20">
         <a href="/" className="relative z-10 shrink-0 self-start pt-1.5 lg:pt-2" aria-label="Fast Appliances Repair 4U Ltd, home">
           <img src={logo} alt="Fast Appliances Repair 4U Ltd" width={256} height={256} className="h-20 w-20 rounded-full ring-4 ring-white lg:h-28 lg:w-28" />
         </a>
-        <nav aria-label="Main" className="hidden items-center gap-5 text-[15px] xl:gap-7 font-medium text-foreground/80 lg:flex">
+        <nav aria-label="Main" className="hidden items-center gap-4 text-sm xl:gap-6 xl:text-[15px] font-medium text-foreground/80 lg:flex">
           {NAV.map((n) => (
             <a key={n.href} href={n.href} className="py-2 decoration-accent decoration-2 underline-offset-8 hover:text-foreground hover:underline">
               {n.label}
             </a>
           ))}
         </nav>
-        <div className="flex items-center gap-2 sm:gap-5">
+        <div className="flex items-center gap-2 sm:gap-3">
           <a
             href={PHONE_TEL}
-            className="inline-flex min-h-11 items-center gap-2 whitespace-nowrap font-bold tabular-nums"
+            className="display inline-flex min-h-11 items-center gap-2 whitespace-nowrap rounded-lg bg-accent px-3.5 text-[17px] max-[374px]:px-2.5 max-[374px]:text-sm tabular-nums text-accent-foreground hover:bg-accent-hover sm:px-4 sm:text-xl lg:min-h-12 lg:text-lg xl:text-2xl"
             aria-label={`Call ${PHONE_DISPLAY}`}
           >
-            <Phone className="h-4 w-4 text-accent-ink" /> {PHONE_DISPLAY}
+            <Phone aria-hidden className="h-[1.05em] w-[1.05em] fill-current" strokeWidth={0} /> {PHONE_DISPLAY}
           </a>
           <a
             href={bookHref}
-            className="hidden items-center rounded-lg bg-accent px-5 py-2.5 text-[15px] font-bold text-accent-foreground hover:bg-accent-hover sm:inline-flex"
+            className="hidden items-center rounded-lg bg-primary px-4 text-[15px] font-bold text-white hover:bg-black sm:inline-flex sm:min-h-11 lg:min-h-12"
           >
             Book online
           </a>

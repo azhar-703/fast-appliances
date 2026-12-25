@@ -286,13 +286,13 @@ function Index() {
             <div className="mt-8 flex flex-wrap items-center gap-3">
               <a
                 href={PHONE_TEL}
-                className="inline-flex items-center gap-2.5 rounded-lg bg-accent px-6 py-4 text-base font-bold text-accent-foreground hover:bg-accent-hover"
+                className="display inline-flex items-center gap-3 rounded-xl bg-accent px-6 py-4 text-[1.6rem] tabular-nums text-accent-foreground hover:bg-accent-hover sm:text-3xl"
               >
-                <Phone className="h-5 w-5" /> Call {PHONE_DISPLAY}
+                <Phone aria-hidden className="h-[0.9em] w-[0.9em] fill-current" strokeWidth={0} /> <span className="sr-only">Call</span> {PHONE_DISPLAY}
               </a>
               <a
                 href="#services"
-                className="inline-flex items-center gap-2 rounded-lg border border-primary-foreground/25 px-6 py-4 text-base font-semibold text-primary-foreground hover:bg-primary-foreground/10"
+                className="inline-flex items-center gap-2 rounded-xl border-2 border-primary-foreground/30 px-6 py-[1.15rem] text-base font-semibold text-primary-foreground hover:bg-primary-foreground/10"
               >
                 Book a visit online
               </a>
