@@ -233,7 +233,7 @@ const CYCLE = SLIDES.length * PER;
 
 export function ApplianceLoop() {
   return (
-    <div className="relative h-full w-full overflow-hidden rounded-xl bg-gradient-to-br from-muted/50 via-background to-muted/30">
+    <div className="relative h-full w-full overflow-hidden rounded-2xl bg-gradient-to-br from-muted/50 via-background to-muted/30">
       <style>{`
         @keyframes appl-slide {
           0%, 31%   { opacity: 1; transform: none; }

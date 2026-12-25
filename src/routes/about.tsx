@@ -1,5 +1,4 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { TEAM_PHOTOS } from "@/lib/job-photos";
 import { SeoPageLayout, LinkGrid } from "@/components/SeoPageLayout";
 import { CORE_AREA_SLUGS, AREAS, SERVICES, SITE_URL } from "@/lib/seo-pages";
 
@@ -24,16 +23,14 @@ export const Route = createFileRoute("/about")({
 function AboutPage() {
   return (
     <SeoPageLayout
-      h1="About Fast Appliances Repair 4U Ltd"
+      h1="About Fast Appliances Repair 4U"
       lead="We're a local domestic appliance repair company based in Stanwell, a few minutes from Staines and Heathrow. We fix washing machines, fridge freezers, ovens, dishwashers, tumble dryers and microwaves in people's homes, usually in a single visit."
       crumbs={[{ name: "About us", href: "/about" }]}
       faqs={[]}
       jsonLd={[]}
-      heroImage={TEAM_PHOTOS.screwdriver.src}
-      heroAlt={TEAM_PHOTOS.screwdriver.alt}
     >
       <section>
-        <h2 className="display text-2xl sm:text-3xl">How we work</h2>
+        <h2 className="display text-2xl">How we work</h2>
         <div className="mt-4 space-y-4 leading-relaxed text-muted-foreground">
           <p>
             Our engineers are based locally, not in a distant call centre, so when you call before 9pm we can usually be
@@ -56,14 +53,14 @@ function AboutPage() {
       </section>
 
       <section className="mt-12">
-        <h2 className="display text-2xl sm:text-3xl">Company details</h2>
+        <h2 className="display text-2xl">Company details</h2>
         <dl className="mt-4 grid gap-3 text-sm sm:grid-cols-2">
           <div className="rounded-xl border border-border bg-card p-5">
             <dt className="text-muted-foreground">Registered company</dt>
             <dd className="mt-1 font-medium">
               Fast Appliances Repair 4U Ltd, company no.{" "}
               <a
-                className="text-accent-ink underline decoration-accent-ink/30 underline-offset-4 hover:decoration-accent-ink"
+                className="text-accent hover:underline"
                 href="https://find-and-update.company-information.service.gov.uk/company/14722203"
                 target="_blank"
                 rel="noreferrer"
@@ -78,7 +75,7 @@ function AboutPage() {
             <dd className="mt-1 font-medium">
               Registered with the Information Commissioner's Office, reference{" "}
               <a
-                className="text-accent-ink underline decoration-accent-ink/30 underline-offset-4 hover:decoration-accent-ink"
+                className="text-accent hover:underline"
                 href="https://ico.org.uk/ESDWebPages/Entry/ZB715205"
                 target="_blank"
                 rel="noreferrer"

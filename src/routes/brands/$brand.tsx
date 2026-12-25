@@ -1,5 +1,6 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
-import { SeoPageLayout, LinkGrid, FaultList } from "@/components/SeoPageLayout";
+import { CheckCircle2 } from "lucide-react";
+import { SeoPageLayout, LinkGrid } from "@/components/SeoPageLayout";
 import { CORE_AREA_SLUGS, AREAS, PROVIDER_REF, SITE_URL } from "@/lib/seo-pages";
 import { BRANDS, GUIDES, findBrand } from "@/lib/seo-brands";
 
@@ -54,7 +55,7 @@ function BrandPageView() {
       ))}
 
       <section className="mt-12">
-        <h2 className="display text-2xl sm:text-3xl">{page.name} appliances we repair</h2>
+        <h2 className="display text-2xl">{page.name} appliances we repair</h2>
         <div className="mt-5 grid gap-4 sm:grid-cols-2">
           {page.appliances.map((a) => (
             <a key={a.label} href={`/${a.service}`} className="rounded-xl border border-border bg-card p-6 transition-colors hover:border-accent/50">
@@ -66,15 +67,24 @@ function BrandPageView() {
       </section>
 
       <section className="mt-12">
-        <h2 className="display text-2xl sm:text-3xl">Common {page.name} faults and error codes</h2>
-        <FaultList faults={page.faults} />
+        <h2 className="display text-2xl">Common {page.name} faults and error codes</h2>
+        <div className="mt-5 grid gap-4 sm:grid-cols-2">
+          {page.faults.map((f) => (
+            <div key={f.name} className="rounded-xl border border-border bg-card p-6">
+              <h3 className="flex items-center gap-2 font-semibold">
+                <CheckCircle2 className="h-4 w-4 text-accent" /> {f.name}
+              </h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{f.detail}</p>
+            </div>
+          ))}
+        </div>
       </section>
 
       <section className="mt-12">
-        <h2 className="display text-2xl sm:text-3xl">{page.name} repair prices</h2>
+        <h2 className="display text-2xl">{page.name} repair prices</h2>
         <p className="mt-3 leading-relaxed text-muted-foreground">
           £75 for freestanding appliances, £90 for integrated and £110 for American-style fridge freezers. Parts are extra and agreed with you first.{" "}
-          <a href="/pricing" className="font-medium text-accent-ink underline decoration-accent-ink/30 underline-offset-4 hover:decoration-accent-ink">How our prices work</a>
+          <a href="/pricing" className="font-medium text-accent hover:underline">How our prices work</a>
         </p>
         <p className="mt-3 text-sm text-muted-foreground">
           We are an independent repair company and are not affiliated with {page.name}.

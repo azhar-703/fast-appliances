@@ -55,27 +55,27 @@ function GuidePageView() {
       jsonLd={[articleLd]}
       bookHref={`/?book=${page.service}`}
     >
-      <p className="mb-6 text-sm text-muted-foreground">Written by Muhammad Azhar Iqbal, Fast Appliances Repair 4U Ltd</p>
+      <p className="mb-6 text-sm text-muted-foreground">Written by Muhammad Azhar Iqbal, Fast Appliances Repair 4U</p>
       {page.safety && (
-        <div className="flex gap-3 rounded-xl border border-amber-500/40 bg-amber-500/10 p-5 text-sm leading-relaxed">
+        <div className="flex gap-3 rounded-2xl border border-amber-500/40 bg-amber-500/10 p-5 text-sm leading-relaxed">
           <ShieldAlert className="mt-0.5 h-5 w-5 shrink-0 text-amber-600" />
           <p><strong>Safety first:</strong> {page.safety}</p>
         </div>
       )}
       {page.sections.map((s) => (
         <section key={s.heading} className="mt-10">
-          <h2 className="display text-2xl sm:text-3xl">{s.heading}</h2>
+          <h2 className="display text-2xl">{s.heading}</h2>
           {s.body.map((p) => (
             <p key={p} className="mt-3 leading-relaxed text-muted-foreground">{withLinks(p)}</p>
           ))}
         </section>
       ))}
-      <section className="mt-12 rounded-xl border border-accent/30 bg-accent/5 p-6">
+      <section className="mt-12 rounded-2xl border border-accent/30 bg-accent/5 p-6">
         <h2 className="text-xl font-semibold tracking-tight">Still not working?</h2>
         <p className="mt-2 leading-relaxed text-muted-foreground">
           Our local engineers can usually visit the same day if you call before 9pm. Fixed price from £75, 60-day warranty.{" "}
           {service && (
-            <a href={`/${service.slug}`} className="font-medium text-accent-ink underline decoration-accent-ink/30 underline-offset-4 hover:decoration-accent-ink">
+            <a href={`/${service.slug}`} className="font-medium text-accent hover:underline">
               See {service.name.toLowerCase()} repair
             </a>
           )}

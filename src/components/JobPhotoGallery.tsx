@@ -6,7 +6,7 @@ export function JobPhotoGallery({ photos, className = "" }: { photos: JobPhoto[]
     <ul className={`grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 ${className}`}>
       {photos.map((p) => (
         <li key={p.src}>
-          <figure>
+          <figure className="h-full overflow-hidden rounded-xl border border-border bg-card">
             <img
               src={p.src}
               alt={p.alt}
@@ -14,9 +14,9 @@ export function JobPhotoGallery({ photos, className = "" }: { photos: JobPhoto[]
               height={640}
               loading="lazy"
               decoding="async"
-              className="aspect-square w-full rounded-lg object-cover"
+              className="aspect-square w-full object-cover"
             />
-            <figcaption className="pb-2 pt-2.5 text-sm leading-snug text-muted-foreground">{p.alt}</figcaption>
+            <figcaption className="px-3 py-2.5 text-sm leading-snug text-muted-foreground">{p.alt}</figcaption>
           </figure>
         </li>
       ))}
