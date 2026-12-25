@@ -194,6 +194,12 @@ const services: Service[] = [
     pages: [{ href: "/microwave-repair", label: "Microwave repair" }],
   },
 ];
+// The same three prices apply to every appliance, so the repairs section shows them once.
+const FIXED_PRICES = [
+  { label: "Freestanding", price: 75 },
+  { label: "Integrated", price: 90 },
+  { label: "American-style fridge freezer", price: 110 },
+];
 const BOOK_SLUG_TO_SERVICE: Record<string, string> = {
   "washing-machine-repair": "Washing Machines",
   "fridge-freezer-repair": "Fridges & Freezers",
@@ -310,57 +316,55 @@ function Index() {
         </ul>
       </section>
 
-      <section id="services" className="bg-muted py-16 lg:py-20">
+      <section id="services" className="bg-muted py-16 lg:py-24">
         <div className="mx-auto max-w-6xl px-5 sm:px-6">
-          <div className="max-w-2xl">
-            <h2 className="display text-3xl sm:text-4xl">What we fix, and what it costs</h2>
-            <p className="mt-4 text-lg text-muted-foreground">
-              No hourly rate and no call-out fee on top. You pay one fixed price for the visit, finding the fault and the labour, at the start of the visit. If it needs a new part, we'll tell you the price first and only fit it if you say yes. If you'd rather not, you just pay the fixed price and that's it.
-            </p>
+          <div className="grid items-center gap-8 lg:grid-cols-[1fr_26rem] lg:gap-16">
+            <div>
+              <h2 className="display text-3xl sm:text-4xl">What we fix, and what it costs</h2>
+              <p className="mt-4 text-lg text-muted-foreground">
+                No hourly rate and no call-out fee on top. You pay one fixed price for the visit, finding the fault and the labour, at the start of the visit. If it needs a new part, we'll tell you the price first and only fit it if you say yes. If you'd rather not, you just pay the fixed price and that's it.
+              </p>
+            </div>
+            <dl className="divide-y divide-white/15 rounded-xl bg-primary text-primary-foreground px-6 py-2 sm:px-7">
+              {FIXED_PRICES.map(({ label, price }) => (
+                <div key={label} className="flex items-baseline justify-between gap-4 py-4">
+                  <dt className="text-base text-white/80">{label}</dt>
+                  <dd className="display whitespace-nowrap text-3xl tabular-nums"><OfferPrice price={price} /></dd>
+                </div>
+              ))}
+            </dl>
           </div>
-          <ul className="mt-12 grid gap-px overflow-hidden rounded-xl border border-border bg-border sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="mt-14 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
             {services.map((service) => (
-              <li key={service.title} className="row-span-5 grid grid-rows-subgrid gap-y-0 bg-white pb-5 sm:pb-6">
+              <li key={service.title} className="flex flex-col">
                 <img
                   src={cardSrc(service.photo)}
                   alt={service.photo.alt}
                   width={640}
                   height={427}
                   loading="lazy"
-                  className="aspect-[3/2] w-full object-cover"
+                  className="aspect-[3/2] w-full rounded-xl object-cover"
                 />
-                <div className="px-5 pt-5 sm:px-6 sm:pt-6">
-                  <h3 className="text-xl font-bold tracking-tight">{service.title}</h3>
-                  <p className="mt-2 text-[15px] leading-relaxed text-muted-foreground">{service.desc}</p>
-                </div>
-                <p className="px-5 pt-3 text-sm sm:px-6">
-                  {service.pages.map((p) => (
-                    <a key={p.href} href={p.href} className="font-medium text-primary underline decoration-border underline-offset-4 hover:decoration-accent">
-                      {p.label}
-                    </a>
-                  ))}
-                </p>
-                <dl className="mx-5 mt-5 self-start divide-y divide-border border-y border-border sm:mx-6">
-                  {service.installOptions.map((o) => (
-                    <div key={o} className="flex items-baseline justify-between gap-4 py-2.5">
-                      <dt className="text-[15px] text-muted-foreground">{o}</dt>
-                      <dd className="display text-xl tabular-nums text-foreground"><OfferPrice price={service.pricing[o]!} /></dd>
-                    </div>
-                  ))}
-                </dl>
-                <div className="px-5 pt-5 sm:px-6">
+                <h3 className="mt-5 text-2xl font-bold tracking-tight">{service.title}</h3>
+                <p className="mb-5 mt-2 leading-relaxed text-muted-foreground">{service.desc}</p>
+                <div className="mt-auto flex flex-wrap items-center gap-x-5 gap-y-3">
                   <button
                     type="button"
                     onClick={() => setActiveService(service)}
-                    className="w-full rounded-lg bg-accent px-5 py-3 text-[15px] font-bold text-accent-foreground hover:bg-accent-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
+                    className="rounded-lg bg-accent px-5 py-3 text-sm font-bold text-accent-foreground hover:bg-accent-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
                   >
                     Book this repair
                   </button>
+                  {service.pages.map((p) => (
+                    <a key={p.href} href={p.href} className="text-sm font-medium text-primary underline decoration-border underline-offset-4 hover:decoration-accent">
+                      {p.label}
+                    </a>
+                  ))}
                 </div>
               </li>
             ))}
           </ul>
-          <p className="mt-6 text-sm text-muted-foreground">
+          <p className="mt-10 text-sm text-muted-foreground">
             We repair all major brands, including{" "}
             {["Bosch", "Hotpoint", "Samsung", "Beko", "LG", "Indesit"].map((b, i, a) => (
               <span key={b}>
