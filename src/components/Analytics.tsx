@@ -29,6 +29,25 @@ function saveConsent(v: "granted" | "denied") {
   }
 }
 
+// Lets a visitor change their mind: removes the analytics cookies and the saved
+// choice, then reloads the page so the cookie message shows again.
+export function resetConsent() {
+  try {
+    localStorage.removeItem(CONSENT_KEY);
+  } catch {
+    /* storage unavailable: there is no saved choice to remove */
+  }
+  const host = location.hostname.replace(/^www\./, "");
+  for (const c of document.cookie.split(";")) {
+    const name = c.split("=")[0].trim();
+    if (!name.startsWith("_ga")) continue;
+    for (const domain of ["", `; domain=.${host}`, `; domain=${location.hostname}`]) {
+      document.cookie = `${name}=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/${domain}`;
+    }
+  }
+  location.reload();
+}
+
 let loaded = false;
 
 // Records an event only if the visitor accepted analytics. Never pass customer details.

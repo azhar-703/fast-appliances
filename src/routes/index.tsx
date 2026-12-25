@@ -1172,6 +1172,11 @@ function BookingDialog({
                   )}
                 </div>
               )}
+              {step === 4 && (
+                <p className="text-xs text-muted-foreground">
+                  We only use your details to arrange and carry out your repair. <a href="/privacy" target="_blank" rel="noopener" className="underline underline-offset-2 hover:text-foreground">Privacy notice</a>
+                </p>
+              )}
               <div className="flex items-center justify-between gap-2 pt-2">
                 {step >= 1 ? (
                   <button

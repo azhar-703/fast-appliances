@@ -90,7 +90,7 @@ export function ContactForm() {
           >
             <Send className="h-4 w-4" /> {state === "sending" ? "Sending..." : "Send message"}
           </button>
-          <span className="text-sm text-muted-foreground">We only use your details to reply to you.</span>
+          <span className="text-sm text-muted-foreground">We only use your details to reply to you. <a href="/privacy" className="underline underline-offset-4 hover:text-foreground">Privacy notice</a></span>
         </div>
         {state === "failed" && (
           <p className="rounded-lg border border-destructive/40 bg-destructive/10 px-4 py-3 text-sm sm:col-span-2">

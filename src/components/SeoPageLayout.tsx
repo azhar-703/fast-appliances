@@ -240,7 +240,11 @@ export function SiteFooter() {
             <li><a href="/brands" className="hover:text-white hover:underline">Brands we repair</a></li>
             <li><a href="/guides" className="hover:text-white hover:underline">Troubleshooting</a></li>
             <li><a href="/blog" className="hover:text-white hover:underline">Blog</a></li>
+          </ul>
+          <h2 className="mt-6 text-base font-semibold text-white">Your privacy</h2>
+          <ul className="mt-3 space-y-2">
             <li><a href="/privacy" className="hover:text-white hover:underline">Privacy notice</a></li>
+            <li><a href="/privacy#cookies" className="hover:text-white hover:underline">Cookies</a></li>
           </ul>
           <h2 className="mt-6 text-base font-semibold text-white">Find us on</h2>
           <ul className="mt-3 space-y-2">
