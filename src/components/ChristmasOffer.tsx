@@ -8,9 +8,9 @@ export function ChristmasOffer() {
   return (
     <a
       href="/?book=1"
-      className="block bg-[#B3261E] px-4 py-2 text-center text-sm font-semibold text-white hover:bg-[#9a2019]"
+      className="block border-b border-white/15 bg-primary px-4 py-2 text-center text-sm font-medium text-white hover:bg-black"
     >
-      🎄 Christmas offer: £15 off all appliance repairs, until 6 January. Book now →
+      Christmas offer: £15 off all appliance repairs, until 6 January. <span className="whitespace-nowrap font-bold text-accent underline underline-offset-2">Book now</span>
     </a>
   );
 }
@@ -20,7 +20,7 @@ export function OfferPrice({ price }: { price: number }) {
   if (!xmasOfferOn()) return <>£{price}</>;
   return (
     <>
-      <s className="mr-1 font-normal opacity-60">£{price}</s>£{price - XMAS_DISCOUNT}
+      <s className="mr-1.5 text-[max(0.65em,0.8rem)] font-normal opacity-60">£{price}</s>£{price - XMAS_DISCOUNT}
     </>
   );
 }

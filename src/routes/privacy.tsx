@@ -42,7 +42,7 @@ function PrivacyPage() {
         <p>
           Fast Appliances Repair 4U Ltd (company no. 14722203), Suite 203 Crown House, North Circular Road, London,
           NW10 7NP, is the data controller. We are registered with the Information Commissioner's Office (ICO),
-          reference ZB715205. Contact us about your data at <a className="text-accent hover:underline" href={`mailto:${EMAIL}`}>{EMAIL}</a> or
+          reference ZB715205. Contact us about your data at <a className="text-accent-ink underline decoration-accent-ink/30 underline-offset-4 hover:decoration-accent-ink" href={`mailto:${EMAIL}`}>{EMAIL}</a> or
           on 07827 045534.
         </p>
       </Section>
@@ -104,7 +104,7 @@ function PrivacyPage() {
         <p>
           You can ask for a copy of your data, ask us to correct or delete it, or object to how we use it. Email or call
           us and we will respond within one month. If you are unhappy with how we handle your data, you can complain to
-          the ICO at <a className="text-accent hover:underline" href="https://ico.org.uk/make-a-complaint/" target="_blank" rel="noreferrer">ico.org.uk</a>.
+          the ICO at <a className="text-accent-ink underline decoration-accent-ink/30 underline-offset-4 hover:decoration-accent-ink" href="https://ico.org.uk/make-a-complaint/" target="_blank" rel="noreferrer">ico.org.uk</a>.
         </p>
       </Section>
     </SeoPageLayout>

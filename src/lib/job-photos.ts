@@ -1,13 +1,13 @@
 // Photos from our own repair jobs, used on the homepage and the service pages.
 // Only the best, clearest shots. Files are in public/images/jobs: 640px squares,
-// plus 240px "-sm" copies for small thumbnails.
+// plus "-corrected" copies for the large photos.
 // Electric appliances only: no gas hobs or cookers, because we don't repair gas.
 export type JobPhoto = { src: string; alt: string };
 
 const photo = (file: string, alt: string): JobPhoto => ({ src: `/images/jobs/${file}.jpg`, alt });
 
-// The 240px copy. Only the photos used as homepage thumbnails have one.
-export const smallSrc = (p: JobPhoto) => p.src.replace(/\.jpg$/, "-sm.jpg");
+// The copy with corrected colours, used for the large photos.
+export const corrected = (p: JobPhoto): JobPhoto => ({ ...p, src: p.src.replace(/\.jpg$/, "-corrected.jpg") });
 
 export const JOB_PHOTOS = {
   boschIntegratedWasher: photo("bosch-integrated-washing-machine-repair", "Bosch integrated washing machine repair"),
@@ -28,12 +28,12 @@ const J = JOB_PHOTOS;
 
 // Photo at the top of each service page, and of the service pages for each town.
 export const SERVICE_HERO: Record<string, JobPhoto> = {
-  "washing-machine-repair": J.boschIntegratedWasher,
-  "fridge-freezer-repair": J.americanFridgeFreezer,
-  "oven-cooker-repair": J.stovesRangeCooker,
-  "dishwasher-repair": J.integratedDishwasher,
-  "tumble-dryer-repair": J.boschTumbleDryer,
-  "microwave-repair": J.samsungMicrowave,
+  "washing-machine-repair": corrected(J.boschIntegratedWasher),
+  "fridge-freezer-repair": corrected(J.americanFridgeFreezer),
+  "oven-cooker-repair": corrected(J.ceramicHob),
+  "dishwasher-repair": corrected(J.integratedDishwasher),
+  "tumble-dryer-repair": corrected(J.boschTumbleDryer),
+  "microwave-repair": corrected(J.samsungMicrowave),
 };
 
 // Gallery on each service page. Tumble dryers and microwaves have one photo, shown at the top.
