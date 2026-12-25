@@ -320,7 +320,7 @@ function Index() {
           </div>
           <ul className="mt-12 grid gap-px overflow-hidden rounded-xl border border-border bg-border sm:grid-cols-2 lg:grid-cols-3">
             {services.map((service) => (
-              <li key={service.title} className="flex flex-col bg-white">
+              <li key={service.title} className="row-span-5 grid grid-rows-subgrid gap-y-0 bg-white pb-5 sm:pb-6">
                 <img
                   src={cardSrc(service.photo)}
                   alt={service.photo.alt}
@@ -329,29 +329,33 @@ function Index() {
                   loading="lazy"
                   className="aspect-[3/2] w-full object-cover"
                 />
-                <div className="flex flex-1 flex-col p-5 sm:p-6">
+                <div className="px-5 pt-5 sm:px-6 sm:pt-6">
                   <h3 className="text-xl font-bold tracking-tight">{service.title}</h3>
                   <p className="mt-2 text-[15px] leading-relaxed text-muted-foreground">{service.desc}</p>
-                  <p className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm">
-                    {service.pages.map((p) => (
-                      <a key={p.href} href={p.href} className="font-medium text-primary underline decoration-border underline-offset-4 hover:decoration-accent">
-                        {p.label}
-                      </a>
-                    ))}
-                  </p>
-                  <div className="mt-auto flex items-end justify-between gap-3 pt-6">
-                    <p className="text-sm leading-none text-muted-foreground">
-                      <span className="mb-1.5 block">from</span>
-                      <span className="display whitespace-nowrap text-3xl leading-none text-foreground"><OfferPrice price={Math.min(...(Object.values(service.pricing) as number[]))} /></span>
-                    </p>
-                    <button
-                      type="button"
-                      onClick={() => setActiveService(service)}
-                      className="whitespace-nowrap rounded-lg bg-accent px-5 py-3 text-sm font-bold text-accent-foreground hover:bg-accent-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
-                    >
-                      Book this repair
-                    </button>
-                  </div>
+                </div>
+                <p className="px-5 pt-3 text-sm sm:px-6">
+                  {service.pages.map((p) => (
+                    <a key={p.href} href={p.href} className="font-medium text-primary underline decoration-border underline-offset-4 hover:decoration-accent">
+                      {p.label}
+                    </a>
+                  ))}
+                </p>
+                <dl className="mx-5 mt-5 self-start divide-y divide-border border-y border-border sm:mx-6">
+                  {service.installOptions.map((o) => (
+                    <div key={o} className="flex items-baseline justify-between gap-4 py-2.5">
+                      <dt className="text-[15px] text-muted-foreground">{o}</dt>
+                      <dd className="display text-xl tabular-nums text-foreground"><OfferPrice price={service.pricing[o]!} /></dd>
+                    </div>
+                  ))}
+                </dl>
+                <div className="px-5 pt-5 sm:px-6">
+                  <button
+                    type="button"
+                    onClick={() => setActiveService(service)}
+                    className="w-full rounded-lg bg-accent px-5 py-3 text-[15px] font-bold text-accent-foreground hover:bg-accent-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
+                  >
+                    Book this repair
+                  </button>
                 </div>
               </li>
             ))}
