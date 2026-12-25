@@ -26,7 +26,7 @@ export const Route = createFileRoute("/blog/")({
 function PostGrid({ title, posts }: { title: string; posts: BlogPost[] }) {
   return (
     <section className="mt-12">
-      <h2 className="display text-2xl">{title}</h2>
+      <h2 className="display text-2xl sm:text-3xl">{title}</h2>
       <div className="mt-5 grid gap-4 sm:grid-cols-2">
         {posts.map((p) => (
           <a

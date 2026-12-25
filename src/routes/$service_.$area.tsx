@@ -1,6 +1,6 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
-import { CheckCircle2, MapPin } from "lucide-react";
-import { SeoPageLayout, LinkGrid } from "@/components/SeoPageLayout";
+import { MapPin } from "lucide-react";
+import { SeoPageLayout, LinkGrid, FaultList, PriceTable } from "@/components/SeoPageLayout";
 import { AREAS, CORE_AREA_SLUGS, PROVIDER_REF, SERVICES, SITE_URL, SERVICE_IMAGES, comboHref, isComboPage } from "@/lib/seo-pages";
 import { buildCombo } from "@/lib/seo-combo";
 import { SERVICE_HERO } from "@/lib/job-photos";
@@ -68,7 +68,7 @@ function ComboPageView() {
 
       {sections.map((s) => (
         <section key={s.heading} className="mt-12">
-          <h2 className="display text-2xl">{s.heading}</h2>
+          <h2 className="display text-2xl sm:text-3xl">{s.heading}</h2>
           {s.body.map((p) => (
             <p key={p} className="mt-3 leading-relaxed text-muted-foreground">{withLinks(p)}</p>
           ))}
@@ -76,7 +76,7 @@ function ComboPageView() {
       ))}
 
       {local?.job && (
-        <section className="mt-12 rounded-2xl border border-accent/30 bg-accent/5 p-6">
+        <section className="mt-12 rounded-xl border border-accent/30 bg-accent/5 p-6">
           <h2 className="text-xl font-semibold tracking-tight">{local.job.heading}</h2>
           <p className="mt-2 leading-relaxed text-muted-foreground">{local.job.body}</p>
         </section>
@@ -84,7 +84,7 @@ function ComboPageView() {
 
       {local && (
         <section className="mt-12">
-          <h2 className="display text-2xl">Photos from our repair jobs</h2>
+          <h2 className="display text-2xl sm:text-3xl">Photos from our repair jobs</h2>
           <JobPhotoGallery photos={local.photos} className="mt-5" />
         </section>
       )}
@@ -105,21 +105,14 @@ function ComboPageView() {
       </section>
 
       <section className="mt-12">
-        <h2 className="display text-2xl">
+        <h2 className="display text-2xl sm:text-3xl">
           {service.name} repair prices in {area.short}
         </h2>
-        <div className="mt-5 grid gap-3 sm:grid-cols-3">
-          {service.prices.map((p) => (
-            <div key={p.label} className="rounded-xl border border-border bg-card p-6">
-              <p className="text-3xl font-semibold">£{p.price}</p>
-              <p className="mt-1 text-sm text-muted-foreground">{p.label}</p>
-            </div>
-          ))}
-        </div>
+        <PriceTable prices={service.prices} />
         {local ? (
           <p className="mt-3 text-sm text-muted-foreground">
             Covers the visit, diagnosis and labour. Parts are extra and agreed with you first.{" "}
-            <a href="/pricing" className="font-medium text-accent hover:underline">How our prices work</a>
+            <a href="/pricing" className="font-medium text-accent-ink underline decoration-accent-ink/30 underline-offset-4 hover:decoration-accent-ink">How our prices work</a>
           </p>
         ) : (
           <p className="mt-3 text-sm text-muted-foreground">
@@ -142,27 +135,18 @@ function ComboPageView() {
       ) : (
         <>
           <section className="mt-12">
-            <h2 className="display text-2xl">
+            <h2 className="display text-2xl sm:text-3xl">
               {service.name} faults we fix in {area.short}
             </h2>
-            <div className="mt-5 grid gap-4 sm:grid-cols-2">
-              {service.faults.map((f) => (
-                <div key={f.name} className="rounded-xl border border-border bg-card p-6">
-                  <h3 className="flex items-center gap-2 font-semibold">
-                    <CheckCircle2 className="h-4 w-4 text-accent" /> {f.name}
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{f.detail}</p>
-                </div>
-              ))}
-            </div>
+            <FaultList faults={service.faults} />
           </section>
 
           <section className="mt-12">
-            <h2 className="display text-2xl">{area.local.heading}</h2>
+            <h2 className="display text-2xl sm:text-3xl">{area.local.heading}</h2>
             <p className="mt-3 leading-relaxed text-muted-foreground">{area.local.body}</p>
           </section>
 
-          <section className="mt-12 rounded-2xl border border-accent/30 bg-accent/5 p-6">
+          <section className="mt-12 rounded-xl border border-accent/30 bg-accent/5 p-6">
             <h2 className="text-xl font-semibold tracking-tight">{service.tips.heading}</h2>
             <p className="mt-2 leading-relaxed text-muted-foreground">{service.tips.body}</p>
           </section>
