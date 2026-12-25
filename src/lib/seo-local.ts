@@ -11,7 +11,7 @@ export const LOCAL_EXTRAS: Record<string, LocalExtra> = {
       {
         heading: "What a washing machine repair costs in Hayes",
         body: [
-          "A freestanding washing machine is £75 and an integrated one is £90. That covers the visit, finding the fault and the labour to fix it. There is no hourly rate, and no extra charge for coming to UB3 or UB4.",
+          "A freestanding washing machine is £75 and an integrated one is £90. That covers the visit, finding the fault and the labour on most repairs. If a bigger job needs extra labour, we agree the price with you before we start. There is no extra charge for coming to UB3 or UB4.",
           "If the machine needs a part, you get the price of that part before anything is fitted. A blocked pump filter or a trapped coin often needs no part at all. A drain pump, door seal or set of motor brushes does.",
         ],
       },
@@ -115,7 +115,7 @@ export const LOCAL_EXTRAS: Record<string, LocalExtra> = {
       {
         heading: "What an oven repair costs in Uxbridge",
         body: [
-          "A freestanding electric cooker is £75 and a built-in oven is £90. The price covers the visit, finding the fault and the labour. If a new element or fan is needed, you get the price of the part first.",
+          "A freestanding electric cooker is £75 and a built-in oven is £90. The price covers the visit, finding the fault and the labour on most repairs. If a new element or fan is needed, you get the price of the part first.",
           "If the grill still works but the oven doesn't heat, the fan element is a common cause. See our guide to [an oven that won't heat when the grill works](/guides/oven-not-heating-grill-works).",
         ],
       },

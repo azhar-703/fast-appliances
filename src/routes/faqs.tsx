@@ -13,10 +13,11 @@ const GROUPS: FaqGroup[] = [
   {
     title: "Prices and payment",
     faqs: [
-      { q: "How much does a repair cost?", a: "£75 for a freestanding appliance, £90 for an integrated (built-in) one and £110 for an American-style fridge freezer. If a part is needed, it costs extra." },
-      { q: "What does the price include?", a: "The engineer's visit, finding the fault and the labour to fix it. There is no call-out fee on top and no hourly rate." },
+      { q: "How much does a repair cost?", a: "£75 for a freestanding appliance, £90 for an integrated (built-in) one and £110 for an American-style fridge freezer. Parts cost extra, and so does extra labour on a bigger job. We agree the price with you first." },
+      { q: "What does the price include?", a: "The engineer's visit, finding the fault and the labour on most repairs. There is no call-out fee on top." },
+      { q: "When would I pay extra for labour?", a: "Only if the job is bigger or more complex than most. We tell you the price before we start, and you decide whether to go ahead." },
       { q: "How much will a part cost?", a: "It depends on the appliance and the part. We tell you the price once we've found the fault, and we only fit the part if you agree." },
-      { q: "What do I pay if I decide not to go ahead with a part?", a: "Only the fixed price, because it covers the visit and finding the fault." },
+      { q: "What do I pay if I decide not to go ahead?", a: "Only the fixed price, because it covers the visit and finding the fault." },
       { q: "Is VAT added to the price?", a: "No. We're not VAT registered, so no VAT is added." },
       { q: "How and when do I pay?", a: "You pay the fixed price to the engineer at the start of the visit, by cash or card. If you agree to a part, you pay for it before it is ordered or fitted." },
     ],

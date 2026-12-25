@@ -848,7 +848,7 @@ export const GUIDES: GuidePage[] = [
       {
         heading: "What does the repair cost?",
         body: [
-          "Our fixed price is £75 for a freestanding washing machine and £90 for an integrated one. That covers the visit, finding the fault and the labour. Parts are extra, and we quote for them after finding the fault. Parts we fit have a 60-day warranty. See our [repair prices](/pricing).",
+          "Our fixed price is £75 for a freestanding washing machine and £90 for an integrated one. That covers the visit, finding the fault and the labour on most repairs. Parts are extra, and we quote for them after finding the fault. Parts we fit have a 60-day warranty. See our [repair prices](/pricing).",
         ],
       },
       {

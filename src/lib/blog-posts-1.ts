@@ -41,7 +41,7 @@ export const BLOG_POSTS_1: BlogPost[] = [
       {
         heading: "What a repair in Staines costs",
         body: [
-          "A built-in oven is £90 fixed price and a freestanding cooker is £75. That covers the visit, diagnosis and labour. If a part is needed, we tell you the price and only fit it once you agree. Every repair has a 60-day warranty on parts.",
+          "A built-in oven is £90 fixed price and a freestanding cooker is £75. That covers the visit, diagnosis and labour on most repairs. If a part is needed, we tell you the price and only fit it once you agree. Every repair has a 60-day warranty on parts.",
           "We're based in Stanwell, about two miles away, so Staines is one of the places we can most often reach the same day if you call before 9pm.",
         ],
       },
@@ -137,7 +137,7 @@ export const BLOG_POSTS_1: BlogPost[] = [
       {
         heading: "2. The visit",
         body: [
-          "The fixed price, £75 for a freestanding cooker or £90 for a built-in oven, is paid at the start of the visit and covers the call-out, diagnosis and labour. The engineer isolates the oven, tests the circuit and finds the fault.",
+          "The fixed price, £75 for a freestanding cooker or £90 for a built-in oven, is paid at the start of the visit and covers the call-out, diagnosis and labour on most repairs. The engineer isolates the oven, tests the circuit and finds the fault.",
           "If a part is needed, you get the price before anything is fitted. If you decide not to go ahead, you only pay the fixed price.",
         ],
       },
@@ -260,7 +260,7 @@ export const BLOG_POSTS_1: BlogPost[] = [
       {
         heading: "Repairs in UB1, UB2, UB3 and UB4",
         body: [
-          "We repair built-in double ovens and freestanding electric cookers and range cookers. The fixed price is £75 for a freestanding cooker or range and £90 for a built-in double oven. That covers the visit, diagnosis and labour, and any part is priced and agreed before fitting.",
+          "We repair built-in double ovens and freestanding electric cookers and range cookers. The fixed price is £75 for a freestanding cooker or range and £90 for a built-in double oven. That covers the visit, diagnosis and labour on most repairs, and any part is priced and agreed before fitting.",
           "Hayes and Southall are 6 to 8 miles from our Stanwell base, so same-day visits are often possible when you call before 9pm. We don't work on gas cookers; for gas please use a Gas Safe registered engineer.",
         ],
       },
@@ -305,7 +305,7 @@ export const BLOG_POSTS_1: BlogPost[] = [
         heading: "How we work with landlords and agents",
         body: [
           "We can take the booking from you, your landlord or your agent, and invoice the landlord or agent directly if they agree. Tell us when you book. The engineer reports back what was wrong and what was fixed, so everyone has a record.",
-          "The fixed price is £75 for a freestanding cooker or £90 for a built-in oven, covering the visit, diagnosis and labour. Parts are priced and agreed before fitting, and every repair has a 60-day warranty.",
+          "The fixed price is £75 for a freestanding cooker or £90 for a built-in oven, covering the visit, diagnosis and labour on most repairs. Parts are priced and agreed before fitting, and every repair has a 60-day warranty.",
         ],
       },
       {
@@ -360,7 +360,7 @@ export const BLOG_POSTS_1: BlogPost[] = [
       {
         heading: "Price and timing",
         body: [
-          "A built-in oven repair is £90 fixed price, the same whether the oven needs to come out or not. That covers the visit, diagnosis and labour; parts are priced and agreed first. Freestanding cookers are £75.",
+          "A built-in oven repair is £90 fixed price, the same whether the oven needs to come out or not. That covers the visit, diagnosis and labour on most repairs; parts are priced and agreed first. Freestanding cookers are £75.",
           "Sunbury and Shepperton are about five miles from our base in Stanwell, so same-day visits are often possible when you call before 9pm.",
         ],
       },
@@ -410,7 +410,7 @@ export const BLOG_POSTS_1: BlogPost[] = [
       {
         heading: "Repair cost",
         body: [
-          "The fixed price is £75 for a freestanding cooker or £90 for a built-in oven, covering the visit, diagnosis and labour. Hinges and seals are priced and agreed before fitting. Egham, Windsor and Slough are 4 to 8 miles from our Stanwell base.",
+          "The fixed price is £75 for a freestanding cooker or £90 for a built-in oven, covering the visit, diagnosis and labour on most repairs. Hinges and seals are priced and agreed before fitting. Egham, Windsor and Slough are 4 to 8 miles from our Stanwell base.",
         ],
       },
     ],

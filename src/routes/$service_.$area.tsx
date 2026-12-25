@@ -111,12 +111,12 @@ function ComboPageView() {
         <PriceTable prices={service.prices} />
         {local ? (
           <p className="mt-3 text-sm text-muted-foreground">
-            Covers the visit, diagnosis and labour. Parts are extra and agreed with you first.{" "}
+            Covers the visit, diagnosis and labour on most repairs. Parts are extra and agreed with you first.{" "}
             <a href="/pricing" className="font-medium text-accent-ink underline decoration-accent-ink/30 underline-offset-4 hover:decoration-accent-ink">How our prices work</a>
           </p>
         ) : (
           <p className="mt-3 text-sm text-muted-foreground">
-            Our fixed price covers the visit, diagnosis and labour, with no extra travel charge. If a replacement part is needed, we will tell you the price and ask for your agreement before fitting it. Parts are charged separately. The fixed price is paid at the start of the visit. If you decide not to go ahead with a part, you only pay the fixed price. All repairs carry a 60-day warranty on parts.
+            Our fixed price covers the visit, diagnosis and labour on most repairs, with no extra travel charge. If a bigger job needs extra labour, we agree the price with you before we start. If a replacement part is needed, we will tell you the price and ask for your agreement before fitting it. Parts are charged separately. The fixed price is paid at the start of the visit. If you decide not to go ahead with a part, you only pay the fixed price. All repairs carry a 60-day warranty on parts.
           </p>
         )}
       </section>

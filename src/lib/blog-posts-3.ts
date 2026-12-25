@@ -89,7 +89,7 @@ export const BLOG_POSTS_3: BlogPost[] = [
       {
         heading: "If you're the landlord",
         body: [
-          "The break is a good time to get oven faults fixed. We can arrange access with you or your agent and invoice you directly. The fixed price is £75 for a freestanding cooker or £90 for a built-in oven, covering the visit, diagnosis and labour, with parts agreed first. Guildford is about 20 miles from our Stanwell base, down the A3.",
+          "The break is a good time to get oven faults fixed. We can arrange access with you or your agent and invoice you directly. The fixed price is £75 for a freestanding cooker or £90 for a built-in oven, covering the visit, diagnosis and labour on most repairs, with parts agreed first. Guildford is about 20 miles from our Stanwell base, down the A3.",
         ],
       },
     ],
@@ -146,7 +146,7 @@ export const BLOG_POSTS_3: BlogPost[] = [
       {
         heading: "Repair costs",
         body: [
-          "Built-in ovens, compact ovens and warming drawers are £90 fixed price each to repair, covering the visit, diagnosis and labour. If more than one appliance needs looking at on the same visit, tell us when you book. Parts are priced and agreed before fitting.",
+          "Built-in ovens, compact ovens and warming drawers are £90 fixed price each to repair, covering the visit, diagnosis and labour on most repairs. If more than one appliance needs looking at on the same visit, tell us when you book. Parts are priced and agreed before fitting.",
           "Epsom and Leatherhead are 13 to 16 miles from our Stanwell base, and we also cover Ewell, Stoneleigh, Fetcham and Bookham.",
         ],
       },
@@ -341,7 +341,7 @@ export const BLOG_POSTS_3: BlogPost[] = [
       {
         heading: "Cost",
         body: [
-          "Built-in ovens are £90 fixed price, covering the visit, diagnosis and labour. Premium-brand parts are priced and agreed with you before ordering. Every repair has a 60-day warranty on parts. Gerrards Cross and Beaconsfield are 10 to 17 miles from our Stanwell base.",
+          "Built-in ovens are £90 fixed price, covering the visit, diagnosis and labour on most repairs. Premium-brand parts are priced and agreed with you before ordering. Every repair has a 60-day warranty on parts. Gerrards Cross and Beaconsfield are 10 to 17 miles from our Stanwell base.",
         ],
       },
     ],
@@ -389,7 +389,7 @@ export const BLOG_POSTS_3: BlogPost[] = [
       {
         heading: "Repairs in HP10 to HP15 and SL7",
         body: [
-          "High Wycombe and Marlow are 20 to 22 miles from our Stanwell base, up the M40. The fixed price is £75 for a freestanding cooker or £90 for a built-in oven, covering the visit, diagnosis and labour. Parts are priced and agreed first.",
+          "High Wycombe and Marlow are 20 to 22 miles from our Stanwell base, up the M40. The fixed price is £75 for a freestanding cooker or £90 for a built-in oven, covering the visit, diagnosis and labour on most repairs. Parts are priced and agreed first.",
         ],
       },
     ],
@@ -544,7 +544,7 @@ export const BLOG_POSTS_3: BlogPost[] = [
       {
         heading: "Repairs in HP14 and HP27",
         body: [
-          "We cover Princes Risborough and Stokenchurch alongside our High Wycombe visits, 25 to 30 miles from our base. The fixed price is £75 for a freestanding cooker or £90 for a built-in oven, covering the visit, diagnosis and labour, with parts priced and agreed first.",
+          "We cover Princes Risborough and Stokenchurch alongside our High Wycombe visits, 25 to 30 miles from our base. The fixed price is £75 for a freestanding cooker or £90 for a built-in oven, covering the visit, diagnosis and labour on most repairs, with parts priced and agreed first.",
         ],
       },
     ],

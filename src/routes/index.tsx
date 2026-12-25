@@ -203,7 +203,7 @@ const FIXED_PRICES = [
   { label: "American-style fridge freezer", price: 110 },
 ];
 const PRICE_POINTS = [
-  { title: "The visit, the fault-finding and the labour", desc: "All included in one fixed price. No hourly rate, and no call-out fee on top." },
+  { title: "The visit, fault-finding and most labour", desc: "Labour is included on most repairs. If a bigger job needs more, we agree the price with you before we start. No call-out fee on top." },
   { title: "Parts cost extra", desc: "If it needs a new part, we tell you the price first and only fit it if you say yes." },
   { title: "If you decide not to go ahead", desc: "You just pay the fixed price for the visit, and nothing more." },
   { title: "If the same part fails", desc: "Every part we fit has a 60-day warranty." },
@@ -325,7 +325,7 @@ function Index() {
 
       <section aria-label="Our fixed prices" className="bg-accent text-accent-foreground">
         <div className="mx-auto max-w-6xl px-5 py-8 sm:px-6 lg:flex lg:items-center lg:justify-between lg:gap-10">
-          <p className="text-lg font-bold leading-snug lg:max-w-52">One fixed price. Call-out and labour included.</p>
+          <p className="text-lg font-bold leading-snug lg:max-w-52">One fixed price. Labour included on most repairs.</p>
           <dl className="mt-5 grid grid-cols-1 divide-y divide-primary/25 sm:grid-cols-3 sm:divide-x sm:divide-y-0 lg:mt-0">
             {FIXED_PRICES.map(({ label, price }) => (
               <div key={label} className="flex items-center justify-between gap-4 py-3 sm:flex-col-reverse sm:items-start sm:justify-end sm:gap-1 sm:px-6 sm:py-0 sm:first:pl-0 lg:first:pl-6">
@@ -343,7 +343,7 @@ function Index() {
         <ul className="mt-8 grid gap-x-10 border-t-2 border-primary text-[17px] sm:grid-cols-2 lg:grid-cols-3">
           {[
             { icon: Award, t: "20+ years' experience", d: "repairing home appliances" },
-            { icon: PoundSterling, t: "One fixed price", d: "call-out and labour included" },
+            { icon: PoundSterling, t: "One fixed price", d: "labour included on most repairs" },
             { icon: ShieldCheck, t: "60-day warranty", d: "on every part we fit" },
             { icon: ShieldCheck, t: "Fully insured", d: "public liability cover" },
             { icon: Clock, t: "Same-day visits", d: "when you call before 9pm" },
@@ -1153,7 +1153,7 @@ function BookingDialog({
                   {data.installType && (
                     <div className="rounded-xl border border-border bg-muted/40 p-4">
                       <p className="text-sm font-medium text-muted-foreground">
-                        Fixed price: visit, diagnosis and labour (paid to the engineer on arrival)
+                        Fixed price: visit, diagnosis and labour on most repairs (paid to the engineer on arrival)
                       </p>
                       <p className="mt-1 flex items-baseline gap-2">
                         <span className="text-3xl font-semibold tracking-tight">
@@ -1336,7 +1336,7 @@ function DetailsView({ service, onBook }: { service: Service; onBook: () => void
                 <OfferPrice price={Number(service.pricing[opt])} />
               </p>
               <p className="mt-2 text-xs text-muted-foreground">
-                Diagnosis + labour
+                Diagnosis + labour on most repairs
               </p>
             </div>
           ))}

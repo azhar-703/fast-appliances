@@ -70,7 +70,7 @@ export const LOCAL_COMBOS: Record<string, LocalCombo> = {
     photos: [J.fridgeEvaporator, J.americanFridgeFreezer],
     guides: ["fridge-freezing-everything", "fridge-not-cooling"],
     faqs: [
-      { q: "How much is an integrated fridge freezer repair in Staines?", a: "£90, covering the visit, finding the fault and the labour. A freestanding model is £75 and an American-style one is £110. Any part is priced and agreed with you first." },
+      { q: "How much is an integrated fridge freezer repair in Staines?", a: "£90, covering the visit, finding the fault and the labour on most repairs. A freestanding model is £75 and an American-style one is £110. Any part is priced and agreed with you first." },
       { q: "Should I empty the fridge before you come?", a: "Move anything that spoils quickly to a cool box or a neighbour's fridge. You don't need to empty the freezer unless we ask you to." },
     ],
   },
@@ -319,7 +319,7 @@ export const LOCAL_COMBOS: Record<string, LocalCombo> = {
     photos: [J.aegIntegratedWasher, J.amicaWasher],
     guides: ["washing-machine-not-draining", "washing-machine-keeps-stopping"],
     faqs: [
-      { q: "How much is a washer dryer repair in Hayes?", a: "The same as a washing machine: £75 freestanding or £90 integrated for the visit, diagnosis and labour. Parts are extra and agreed first." },
+      { q: "How much is a washer dryer repair in Hayes?", a: "The same as a washing machine: £75 freestanding or £90 integrated for the visit, diagnosis and labour on most repairs. Parts are extra and agreed first." },
       { q: "Do you cover Yeading and Harlington?", a: "Yes, along with Hayes Town, Botwell, Hayes End, Wood End, Cranford and Hayes Park." },
     ],
   },
@@ -346,7 +346,7 @@ export const LOCAL_COMBOS: Record<string, LocalCombo> = {
     photos: [J.americanFridgeFreezer],
     guides: ["american-fridge-not-making-ice", "fridge-not-cooling"],
     faqs: [
-      { q: "What does an American-style fridge repair cost in Hayes?", a: "£110 for the visit, diagnosis and labour. Parts are extra, and we agree the price with you before fitting anything." },
+      { q: "What does an American-style fridge repair cost in Hayes?", a: "£110 for the visit, diagnosis and labour on most repairs. Parts are extra, and we agree the price with you before fitting anything." },
       { q: "Does the fridge need to be pulled out?", a: "Usually, yes. If it's plumbed in or fitted tightly between units, tell us when you book." },
     ],
   },
@@ -401,7 +401,7 @@ export const LOCAL_COMBOS: Record<string, LocalCombo> = {
     guides: ["bosch-dishwasher-e24-e25", "dishwasher-not-filling-or-leaking"],
     faqs: [
       { q: "Is it all right to pour drain cleaner into a dishwasher?", a: "No. It can damage the seals and pump, and it's dangerous for whoever opens the machine next. Clear the filter by hand instead." },
-      { q: "What will I pay for an integrated dishwasher in Hayes?", a: "£90 for the visit, diagnosis and labour. If a new pump or valve is needed, we give you the price before fitting it." },
+      { q: "What will I pay for an integrated dishwasher in Hayes?", a: "£90 for the visit, diagnosis and labour on most repairs. If a new pump or valve is needed, we give you the price before fitting it." },
     ],
   },
   "tumble-dryer-repair/hayes": {

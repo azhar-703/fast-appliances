@@ -24,7 +24,7 @@ function PricingPage() {
   return (
     <SeoPageLayout
       h1="Our prices, in plain numbers"
-      lead="One fixed repair price per appliance, the same in every town we cover. You know the price before we start."
+      lead="One fixed repair price per appliance, the same in every town we cover. If a job needs a part or extra labour, we agree the price with you first."
       crumbs={[{ name: "Prices", href: "/pricing" }]}
       faqs={[
         { q: "When do I pay?", a: "The fixed price is paid to the engineer at the start of the visit, by cash or card. Any replacement part is paid for in advance, once you have agreed its price, before it is ordered or fitted." },
@@ -42,18 +42,19 @@ function PricingPage() {
         <ul className="mt-4 list-disc space-y-2 pl-5 leading-relaxed text-muted-foreground">
           <li>The engineer's visit to your home, with no call-out fee on top</li>
           <li>Testing the appliance to find the fault</li>
-          <li>The labour to fix it</li>
+          <li>The labour on most repairs</li>
           <li>Honest advice if the appliance isn't worth repairing</li>
           <li>A 60-day warranty on any part we fit</li>
         </ul>
 
         <h2 className="display mt-14 text-3xl sm:text-4xl">What costs extra</h2>
         <ul className="mt-4 list-disc space-y-2 pl-5 leading-relaxed text-muted-foreground">
+          <li>Extra labour on bigger or more complex jobs. We tell you the price first, and only start if you agree.</li>
           <li>Replacement parts. We tell you the price first, and only fit a part if you agree.</li>
           <li>Repairs to a different fault, or a warranty return visit. Each is charged at the fixed price.</li>
         </ul>
         <p className="mt-4 leading-relaxed text-muted-foreground">
-          If you decide not to go ahead with a part, you only pay the fixed price.
+          If you decide not to go ahead with a part or extra labour, you only pay the fixed price.
         </p>
         <p className="mt-6 rounded-xl border border-border bg-muted p-4 text-sm"><strong>Electric appliances only.</strong> We don't repair gas cookers, ovens or hobs. For gas, please use a Gas Safe registered engineer.</p>
         <p className="mt-6 text-muted-foreground">Not sure which price applies? Call {PHONE_DISPLAY} and we'll tell you on the phone.</p>

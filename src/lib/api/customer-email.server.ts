@@ -65,7 +65,7 @@ export async function sendCustomerConfirmation(b: CustomerConfirmation): Promise
     ["Visit", when],
     ["Address", [b.address, b.town, b.postcode].filter(Boolean).join(", ")],
     ...(typeof b.price === "number"
-      ? ([["Fixed price", `£${b.price} for the visit, diagnosis and labour, paid to the engineer on arrival (cash or card)`]] as [string, string][])
+      ? ([["Fixed price", `£${b.price} for the visit, diagnosis and labour on most repairs, paid to the engineer on arrival (cash or card)`]] as [string, string][])
       : []),
   ];
   const text = [
