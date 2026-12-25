@@ -316,64 +316,54 @@ function Index() {
         </ul>
       </section>
 
-      <section id="services" className="bg-white py-16 lg:py-24">
+      <section id="services" className="bg-accent py-16 text-accent-foreground lg:py-20">
         <div className="mx-auto max-w-6xl px-5 sm:px-6">
-          <div className="grid overflow-hidden rounded-xl bg-[#15171b] text-white lg:grid-cols-2">
-            <img
-              src={TEAM_PHOTOS.oven.src}
-              alt={TEAM_PHOTOS.oven.alt}
-              width={1200}
-              height={1200}
-              loading="lazy"
-              className="aspect-[4/3] h-full w-full object-cover object-[50%_20%] lg:aspect-auto"
-            />
-            <div className="p-6 sm:p-10 lg:p-12">
-              <h2 className="display text-3xl sm:text-4xl">What we fix, and what it costs</h2>
-              <p className="mt-4 leading-relaxed text-white/75">
-                No hourly rate and no call-out fee on top. You pay one fixed price for the visit, finding the fault and the labour, at the start of the visit. If it needs a new part, we'll tell you the price first and only fit it if you say yes. If you'd rather not, you just pay the fixed price and that's it.
-              </p>
-              <dl className="mt-6 divide-y divide-white/15 border-t border-white/15">
-                {FIXED_PRICES.map(({ label, price }) => (
-                  <div key={label} className="flex items-baseline justify-between gap-4 py-4 last:pb-0">
-                    <dt className="text-white/85">{label}</dt>
-                    <dd className="display whitespace-nowrap text-3xl tabular-nums text-accent"><OfferPrice price={price} /></dd>
-                  </div>
-                ))}
-              </dl>
-            </div>
+          <div className="grid gap-5 lg:grid-cols-2 lg:items-end lg:gap-16">
+            <h2 className="display text-4xl leading-none sm:text-5xl lg:text-6xl lg:leading-none">What we fix, and what it costs</h2>
+            <p className="leading-relaxed">
+              No hourly rate and no call-out fee on top. You pay one fixed price for the visit, finding the fault and the labour, at the start of the visit. If it needs a new part, we'll tell you the price first and only fit it if you say yes. If you'd rather not, you just pay the fixed price and that's it.
+            </p>
           </div>
-          <ul className="mt-14 grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="mt-10 grid gap-3.5 sm:grid-cols-2 lg:mt-12 lg:grid-cols-3">
             {services.map((service) => (
-              <li key={service.title} className="flex flex-col">
-                <service.icon aria-hidden="true" strokeWidth={1.5} className="h-11 w-11 text-accent" />
+              <li key={service.title} className="flex flex-col rounded-xl bg-white p-6">
+                <service.icon aria-hidden="true" strokeWidth={1.5} className="h-12 w-12 text-accent" />
                 <h3 className="mt-4 text-2xl font-bold tracking-tight">{service.title}</h3>
-                <p className="mb-5 mt-2 leading-relaxed text-muted-foreground">{service.desc}</p>
-                <div className="mt-auto flex flex-wrap items-center gap-x-5 gap-y-3">
-                  <button
-                    type="button"
-                    onClick={() => setActiveService(service)}
-                    className="rounded-lg bg-[#15171b] px-5 py-3 text-sm font-bold text-white hover:bg-accent hover:text-accent-foreground focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
-                  >
-                    Book this repair
-                  </button>
+                <p className="mt-2 text-[15px] leading-relaxed text-muted-foreground">{service.desc}</p>
+                <p className="mb-5 mt-3 text-sm">
                   {service.pages.map((p) => (
-                    <a key={p.href} href={p.href} className="text-sm font-medium text-primary underline decoration-border underline-offset-4 hover:decoration-accent">
+                    <a key={p.href} href={p.href} className="font-medium underline decoration-border underline-offset-4 hover:decoration-accent">
                       {p.label}
                     </a>
                   ))}
-                </div>
+                </p>
+                <button
+                  type="button"
+                  onClick={() => setActiveService(service)}
+                  className="mt-auto w-full rounded-lg bg-[#15171b] px-5 py-3 text-[15px] font-bold text-white hover:bg-black focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
+                >
+                  Book this repair
+                </button>
               </li>
             ))}
           </ul>
-          <p className="mt-12 border-t border-border pt-6 text-sm text-muted-foreground">
+          <dl className="mt-3.5 grid divide-y divide-white/15 rounded-xl bg-[#15171b] text-white lg:grid-cols-3 lg:divide-x lg:divide-y-0">
+            {FIXED_PRICES.map(({ label, price }) => (
+              <div key={label} className="flex items-center justify-between gap-4 px-6 py-5 lg:py-6">
+                <dt className="max-w-36 leading-tight sm:max-lg:max-w-none">{label}</dt>
+                <dd className="display whitespace-nowrap text-3xl tabular-nums sm:text-4xl"><OfferPrice price={price} /></dd>
+              </div>
+            ))}
+          </dl>
+          <p className="mt-7 text-[15px]">
             We repair all major brands, including{" "}
             {["Bosch", "Hotpoint", "Samsung", "Beko", "LG", "Indesit"].map((b, i, a) => (
               <span key={b}>
-                <a href={`/brands/${b.toLowerCase()}`} className="font-medium text-foreground underline decoration-border underline-offset-4 hover:decoration-accent">{b}</a>
+                <a href={`/brands/${b.toLowerCase()}`} className="font-bold underline decoration-primary/40 underline-offset-4 hover:decoration-primary">{b}</a>
                 {i < a.length - 1 ? ", " : ""}
               </span>
             ))}
-            {" "}and <a href="/brands" className="font-medium text-foreground underline decoration-border underline-offset-4 hover:decoration-accent">more brands</a>.
+            {" "}and <a href="/brands" className="font-bold underline decoration-primary/40 underline-offset-4 hover:decoration-primary">more brands</a>.
           </p>
         </div>
       </section>
