@@ -83,13 +83,13 @@ export function Analytics() {
     <div
       role="dialog"
       aria-label="Cookie choice"
-      className="fixed inset-x-3 bottom-20 z-[60] rounded-xl border border-border bg-white p-4 text-sm shadow-xl lg:inset-x-0 lg:bottom-0 lg:flex lg:items-center lg:justify-center lg:gap-6 lg:rounded-none lg:border-x-0 lg:border-b-0 lg:py-3"
+      className="fixed inset-x-3 bottom-24 z-[60] mx-auto max-w-xl rounded-2xl border border-border bg-white p-4 text-sm shadow-xl lg:bottom-4"
     >
       <p className="leading-relaxed text-foreground">
         We'd like to use Google Analytics cookies to see how people find and use this site. Nothing is set unless you accept.{" "}
-        <a href="/privacy" className="font-medium text-accent-ink underline decoration-accent-ink/30 underline-offset-4 hover:decoration-accent-ink">Privacy notice</a>
+        <a href="/privacy" className="font-medium text-accent hover:underline">Privacy notice</a>
       </p>
-      <div className="mt-3 flex shrink-0 gap-2 lg:mt-0">
+      <div className="mt-3 flex gap-2">
         <button
           type="button"
           onClick={() => {

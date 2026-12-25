@@ -35,7 +35,7 @@ function AreasIndex() {
     >
       <LinkGrid title="Towns and areas" links={AREAS.map((a) => ({ href: `/areas/${a.slug}`, label: a.name }))} />
       <section className="mt-12">
-        <h2 className="display text-2xl sm:text-3xl">Postcodes we cover</h2>
+        <h2 className="display text-2xl">Postcodes we cover</h2>
         <p className="mt-2 text-sm text-muted-foreground">Plus everywhere in between, up to 50 miles from Stanwell (TW19).</p>
         <ul className="mt-4 flex flex-wrap gap-2">
           {AREAS.flatMap((a) => a.postcodes.map((pc) => ({ pc, a }))).map(({ pc, a }) => (

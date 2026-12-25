@@ -35,7 +35,7 @@ function PricingPage() {
       jsonLd={[]}
     >
       <section>
-        <h2 className="display text-2xl sm:text-3xl">What the price includes</h2>
+        <h2 className="display text-2xl">What the price includes</h2>
         <ul className="mt-4 list-disc space-y-2 pl-5 leading-relaxed text-muted-foreground">
           <li>The visit, finding the fault and the labour to fix it</li>
           <li>If a replacement part is needed, we will tell you the price and ask for your agreement before fitting it. Parts are charged separately. The fixed price is paid at the start of the visit. If you decide not to go ahead with a part, you only pay the fixed price.</li>

@@ -1,5 +1,6 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
-import { SeoPageLayout, LinkGrid, FaultList, PriceTable } from "@/components/SeoPageLayout";
+import { CheckCircle2 } from "lucide-react";
+import { SeoPageLayout, LinkGrid } from "@/components/SeoPageLayout";
 import { ExplodedWasher } from "@/components/ExplodedWasher";
 import { JobPhotoGallery } from "@/components/JobPhotoGallery";
 import { SERVICE_GALLERY, SERVICE_HERO } from "@/lib/job-photos";
@@ -57,41 +58,57 @@ function ServicePageView() {
       ))}
 
       <section className="mt-12">
-        <h2 className="display text-2xl sm:text-3xl">{page.name} repair prices</h2>
-        <PriceTable prices={page.prices} />
+        <h2 className="display text-2xl">{page.name} repair prices</h2>
+        <div className="mt-5 grid gap-3 sm:grid-cols-3">
+          {page.prices.map((p) => (
+            <div key={p.label} className="rounded-xl border border-border bg-card p-6">
+              <p className="text-3xl font-semibold">£{p.price}</p>
+              <p className="mt-1 text-sm text-muted-foreground">{p.label}</p>
+            </div>
+          ))}
+        </div>
         <p className="mt-3 text-sm text-muted-foreground">
           Covers the visit, diagnosis and labour. Parts are extra and agreed with you first.{" "}
-          <a href="/pricing" className="font-medium text-accent-ink underline decoration-accent-ink/30 underline-offset-4 hover:decoration-accent-ink">How our prices work</a>
+          <a href="/pricing" className="font-medium text-accent hover:underline">How our prices work</a>
         </p>
       </section>
 
       <section className="mt-12">
-        <h2 className="display text-2xl sm:text-3xl">Common {page.name.toLowerCase()} faults we fix</h2>
-        <FaultList faults={page.faults} />
+        <h2 className="display text-2xl">Common {page.name.toLowerCase()} faults we fix</h2>
+        <div className="mt-5 grid gap-4 sm:grid-cols-2">
+          {page.faults.map((f) => (
+            <div key={f.name} className="rounded-xl border border-border bg-card p-6">
+              <h3 className="flex items-center gap-2 font-semibold">
+                <CheckCircle2 className="h-4 w-4 text-accent" /> {f.name}
+              </h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{f.detail}</p>
+            </div>
+          ))}
+        </div>
       </section>
 
       {(SERVICE_GALLERY[page.slug]?.length ?? 0) > 1 && (
         <section className="mt-12">
-          <h2 className="display text-2xl sm:text-3xl">Photos from our {page.name.toLowerCase()} repairs</h2>
+          <h2 className="display text-2xl">Photos from our {page.name.toLowerCase()} repairs</h2>
           <JobPhotoGallery photos={SERVICE_GALLERY[page.slug]} className="mt-5" />
         </section>
       )}
 
       <section className="mt-12">
-        <h2 className="display text-2xl sm:text-3xl">Brands we repair</h2>
+        <h2 className="display text-2xl">Brands we repair</h2>
         <p className="mt-3 leading-relaxed text-muted-foreground">
           We repair {page.name.toLowerCase()}s from all major brands, including {page.brands.join(", ")}.
         </p>
       </section>
 
-      <section className="mt-12 rounded-xl border border-accent/30 bg-accent/5 p-6">
+      <section className="mt-12 rounded-2xl border border-accent/30 bg-accent/5 p-6">
         <h2 className="text-xl font-semibold tracking-tight">{page.tips.heading}</h2>
         <p className="mt-2 leading-relaxed text-muted-foreground">{page.tips.body}</p>
       </section>
 
       {page.slug === "washing-machine-repair" && (
         <section className="mt-12">
-          <h2 className="display text-2xl sm:text-3xl">Common washing machine faults, part by part</h2>
+          <h2 className="display text-2xl">Common washing machine faults, part by part</h2>
           <div className="mt-6"><ExplodedWasher /></div>
         </section>
       )}

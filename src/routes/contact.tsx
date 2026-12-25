@@ -61,16 +61,16 @@ function ContactPage() {
             <span className="grid h-11 w-11 place-items-center rounded-xl bg-primary text-primary-foreground">
               <Icon className="h-5 w-5" />
             </span>
-            <span className="min-w-0">
+            <span>
               <span className="block text-sm text-muted-foreground">{label}</span>
-              <span className="block font-semibold [overflow-wrap:anywhere]">{value}</span>
+              <span className="block font-semibold">{value}</span>
             </span>
           </a>
         ))}
       </section>
 
       <section className="mt-12">
-        <h2 className="flex items-center gap-2 display text-2xl sm:text-3xl">
+        <h2 className="flex items-center gap-2 display text-2xl">
           <MapPin className="h-5 w-5 text-accent" /> Where we work
         </h2>
         <div className="mt-4 space-y-4 leading-relaxed text-muted-foreground">
@@ -80,8 +80,8 @@ function ContactPage() {
             We're a mobile service, so there's no shop to visit; we come to you.
           </p>
           <p>
-            <a href="/areas" className="font-medium text-accent-ink underline decoration-accent-ink/30 underline-offset-4 hover:decoration-accent-ink">See all the areas we cover</a> or{" "}
-            <a href="/#contact" className="font-medium text-accent-ink underline decoration-accent-ink/30 underline-offset-4 hover:decoration-accent-ink">check your postcode</a>.
+            <a href="/areas" className="font-medium text-accent hover:underline">See all the areas we cover</a> or{" "}
+            <a href="/#contact" className="font-medium text-accent hover:underline">check your postcode</a>.
           </p>
         </div>
       </section>
