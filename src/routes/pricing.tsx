@@ -51,7 +51,7 @@ function PricingPage() {
         <ul className="mt-4 list-disc space-y-2 pl-5 leading-relaxed text-muted-foreground">
           <li>Extra labour on bigger or more complex jobs. We tell you the price first, and only start if you agree.</li>
           <li>Replacement parts. We tell you the price first, and only fit a part if you agree.</li>
-          <li>Repairs to a different fault, or a warranty return visit. Each is charged at the fixed price.</li>
+          <li>Repairs to a different fault. Each is charged at the fixed price.</li>
         </ul>
         <p className="mt-4 leading-relaxed text-muted-foreground">
           If you decide not to go ahead with a part or extra labour, you only pay the fixed price.

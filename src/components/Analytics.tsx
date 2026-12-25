@@ -126,7 +126,7 @@ export function Analytics() {
             saveConsent("denied");
             setAsk(false);
           }}
-          className="rounded-lg border border-border px-4 py-2 font-semibold text-foreground"
+          className="rounded-lg bg-primary px-4 py-2 font-semibold text-primary-foreground"
         >
           Reject
         </button>

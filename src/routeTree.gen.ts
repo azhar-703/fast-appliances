@@ -12,11 +12,14 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ServiceRouteImport } from './routes/$service'
 import { Route as AboutRouteImport } from './routes/about'
+import { Route as CancellationRouteImport } from './routes/cancellation'
+import { Route as ComplaintsRouteImport } from './routes/complaints'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as FaqsRouteImport } from './routes/faqs'
 import { Route as GuaranteeRouteImport } from './routes/guarantee'
 import { Route as PricingRouteImport } from './routes/pricing'
 import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as TermsRouteImport } from './routes/terms'
 import { Route as ServiceAreaRouteImport } from './routes/$service_.$area'
 import { Route as AreasIndexRouteImport } from './routes/areas/index'
 import { Route as AreasAreaRouteImport } from './routes/areas/$area'
@@ -42,6 +45,16 @@ const AboutRoute = AboutRouteImport.update({
   path: '/about',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CancellationRoute = CancellationRouteImport.update({
+  id: '/cancellation',
+  path: '/cancellation',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ComplaintsRoute = ComplaintsRouteImport.update({
+  id: '/complaints',
+  path: '/complaints',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ContactRoute = ContactRouteImport.update({
   id: '/contact',
   path: '/contact',
@@ -65,6 +78,11 @@ const PricingRoute = PricingRouteImport.update({
 const PrivacyRoute = PrivacyRouteImport.update({
   id: '/privacy',
   path: '/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TermsRoute = TermsRouteImport.update({
+  id: '/terms',
+  path: '/terms',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ServiceAreaRoute = ServiceAreaRouteImport.update({
@@ -117,11 +135,14 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/$service': typeof ServiceRoute
   '/about': typeof AboutRoute
+  '/cancellation': typeof CancellationRoute
+  '/complaints': typeof ComplaintsRoute
   '/contact': typeof ContactRoute
   '/faqs': typeof FaqsRoute
   '/guarantee': typeof GuaranteeRoute
   '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
+  '/terms': typeof TermsRoute
   '/$service/$area': typeof ServiceAreaRoute
   '/areas/$area': typeof AreasAreaRoute
   '/blog/$post': typeof BlogPostRoute
@@ -136,11 +157,14 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/$service': typeof ServiceRoute
   '/about': typeof AboutRoute
+  '/cancellation': typeof CancellationRoute
+  '/complaints': typeof ComplaintsRoute
   '/contact': typeof ContactRoute
   '/faqs': typeof FaqsRoute
   '/guarantee': typeof GuaranteeRoute
   '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
+  '/terms': typeof TermsRoute
   '/$service/$area': typeof ServiceAreaRoute
   '/areas/$area': typeof AreasAreaRoute
   '/blog/$post': typeof BlogPostRoute
@@ -156,11 +180,14 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/$service': typeof ServiceRoute
   '/about': typeof AboutRoute
+  '/cancellation': typeof CancellationRoute
+  '/complaints': typeof ComplaintsRoute
   '/contact': typeof ContactRoute
   '/faqs': typeof FaqsRoute
   '/guarantee': typeof GuaranteeRoute
   '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
+  '/terms': typeof TermsRoute
   '/$service_/$area': typeof ServiceAreaRoute
   '/areas/$area': typeof AreasAreaRoute
   '/blog/$post': typeof BlogPostRoute
@@ -177,11 +204,14 @@ export interface FileRouteTypes {
     | '/'
     | '/$service'
     | '/about'
+    | '/cancellation'
+    | '/complaints'
     | '/contact'
     | '/faqs'
     | '/guarantee'
     | '/pricing'
     | '/privacy'
+    | '/terms'
     | '/$service/$area'
     | '/areas/$area'
     | '/blog/$post'
@@ -196,11 +226,14 @@ export interface FileRouteTypes {
     | '/'
     | '/$service'
     | '/about'
+    | '/cancellation'
+    | '/complaints'
     | '/contact'
     | '/faqs'
     | '/guarantee'
     | '/pricing'
     | '/privacy'
+    | '/terms'
     | '/$service/$area'
     | '/areas/$area'
     | '/blog/$post'
@@ -215,11 +248,14 @@ export interface FileRouteTypes {
     | '/'
     | '/$service'
     | '/about'
+    | '/cancellation'
+    | '/complaints'
     | '/contact'
     | '/faqs'
     | '/guarantee'
     | '/pricing'
     | '/privacy'
+    | '/terms'
     | '/$service_/$area'
     | '/areas/$area'
     | '/blog/$post'
@@ -235,11 +271,14 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   ServiceRoute: typeof ServiceRoute
   AboutRoute: typeof AboutRoute
+  CancellationRoute: typeof CancellationRoute
+  ComplaintsRoute: typeof ComplaintsRoute
   ContactRoute: typeof ContactRoute
   FaqsRoute: typeof FaqsRoute
   GuaranteeRoute: typeof GuaranteeRoute
   PricingRoute: typeof PricingRoute
   PrivacyRoute: typeof PrivacyRoute
+  TermsRoute: typeof TermsRoute
   ServiceAreaRoute: typeof ServiceAreaRoute
   AreasAreaRoute: typeof AreasAreaRoute
   BlogPostRoute: typeof BlogPostRoute
@@ -272,6 +311,20 @@ declare module '@tanstack/react-router' {
       path: '/about'
       fullPath: '/about'
       preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cancellation': {
+      id: '/cancellation'
+      path: '/cancellation'
+      fullPath: '/cancellation'
+      preLoaderRoute: typeof CancellationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/complaints': {
+      id: '/complaints'
+      path: '/complaints'
+      fullPath: '/complaints'
+      preLoaderRoute: typeof ComplaintsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/contact': {
@@ -307,6 +360,13 @@ declare module '@tanstack/react-router' {
       path: '/privacy'
       fullPath: '/privacy'
       preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/terms': {
+      id: '/terms'
+      path: '/terms'
+      fullPath: '/terms'
+      preLoaderRoute: typeof TermsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/$service_/$area': {
@@ -379,11 +439,14 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   ServiceRoute: ServiceRoute,
   AboutRoute: AboutRoute,
+  CancellationRoute: CancellationRoute,
+  ComplaintsRoute: ComplaintsRoute,
   ContactRoute: ContactRoute,
   FaqsRoute: FaqsRoute,
   GuaranteeRoute: GuaranteeRoute,
   PricingRoute: PricingRoute,
   PrivacyRoute: PrivacyRoute,
+  TermsRoute: TermsRoute,
   ServiceAreaRoute: ServiceAreaRoute,
   AreasAreaRoute: AreasAreaRoute,
   BlogPostRoute: BlogPostRoute,

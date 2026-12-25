@@ -665,6 +665,7 @@ type BookingData = {
   email: string;
   day: "today" | "tomorrow" | "";
   time: string;
+  startNow: boolean;
 };
 const EMPTY: BookingData = {
   appliance: "",
@@ -680,6 +681,7 @@ const EMPTY: BookingData = {
   email: "",
   day: "",
   time: "",
+  startNow: false,
 };
 // Emails a booking to the business inbox through Web3Forms. Never throws: the customer still
 // gets the WhatsApp / text / email buttons if this fails.
@@ -790,7 +792,7 @@ function BookingDialog({
       data.name.trim() &&
       /^[0-9+\s()-]{7,}$/.test(data.phone.trim()) &&
       /^\S+@\S+\.\S+$/.test(data.email.trim())) ||
-    (step === 4 && data.day && data.time);
+    (step === 4 && data.day && data.time && data.startNow);
   const submit = async (e: FormEvent) => {
     e.preventDefault();
     if (!canNext || !service || submitting) return;
@@ -886,6 +888,7 @@ function BookingDialog({
         ...(xmasOfferOn() && data.installType
           ? [`Christmas offer: £${XMAS_DISCOUNT} off (£${Number(service.pricing[data.installType as InstallOption]) - XMAS_DISCOUNT} instead of £${service.pricing[data.installType as InstallOption]})`]
           : []),
+        "Terms: customer asked for the visit within the 14-day cancellation period",
       ].join("\n")
     : "";
   const buildSubject = (ref: string) =>
@@ -1173,8 +1176,22 @@ function BookingDialog({
                 </div>
               )}
               {step === 4 && (
+                <label className="flex cursor-pointer items-start gap-3 text-sm leading-relaxed">
+                  <input
+                    type="checkbox"
+                    required
+                    checked={data.startNow}
+                    onChange={(e) => update("startNow", e.target.checked)}
+                    className="mt-1 h-5 w-5 shrink-0 accent-primary"
+                  />
+                  <span>
+                    Please visit on the day I've chosen, within my 14-day cancellation period. If I cancel after work starts, I pay for what's been done. I can't cancel once the repair is finished.
+                  </span>
+                </label>
+              )}
+              {step === 4 && (
                 <p className="text-xs text-muted-foreground">
-                  We only use your details to arrange and carry out your repair. <a href="/privacy" target="_blank" rel="noopener" className="underline underline-offset-2 hover:text-foreground">Privacy notice</a>
+                  By booking you agree to our <a href="/terms" target="_blank" rel="noopener" className="underline underline-offset-2 hover:text-foreground">terms</a> and <a href="/cancellation" target="_blank" rel="noopener" className="underline underline-offset-2 hover:text-foreground">cancellation policy</a>. We only use your details to arrange and carry out your repair. <a href="/privacy" target="_blank" rel="noopener" className="underline underline-offset-2 hover:text-foreground">Privacy notice</a>
                 </p>
               )}
               <div className="flex items-center justify-between gap-2 pt-2">

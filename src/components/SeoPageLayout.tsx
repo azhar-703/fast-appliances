@@ -284,7 +284,10 @@ export function SiteFooter() {
             © {new Date().getFullYear()} Fast Appliances Repair 4U Ltd. Registered in England and Wales, company no. 14722203.
             Registered office: Suite 203 Crown House, North Circular Road, London NW10 7NP.
           </p>
-          <ul className="flex shrink-0 gap-6 font-semibold">
+          <ul className="flex flex-wrap gap-x-6 gap-y-3 font-semibold lg:shrink-0">
+            <li><a href="/terms" className="underline-offset-4 hover:underline">Terms</a></li>
+            <li><a href="/cancellation" className="underline-offset-4 hover:underline">Cancelling</a></li>
+            <li><a href="/complaints" className="underline-offset-4 hover:underline">Complaints</a></li>
             <li><a href="/privacy" className="underline-offset-4 hover:underline">Privacy notice</a></li>
             <li><a href="/privacy#cookies" className="underline-offset-4 hover:underline">Cookies</a></li>
           </ul>

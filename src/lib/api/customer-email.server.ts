@@ -7,6 +7,28 @@ const BUSINESS_EMAIL = "fastappliancesrepair4u@gmail.com";
 const PHONE_DISPLAY = "07827 045534";
 const PHONE_TEL = "+447827045534";
 
+const SITE = "https://www.fastappliancesrepair.co.uk";
+const COMPANY =
+  "Fast Appliances Repair 4U Ltd. Registered in England and Wales, company no. 14722203. Registered office: Suite 203 Crown House, North Circular Road, London, NW10 7NP.";
+
+// The law says customers must get their cancellation rights in writing, not only as a link.
+const CANCELLATION = [
+  "You can cancel free of charge at any time before the engineer arrives. If you booked as a consumer, you can also cancel within 14 days of the day we confirm your booking, without giving a reason. Tell us by phone, message, email or post.",
+  "You asked us to visit within those 14 days. If you cancel after work has started, you pay for what we've already done. You can't cancel once the repair is finished.",
+  "If you agree to a part or extra work during the visit, that has its own 14 days. If you change your mind before a part is fitted, we refund what you paid for it. We pay refunds within 14 days, by the same payment method, with no fee.",
+  "By law, we must do the work with reasonable care and skill, and parts must be of satisfactory quality. If they aren't, we put it right free of charge. Parts we fit also have a 60-day warranty.",
+];
+const CANCEL_FORM = [
+  `To Fast Appliances Repair 4U Ltd, Suite 203 Crown House, North Circular Road, London, NW10 7NP, ${BUSINESS_EMAIL}:`,
+  "I/We* hereby give notice that I/We* cancel my/our* contract of sale of the following goods*/for the supply of the following service*:",
+  "Ordered on*/received on*:",
+  "Name of consumer(s):",
+  "Address of consumer(s):",
+  "Signature of consumer(s) (only if this form is sent on paper):",
+  "Date:",
+  "* Delete as appropriate.",
+];
+
 export type CustomerConfirmation = {
   ref: string;
   customerName: string;
@@ -79,9 +101,18 @@ export async function sendCustomerConfirmation(b: CustomerConfirmation): Promise
     "We'll call you to confirm your time slot. Parts are priced separately and only fitted if you agree.",
     `Need to change or cancel? Call ${PHONE_DISPLAY} or reply to this email with your job reference.`,
     "",
-    "Fast Appliances Repair 4U",
+    "YOUR RIGHT TO CANCEL",
+    ...CANCELLATION,
+    "",
+    "Cancellation form (you don't have to use it)",
+    ...CANCEL_FORM,
+    "",
+    `Terms: ${SITE}/terms`,
+    `Complaints: ${SITE}/complaints`,
+    `Privacy notice: ${SITE}/privacy`,
+    "",
     PHONE_DISPLAY,
-    "fastappliancesrepair.co.uk",
+    COMPANY,
   ].join("\n");
   const html = `<div style="font-family:Arial,sans-serif;font-size:15px;color:#111;max-width:560px">
 <h2 style="margin:0 0 8px">Thanks for your booking, ${esc(firstName)}</h2>
@@ -92,7 +123,14 @@ export async function sendCustomerConfirmation(b: CustomerConfirmation): Promise
     .join("")}</table>
 <p>We'll call you to confirm your time slot. Parts are priced separately and only fitted if you agree.</p>
 <p>Need to change or cancel? Call <a href="tel:${PHONE_TEL}">${PHONE_DISPLAY}</a> or reply to this email with your job reference.</p>
-<p style="color:#555;margin-top:24px">Fast Appliances Repair 4U<br>${PHONE_DISPLAY}<br><a href="https://fastappliancesrepair.co.uk">fastappliancesrepair.co.uk</a></p>
+<h3 style="margin:28px 0 8px;font-size:16px">Your right to cancel</h3>
+${CANCELLATION.map((p) => `<p style="font-size:14px;margin:0 0 10px">${esc(p)}</p>`).join("")}
+<div style="font-size:13px;color:#333;background:#f4f4f5;border-radius:8px;padding:12px 16px;margin:16px 0">
+<p style="margin:0 0 8px"><strong>Cancellation form</strong> (you don't have to use it)</p>
+${CANCEL_FORM.map((p) => `<p style="margin:0 0 8px">${esc(p)}</p>`).join("")}
+</div>
+<p style="font-size:14px"><a href="${SITE}/terms">Terms</a> | <a href="${SITE}/complaints">Complaints</a> | <a href="${SITE}/privacy">Privacy notice</a></p>
+<p style="color:#555;font-size:13px;margin-top:20px">${PHONE_DISPLAY}<br><a href="${SITE}">www.fastappliancesrepair.co.uk</a><br>${esc(COMPANY)}</p>
 </div>`;
 
   try {

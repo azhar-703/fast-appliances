@@ -49,7 +49,7 @@ const GROUPS: FaqGroup[] = [
   {
     title: "After the repair",
     faqs: [
-      { q: "What does the 60-day warranty cover?", a: "Any part we fit. If it fails within 60 days, we replace the part free of charge. Labour for the return visit is charged at our usual fixed price. This does not affect your statutory rights." },
+      { q: "What does the 60-day warranty cover?", a: "Any part we fit. If it fails within 60 days, we replace it free of charge, including the return visit and labour. This does not affect your statutory rights." },
       { q: "What if a different fault appears?", a: "A new, unrelated fault is a new repair, charged at our usual fixed price." },
       { q: "What if I'm not happy with the repair?", a: `Tell us straight away on ${PHONE_DISPLAY}. We aim to reply the same day and put things right.` },
       { q: "Are you insured?", a: "Yes. We have public liability cover." },
