@@ -205,7 +205,7 @@ const BOOK_SLUG_TO_SERVICE: Record<string, string> = {
 const steps = [
   { n: "01", title: "Call us or book online", desc: "Tell us what the appliance is and what it's doing. That's all we need to get started." },
   { n: "02", title: "We come out today or tomorrow", desc: "You get a time slot, not an all-day wait. Call before 9pm for a same-day visit." },
-  { n: "03", title: "We fix it there and then", desc: "Most repairs are done on the first visit, and the work is covered for 60 days." },
+  { n: "03", title: "We fix it there and then", desc: "Most repairs are done on the first visit, and any part we fit is covered for 60 days." },
 ];
 const reviews = [
   // Copied word for word from our Google Business Profile reviews (December 2026).
@@ -279,7 +279,7 @@ function Index() {
             </h1>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-primary-foreground/80">
               We're a local repair company in Stanwell. We fix washing machines, fridges, ovens and
-              dishwashers in Staines, Ashford, Hayes and across West London. One fixed price, and every repair has a 60-day warranty.
+              dishwashers in Staines, Ashford, Hayes and across West London. One fixed price, and any part we fit has a 60-day warranty.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-3">
               <a
@@ -421,8 +421,9 @@ function Index() {
           <p className="mt-2 text-muted-foreground">
             We're based in <a href="/areas/stanwell" className="font-medium text-foreground underline underline-offset-2 hover:text-accent">Stanwell</a>, close to{" "}
             <a href="/areas/staines-upon-thames" className="font-medium text-foreground underline underline-offset-2 hover:text-accent">Staines-upon-Thames</a>,{" "}
-            <a href="/areas/ashford" className="font-medium text-foreground underline underline-offset-2 hover:text-accent">Ashford</a> and{" "}
-            <a href="/areas/feltham-hounslow" className="font-medium text-foreground underline underline-offset-2 hover:text-accent">Feltham and Hounslow</a>, and cover West London, Surrey, Berkshire and Buckinghamshire, out as far as Reading and High Wycombe.
+            <a href="/areas/ashford" className="font-medium text-foreground underline underline-offset-2 hover:text-accent">Ashford</a>,{" "}
+            <a href="/areas/feltham-hounslow" className="font-medium text-foreground underline underline-offset-2 hover:text-accent">Feltham</a> and{" "}
+            <a href="/areas/hounslow" className="font-medium text-foreground underline underline-offset-2 hover:text-accent">Hounslow</a>, and cover West London, Surrey, Berkshire and Buckinghamshire, out as far as Reading and High Wycombe.
           </p>
           <ul className="mt-6 flex flex-wrap gap-2">
             {AREA_PAGES.map((a) => (
@@ -489,7 +490,7 @@ function Index() {
             <h2 className="display text-4xl sm:text-5xl">Need it fixed today?</h2>
             <p className="mt-4 max-w-xl text-lg text-primary-foreground/80">
               Call before 9pm and we'll do our best to get someone out the same day. You'll know the price before we
-              start, and the repair is covered for 60 days.
+              start, and any part we fit is covered for 60 days.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <a href={PHONE_TEL} className="inline-flex items-center gap-2.5 rounded-lg bg-accent px-6 py-4 text-base font-bold text-accent-foreground">
@@ -1240,7 +1241,7 @@ function DetailsView({ service, onBook }: { service: Service; onBook: () => void
           {[
             "No hidden extras",
             "Parts priced separately, only fitted if you say yes",
-            "60-day repair warranty",
+            "60-day parts warranty",
             "Same day if you book before 9pm, or next day",
           ].map((p) => (
             <li key={p} className="flex items-start gap-2 text-muted-foreground">

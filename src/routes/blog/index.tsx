@@ -1,12 +1,13 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
-import { SeoPageLayout } from "@/components/SeoPageLayout";
-import { SITE_URL, findArea } from "@/lib/seo-pages";
-import { BLOG_POSTS } from "@/lib/blog-posts";
+import { SeoPageLayout, LinkGrid } from "@/components/SeoPageLayout";
+import { SITE_URL } from "@/lib/seo-pages";
+import { GUIDES } from "@/lib/seo-brands";
+import { BLOG_POSTS, isSeasonal, type BlogPost } from "@/lib/blog-posts";
 
-const TITLE = "Oven & Cooker Repair Blog: Christmas Tips | Fast Appliances";
+const TITLE = "Appliance Repair Advice & Fault Guides | Fast Appliances";
 const DESCRIPTION =
-  "Festive oven and cooker advice from our engineers for every town we cover, from Staines and Ashford to Reading, Watford and Guildford.";
+  "Plain advice from our repair engineers: fault guides for washing machines, fridges, ovens, dishwashers and dryers, plus oven and cooker tips.";
 
 export const Route = createFileRoute("/blog/")({
   head: () => ({
@@ -22,25 +23,18 @@ export const Route = createFileRoute("/blog/")({
   component: BlogIndex,
 });
 
-function BlogIndex() {
+function PostGrid({ title, posts }: { title: string; posts: BlogPost[] }) {
   return (
-    <SeoPageLayout
-      h1="Festive oven and cooker advice, town by town"
-      lead="Christmas is the busiest week of the year for ovens. Our engineers have written a practical guide for every area we cover, each one on a different fault or question we get asked."
-      crumbs={[{ name: "Blog", href: "/blog" }]}
-      faqs={[]}
-      jsonLd={[]}
-      bookHref="/?book=oven-cooker-repair"
-    >
-      <div className="grid gap-4 sm:grid-cols-2">
-        {BLOG_POSTS.map((p) => (
+    <section className="mt-12">
+      <h2 className="display text-2xl">{title}</h2>
+      <div className="mt-5 grid gap-4 sm:grid-cols-2">
+        {posts.map((p) => (
           <a
             key={p.slug}
             href={`/blog/${p.slug}`}
             className="group flex flex-col rounded-xl border border-border bg-card p-5 transition-colors hover:border-primary/40"
           >
-            <span className="text-xs font-medium uppercase tracking-wide text-accent">{findArea(p.area)?.name}</span>
-            <span className="mt-1 font-semibold leading-snug">{p.h1}</span>
+            <span className="font-semibold leading-snug">{p.h1}</span>
             <span className="mt-2 line-clamp-2 text-sm text-muted-foreground">{p.description}</span>
             <span className="mt-3 flex items-center gap-1 text-sm font-medium text-accent">
               Read <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
@@ -48,6 +42,25 @@ function BlogIndex() {
           </a>
         ))}
       </div>
+    </section>
+  );
+}
+
+function BlogIndex() {
+  return (
+    <SeoPageLayout
+      h1="Appliance repair advice from our engineers"
+      lead="Start with a fault guide if something has stopped working. Below those you'll find our oven and cooker articles."
+      crumbs={[{ name: "Blog", href: "/blog" }]}
+      faqs={[]}
+      jsonLd={[]}
+    >
+      <LinkGrid
+        title="Fault guides"
+        links={GUIDES.map((g) => ({ href: `/guides/${g.slug}`, label: g.h1.split(":")[0] }))}
+      />
+      <PostGrid title="Oven and cooker advice" posts={BLOG_POSTS.filter((p) => !isSeasonal(p))} />
+      <PostGrid title="Christmas cooking" posts={BLOG_POSTS.filter(isSeasonal)} />
     </SeoPageLayout>
   );
 }

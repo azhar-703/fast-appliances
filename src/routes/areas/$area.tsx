@@ -3,6 +3,7 @@ import { MapPin } from "lucide-react";
 import { SeoPageLayout, LinkGrid } from "@/components/SeoPageLayout";
 import { findPostForArea } from "@/lib/blog-posts";
 import { GUIDES } from "@/lib/seo-brands";
+import { withLinks } from "@/lib/with-links";
 import { AREAS, PROVIDER_REF, SERVICES, SITE_URL, comboHref, findArea, isComboPage } from "@/lib/seo-pages";
 
 export const Route = createFileRoute("/areas/$area")({
@@ -77,7 +78,9 @@ function AreaPageView() {
       {page.more?.map((s) => (
         <section key={s.heading} className="mt-12">
           <h2 className="display text-2xl">{s.heading}</h2>
-          <p className="mt-3 leading-relaxed text-muted-foreground">{s.body}</p>
+          {[s.body].flat().map((p) => (
+            <p key={p} className="mt-3 leading-relaxed text-muted-foreground">{withLinks(p)}</p>
+          ))}
         </section>
       ))}
 
@@ -110,14 +113,15 @@ function AreaPageView() {
           ))}
         </div>
         <p className="mt-3 text-sm text-muted-foreground">
-          Our fixed price covers the visit, diagnosis and labour. If a replacement part is needed, we will tell you the price and ask for your agreement before fitting it. Parts are charged separately. The fixed price is paid at the start of the visit. If you decide not to go ahead with a part, you only pay the fixed price. All repairs carry a 60-day warranty on parts.
+          Covers the visit, diagnosis and labour. Parts are extra and agreed with you first.{" "}
+          <a href="/pricing" className="font-medium text-accent hover:underline">How our prices work</a>
         </p>
       </section>
 
       <LinkGrid
         title={`Appliances we repair in ${page.short}`}
         links={SERVICES.map((s) => ({
-          href: isComboPage(s.slug, page.slug) ? comboHref(s.slug, page.slug) : `/${s.slug}`,
+          href: isComboPage(s.slug, page.comboSlug ?? page.slug) ? comboHref(s.slug, page.comboSlug ?? page.slug) : `/${s.slug}`,
           label: `${s.name} repair ${page.short}`,
         }))}
       />

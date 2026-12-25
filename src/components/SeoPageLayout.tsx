@@ -151,7 +151,7 @@ export function SeoPageLayout({
           <div className="mx-auto max-w-5xl rounded-xl bg-primary p-8 text-primary-foreground sm:p-10">
             <h2 className="display text-3xl sm:text-4xl">Get it fixed today.</h2>
             <p className="mt-3 max-w-xl text-primary-foreground/75">
-              Call before 9pm for a same-day visit. Fixed price agreed upfront, and every repair backed for 60 days.
+              Call before 9pm for a same-day visit. Fixed price agreed upfront, and any part we fit is covered for 60 days.
             </p>
             <a
               href={PHONE_TEL}
