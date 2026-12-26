@@ -4,6 +4,7 @@ import { SeoPageLayout, LinkGrid } from "@/components/SeoPageLayout";
 import { BUSINESS_ID, SITE_URL, findService } from "@/lib/seo-pages";
 import { GUIDES, findGuide } from "@/lib/seo-brands";
 import { withLinks } from "@/lib/with-links";
+import { SERVICE_HERO } from "@/lib/job-photos";
 
 export const Route = createFileRoute("/guides/$guide")({
   loader: ({ params }) => {
@@ -54,6 +55,8 @@ function GuidePageView() {
       faqs={page.faqs}
       jsonLd={[articleLd]}
       bookHref={`/?book=${page.service}`}
+      heroImage={SERVICE_HERO[page.service]?.src}
+      heroAlt={SERVICE_HERO[page.service] && `${SERVICE_HERO[page.service].alt}, from one of our jobs`}
     >
       <p className="mb-6 text-sm text-muted-foreground">Written by Muhammad Azhar Iqbal, Fast Appliances Repair 4U Ltd</p>
       {page.safety && (
@@ -73,7 +76,7 @@ function GuidePageView() {
       <section className="mt-12 rounded-xl border border-accent/30 bg-accent/5 p-6">
         <h2 className="text-xl font-semibold tracking-tight">Still not working?</h2>
         <p className="mt-2 leading-relaxed text-muted-foreground">
-          Our local engineers can usually visit the same day if you call before 9pm. Fixed price from £75, 60-day warranty.{" "}
+          Our local engineers can usually visit the same day if you call before 9pm. Fixed price from £75, 60-day parts warranty.{" "}
           {service && (
             <a href={`/${service.slug}`} className="font-medium text-accent-ink underline decoration-accent-ink/30 underline-offset-4 hover:decoration-accent-ink">
               See {service.name.toLowerCase()} repair
