@@ -4,7 +4,7 @@ import { SERVICES, SITE_URL, PHONE_DISPLAY } from "@/lib/seo-pages";
 
 const TITLE = "Appliance Repair Prices | £75 Fixed Price | Staines";
 const DESCRIPTION =
-  "Fixed appliance repair prices: £75 freestanding, £90 integrated, £110 American-style fridge freezers. Same price in every town, 60-day warranty.";
+  "Fixed appliance repair prices: £75 freestanding, £90 integrated, £110 American-style fridge freezers. Same price in every town, 60-day parts warranty.";
 
 export const Route = createFileRoute("/pricing")({
   head: () => ({

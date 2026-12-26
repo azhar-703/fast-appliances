@@ -65,7 +65,7 @@ function PrivacyPage() {
         <p>When you book online, we collect your name, phone number, email address, home address and postcode, the appliance, its brand, model number and fault, whether it is freestanding or built-in, and the day and time you choose.</p>
         <p>If you use the form on our contact page, we receive your name, email address and message, and your phone number and postcode if you give them.</p>
         <p>If you call, text, WhatsApp or email us, we receive the details you send, such as your number and messages.</p>
-        <p>When our engineer visits, we record the fault, the work done and any parts fitted, so we can honour the 60-day warranty.</p>
+        <p>When our engineer visits, we record the fault, the work done and any parts fitted, so we can honour the 60-day parts warranty.</p>
       </Section>
 
       <Section title="Why we use it">
@@ -81,12 +81,13 @@ function PrivacyPage() {
       <Section title="Who else handles it">
         <ul className="list-disc space-y-2 pl-5">
           <li>Online bookings are stored securely with our database provider, Supabase.</li>
+          <li>For the <a href="/track" className="text-accent-ink underline decoration-accent-ink/30 underline-offset-4 hover:decoration-accent-ink">Track your repair</a> page we also store your job reference, postcode, appliance, visit time and repair stage there. The page never shows your name, address or phone number. We delete this about 90 days after its last update.</li>
           <li>Booking details are emailed to us through Web3Forms, a form-to-email service.</li>
           <li>Your booking confirmation, with your job reference, is emailed to you from our Gmail account, so Google handles your name, email address and booking details. If Web3Forms is unavailable, your booking is also sent to us through Gmail.</li>
           <li>Messages from our contact page are emailed to us through Gmail.</li>
           <li>The website is hosted by Hostinger.</li>
           <li>
-            The postcode checker sends the postcode you type to postcodes.io to work out the distance. The coverage map
+            The postcode checker and the booking form send the postcode you type to postcodes.io, to work out the distance and check it is a real postcode. The coverage map
             is loaded from OpenStreetMap, which receives your IP address.
           </li>
           <li>If you contact us by WhatsApp, your messages are handled under WhatsApp's own privacy terms.</li>

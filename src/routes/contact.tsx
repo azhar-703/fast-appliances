@@ -29,6 +29,13 @@ const METHODS = [
   { icon: Mail, label: "Email", value: EMAIL, href: `mailto:${EMAIL}` },
 ];
 
+const READY = [
+  { title: "The appliance", text: "The make, and the model number if you can find it. A photo of the label on WhatsApp is easiest." },
+  { title: "What it's doing", text: "For example: won't drain, not heating, leaking, or the code on the display." },
+  { title: "Built in or freestanding", text: "A built-in appliance sits behind a kitchen door or inside a unit. The price is £90 rather than £75." },
+  { title: "Your postcode and best time", text: "Tell us about parking, stairs or a door code too, so the engineer can get straight to work." },
+];
+
 function ContactPage() {
   return (
     <SeoPageLayout
@@ -67,6 +74,25 @@ function ContactPage() {
             </span>
           </a>
         ))}
+      </section>
+
+      <section className="mt-14 lg:mt-16">
+        <h2 className="display text-3xl sm:text-4xl">Already booked?</h2>
+        <p className="mt-3 leading-relaxed text-muted-foreground">
+          <a href="/track" className="font-medium text-accent-ink underline decoration-accent-ink/30 underline-offset-4 hover:decoration-accent-ink">Track your repair</a> with your job reference and postcode.
+        </p>
+      </section>
+
+      <section className="mt-14 lg:mt-16">
+        <h2 className="display text-3xl sm:text-4xl">What to have ready</h2>
+        <ul className="mt-6 grid gap-x-12 sm:grid-cols-2">
+          {READY.map((r) => (
+            <li key={r.title} className="border-t-2 border-primary py-5">
+              <h3 className="text-lg font-bold">{r.title}</h3>
+              <p className="mt-1.5 leading-relaxed text-muted-foreground">{r.text}</p>
+            </li>
+          ))}
+        </ul>
       </section>
 
       <section className="mt-14 lg:mt-16">

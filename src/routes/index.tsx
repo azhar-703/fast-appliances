@@ -116,13 +116,13 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "Same-day appliance repair in Staines, Ashford, Stanwell, Hayes and West London. Washers, fridges, ovens, dishwashers. £75 fixed price, 60-day warranty.",
+          "Same-day appliance repair in Staines, Ashford, Stanwell, Hayes and West London. Washers, fridges, ovens, dishwashers. £75 fixed price, 60-day parts warranty.",
       },
       { property: "og:title", content: "Appliance Repair Staines & Ashford | Same-Day Engineers" },
       {
         property: "og:description",
         content:
-          "Same-day appliance repair in Staines, Ashford, Stanwell, Hayes & West London. £75 fixed price, 60-day warranty. Call 07827 045534.",
+          "Same-day appliance repair in Staines, Ashford, Stanwell, Hayes & West London. £75 fixed price, 60-day parts warranty. Call 07827 045534.",
       },
       { property: "og:url", content: SITE_URL },
     ],
@@ -344,7 +344,7 @@ function Index() {
           {[
             { icon: Award, t: "20+ years' experience", d: "repairing home appliances" },
             { icon: PoundSterling, t: "One fixed price", d: "labour included on most repairs" },
-            { icon: ShieldCheck, t: "60-day warranty", d: "on every part we fit" },
+            { icon: ShieldCheck, t: "60-day parts warranty", d: "on every part we fit" },
             { icon: ShieldCheck, t: "Fully insured", d: "public liability cover" },
             { icon: Clock, t: "Same-day visits", d: "when you call before 9pm" },
             { icon: MapPin, t: "Based in Stanwell", d: "minutes from Staines" },
@@ -576,7 +576,7 @@ function Index() {
               <li><a className="underline decoration-accent decoration-2 underline-offset-4" href="https://find-and-update.company-information.service.gov.uk/company/14722203" target="_blank" rel="noopener">See us on Companies House</a></li>
               <li><a className="underline decoration-accent decoration-2 underline-offset-4" href="https://g.page/r/CUUe1SDtnxxYEAE" target="_blank" rel="noopener">See us on Google</a></li>
               <li><a className="underline decoration-accent decoration-2 underline-offset-4" href="/about">Read more about us</a></li>
-              <li><a className="underline decoration-accent decoration-2 underline-offset-4" href="/guarantee">How the 60-day warranty works</a></li>
+              <li><a className="underline decoration-accent decoration-2 underline-offset-4" href="/guarantee">How the 60-day parts warranty works</a></li>
             </ul>
           </div>
         </div>
@@ -610,7 +610,7 @@ function Index() {
             {[
               "You know the price before we start",
               "Most jobs finished in one visit",
-              "Genuine parts, 60-day warranty",
+              "Genuine parts, 60-day parts warranty",
               "Qualified and insured engineers",
             ].map((p) => (
               <li key={p} className="flex items-center gap-3 border-b border-primary/25 pb-3 text-lg font-semibold">
@@ -651,6 +651,14 @@ const APPLIANCE_CHOICES: Record<string, ApplianceChoice[]> = {
   Dishwashers: [{ label: "Dishwasher", code: "DH" }],
   Microwaves: [{ label: "Microwave", code: "M" }],
 };
+// Makes in the booking form. Anything else is typed in after choosing "Other".
+const OTHER_MAKE = "__other";
+const MAKES = [
+  "AEG", "Amica", "Baumatic", "Beko", "Belling", "Blomberg", "Bosch", "Bush", "Candy", "Creda", "Daewoo", "De'Longhi", "Electrolux",
+  "Fisher & Paykel", "Gorenje", "Grundig", "Haier", "Hisense", "Hoover", "Hotpoint", "Indesit", "John Lewis", "Kenwood", "Lamona", "Leisure",
+  "LG", "Liebherr", "Logik", "Miele", "Neff", "New World", "Panasonic", "Rangemaster", "Russell Hobbs", "Samsung", "Sharp", "Siemens",
+  "Smeg", "Stoves", "Swan", "Whirlpool", "White Knight", "Zanussi",
+];
 type BookingData = {
   appliance: string;
   manufacturer: string;
@@ -711,6 +719,13 @@ function toYMD(d: Date) {
   const day = String(d.getDate()).padStart(2, "0");
   return `${y}-${m}-${day}`;
 }
+// "tw197aa" becomes "TW19 7AA". Returns "" if it isn't a full UK postcode.
+function fullPostcode(v: string) {
+  const m = v.toUpperCase().replace(/[^A-Z0-9]/g, "").match(/^([A-Z]{1,2}\d[A-Z\d]?)(\d[A-Z]{2})$/);
+  return m ? `${m[1]} ${m[2]}` : "";
+}
+// A house or flat number (or a house name) and a street: at least two words.
+const fullAddress = (v: string) => /[a-z]{2}/i.test(v) && v.trim().split(/\s+/).length >= 2 && v.trim().length >= 6;
 function BookingDialog({
   service,
   onClose,
@@ -728,6 +743,26 @@ function BookingDialog({
   const [jobRef, setJobRef] = useState("");
   const [confirmationSent, setConfirmationSent] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [otherMake, setOtherMake] = useState(false);
+  const [touched, setTouched] = useState<Record<string, boolean>>({});
+  // The postcode the lookup service says doesn't exist. If the service is down, we don't block the booking.
+  const [unknownPostcode, setUnknownPostcode] = useState("");
+  const touch = (k: string) => setTouched((t) => ({ ...t, [k]: true }));
+  const checkPostcode = async () => {
+    touch("postcode");
+    const pc = fullPostcode(data.postcode);
+    if (!pc) return false;
+    update("postcode", pc);
+    try {
+      const res = await fetch(`https://api.postcodes.io/postcodes/${encodeURIComponent(pc)}/validate`, { signal: AbortSignal.timeout(4000) });
+      const json = (await res.json()) as { result?: boolean };
+      setUnknownPostcode(json.result === false ? pc : "");
+      return json.result !== false;
+    } catch {
+      setUnknownPostcode("");
+      return true;
+    }
+  };
   const now = new Date();
   const todayStr = toYMD(now);
   const tomorrow = new Date(now);
@@ -764,6 +799,9 @@ function BookingDialog({
     setJobRef("");
     setConfirmationSent(false);
     setError(null);
+    setOtherMake(false);
+    setTouched({});
+    setUnknownPostcode("");
     setBookedTimes([]);
   };
   const close = () => {
@@ -783,9 +821,10 @@ function BookingDialog({
       data.installType &&
       data.fault.trim().length >= 3) ||
     (step === 2 &&
-      data.address.trim().length >= 3 &&
+      fullAddress(data.address) &&
       data.town.trim().length >= 2 &&
-      /^[A-Z0-9 ]{5,8}$/i.test(data.postcode.trim())) ||
+      fullPostcode(data.postcode) &&
+      fullPostcode(data.postcode) !== unknownPostcode) ||
     (step === 3 &&
       data.name.trim() &&
       /^[0-9+\s()-]{7,}$/.test(data.phone.trim()) &&
@@ -807,7 +846,7 @@ function BookingDialog({
           serviceTitle: service.title,
           manufacturer: data.manufacturer.trim(),
           installType: data.installType as InstallOption,
-          postcode: data.postcode.trim().toUpperCase(),
+          postcode: (fullPostcode(data.postcode) || data.postcode.trim().toUpperCase()),
           customerName: data.name.trim(),
           phone: data.phone.trim(),
           email: data.email.trim(),
@@ -882,14 +921,14 @@ function BookingDialog({
         `Name: ${data.name.trim()}`,
         `Phone: ${data.phone.trim()}`,
         `Email: ${data.email.trim()}`,
-        `Address: ${data.address.trim()}, ${data.town.trim()}, ${data.postcode.trim().toUpperCase()}`,
+        `Address: ${data.address.trim()}, ${data.town.trim()}, ${(fullPostcode(data.postcode) || data.postcode.trim().toUpperCase())}`,
         ...(xmasOfferOn() && data.installType
           ? [`Christmas offer: £${XMAS_DISCOUNT} off (£${Number(service.pricing[data.installType as InstallOption]) - XMAS_DISCOUNT} instead of £${service.pricing[data.installType as InstallOption]})`]
           : []),
       ].join("\n")
     : "";
   const buildSubject = (ref: string) =>
-    `Booking request${ref ? ` ${ref}` : ""}: ${applianceLabel} – ${dayLabel} ${slotLabel} – ${data.postcode.trim().toUpperCase()}`;
+    `Booking request${ref ? ` ${ref}` : ""}: ${applianceLabel} – ${dayLabel} ${slotLabel} – ${(fullPostcode(data.postcode) || data.postcode.trim().toUpperCase())}`;
   const bookingMessage = buildMessage(jobRef);
   const emailSubject = buildSubject(jobRef);
   const whatsappHref = `https://wa.me/447827045534?text=${encodeURIComponent(bookingMessage)}`;
@@ -959,15 +998,34 @@ function BookingDialog({
                     </Field>
                   )}
                   <Field label="Manufacturer">
-                    <input
+                    <select
                       autoFocus
-                      type="text"
-                      placeholder="e.g. Bosch, Samsung, LG"
-                      value={data.manufacturer}
-                      onChange={(e) => update("manufacturer", e.target.value)}
+                      value={otherMake ? OTHER_MAKE : data.manufacturer}
+                      onChange={(e) => {
+                        const other = e.target.value === OTHER_MAKE;
+                        setOtherMake(other);
+                        update("manufacturer", other ? "" : e.target.value);
+                      }}
                       className={inputCls}
-                    />
+                    >
+                      <option value="">Choose the make</option>
+                      {MAKES.map((m) => <option key={m} value={m}>{m}</option>)}
+                      <option value={OTHER_MAKE}>Other (not listed)</option>
+                    </select>
                   </Field>
+                  {otherMake && (
+                    <Field label="Which make is it?">
+                      <input
+                        autoFocus
+                        type="text"
+                        maxLength={60}
+                        placeholder="Type the make, or 'not sure'"
+                        value={data.manufacturer}
+                        onChange={(e) => update("manufacturer", e.target.value)}
+                        className={inputCls}
+                      />
+                    </Field>
+                  )}
                   <Field label="Installation type">
                     <div className={`grid gap-2 ${service.installOptions.length === 3 ? "grid-cols-3" : "grid-cols-2"}`}>
                       {service.installOptions.map((opt) => (
@@ -1011,41 +1069,58 @@ function BookingDialog({
               )}
               {step === 2 && (
                 <div className="space-y-3">
-                  <Field label="House number and street">
+                  <p className="text-sm text-muted-foreground">Where is the appliance? The engineer needs the full address.</p>
+                  <Field
+                    label="Full postcode"
+                    error={
+                      !touched.postcode
+                        ? ""
+                        : !fullPostcode(data.postcode)
+                          ? "Enter the full postcode, for example TW18 4AB."
+                          : fullPostcode(data.postcode) === unknownPostcode
+                            ? "We can't find that postcode. Please check it."
+                            : ""
+                    }
+                  >
                     <input
                       autoFocus
                       type="text"
-                      autoComplete="address-line1"
-                      placeholder="e.g. 12 High Street"
-                      value={data.address}
-                      onChange={(e) => update("address", e.target.value)}
+                      autoComplete="postal-code"
+                      autoCapitalize="characters"
+                      maxLength={10}
+                      placeholder="e.g. TW18 4AB"
+                      value={data.postcode}
+                      onChange={(e) => update("postcode", e.target.value.toUpperCase())}
+                      onBlur={checkPostcode}
                       className={inputCls}
                     />
                   </Field>
-                  <Field label="Town">
+                  <Field
+                    label="House or flat number and street"
+                    error={touched.address && !fullAddress(data.address) ? "Enter the house or flat number and the street name." : ""}
+                  >
+                    <input
+                      type="text"
+                      autoComplete="street-address"
+                      maxLength={200}
+                      placeholder="e.g. Flat 3, 12 High Street"
+                      value={data.address}
+                      onChange={(e) => update("address", e.target.value)}
+                      onBlur={() => touch("address")}
+                      className={inputCls}
+                    />
+                  </Field>
+                  <Field label="Town" error={touched.town && data.town.trim().length < 2 ? "Enter the town." : ""}>
                     <input
                       type="text"
                       autoComplete="address-level2"
+                      maxLength={100}
                       placeholder="e.g. Staines-upon-Thames"
                       value={data.town}
                       onChange={(e) => update("town", e.target.value)}
+                      onBlur={() => touch("town")}
                       className={inputCls}
                     />
-                  </Field>
-                  <Field label="Full postcode">
-                    <input
-                      type="text"
-                      autoComplete="postal-code"
-                      placeholder="e.g. TW18 4AB"
-                      value={data.postcode}
-                      onChange={(e) =>
-                        update("postcode", e.target.value.toUpperCase())
-                      }
-                      className={inputCls}
-                    />
-                    <p className="mt-2 text-xs text-muted-foreground">
-                      We use your address to send your nearest engineer.
-                    </p>
                   </Field>
                 </div>
               )}
@@ -1193,7 +1268,10 @@ function BookingDialog({
                   <button
                     type="button"
                     disabled={!canNext}
-                    onClick={() => setStep((s) => s + 1)}
+                    onClick={async () => {
+                      if (step === 2 && !(await checkPostcode())) return;
+                      setStep(step + 1);
+                    }}
                     className="inline-flex items-center gap-1 rounded-lg bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground disabled:cursor-not-allowed disabled:opacity-40"
                   >
                     Continue <ArrowRight className="h-4 w-4" />
@@ -1244,6 +1322,7 @@ function BookingDialog({
                     ? `We've emailed a confirmation to ${data.email.trim()}.`
                     : "Please keep this reference and quote it if you contact us."}
                 </p>
+                <a href={`/track?ref=${jobRef}`} className="mt-2 inline-block text-sm font-semibold underline underline-offset-4">Track your repair</a>
               </div>
             )}
             <pre className="mx-auto mt-5 max-w-sm whitespace-pre-wrap rounded-xl border border-border bg-muted/50 p-4 text-left font-sans text-xs leading-relaxed text-foreground">
@@ -1292,13 +1371,14 @@ function BookingDialog({
 }
 const inputCls =
   "w-full rounded-xl border border-border bg-card px-4 py-3 text-sm text-foreground outline-none transition-colors placeholder:text-muted-foreground/60 focus:border-accent focus:ring-2 focus:ring-accent/20";
-function Field({ label, children }: { label: string; children: React.ReactNode }) {
+function Field({ label, error = "", children }: { label: string; error?: string; children: React.ReactNode }) {
   return (
     <label className="block">
       <span className="mb-1.5 block text-sm font-medium text-muted-foreground">
         {label}
       </span>
       {children}
+      <span role="alert" className={error ? "mt-1.5 block text-sm font-medium text-destructive" : "sr-only"}>{error}</span>
     </label>
   );
 }
