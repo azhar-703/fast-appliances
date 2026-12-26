@@ -20,7 +20,7 @@ export function OfferPrice({ price }: { price: number }) {
   if (!xmasOfferOn()) return <>£{price}</>;
   return (
     <>
-      <s className="mr-1.5 text-[max(0.65em,0.8rem)] font-normal opacity-60">£{price}</s>£{price - XMAS_DISCOUNT}
+      <s className="mr-1.5 text-[max(0.65em,0.8rem)] font-normal opacity-80">£{price}</s>£{price - XMAS_DISCOUNT}
     </>
   );
 }

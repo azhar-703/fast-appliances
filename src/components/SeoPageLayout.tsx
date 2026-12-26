@@ -94,7 +94,7 @@ export function SeoPageLayout({
             <ul className="mt-8 grid gap-3 text-sm font-semibold sm:grid-cols-3 lg:max-w-[38rem]">
               <li className="flex items-center gap-2"><Clock className="h-4 w-4" /> Same-day visits available</li>
               <li className="flex items-center gap-2"><PoundSterling className="h-4 w-4" /> From £75 fixed repair price</li>
-              <li className="flex items-center gap-2"><ShieldCheck className="h-4 w-4" /> 60-day warranty</li>
+              <li className="flex items-center gap-2"><ShieldCheck className="h-4 w-4" /> 60-day parts warranty</li>
             </ul>
           </div>
           {heroImage && (
@@ -203,10 +203,11 @@ const FOOTER_COLUMNS: { title: string; links: FooterLink[] }[] = [
   {
     title: "Help and prices",
     links: [
+      { href: "/track", label: "Track your repair" },
       { href: "/pricing", label: "Prices" },
       { href: "/faqs", label: "FAQs" },
       { href: "/guides", label: "Troubleshooting" },
-      { href: "/guarantee", label: "60-day warranty" },
+      { href: "/guarantee", label: "60-day parts warranty" },
       { href: "/brands", label: "Brands we repair" },
       { href: "/blog", label: "Repair advice" },
     ],

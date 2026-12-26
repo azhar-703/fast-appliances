@@ -9,7 +9,7 @@ export function JobPhotoGallery({ photos, className = "" }: { photos: JobPhoto[]
           <figure>
             <img
               src={p.src}
-              alt={p.alt}
+              alt={`${p.alt}, photo from one of our jobs`}
               width={640}
               height={640}
               loading="lazy"
