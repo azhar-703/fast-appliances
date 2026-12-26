@@ -55,9 +55,9 @@ function pickDescription(service: ServicePage, area: AreaPage) {
   const lower = service.name.toLowerCase();
   const from = Math.min(...service.prices.map((p) => p.price));
   const options = [
-    `${service.name} repair in ${area.name} (${area.postcodes.join(", ")}) by local engineers. Same-day visits, £${from} fixed price, 60-day warranty.`,
-    `Local ${lower} repair in ${area.short} (${area.postcodes.join(", ")}). Same-day visits from our Stanwell base, £${from} fixed price, 60-day warranty.`,
-    `Local ${lower} repair in ${area.short}. Same-day visits, £${from} fixed price, 60-day warranty.`,
+    `${service.name} repair in ${area.name} (${area.postcodes.join(", ")}) by local engineers. Same-day visits, £${from} fixed price, 60-day parts warranty.`,
+    `Local ${lower} repair in ${area.short} (${area.postcodes.join(", ")}). Same-day visits from our Stanwell base, £${from} fixed price, 60-day parts warranty.`,
+    `Local ${lower} repair in ${area.short}. Same-day visits, £${from} fixed price, 60-day parts warranty.`,
   ];
   return options.find((d) => d.length <= 160) ?? options[options.length - 1];
 }
