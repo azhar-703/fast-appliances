@@ -37,6 +37,7 @@ import { JobPhotoGallery } from "@/components/JobPhotoGallery";
 import { HOME_GALLERY, JOB_PHOTOS, corrected, type JobPhoto } from "@/lib/job-photos";
 import { BUSINESS_ID, SERVICES as SERVICE_PAGES } from "@/lib/seo-pages";
 import { REVIEWS } from "@/lib/reviews";
+import { RatingCount, RatingValue } from "@/components/GoogleRating";
 import { findGuide } from "@/lib/seo-brands";
 import { trackEvent } from "@/components/Analytics";
 import {
@@ -309,7 +310,7 @@ function Index() {
                   <Star key={i} className="h-4 w-4 fill-[#FBBC04] text-[#FBBC04]" />
                 ))}
               </span>
-              <span className="text-sm"><strong>4.8</strong> from 294 Google reviews</span>
+              <span className="text-sm"><strong><RatingValue /></strong> from <RatingCount /></span>
             </a>
           </div>
 
@@ -406,7 +407,7 @@ function Index() {
       <section id="reviews" className="bg-muted py-16 lg:py-24">
         <div className="mx-auto max-w-6xl px-5 sm:px-6">
           <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
-            <h2 className="display max-w-2xl text-4xl sm:text-5xl">Rated 4.8 from 294 Google reviews</h2>
+            <h2 className="display max-w-2xl text-4xl sm:text-5xl">Rated <RatingValue /> from <RatingCount /></h2>
             <div className="flex flex-wrap gap-3">
             <a href="/review" className="inline-flex items-center rounded-lg bg-accent px-5 py-2.5 text-sm font-bold text-accent-foreground hover:bg-accent-hover">Leave a review</a>
             <a

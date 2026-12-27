@@ -8,6 +8,7 @@ import { withLinks } from "@/lib/with-links";
 import { JOB_PHOTOS } from "@/lib/job-photos";
 import { NEAR_TOWNS } from "@/lib/near-towns";
 import { reviewsFor } from "@/lib/reviews";
+import { RatingCount, RatingValue } from "@/components/GoogleRating";
 import { AREAS, PROVIDER_REF, SERVICES, SITE_URL, comboHref, findArea, isComboPage } from "@/lib/seo-pages";
 
 export const Route = createFileRoute("/areas/$area")({
@@ -180,7 +181,7 @@ function AreaPageView() {
       <section className="mt-16 lg:mt-20">
         <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
           <h2 className="display text-3xl sm:text-4xl">What customers say</h2>
-          <a href="/#reviews" className="font-semibold underline decoration-accent decoration-2 underline-offset-4">Rated 4.8 from 294 Google reviews</a>
+          <a href="/#reviews" className="font-semibold underline decoration-accent decoration-2 underline-offset-4">Rated <RatingValue /> from <RatingCount /></a>
         </div>
         <ul className="mt-6 grid gap-5 lg:grid-cols-3">
           {reviews.map((r) => (

@@ -3,6 +3,7 @@ import { MapPin, PoundSterling, ShieldCheck, Star } from "lucide-react";
 import { JOB_PHOTOS, corrected } from "@/lib/job-photos";
 import { XMAS_DISCOUNT, xmasOfferOn } from "@/components/ChristmasOffer";
 import { REVIEWS } from "@/lib/reviews";
+import { RatingCount, RatingValue } from "@/components/GoogleRating";
 import { SeoPageLayout, LinkGrid } from "@/components/SeoPageLayout";
 import { CORE_AREA_SLUGS, AREAS, SERVICES, SITE_URL } from "@/lib/seo-pages";
 
@@ -26,7 +27,7 @@ export const Route = createFileRoute("/about")({
 
 const FACTS = [
   { value: "20+ years", label: "of appliance repair experience" },
-  { value: "4.8", label: "out of 5 from 294 Google reviews" },
+  { value: <RatingValue />, label: <>out of 5 from <RatingCount /></> },
   { value: "60-day", label: "warranty on the parts we fit" },
   { value: "50 miles", label: "covered around Stanwell" },
 ];
@@ -66,8 +67,8 @@ function AboutPage() {
       heroAlt={JOB_PHOTOS.aegIntegratedWasher.alt}
     >
       <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-xl bg-neutral-600 text-white lg:grid-cols-4">
-        {FACTS.map((f) => (
-          <div key={f.value} className="flex flex-col-reverse justify-end gap-1.5 bg-primary p-5 sm:p-7">
+        {FACTS.map((f, i) => (
+          <div key={i} className="flex flex-col-reverse justify-end gap-1.5 bg-primary p-5 sm:p-7">
             <dt className="text-[15px] leading-snug text-white/80">{f.label}</dt>
             <dd className="display whitespace-nowrap text-2xl text-accent sm:text-4xl">{f.value}</dd>
           </div>
@@ -108,7 +109,7 @@ function AboutPage() {
 
       <section className="mt-14 rounded-xl bg-accent p-5 text-accent-foreground sm:p-8 lg:mt-20 lg:p-10">
         <h2 className="display text-3xl sm:text-5xl">What customers say</h2>
-        <p className="mt-3 text-lg">Customers rate us 4.8 out of 5 from 294 Google reviews. They mention our speed, honesty and tidy workmanship most often.</p>
+        <p className="mt-3 text-lg">Customers rate us <RatingValue /> out of 5 from <RatingCount />. They mention our speed, honesty and tidy workmanship most often.</p>
         <div className="mt-7 grid gap-3.5 md:grid-cols-3">
           {ABOUT_REVIEWS.map((r) => (
             <figure key={r.name} className="flex flex-col rounded-xl bg-white p-6">
