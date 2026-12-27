@@ -49,7 +49,8 @@ const OfficeSync = z.object({
     appliance: z.string().max(80), model: z.string().max(120), fault: z.string().max(1000),
     price: z.number().nullable(), balance: z.number().nullable(),
     visit_date: day, visit_time: z.string().regex(/^(\d{2}:\d{2})?$/),
-    part: z.string().max(200), part_here: z.boolean(), notes: z.string().max(4000), on_way: z.boolean(),
+    client: z.string().max(80).default(""),
+    part: z.string().max(200), part_here: z.boolean(), notes: z.string().max(4000), on_way: z.boolean(), arrived: z.boolean().default(false),
   })).max(300),
   applied: z.array(z.string().uuid()).max(200),
 });
@@ -174,11 +175,12 @@ export async function getDiary(request: Request): Promise<Response> {
     if (!me) return reply(401, { error: "Please sign in." });
     const [rows, sent] = await Promise.all([
       run<{ ref: string; visit: Omit<Visit, "ref" | "waiting"> }[]>(db.from("engineer_visits").select("ref,visit").eq("engineer_id", me.engineer_id)),
-      run<{ ref: string; kind: "way" | "finish" | "part" }[]>(db.from("engineer_updates").select("ref,kind").eq("engineer_id", me.engineer_id)),
+      run<{ ref: string; kind: "way" | "finish" | "part"; details: { arrived?: boolean } }[]>(db.from("engineer_updates").select("ref,kind,details").eq("engineer_id", me.engineer_id)),
     ]);
     const visits = rows.map((r): Visit => {
-      const mine = sent.filter((u) => u.ref === r.ref).map((u) => u.kind);
-      return { ref: r.ref, ...r.visit, waiting: mine.find((k) => k !== "way") ?? mine[0] ?? null };
+      const waiting = sent.filter((u) => u.ref === r.ref);
+      const mine = waiting.map((u) => u.kind);
+      return { ref: r.ref, ...r.visit, arrived: !!r.visit.arrived || waiting.some((u) => u.details.arrived === true), waiting: mine.find((k) => k !== "way") ?? mine[0] ?? null };
     });
     visits.sort((a, b) => a.visit_date.localeCompare(b.visit_date) || (a.visit_time || "99").localeCompare(b.visit_time || "99"));
     return reply(200, { name: me.name, synced: me.synced_at, today: today(), visits } satisfies Diary);
@@ -210,6 +212,7 @@ const Action = z.discriminatedUnion("action", [
   z.object({ action: z.literal("sign-in"), name: z.string().min(1).max(60), password: z.string().min(1).max(200) }),
   z.object({ action: z.literal("sign-out") }),
   z.object({ action: z.literal("way"), ref }),
+  z.object({ action: z.literal("here"), ref }),
   z.object({ action: z.literal("finish"), ref, price: amount, amount, method: z.enum(["Cash", "Card", "Bank transfer"]), date: day, ...report, electrical, work: z.string().trim().min(1).max(2000) }),
   z.object({ action: z.literal("part"), ref, part: z.string().trim().min(1).max(200), part_due: z.union([day, z.literal("")]).default(""), ...report, found: z.string().trim().min(1).max(1000) }),
   z.object({ action: z.literal("photo"), ref, jpeg: z.string().max(PHOTO_CHARS).regex(/^\/9j\/[A-Za-z0-9+/]+={0,2}$/) }),
@@ -235,9 +238,15 @@ export async function engineerAction(request: Request): Promise<Response> {
     const mine = await run<{ visit: { visit_date: string } } | null>(db.from("engineer_visits").select("visit").eq("ref", a.ref).eq("engineer_id", me.engineer_id).maybeSingle());
     if (!mine) return reply(404, { error: "This visit is no longer in your diary. Ask the office." });
     if (a.action === "finish" && a.date > today()) return reply(400, { error: "The finish date can't be in the future." });
-    if (a.action === "way" && mine.visit.visit_date !== today()) return reply(400, { error: "This visit is not today." });
+    if ((a.action === "way" || a.action === "here") && mine.visit.visit_date !== today()) return reply(400, { error: "This visit is not today." });
     const sent = await run<{ kind: string }[]>(db.from("engineer_updates").select("kind").eq("ref", a.ref));
     if (sent.some((u) => u.kind !== "way" || a.action === "way")) return reply(409, { error: "You have already sent this. The office has not collected it yet." });
+    // Arriving replaces an "on the way" the office has not collected. Its new id means the office always sees it.
+    if (a.action === "here") {
+      await run(db.from("engineer_updates").delete().eq("ref", a.ref).eq("engineer_id", me.engineer_id).eq("kind", "way"));
+      await run(db.from("engineer_updates").insert({ ref: a.ref, engineer_id: me.engineer_id, kind: "way", details: { arrived: true } }));
+      return reply(200, { ok: true });
+    }
     if (a.action === "photo") {
       const have = await run<{ id: string }[]>(db.from("engineer_photos").select("id").eq("ref", a.ref));
       if (have.length >= MAX_PHOTOS * 3) return reply(429, { error: "Too many photos for this job. Send the report with fewer photos." });
