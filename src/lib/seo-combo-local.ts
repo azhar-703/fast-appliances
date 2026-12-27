@@ -833,6 +833,10 @@ export const LOCAL_COMBOS: Record<string, LocalCombo> = {
     intro:
       "In a big household the washing machine may never get a day off. We repair family-size and standard machines across UB1 and UB2, and we'll tell you honestly when one has reached the end of its life.",
     sections: [],
+    job: {
+      heading: "A recent job in Southall",
+      body: "On 27 December 2026 a customer in UB1 booked on our website because their freestanding Beko washing machine wouldn't spin or drain. We finished the job the same day.",
+    },
     photos: [J.amicaWasher, J.aegIntegratedWasher],
     guides: ["washing-machine-shaking", "washing-machine-noisy-when-spinning"],
     faqs: [],

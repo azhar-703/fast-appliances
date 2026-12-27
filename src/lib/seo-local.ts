@@ -76,9 +76,54 @@ export const LOCAL_EXTRAS: Record<string, LocalExtra> = {
           "Switch the machine off at the socket and call us if there is a burning smell, water near the plug or the electrics trip each time it runs. For anything else, tell us the make, model and fault, and choose the 3-hour window that suits you.",
         ],
       },
+      {
+        heading: "Won't spin and won't drain",
+        body: [
+          "These two faults usually arrive together. Most machines refuse to spin while there is water in the drum, so the cause is often the draining side: a blocked filter, a kinked hose or a worn pump.",
+          "Clean the filter first, with a tray and towels ready. If the drum then empties, run a spin on its own. Still full? Our guide to [a washing machine that won't drain](/guides/washing-machine-not-draining) covers the next checks. If it empties but won't turn, see [a washing machine that won't spin](/guides/washing-machine-not-spinning).",
+        ],
+      },
+      {
+        heading: "What you pay in Southall",
+        body: [
+          "You pay one fixed price at the start of the visit: £75 for a freestanding washing machine or £90 for an integrated one. It covers coming to UB1 or UB2, finding the fault and the labour on most repairs.",
+          "If a part is needed, the engineer tells you its price and waits for your yes. Say no, and the fixed price is all you pay. Any part we fit has a 60-day warranty.",
+        ],
+      },
     ],
     faqs: [
+      { q: "Can you repair a Beko washing machine in Southall?", a: "Yes. We repair Beko, Samsung, LG, Bosch, Hotpoint, Indesit and other major makes at the same fixed price. Send us the model number from the label inside the door when you book." },
+      { q: "My machine is full of water. Should I empty it before you come?", a: "Only if you can do it safely. Switch it off at the socket, let hot water cool, then drain it slowly through the filter into a shallow tray. If you'd rather not, leave the door shut and tell us when you book." },
       { q: "Do you charge more for a large-capacity machine?", a: "No. The fixed price depends on whether the machine is freestanding (£75) or integrated (£90), not on the drum size. Parts are priced separately and agreed first." },
+    ],
+  },
+  "washing-machine-repair/staines-upon-thames": {
+    sections: [
+      {
+        heading: "What a washing machine repair costs in Staines",
+        body: [
+          "The price is fixed before we set off: £75 freestanding or £90 integrated, with nothing added for travel to TW18. It includes finding the fault and the labour on most repairs. Parts are extra, and we only order one after you have agreed the price.",
+          "Paying for a rented flat? Tell us who the invoice is for when you book, and we can send it straight to the landlord or agent.",
+        ],
+      },
+      {
+        heading: "Is a built-in machine worth repairing?",
+        body: [
+          "Count the whole cost of replacing it. A new integrated washing machine has to match the space, the door and the hinges, and someone has to fit it. That makes a pump, door lock or door seal repair better value than it first looks.",
+          "A cracked drum or badly worn bearings can tip it the other way. If a new machine is the better choice, the engineer will tell you before you spend anything on parts.",
+        ],
+      },
+      {
+        heading: "An error code, or a door that won't open",
+        body: [
+          "Write the code down before you switch the machine off, because it may not come back straight away. Then turn it off at the socket for a minute and try a short spin. If the same code returns, send it to us with the model number.",
+          "A locked door often means there is still water inside, or that the lock has failed. Don't pull on the handle: a broken handle is a second repair. Our guide to [a washing machine door that won't open](/guides/washing-machine-door-wont-open) explains what to try.",
+        ],
+      },
+    ],
+    faqs: [
+      { q: "How much is a washing machine repair in Staines?", a: "£75 for a freestanding machine and £90 for an integrated one. That covers the visit, finding the fault and the labour on most repairs. Parts are extra and agreed with you first." },
+      { q: "Which makes of washing machine do you repair in Staines?", a: "All the major ones, including Bosch, Samsung, Hotpoint, Beko, AEG, LG and Indesit. The make doesn't change the fixed price." },
     ],
   },
   "fridge-freezer-repair/ashford": {
