@@ -23,6 +23,7 @@ export const Route = createFileRoute("/areas/")({
 function AreasIndex() {
   return (
     <SeoPageLayout
+      closing={{ title: "Not sure we reach you?", text: "Give us your postcode and we'll tell you straight away." }}
       h1="Areas we cover"
       lead="Our engineers are based in Stanwell, near Staines and Heathrow, and repair appliances up to 50 miles away: across West London, Surrey, Berkshire and Buckinghamshire, from Reading to Luton, Guildford to Harlow."
       crumbs={[{ name: "Areas", href: "/areas" }]}

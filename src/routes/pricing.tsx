@@ -23,6 +23,7 @@ export const Route = createFileRoute("/pricing")({
 function PricingPage() {
   return (
     <SeoPageLayout
+      closing={{ title: "Want a price for your repair?", text: "Tell us what the appliance is and whether it's built in, and we'll tell you the fixed price on the phone." }}
       h1="Our prices, in plain numbers"
       lead="One fixed repair price per appliance, the same in every town we cover. If a job needs a part or extra labour, we agree the price with you first."
       crumbs={[{ name: "Prices", href: "/pricing" }]}
@@ -30,7 +31,7 @@ function PricingPage() {
         { q: "When do I pay?", a: "The fixed price is paid to the engineer at the start of the visit, by cash or card. Any replacement part is paid for in advance, once you have agreed its price, before it is ordered or fitted." },
         { q: "What if I change my mind about a part?", a: "If you cancel before the part has been ordered or fitted, we will refund the part payment in full. This does not affect your statutory rights, including your right to cancel additional work within 14 days." },
         { q: "Do prices change by area?", a: "No. The price is the same in Staines, Ashford, Hayes, Windsor and everywhere else we cover." },
-        { q: "What's covered after the repair?", a: "Every repair has a 60-day warranty on parts. If a part we fitted fails in that time, we replace it free of charge. This does not affect your statutory rights." },
+        { q: "What's covered after the repair?", a: "The parts we fit, for 60 days. If one fails in that time, the replacement part is free and you pay our usual fixed price for the return visit. This does not affect your statutory rights." },
       ]}
       jsonLd={[]}
     >

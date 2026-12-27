@@ -70,7 +70,7 @@ export const BRANDS: BrandPage[] = [
     faqs: [
       { q: "How much does a Hotpoint repair cost?", a: PRICE_ANSWER },
       { q: "Is my old Hotpoint worth repairing?", a: "Usually, if it's under about 10 years old and the drum or body is in good condition. Our engineer will tell you honestly if replacing makes more sense." },
-      { q: "Can you come today?", a: "Call before 9pm and we aim to visit the same day. Next-day slots are always available." },
+      { q: "Can you come today?", a: "Call before 9pm and we aim to visit the same day. If tomorrow suits you better, book a 3-hour window online." },
     ],
   },
   {

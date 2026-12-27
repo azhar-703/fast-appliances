@@ -48,6 +48,7 @@ function BrandPageView() {
   };
   return (
     <SeoPageLayout
+      closing={{ title: `Book your ${page.name} repair`, text: "Have the model number ready if you can find it. It tells us which parts fit your appliance." }}
       h1={`${page.name} appliance repair in Staines & West London`}
       lead={page.intro[0]}
       crumbs={[

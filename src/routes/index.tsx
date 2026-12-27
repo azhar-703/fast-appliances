@@ -207,7 +207,7 @@ const PRICE_POINTS = [
   { title: "The visit, fault-finding and most labour", desc: "Labour is included on most repairs. If a bigger job needs more, we agree the price with you before we start. No call-out fee on top." },
   { title: "Parts cost extra", desc: "If it needs a new part, we tell you the price first and only fit it if you say yes." },
   { title: "If you decide not to go ahead", desc: "You just pay the fixed price for the visit, and nothing more." },
-  { title: "If the same part fails", desc: "Every part we fit has a 60-day warranty." },
+  { title: "If the same part fails", desc: "If a part we fitted fails within 60 days, the replacement part is free. You pay our usual fixed price for the return visit." },
 ];
 const HOME_GUIDES = [
   { slug: "washing-machine-not-draining", label: "Washing machine not draining" },
@@ -250,7 +250,7 @@ const BOOK_SLUG_TO_SERVICE: Record<string, string> = {
 };
 const steps = [
   { title: "Call us or book online", desc: "Tell us what the appliance is and what it's doing. That's all we need to get started." },
-  { title: "We come out today or tomorrow", desc: "You get a time slot, not an all-day wait. Call before 9pm for a same-day visit." },
+  { title: "We come out today or tomorrow", desc: "Choose a 3-hour window, so you're not waiting in all day. For a visit today, call before 9pm." },
   { title: "We fix it there and then", desc: "Most repairs are done on the first visit, and any part we fit is covered for 60 days." },
 ];
 function Index() {
@@ -611,8 +611,8 @@ function Index() {
             {[
               "You know the price before we start",
               "Most jobs finished in one visit",
-              "Genuine parts, 60-day parts warranty",
-              "Qualified and insured engineers",
+              "60-day warranty on every part we fit",
+              "Experienced, fully insured engineers",
             ].map((p) => (
               <li key={p} className="flex items-center gap-3 border-b border-primary/25 pb-3 text-lg font-semibold">
                 <CheckCircle2 className="h-5 w-5 shrink-0" />

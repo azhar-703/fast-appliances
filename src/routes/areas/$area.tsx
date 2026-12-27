@@ -1,3 +1,4 @@
+import { areaClosing } from "@/lib/closing";
 import { createFileRoute, notFound } from "@tanstack/react-router";
 import { ArrowRight, MapPin, Star } from "lucide-react";
 import { SeoPageLayout, LinkGrid, PriceTable } from "@/components/SeoPageLayout";
@@ -44,7 +45,7 @@ const APPLIANCES: Record<string, { photo: { src: string }; text: string }> = {
 
 const VISIT_STEPS = [
   { title: "Tell us the problem", text: "Call, WhatsApp or book online with the make, model and fault." },
-  { title: "Get a time slot", text: "Call before 9pm and we aim to visit the same day. Next-day visits are always available." },
+  { title: "Choose a 3-hour window", text: "Pick a window today or tomorrow, and the engineer arrives within it. For a visit today, call before 9pm." },
   { title: "Agree the price", text: "The engineer finds the fault. If it needs a part, you hear the price first and decide." },
 ];
 
@@ -72,6 +73,7 @@ function AreaPageView() {
   };
   return (
     <SeoPageLayout
+      closing={areaClosing(page.short, page.distance)}
       h1={page.h1}
       lead={page.intro[0]}
       crumbs={[

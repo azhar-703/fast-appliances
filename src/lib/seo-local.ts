@@ -73,7 +73,7 @@ export const LOCAL_EXTRAS: Record<string, LocalExtra> = {
       {
         heading: "Stop using it if you see any of these",
         body: [
-          "Switch the machine off at the socket and call us if there is a burning smell, water near the plug or the electrics trip each time it runs. For anything else, tell us the make, model and fault, and we will give you a time window.",
+          "Switch the machine off at the socket and call us if there is a burning smell, water near the plug or the electrics trip each time it runs. For anything else, tell us the make, model and fault, and choose the 3-hour window that suits you.",
         ],
       },
     ],

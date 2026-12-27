@@ -39,8 +39,9 @@ const READY = [
 function ContactPage() {
   return (
     <SeoPageLayout
+      closing={{ title: "Prefer to talk?", text: "Call before 9pm if you'd like a visit today." }}
       h1="Contact us"
-      lead="The quickest way to book is to call or WhatsApp us. Call before 9pm and we aim to be with you the same day; next-day slots are always available."
+      lead="The quickest way to book is to call or WhatsApp us. Call before 9pm and we aim to be with you the same day. You can also book online for today or tomorrow."
       crumbs={[{ name: "Contact", href: "/contact" }]}
       faqs={[
         {

@@ -92,7 +92,7 @@ export function buildCombo(serviceSlug: string, areaSlug: string): ComboPage | u
       : isBase
       ? `Our engineers are based in Stanwell, so ${lower} repairs in ${area.postcodes.join(", ")} are among the quickest we do. Call before 9pm for a same-day visit.`
       : `Local ${lower} repair across ${area.postcodes.join(", ")}, ${area.distance}. Call before 9pm and we aim to be with you the same day.`,
-    coverage: local?.intro ?? `We repair ${lower}s in homes, flats and rented properties across ${listJoin(area.neighbourhoods)}. Our fixed repair price is ${listJoin(prices)}, and every repair has a 60-day warranty on parts.`,
+    coverage: local?.intro ?? `We repair ${lower}s in homes, flats and rented properties across ${listJoin(area.neighbourhoods)}. Our fixed repair price is ${listJoin(prices)}, and any part we fit has a 60-day warranty.`,
     faqs: ownFaqs.length > 0 ? ownFaqs : [
       {
         q: `How much is a ${lower} repair in ${area.short}?`,
@@ -101,8 +101,8 @@ export function buildCombo(serviceSlug: string, areaSlug: string): ComboPage | u
       {
         q: `Can you come to ${area.short} today?`,
         a: isBase
-          ? "Yes, in most cases. We're based in Stanwell, so call before 9pm and we can usually reach you the same day. Next-day slots are always available."
-          : `${area.short} is ${area.distance}. Call before 9pm and we aim to reach you the same day; next-day slots are always available.`,
+          ? "Yes, in most cases. We're based in Stanwell, so call before 9pm and we can usually reach you the same day. You can also choose a 3-hour window for tomorrow."
+          : `${area.short} is ${area.distance}. Call before 9pm and we aim to reach you the same day, or choose a 3-hour window for tomorrow.`,
       },
       ...service.faqs.slice(0, 2),
       {

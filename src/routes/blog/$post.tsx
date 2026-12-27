@@ -1,3 +1,4 @@
+import { guideClosing } from "@/lib/closing";
 import { createFileRoute, notFound } from "@tanstack/react-router";
 import { ShieldAlert, CheckCircle2, Gift } from "lucide-react";
 import { SeoPageLayout, LinkGrid } from "@/components/SeoPageLayout";
@@ -56,6 +57,7 @@ function BlogPostView() {
 
   return (
     <SeoPageLayout
+      closing={guideClosing(page.service)}
       h1={page.h1}
       lead={page.lead}
       crumbs={[

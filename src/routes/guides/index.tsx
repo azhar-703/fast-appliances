@@ -62,6 +62,7 @@ function Troubleshooting() {
   const posts = Object.entries(OVEN_POSTS).filter(([slug]) => BLOG_POSTS.some((p) => p.slug === slug));
   return (
     <SeoPageLayout
+      closing={{ title: "Can't find your fault?", text: "Describe it to us on the phone or send a video on WhatsApp." }}
       h1="Troubleshooting"
       lead="What a fault usually means, what you can safely check yourself, and when it needs an engineer."
       crumbs={[{ name: "Troubleshooting", href: "/guides" }]}
