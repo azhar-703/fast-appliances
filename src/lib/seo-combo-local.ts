@@ -178,7 +178,7 @@ export const LOCAL_COMBOS: Record<string, LocalCombo> = {
     photos: [J.amicaWasher, J.boschIntegratedWasher],
     guides: ["washing-machine-noisy-when-spinning", "washing-machine-shaking"],
     faqs: [
-      { q: "Do you mean Ashford in Kent?", a: "No. We cover Ashford in Middlesex, postcode TW15, near Staines and Heathrow." },
+      { q: "Which Ashford do you cover?", a: "Ashford, Middlesex, postcode TW15, near Staines and Heathrow." },
       { q: "Can I keep using a machine with worn bearings?", a: "It's better not to. The drum can start rubbing on other parts, and a repair that was possible may stop being worthwhile." },
     ],
   },

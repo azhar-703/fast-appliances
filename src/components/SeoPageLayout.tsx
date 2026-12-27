@@ -67,9 +67,12 @@ export function SeoPageLayout({
                 </span>
               ))}
             </nav>
-            <h1 className={`display mt-6 max-w-3xl text-[2.4rem] sm:text-6xl ${heroImage ? "lg:max-w-[38rem]" : "lg:max-w-4xl"}`}>{h1}</h1>
+            <h1 className={`display mt-6 max-w-3xl text-[2.4rem] sm:text-6xl ${heroImage ? "lg:max-w-[35rem] xl:max-w-[38rem]" : "lg:max-w-4xl"}`}>{h1.split(" ").map((w, i) => (
+              // Keep "Sunbury-on-Thames" on one line on wide screens. Longer names would run into the photo.
+              <span key={i}>{i > 0 && " "}<span className={w.includes("-") && w.length <= 17 ? "xl:whitespace-nowrap" : undefined}>{w}</span></span>
+            ))}</h1>
             <p className="mt-5 max-w-2xl text-lg leading-relaxed lg:max-w-[36rem]">{lead}</p>
-            <div className="mt-8 flex flex-wrap gap-3">
+            <div className={`mt-8 flex flex-wrap gap-3 ${heroImage ? "lg:max-w-[35rem] xl:max-w-none" : ""}`}>
               <a
                 href={PHONE_TEL}
                 className="display inline-flex items-center gap-2.5 rounded-lg bg-primary px-6 py-3 text-2xl tabular-nums text-white hover:bg-black"
@@ -91,7 +94,7 @@ export function SeoPageLayout({
                 <MessageCircle className="h-4 w-4" /> WhatsApp us
               </a>
             </div>
-            <ul className="mt-8 grid gap-3 text-sm font-semibold sm:grid-cols-3 lg:max-w-[38rem]">
+            <ul className="mt-8 grid gap-3 text-sm font-semibold sm:grid-cols-3 lg:max-w-[35rem] xl:max-w-[38rem]">
               <li className="flex items-center gap-2"><Clock className="h-4 w-4" /> Same-day visits available</li>
               <li className="flex items-center gap-2"><PoundSterling className="h-4 w-4" /> From £75 fixed repair price</li>
               <li className="flex items-center gap-2"><ShieldCheck className="h-4 w-4" /> 60-day parts warranty</li>
@@ -152,7 +155,7 @@ export function SeoPageLayout({
   );
 }
 
-export function LinkGrid({ title, links }: { title: string; links: { href: string; label: string }[] }) {
+export function LinkGrid({ title, links, more }: { title: string; links: { href: string; label: string }[]; more?: { href: string; label: string } }) {
   return (
     <section className="mt-14 lg:mt-16">
       <h2 className="display text-3xl sm:text-4xl">{title}</h2>
@@ -165,6 +168,9 @@ export function LinkGrid({ title, links }: { title: string; links: { href: strin
           </li>
         ))}
       </ul>
+      {more && (
+        <a href={more.href} className="mt-5 inline-block font-semibold underline decoration-accent decoration-2 underline-offset-4">{more.label}</a>
+      )}
     </section>
   );
 }

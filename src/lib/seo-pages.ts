@@ -49,6 +49,10 @@ export type AreaPage = {
   combo?: Pick<AreaPage, "name" | "short" | "postcodes" | "neighbourhoods" | "distance">;
   // Link to another town's service + town pages, when this town shares them.
   comboSlug?: string;
+  // Fuller name for the titles of the service + town pages, when another town has the same name.
+  titleName?: string;
+  // County, added to the page's schema for the same reason.
+  region?: string;
   faqs: Faq[];
 };
 
@@ -323,15 +327,17 @@ export const AREAS: AreaPage[] = [
     slug: "ashford",
     name: "Ashford, Middlesex",
     short: "Ashford",
-    title: "Appliance Repair Ashford, Middlesex (TW15) | Same-Day | £75",
+    titleName: "Ashford, Middlesex",
+    region: "Middlesex",
+    title: "Appliance Repair Ashford, Middlesex TW15 (Near Staines)",
     description:
-      "Same-day appliance repair in Ashford, Middlesex (TW15). Washing machine, fridge, oven, dishwasher and dryer repairs by local engineers. £75 fixed price.",
+      "Appliance repair in Ashford, Middlesex (TW15), near Staines and Heathrow. Washing machines, fridges, ovens and dishwashers. £75 fixed price, parts extra.",
     h1: "Appliance repair in Ashford, Middlesex",
     postcodes: ["TW15"],
     distance: "about 2 miles from our Stanwell base",
     intro: [
-      "This is Ashford in Middlesex, TW15, between Staines and Feltham. Our engineers are based in Stanwell, about two miles away, so same-day visits are often possible when you call before 9pm.",
-      "We cover the town centre, Ashford Common, Chattern Hill, Clockhouse Lane and the streets around the station. We don't cover Ashford in Kent.",
+      "Washing machine, fridge, oven or dishwasher broken in TW15? Our engineers are based in Stanwell, about two miles from Ashford. Call before 9pm and we aim to visit the same day.",
+      "Ashford, Middlesex is between Staines and Feltham and close to Heathrow. We cover all of TW15: the town centre, Ashford Common, Chattern Hill, Clockhouse Lane and the streets around the station.",
       "When you book, tell us what the appliance is doing and read us the model number if you can find it. The engineer can then bring the parts that fault usually needs.",
     ],
     neighbourhoods: ["Ashford town centre", "Ashford Common", "Chattern Hill", "Clockhouse Lane", "Ashford Manor", "near Ashford station"],
@@ -339,9 +345,15 @@ export const AREAS: AreaPage[] = [
       heading: "Is it worth repairing?",
       body: "As a rough guide, a repair makes sense when the total comes to less than half the price of a similar new appliance. If yours isn't worth fixing, the engineer will say so, and you only pay the fixed price for the visit.",
     },
+    more: [
+      {
+        heading: "Fridge not cold enough?",
+        body: "Check that the dial hasn't been knocked, the door closes fully and food isn't blocking the vents inside. If it's still warm the next day, or frozen food is thawing, book a visit. Our [Ashford fridge freezer page](/fridge-freezer-repair/ashford) has prices and common faults.",
+      },
+    ],
     guides: HOME_TOWN_GUIDES,
     faqs: [
-      { q: "Is this Ashford in Middlesex or Kent?", a: "We cover Ashford in Middlesex (Surrey), postcode TW15, near Staines and Heathrow, not Ashford in Kent." },
+      { q: "Which Ashford do you cover?", a: "Ashford, Middlesex, postcode TW15. It is in the borough of Spelthorne in Surrey, near Staines and Heathrow." },
       { q: "Do you charge a call-out fee on top?", a: "No extra call-out fee is added. Our fixed price of £75 for freestanding and £90 for integrated appliances includes the visit, diagnosis and labour on most repairs." },
       { q: "Can I book for tomorrow morning?", a: "Yes, next-day appointments are always available." },
       { q: "Do you cover Ashford Common and Chattern Hill?", a: "Yes, along with the rest of TW15, including the streets around Ashford station and Clockhouse Lane." },
@@ -435,6 +447,9 @@ export const AREAS: AreaPage[] = [
       { q: "Do you cover Hatton and Hanworth?", a: "Yes. Both are covered, along with Feltham, Bedfont and East Bedfont." },
       { q: "Do you offer weekend visits?", a: "Call us to check availability. We aim to fit urgent repairs in as soon as we can." },
       { q: "How do I book a repair in Feltham?", a: "Call or WhatsApp 07827 045534, or book online on this website." },
+      { q: "How much is a repair in Feltham?", a: "£75 for a freestanding appliance, £90 for a built-in one and £110 for an American-style fridge freezer. That covers the visit, finding the fault and labour on most repairs. Parts are extra and agreed with you first." },
+      { q: "Do you repair gas cookers in Feltham?", a: "No. We repair electric ovens, cookers and hobs only. For gas, please use a Gas Safe registered engineer." },
+      { q: "Can you invoice my landlord?", a: "Yes. Give us the landlord's or agent's details when you book and we'll send them the invoice." },
     ],
   },
   {
@@ -600,18 +615,37 @@ export const AREAS: AreaPage[] = [
     postcodes: ["TW16", "TW17"],
     distance: "about 5 miles from our Stanwell base",
     intro: [
-      "Sunbury-on-Thames, Shepperton and Upper Halliford sit just south of Ashford, a quick drive for our Stanwell-based engineers. We offer same-day visits when you call before 9pm.",
-      "We repair built-in ovens, integrated dishwashers, fridge freezers, washing machines and tumble dryers across TW16 and TW17, with a fixed repair price agreed before we start.",
+      "Sunbury-on-Thames and Shepperton are just south of Ashford, about five miles from our Stanwell base. Call before 9pm and we aim to visit the same day.",
+      "We cover all of TW16 and TW17, from Sunbury Common and Lower Sunbury to Charlton Village, Upper Halliford, Shepperton and Littleton.",
+      "Send the make, model and fault when you book, or a photo of the model label on WhatsApp. It helps the engineer bring the right part.",
     ],
     neighbourhoods: ["Sunbury-on-Thames", "Sunbury Common", "Lower Sunbury", "Shepperton", "Upper Halliford", "Charlton Village", "Littleton"],
     local: {
-      heading: "Built-in kitchens done carefully",
-      body: "We take care removing and refitting built-in ovens and integrated dishwashers and fridges, so your kitchen units and flooring aren't damaged.",
+      heading: "Built-in appliances",
+      body: "Built-in ovens, dishwashers, washing machines and fridge freezers are a fixed £90. Before the visit, empty the appliance and clear the floor in front of it, so the engineer has room to slide it out without marking your kitchen.",
     },
+    more: [
+      {
+        heading: "Washing machine leaking?",
+        body: "Stop the machine and turn off its water tap. Then check the rubber door seal for a split, or for something caught in the fold. Our guide to [a washing machine leaking from the bottom](/guides/washing-machine-leaking-from-bottom) shows where else to look.",
+      },
+      {
+        heading: "Freezer in the garage?",
+        body: "Many fridge freezers stop freezing in a cold garage even though nothing is broken. Read [our garage freezer guide](/guides/freezer-not-working-in-garage) first. It could save you a visit.",
+      },
+      {
+        heading: "American-style fridge freezers",
+        body: "The fixed price is £110. If yours is connected to the water supply, find its water valve before we arrive, and move any food you need to keep cold.",
+      },
+    ],
+    guides: HOME_TOWN_GUIDES,
     faqs: [
       { q: "Do you cover Upper Halliford and Littleton?", a: "Yes, as well as Sunbury-on-Thames, Sunbury Common and Shepperton." },
       { q: "How much is a built-in oven repair?", a: "Integrated (built-in) appliances are a fixed £90 repair price." },
-      { q: "Is there a warranty?", a: "Every repair comes with a 60-day warranty on parts." },
+      { q: "Is there a warranty?", a: "Every repair comes with a 60-day warranty on the parts we fit. If one fails in that time, we replace it free of charge." },
+      { q: "Is there a call-out fee in Sunbury or Shepperton?", a: "No separate call-out fee. The fixed price covers the visit, finding the fault and labour on most repairs. Parts are extra and agreed with you first." },
+      { q: "Do you repair washer dryers in Shepperton?", a: "Yes. A freestanding washer dryer is £75 and a built-in one is £90. Tell us whether the washing or the drying has stopped working." },
+      { q: "Do you repair gas cookers?", a: "No. We repair electric appliances only. For gas, please use a Gas Safe registered engineer." },
     ],
   },
   {
@@ -625,8 +659,9 @@ export const AREAS: AreaPage[] = [
     postcodes: ["TW20"],
     distance: "about 4 miles from our Stanwell base",
     intro: [
-      "Egham and Englefield Green are just across the river from Staines, so they're only minutes from our usual route.",
-      "We repair washing machines, fridge freezers, ovens, dishwashers and tumble dryers in family homes and rented properties across TW20.",
+      "Egham is just across the river from Staines, about four miles from our Stanwell base. Call before 9pm and we aim to visit the same day.",
+      "We repair washing machines, fridge freezers, electric ovens, dishwashers and tumble dryers across TW20, including Englefield Green, Thorpe and Virginia Water.",
+      "Tell us the make, model and fault when you book, so the engineer can bring the parts that fault usually needs.",
     ],
     neighbourhoods: ["Egham", "Englefield Green", "Thorpe", "Virginia Water"],
     local: {
@@ -635,12 +670,24 @@ export const AREAS: AreaPage[] = [
     },
     more: [
       {
+        heading: "Dishwasher full of water?",
+        body: "Clean the filter in the bottom of the machine and check the waste hose behind it isn't bent. If the water still won't go, our guide to [a dishwasher that isn't draining](/guides/dishwasher-not-draining) has the next checks.",
+      },
+      {
+        heading: "Oven losing heat?",
+        body: "If the door won't stay shut, the hinges or the seal may have worn. Our advice on [an oven door that won't close](/blog/oven-door-not-closing-heat-escaping-egham-windsor-slough) helps you tell which.",
+      },
+      {
         heading: "Windsor and Slough",
         body: "Both towns have their own page: [appliance repair in Windsor](/areas/windsor) and [appliance repair in Slough](/areas/slough).",
       },
     ],
+    guides: HOME_TOWN_GUIDES,
     faqs: [
       { q: "Do you cover Virginia Water and Thorpe?", a: "Yes, along with Egham and Englefield Green." },
+      { q: "How much is a repair in Egham?", a: "£75 for a freestanding appliance, £90 for a built-in one and £110 for an American-style fridge freezer. Parts are extra and agreed with you first." },
+      { q: "Do you repair electric ovens in Egham?", a: "Yes, both built-in ovens and freestanding electric cookers. We don't repair gas ovens or hobs." },
+      { q: "Can you send the invoice to my landlord?", a: "Yes. Ask them to approve the visit first, then give us their details when you book." },
       { q: "Can housemates split the bill?", a: "One person pays the engineer at the visit, by cash or card, and you can share the cost between you afterwards." },
     ],
   },

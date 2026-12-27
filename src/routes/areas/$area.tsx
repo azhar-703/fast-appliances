@@ -62,7 +62,13 @@ function AreaPageView() {
     serviceType: "Domestic appliance repair",
     url: `${SITE_URL}/areas/${page.slug}`,
     provider: PROVIDER_REF,
-    areaServed: { "@type": "Place", name: page.name },
+    areaServed: {
+      "@type": "Place",
+      name: page.name,
+      ...(page.region && {
+        address: { "@type": "PostalAddress", addressLocality: page.short, addressRegion: page.region, postalCode: page.postcodes[0], addressCountry: "GB" },
+      }),
+    },
   };
   return (
     <SeoPageLayout
@@ -157,11 +163,13 @@ function AreaPageView() {
         <h2 className="display text-3xl sm:text-4xl">Good to know</h2>
         <div className={`mt-6 grid gap-x-12 gap-y-8 ${page.more?.length ? "sm:grid-cols-2" : ""}`}>
           {[page.local, ...(page.more ?? [])].map((s) => (
-            <div key={s.heading} className="border-t-2 border-primary pt-5">
+            <div key={s.heading} className={`border-t-2 border-primary pt-5 ${page.more?.length ? "" : "sm:grid sm:grid-cols-[1fr_2fr] sm:gap-12"}`}>
               <h3 className="text-xl font-bold">{s.heading}</h3>
-              {[s.body].flat().map((p) => (
-                <p key={p} className="mt-2 leading-relaxed text-muted-foreground">{withLinks(p)}</p>
-              ))}
+              <div>
+                {[s.body].flat().map((p) => (
+                  <p key={p} className={`leading-relaxed text-muted-foreground ${page.more?.length ? "mt-2" : "mt-2 sm:mt-0"}`}>{withLinks(p)}</p>
+                ))}
+              </div>
             </div>
           ))}
         </div>
@@ -189,7 +197,7 @@ function AreaPageView() {
         <LinkGrid
           title="Quick checks before you book"
           links={[
-            ...guides.map((g) => ({ href: `/guides/${g.slug}`, label: g.h1.split(":")[0] })),
+            ...guides.slice(0, post ? 5 : 6).map((g) => ({ href: `/guides/${g.slug}`, label: g.h1.split(":")[0] })),
             ...(post ? [{ href: `/blog/${post.slug}`, label: post.h1 }] : []),
           ]}
         />
@@ -198,8 +206,8 @@ function AreaPageView() {
         title={near ? "Towns nearby" : "Other areas we cover"}
         links={[
           ...nearby.map((a) => ({ href: `/areas/${a.slug}`, label: a.name })),
-          ...(near ? [{ href: "/areas", label: "All the areas we cover" }] : []),
         ]}
+        more={near && { href: "/areas", label: "See all the areas we cover" }}
       />
     </SeoPageLayout>
   );
