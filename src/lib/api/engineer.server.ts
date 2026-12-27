@@ -39,9 +39,16 @@ async function readJson(request: Request, max: number): Promise<unknown> {
 const day = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
 const ref = z.string().regex(/^[A-Z]{1,2}\d{6}$/);
 
+// A login is kept in the name column as "Usman <usman@example.com>", so the email needs no database change.
+const withEmail = (name: string, email: string) => (email ? `${name} <${email.toLowerCase()}>` : name);
+function person(stored: string) {
+  const m = /^(.*) <([^<>]+)>$/.exec(stored);
+  return m ? { name: m[1], user: m[2] } : { name: stored, user: stored.trim().toLowerCase() };
+}
+
 /* ---------- the office software ---------- */
 const OfficeSync = z.object({
-  logins: z.array(z.object({ id: z.number().int().positive(), name: z.string().min(1).max(60), salt: z.string().regex(/^[0-9a-f]{32}$/), hash: z.string().regex(/^[0-9a-f]{128}$/) })).max(30),
+  logins: z.array(z.object({ id: z.number().int().positive(), name: z.string().min(1).max(60), email: z.string().max(120).default(""), salt: z.string().regex(/^[0-9a-f]{32}$/), hash: z.string().regex(/^[0-9a-f]{128}$/) })).max(30),
   visits: z.array(z.object({
     ref,
     engineer_id: z.number().int().positive(),
@@ -76,7 +83,7 @@ export async function officeSync(request: Request): Promise<Response> {
     }
     if (gone.length) await run(db.from("engineer_logins").delete().in("engineer_id", gone));
     if (logins.length) {
-      await run(db.from("engineer_logins").upsert(logins.map((l) => ({ engineer_id: l.id, name: l.name, salt: l.salt, hash: l.hash, synced_at: new Date().toISOString() })), { onConflict: "engineer_id" }));
+      await run(db.from("engineer_logins").upsert(logins.map((l) => ({ engineer_id: l.id, name: withEmail(l.name, l.email), salt: l.salt, hash: l.hash, synced_at: new Date().toISOString() })), { onConflict: "engineer_id" }));
     }
     const old = await run<{ ref: string }[]>(db.from("engineer_visits").select("ref"));
     const extra = old.map((o) => o.ref).filter((r) => !visits.some((v) => v.ref === r));
@@ -145,13 +152,13 @@ async function signedIn(db: any, request: Request): Promise<Login | null> {
   return s ? run<Login | null>(db.from("engineer_logins").select("*").eq("engineer_id", s.engineer_id).maybeSingle()) : null;
 }
 
-const WRONG = "The name or password is not right.";
+const WRONG = "The email or password is not right.";
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
-async function signIn(db: any, request: Request, name: string, password: string): Promise<Response> {
+async function signIn(db: any, request: Request, email: string, password: string): Promise<Response> {
   if (tooMany(request.headers.get("x-forwarded-for")?.split(",")[0].trim() || "unknown")) return reply(429, { error: "Too many tries. Wait 10 minutes, then try again." });
   const all = await run<Login[]>(db.from("engineer_logins").select("*"));
-  const login = all.find((l) => l.name.trim().toLowerCase() === name.trim().toLowerCase());
-  // An unknown name takes as long as a wrong password, so names can't be guessed from the timing.
+  const login = all.find((l) => person(l.name).user === email.trim().toLowerCase());
+  // An unknown email takes as long as a wrong password, so emails can't be guessed from the timing.
   const got = await scramble(password, Buffer.from(login?.salt ?? "00".repeat(16), "hex"), 64);
   if (!login) return reply(403, { error: WRONG });
   if (login.locked_until && Date.parse(login.locked_until) > Date.now()) return reply(429, { error: `Too many wrong passwords. Wait ${LOCK_MINUTES} minutes, or ask the office for a new password.` });
@@ -183,7 +190,7 @@ export async function getDiary(request: Request): Promise<Response> {
       return { ref: r.ref, ...r.visit, arrived: !!r.visit.arrived || waiting.some((u) => u.details.arrived === true), waiting: mine.find((k) => k !== "way") ?? mine[0] ?? null };
     });
     visits.sort((a, b) => a.visit_date.localeCompare(b.visit_date) || (a.visit_time || "99").localeCompare(b.visit_time || "99"));
-    return reply(200, { name: me.name, synced: me.synced_at, today: today(), visits } satisfies Diary);
+    return reply(200, { name: person(me.name).name, synced: me.synced_at, today: today(), visits } satisfies Diary);
   } catch (e) {
     console.error("[engineer] diary failed:", e);
     return reply(500, { error: "The diary can't be opened right now. Try again in a minute." });
@@ -209,7 +216,7 @@ const report = {
 };
 const amount = z.number().min(0).max(100000);
 const Action = z.discriminatedUnion("action", [
-  z.object({ action: z.literal("sign-in"), name: z.string().min(1).max(60), password: z.string().min(1).max(200) }),
+  z.object({ action: z.literal("sign-in"), email: z.string().min(1).max(120), password: z.string().min(1).max(200) }),
   z.object({ action: z.literal("sign-out") }),
   z.object({ action: z.literal("way"), ref }),
   z.object({ action: z.literal("here"), ref }),
@@ -227,7 +234,7 @@ export async function engineerAction(request: Request): Promise<Response> {
   const a = body.data;
   try {
     const db = await database();
-    if (a.action === "sign-in") return await signIn(db, request, a.name, a.password);
+    if (a.action === "sign-in") return await signIn(db, request, a.email, a.password);
     if (a.action === "sign-out") {
       const t = token(request);
       if (t) await run(db.from("engineer_sessions").delete().eq("token_hash", sha(t)));

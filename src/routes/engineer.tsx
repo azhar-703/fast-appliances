@@ -160,7 +160,7 @@ function SignIn({ done }: { done: () => Promise<void> }) {
     setBusy(true);
     setError("");
     try {
-      await send({ action: "sign-in", name: f.get("name"), password: f.get("password") });
+      await send({ action: "sign-in", email: f.get("email"), password: f.get("password") });
       await done();
     } catch (x) {
       setError((x as Error).message);
@@ -170,7 +170,7 @@ function SignIn({ done }: { done: () => Promise<void> }) {
   return (
     <form method="post" onSubmit={submit} className="space-y-4 rounded-xl border border-border bg-white p-5">
       <h2 className="text-lg font-bold">Sign in</h2>
-      <label className="block font-medium">Your name<input name="name" required maxLength={60} autoComplete="username" className={FIELD} /></label>
+      <label className="block font-medium">Email address<input name="email" type="email" required maxLength={120} autoComplete="username" autoCapitalize="none" className={FIELD} /></label>
       <label className="block font-medium">Password<input name="password" type="password" required maxLength={200} autoComplete="current-password" className={FIELD} /></label>
       <p role="alert" className={error ? "font-medium text-destructive" : "sr-only"}>{error}</p>
       <button className={MAIN} disabled={busy}>{busy ? "Signing in…" : "Sign in"}</button>
