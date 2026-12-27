@@ -64,8 +64,8 @@ export const MORE_AREAS: AreaPage[] = [
     ],
     neighbourhoods: ["Ruislip town centre", "Ruislip Manor", "Ruislip Gardens", "South Ruislip", "Eastcote"],
     local: {
-      heading: "A recent job in Ruislip",
-      body: "On 27 December 2026 we finished a repair in HA4 on a freestanding Sharp washing machine. The door had jammed shut and the lock was faulty. The customer had booked on our website the day before.",
+      heading: "A recent booking in Ruislip",
+      body: "On 26 December 2026 a customer in HA4 booked on our website because the door on their Sharp washing machine had jammed shut. It needs a new door lock and handle, and we have ordered both.",
     },
     more: [
       {
