@@ -18,11 +18,26 @@ export type Visit = {
   notes: string;
   on_way: boolean;
   arrived?: boolean;
-  away?: boolean; // the report that is waiting says nobody was at home
+  sentAs?: "away" | "cannot" | "newdate" | null; // what a waiting "part" update really is
+  contacts?: { at: string; text: string }[]; // calls and messages noted so far
   // Sent from the phone, waiting for the office software to collect it.
   waiting: "way" | "finish" | "part" | null;
 };
 export type Diary = { name: string; synced: string; today: string; visits: Visit[] };
+
+// Why a repair could not be done. The office software has the same lists.
+export const CANNOT = [
+  "Not worth repairing: parts too dear or not available",
+  "Not worth repairing: too worn or damaged",
+  "Not safe to repair",
+  "Maker does not allow this repair",
+  "Commercial appliance",
+  "Could not get to the appliance",
+  "Risk of damage to the home",
+  "Not safe to work there",
+] as const;
+export const NEW_DATE = ["Customer asked for another day", "I can't do this day", "Waiting for something first"] as const;
+export const CONTACT = ["Called, no answer", "Left a voicemail", "Spoke to the customer", "Sent a message", "Asked for a part number", "Other"] as const;
 
 // The general inspection. The office software has the same list.
 export const INSPECTION = {

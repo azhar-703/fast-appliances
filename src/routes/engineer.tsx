@@ -2,7 +2,8 @@ import { useCallback, useEffect, useRef, useState, type FormEvent, type ReactNod
 import { createFileRoute } from "@tanstack/react-router";
 import { Building2, Camera, Check, ChevronDown, House, MessageCircle, MessageSquare, Navigation, Package, Phone, X } from "lucide-react";
 import { arrivalWindow } from "@/lib/visit-window";
-import { INSPECTION, type Diary, type Visit } from "@/lib/api/engineer-types";
+import { CANNOT, CONTACT, INSPECTION, NEW_DATE, type Diary, type Visit } from "@/lib/api/engineer-types";
+import { nonsense, NONSENSE, type WritingField, type WritingNote } from "@/lib/api/writing";
 
 // Private page for our engineers. It is not linked from the site or listed in the sitemap.
 export const Route = createFileRoute("/engineer")({
@@ -61,14 +62,14 @@ function clearDrafts(ref = "") {
 }
 
 type Plate = { make: string; model: string; serial: string };
-async function send(body: object): Promise<{ id?: string; off?: boolean; plate?: Plate | null }> {
+async function send(body: object): Promise<{ id?: string; off?: boolean; plate?: Plate | null; notes?: WritingNote[] }> {
   let response: Response;
   try {
     response = await fetch("/api/engineer", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
   } catch {
     throw new Error("No signal. This was not sent, so please try again.");
   }
-  const answer = (await response.json().catch(() => ({}))) as { error?: string; id?: string; off?: boolean; plate?: Plate | null };
+  const answer = (await response.json().catch(() => ({}))) as { error?: string; id?: string; off?: boolean; plate?: Plate | null; notes?: WritingNote[] };
   if (!response.ok) throw Object.assign(new Error(answer.error ?? "That was not saved. Please try again."), { status: response.status });
   return answer;
 }
@@ -301,7 +302,9 @@ function Steps({ going, arrived }: { going: boolean; arrived: boolean }) {
   );
 }
 
-type Tab = "finish" | "part" | "away";
+type Tab = "finish" | "part" | "away" | "cannot" | "newdate" | "note";
+const TABS: [Tab, string][] = [["finish", "Repair"], ["part", "Needs parts"], ["away", "Not at home"], ["cannot", "Can't repair"], ["newdate", "New date"], ["note", "Add a note"]];
+const SENT_AS = { away: "Not at home report sent", cannot: "Can't repair report sent", newdate: "New date sent to the office" };
 const CHECKS = Object.entries(INSPECTION);
 
 function Card({ v, engineer, today, reload, next = false }: { v: Visit; engineer: string; today: string; reload: () => Promise<void>; next?: boolean }) {
@@ -350,8 +353,8 @@ function Card({ v, engineer, today, reload, next = false }: { v: Visit; engineer
         <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-green-700 text-white"><Check aria-hidden className="h-5 w-5" /></span>
         <div>
           <h3 className="font-bold">{v.visit_time} {v.name}</h3>
-          <p role="status">{v.waiting === "finish" ? "Report sent" : v.away ? "Not at home report sent" : "Part request sent"}</p>
-          <p className="text-sm text-muted-foreground">Job {v.ref}. It leaves your diary when the office collects it.</p>
+          <p role="status">{v.waiting === "finish" ? "Report sent" : v.sentAs ? SENT_AS[v.sentAs] : "Part request sent"}</p>
+          <p className="text-sm text-muted-foreground">Job {v.ref}. {v.sentAs === "newdate" ? "The visit moves when the office accepts the new date." : "It leaves your diary when the office collects it."}</p>
         </div>
       </article>
     );
@@ -405,6 +408,7 @@ function Card({ v, engineer, today, reload, next = false }: { v: Visit; engineer
           {row("Fault", v.fault)}
           {v.part && <div className="flex gap-3 rounded-lg bg-secondary p-3"><Package aria-hidden className="mt-0.5 h-5 w-5 shrink-0" /><div><dt className="text-sm text-muted-foreground">Bring this part</dt><dd className="font-semibold">{v.part}{!v.part_here && <span className="block font-normal">Not marked as arrived. Check with the office.</span>}</dd></div></div>}
           {row("Notes", v.notes)}
+          {!!v.contacts?.length && row("Contact with the customer", v.contacts.slice(-3).map((c) => `${new Date(c.at).toLocaleString("en-GB", { weekday: "short", hour: "2-digit", minute: "2-digit", timeZone: "Europe/London" })}, ${c.text}`).join("\n"))}
           {row("Job number and phone", [v.ref, v.phone].filter(Boolean).join(", "))}
         </dl>
       </div>
@@ -412,7 +416,7 @@ function Card({ v, engineer, today, reload, next = false }: { v: Visit; engineer
         {!tab && <button type="button" className={`${BTN} w-full`} onClick={() => setOpen("finish")}>Open the job sheet</button>}
         {tab && (
           <div role="group" aria-label="How did the visit go?" className="mb-3 grid grid-cols-3 gap-1 rounded-xl border border-border bg-white p-1">
-            {([["finish", "Repair"], ["part", "Needs a part"], ["away", "Not at home"]] as const).map(([kind, name]) => (
+            {TABS.map(([kind, name]) => (
               <button key={kind} type="button" aria-pressed={tab === kind} className={`min-h-12 rounded-lg px-1 text-sm font-semibold leading-tight ${tab === kind ? "bg-primary text-white" : ""}`} onClick={() => setOpen(kind)}>{name}</button>
             ))}
           </div>
@@ -420,6 +424,9 @@ function Card({ v, engineer, today, reload, next = false }: { v: Visit; engineer
         {/* Every form stays on the page while hidden, so switching between them never loses what was typed. */}
         {(["finish", "part"] as const).map((kind) => <div key={kind} hidden={tab !== kind}><Report kind={kind} active={tab === kind} v={v} today={today} reload={reload} box={box} checks={checks} setCheck={setCheck} /></div>)}
         <div hidden={tab !== "away"}><Away v={v} engineer={engineer} reload={reload} box={box} /></div>
+        <div hidden={tab !== "cannot"}><Cannot active={tab === "cannot"} v={v} reload={reload} box={box} /></div>
+        <div hidden={tab !== "newdate"}><NewDate v={v} today={today} reload={reload} /></div>
+        <div hidden={tab !== "note"}><Note v={v} reload={reload} /></div>
       </div>
     </article>
   );
@@ -444,7 +451,7 @@ function Choice({ name, legend, options, value, onChange, plain = false }: { pla
 const sees = (el: HTMLElement | null) => requestAnimationFrame(() => el?.scrollIntoView({ block: "start", behavior: "auto" }));
 
 // One line of the job sheet. It opens in place, and shows a tick when everything in it is done.
-function Step({ id, n, title, note, open, done, onOpen, next, children }: { id: string; n: number; title: string; note?: string; open: boolean; done: boolean; onOpen: () => void; next?: () => void; children: ReactNode }) {
+function Step({ id, n, title, note, open, done, onOpen, next, busy = false, children }: { busy?: boolean; id: string; n: number; title: string; note?: string; open: boolean; done: boolean; onOpen: () => void; next?: () => void; children: ReactNode }) {
   return (
     <section data-step={id} className="scroll-mt-3 rounded-xl border border-border bg-white">
       <h4>
@@ -456,7 +463,7 @@ function Step({ id, n, title, note, open, done, onOpen, next, children }: { id: 
       </h4>
       <div hidden={!open} className="space-y-3 px-3 pb-3 pt-1">
         {children}
-        {next && <button type="button" className={`${BTN} w-full`} onClick={next}>Next step</button>}
+        {next && <button type="button" className={`${BTN} w-full`} disabled={busy} onClick={next}>{busy ? "Checking the writing…" : "Next step"}</button>}
       </div>
     </section>
   );
@@ -597,7 +604,7 @@ function Report({ kind, active, v, today, reload, box, checks, setCheck }: { kin
   const [error, setError] = useState("");
   const key = `${v.ref}:${kind}`;
   const [draft] = useState(() => readDraft(key));
-  const [picks, setPicks] = useState<Draft>({ result: draft.result ?? "", visual: draft.visual ?? "", fuse: draft.fuse ?? "", volt: draft.volt ?? "", cls: draft.cls ?? "", socket: draft.socket ?? "", usesgas: draft.usesgas ?? "", drum: draft.drum ?? "", regas: draft.regas ?? "", refrigerant: draft.refrigerant ?? "", registered: draft.registered ?? "", flue: draft.flue ?? "", air: draft.air ?? "", tight: draft.tight ?? "", run: draft.run ?? "", gasresult: draft.gasresult ?? "", tested: draft.tested ?? "", paidnow: draft.paidnow ?? "", method: draft.method ?? "", amount: draft.amount ?? (v.balance && v.balance > 0 ? String(v.balance) : "") });
+  const [picks, setPicks] = useState<Draft>({ result: draft.result ?? "", visual: draft.visual ?? "", fuse: draft.fuse ?? "", volt: draft.volt ?? "", cls: draft.cls ?? "", socket: draft.socket ?? "", usesgas: draft.usesgas ?? "", drum: draft.drum ?? "", recall: draft.recall ?? "", special: draft.special ?? "", regas: draft.regas ?? "", refrigerant: draft.refrigerant ?? "", registered: draft.registered ?? "", flue: draft.flue ?? "", air: draft.air ?? "", tight: draft.tight ?? "", run: draft.run ?? "", gasresult: draft.gasresult ?? "", tested: draft.tested ?? "", paidnow: draft.paidnow ?? "", method: draft.method ?? "", amount: draft.amount ?? (v.balance && v.balance > 0 ? String(v.balance) : "") });
   const pick = (name: string) => ({ name, value: picks[name], onChange: (x: string) => setPicks((p) => ({ ...p, [name]: x })) });
   const known = splitModel(v.model);
   const [make, setMake] = useState(draft.make ?? (box.plate.make || known.make));
@@ -631,6 +638,25 @@ function Report({ kind, active, v, today, reload, box, checks, setCheck }: { kin
   const paid = picks.paidnow === "Yes";
   const checked = CHECKS.filter(([k]) => checks[k]).length;
 
+  const [parts, setParts] = useState<PartRow[]>(() => {
+    try {
+      const saved = JSON.parse(readDraft(`${v.ref}:parts`).rows ?? "[]") as PartRow[];
+      return saved.length ? saved : [NO_PART];
+    } catch {
+      return [NO_PART];
+    }
+  });
+  function saveParts(rows: PartRow[]) {
+    setParts(rows);
+    try {
+      sessionStorage.setItem(`${DRAFT}${v.ref}:parts`, JSON.stringify({ rows: JSON.stringify(rows) }));
+    } catch {
+      /* storage unavailable: the parts still go with the request */
+    }
+  }
+  const setPart = (i: number, change: Partial<PartRow>) => saveParts(parts.map((p, n) => (n === i ? { ...p, ...change } : p)));
+  const total = parts.reduce((n, p) => n + (Number(p.cost) || 0) * (Number(p.qty) || 0), 0);
+
   // Steps: a step is done when nothing in it is still missing.
   const form = useRef<HTMLFormElement>(null);
   const [done, setDone] = useState<string>("");
@@ -648,6 +674,19 @@ function Report({ kind, active, v, today, reload, box, checks, setCheck }: { kin
     }
   });
   const finished = done ? done.split(",") : [];
+  const writing = useWriting(v.ref);
+  const wrote = (k: "found" | "work" | "extra") => (form.current?.elements.namedItem(k) as HTMLTextAreaElement | null)?.value ?? "";
+  const rewrite = (k: "found" | "work" | "extra") => (text: string) => {
+    (form.current!.elements.namedItem(k) as HTMLTextAreaElement).value = text;
+    saveDraft(key, form.current!);
+  };
+  // True when the writing can go. If not, it opens the step to look at.
+  async function reads(all: boolean) {
+    const first = await writing.check({ found: wrote("found"), work: wrote("work"), extra: wrote("extra"), ...(all ? { note: checks.note ?? "" } : {}) });
+    if (first) fail(first.field === "note" && finish ? "inspect" : "repair", LOOK[first.level]);
+    else setError("");
+    return !first;
+  }
   const show = (id: string) => {
     setStep(id);
     if (id) sees(form.current?.querySelector(`[data-step="${id}"]`) ?? null);
@@ -676,6 +715,7 @@ function Report({ kind, active, v, today, reload, box, checks, setCheck }: { kin
     if (gas && picks.registered !== "Yes") return fail("safety", "Only a Gas Safe registered engineer can finish this job. Call the office.");
     if (gas && picks.gasresult === "Safe" && ["flue", "air", "tight", "run"].some((k) => picks[k] === "Problem")) return fail("safety", "A gas check has a problem, so the appliance can't be marked Safe.");
     setError("");
+    if (!(await reads(true))) return;
     try {
       // Photos that already arrived keep their id, so only the rest are sent now. They go in order: rating plate, before, after.
       const chosen = (["plate", "before", "after"] as const).flatMap((w) => box.photos.filter((p) => p.when === w));
@@ -685,10 +725,10 @@ function Report({ kind, active, v, today, reload, box, checks, setCheck }: { kin
         ids.push(await box.upload(photo));
       }
       setBusy("Sending report…");
-      const report = { ref: v.ref, make: text("make"), model: text("model"), serial: text("serial"), found: text("found"), work: text("work"), parts: text("parts"), tested: text("tested"), drum: text("drum"), regas: text("regas"), refrigerant: text("refrigerant"), grams: text("grams"), extra: text("extra"), inspection: Object.values(checks).some(Boolean) ? { checks: Object.fromEntries(CHECKS.map(([k]) => [k, checks[k] ?? ""])), note: checks.note ?? "" } : undefined, photos: ids, plate: chosen.filter((p) => p.when === "plate").length, before: chosen.filter((p) => p.when === "before").length };
+      const report = { ref: v.ref, make: text("make"), model: text("model"), serial: text("serial"), found: text("found"), work: text("work"), parts: text("parts"), tested: text("tested"), recall: text("recall"), drum: text("drum"), regas: text("regas"), refrigerant: text("refrigerant"), grams: text("grams"), extra: text("extra"), inspection: Object.values(checks).some(Boolean) ? { checks: Object.fromEntries(CHECKS.map(([k]) => [k, checks[k] ?? ""])), note: checks.note ?? "" } : undefined, photos: ids, plate: chosen.filter((p) => p.when === "plate").length, before: chosen.filter((p) => p.when === "before").length };
       await send(finish
         ? { action: "finish", ...report, price: number("price"), amount: paid ? number("amount") : 0, method: paid ? text("method") : "Cash", date: text("date"), electrical: { result, visual: text("visual"), earth: text("earth"), insulation: text("insulation"), fuse: text("fuse"), volt: text("volt"), why: text("why"), cls: text("cls"), socket: text("socket"), loop: text("loop"), touch: text("touch"), leak: text("leak"), tester: text("tester"), cal: text("cal") }, gas: gas ? { licence: text("licence"), flue: text("flue"), air: text("air"), tight: text("tight"), run: text("run"), reading: text("gasreading"), result: text("gasresult"), note: text("gasnote") } : undefined }
-        : { action: "part", ...report, part: text("part"), part_due: text("part_due") });
+        : { action: "part", ...report, part: parts.map((p) => `${Number(p.qty) > 1 ? `${p.qty} x ` : ""}${p.name.trim()}${p.number.trim() ? ` (${p.number.trim()})` : ""}`).join(", ").slice(0, 200), part_due: text("part_due"), special: picks.special === "Yes", quote: parts.map((p) => ({ name: p.name, number: p.number, cost: p.cost.trim() ? Number(p.cost) : null, qty: Number(p.qty) })) });
       clearDrafts(`${v.ref}:`);
       await reload();
     } catch (x) {
@@ -720,11 +760,14 @@ function Report({ kind, active, v, today, reload, box, checks, setCheck }: { kin
           </Step>
           <Step id="inspect" n={3} title="General inspection" note={`${checked} of ${CHECKS.length} checked`} open={step === "inspect"} done={finished.includes("inspect")} onOpen={() => setStep(step === "inspect" ? "" : "inspect")} next={() => show("repair")}>
             {CHECKS.map(([k, name]) => <Choice key={k} name={`${v.ref}-${k}`} legend={name} options={["OK", "Problem", "N/A"]} value={checks[k] ?? ""} onChange={(x) => setCheck(k, x)} />)}
-            <label className={label}>Notes and advice given<textarea rows={2} maxLength={1000} value={checks.note ?? ""} onChange={(e) => setCheck("note", e.target.value)} className={FIELD} /></label>
+            <label className={label}>Notes and advice given<textarea rows={2} maxLength={1000} value={checks.note ?? ""} onChange={(e) => { setCheck("note", e.target.value); writing.clear("note"); }} className={FIELD} /></label>
+            <Advice writing={writing} field="note" use={(text) => setCheck("note", text)} />
           </Step>
-          <Step id="repair" n={4} title="Fault and repair" open={step === "repair"} done={finished.includes("repair")} onOpen={() => setStep(step === "repair" ? "" : "repair")} next={() => show("safety")}>
-        <label className={label}>Fault found<textarea name="found" rows={3} required maxLength={1000} defaultValue={draft.found} className={FIELD} /></label>
-        <label className={label}>{finish ? "Work done" : "Work done so far"}<textarea name="work" rows={3} required={finish} maxLength={2000} defaultValue={draft.work} className={FIELD} /></label>
+          <Step id="repair" n={4} title="Fault and repair" open={step === "repair"} done={finished.includes("repair")} onOpen={() => setStep(step === "repair" ? "" : "repair")} next={() => void reads(false).then((ok) => ok && show("safety"))} busy={writing.checking}>
+        <label className={label}>Fault found<textarea name="found" rows={3} required maxLength={1000} defaultValue={draft.found} onChange={() => writing.clear("found")} className={FIELD} /></label>
+        <Advice writing={writing} field="found" use={rewrite("found")} />
+        <label className={label}>{finish ? "Work done" : "Work done so far"}<textarea name="work" rows={3} required={finish} maxLength={2000} defaultValue={draft.work} onChange={() => writing.clear("work")} className={FIELD} /></label>
+        <Advice writing={writing} field="work" use={rewrite("work")} />
         {finish && <label className={label}>Parts fitted<input name="parts" required placeholder="Write None if no parts" maxLength={200} defaultValue={draft.parts ?? v.part} className={FIELD} /></label>}
         {hasDrum && <Choice {...pick("drum")} legend="Drum changed?" options={["Yes", "No"]} plain />}
         {cools && <Choice {...pick("regas")} legend="Regassed?" options={["Yes", "No"]} plain />}
@@ -736,7 +779,9 @@ function Report({ kind, active, v, today, reload, box, checks, setCheck }: { kin
           </>
         )}
         {finish && <Choice {...pick("tested")} legend="Tested and working" options={["Yes", "No"]} />}
-            <label className={label}>Extra information, only the office sees this<textarea name="extra" rows={2} maxLength={1000} placeholder="Parking, access, advice, anything to remember" defaultValue={draft.extra} className={FIELD} /></label>
+        {finish && <Choice {...pick("recall")} legend="Recall? The same fault came back after our repair" options={["Yes", "No"]} plain />}
+            <label className={label}>Extra information, only the office sees this<textarea name="extra" rows={2} maxLength={1000} placeholder="Parking, access, advice, anything to remember" defaultValue={draft.extra} onChange={() => writing.clear("extra")} className={FIELD} /></label>
+        <Advice writing={writing} field="extra" use={rewrite("extra")} />
           </Step>
           <Step id="safety" n={5} title="Safety tests" note={result && `Electrical: ${result}`} open={step === "safety"} done={finished.includes("safety")} onOpen={() => setStep(step === "safety" ? "" : "safety")} next={() => show("after")}>
             <h5 className="text-lg font-bold">Electrical</h5>
@@ -811,13 +856,29 @@ function Report({ kind, active, v, today, reload, box, checks, setCheck }: { kin
         </>
       ) : (
         <>
-          <Step id="part" n={1} title="Part needed" open={step === "part"} done={finished.includes("part")} onOpen={() => setStep(step === "part" ? "" : "part")} next={() => show("repair")}>
-          <label className={label}>Part name or number<input name="part" required maxLength={200} defaultValue={draft.part} className={FIELD} /></label>
-          <label className={label}>Expected, if known<input type="date" name="part_due" min={today} defaultValue={draft.part_due} className={FIELD} /></label>
+          <Step id="part" n={1} title="Parts needed" note={parts.map((p) => p.name).filter(Boolean).join(", ")} open={step === "part"} done={finished.includes("part")} onOpen={() => setStep(step === "part" ? "" : "part")} next={() => show("repair")}>
+          {parts.map((p, i) => (
+            <fieldset key={i} className="space-y-3 rounded-lg border border-border p-3">
+              <legend className="px-1 font-semibold">Part {i + 1}</legend>
+              <label className={label}>What it is<input required maxLength={80} placeholder="For example drain pump" value={p.name} onChange={(e) => setPart(i, { name: e.target.value })} className={FIELD} /></label>
+              <label className={label}>Part number, if known<input maxLength={40} value={p.number} onChange={(e) => setPart(i, { number: e.target.value })} className={FIELD} /></label>
+              <div className="grid grid-cols-2 gap-3">
+                <label className={label}>Price each (£)<input inputMode="decimal" pattern="[0-9]{1,5}([.][0-9]{1,2})?" placeholder="If known" value={p.cost} onChange={(e) => setPart(i, { cost: e.target.value })} className={FIELD} /></label>
+                <label className={label}>How many<input inputMode="numeric" required pattern="([1-9]|1[0-9]|20)" value={p.qty} onChange={(e) => setPart(i, { qty: e.target.value })} className={FIELD} /></label>
+              </div>
+              {parts.length > 1 && <button type="button" className="min-h-11 font-semibold text-destructive underline underline-offset-4" onClick={() => saveParts(parts.filter((_, n) => n !== i))}>Remove part {i + 1}</button>}
+            </fieldset>
+          ))}
+          {parts.length < 8 && <button type="button" className={`${BTN} w-full`} onClick={() => saveParts([...parts, NO_PART])}>Add another part</button>}
+          {total > 0 && <p className="font-semibold">Parts total: {gbp(total)}</p>}
+          <label className={label}>Expected date, if known<input type="date" name="part_due" min={today} defaultValue={draft.part_due} className={FIELD} /></label>
+          <Choice {...pick("special")} legend="Special order, can't be returned?" options={["Yes", "No"]} plain />
           </Step>
-          <Step id="repair" n={2} title="What you found" open={step === "repair"} done={finished.includes("repair")} onOpen={() => setStep(step === "repair" ? "" : "repair")} next={() => show("plate")}>
-        <label className={label}>Fault found<textarea name="found" rows={3} required maxLength={1000} defaultValue={draft.found} className={FIELD} /></label>
-        <label className={label}>{finish ? "Work done" : "Work done so far"}<textarea name="work" rows={3} required={finish} maxLength={2000} defaultValue={draft.work} className={FIELD} /></label>
+          <Step id="repair" n={2} title="What you found" open={step === "repair"} done={finished.includes("repair")} onOpen={() => setStep(step === "repair" ? "" : "repair")} next={() => void reads(false).then((ok) => ok && show("plate"))} busy={writing.checking}>
+        <label className={label}>Fault found<textarea name="found" rows={3} required maxLength={1000} defaultValue={draft.found} onChange={() => writing.clear("found")} className={FIELD} /></label>
+        <Advice writing={writing} field="found" use={rewrite("found")} />
+        <label className={label}>{finish ? "Work done" : "Work done so far"}<textarea name="work" rows={3} required={finish} maxLength={2000} defaultValue={draft.work} onChange={() => writing.clear("work")} className={FIELD} /></label>
+        <Advice writing={writing} field="work" use={rewrite("work")} />
         {finish && <label className={label}>Parts fitted<input name="parts" required placeholder="Write None if no parts" maxLength={200} defaultValue={draft.parts ?? v.part} className={FIELD} /></label>}
         {hasDrum && <Choice {...pick("drum")} legend="Drum changed?" options={["Yes", "No"]} plain />}
         {cools && <Choice {...pick("regas")} legend="Regassed?" options={["Yes", "No"]} plain />}
@@ -829,7 +890,9 @@ function Report({ kind, active, v, today, reload, box, checks, setCheck }: { kin
           </>
         )}
         {finish && <Choice {...pick("tested")} legend="Tested and working" options={["Yes", "No"]} />}
-            <label className={label}>Extra information, only the office sees this<textarea name="extra" rows={2} maxLength={1000} placeholder="Parking, access, advice, anything to remember" defaultValue={draft.extra} className={FIELD} /></label>
+        {finish && <Choice {...pick("recall")} legend="Recall? The same fault came back after our repair" options={["Yes", "No"]} plain />}
+            <label className={label}>Extra information, only the office sees this<textarea name="extra" rows={2} maxLength={1000} placeholder="Parking, access, advice, anything to remember" defaultValue={draft.extra} onChange={() => writing.clear("extra")} className={FIELD} /></label>
+        <Advice writing={writing} field="extra" use={rewrite("extra")} />
           </Step>
           <Step id="plate" n={3} title="Pictures and appliance, if you can" note={[make, model].filter(Boolean).join(" ")} open={step === "plate"} done={has("plate") || has("before")} onOpen={() => setStep(step === "plate" ? "" : "plate")}>
             {active && <PhotoBox when="plate" title="Rating plate" help="The rating plate helps the office order the right part." box={box} />}
@@ -842,7 +905,207 @@ function Report({ kind, active, v, today, reload, box, checks, setCheck }: { kin
       )}
       <p role="alert" className={error ? "px-1 pt-1 font-medium text-destructive" : "sr-only"}>{error}</p>
       {finish && finished.length < 7 && !busy && <p className="px-1 pt-1 text-center text-muted-foreground">{finished.length} of 7 steps done</p>}
-      <button className={finish && finished.length < 7 ? `${BTN} w-full` : MAIN} disabled={!!busy || box.adding}>{busy || (box.adding ? "Adding photos…" : finish ? "Send report" : "Send to the office")}</button>
+      <button className={finish && finished.length < 7 ? `${BTN} w-full` : MAIN} disabled={!!busy || writing.checking || box.adding}>{busy || (writing.checking ? "Checking the writing…" : box.adding ? "Adding photos…" : finish ? "Send report" : "Send to the office")}</button>
+    </form>
+  );
+}
+
+// Asks if the writing makes sense before it goes. Random letters must be rewritten. The AI only advises:
+// pressing the button again keeps the engineer's own words, and no signal never stops a report.
+function useWriting(ref: string) {
+  const [notes, setNotes] = useState<WritingNote[]>([]);
+  const [checking, setChecking] = useState(false);
+  const checked = useRef<Partial<Record<WritingField, string>>>({});
+  const clear = (field: WritingField) => setNotes((all) => (all.some((n) => n.field === field) ? all.filter((n) => n.field !== field) : all));
+  // Answers with the first box to look at again, or null when it can go.
+  async function check(written: Partial<Record<WritingField, string>>, reason = ""): Promise<WritingNote | null> {
+    const fields = Object.fromEntries(Object.entries(written).map(([k, x]) => [k, x.trim()]).filter(([, x]) => x)) as Partial<Record<WritingField, string>>;
+    const names = Object.keys(fields) as WritingField[];
+    const bad = names.filter((k) => nonsense(fields[k]!)).map((field): WritingNote => ({ field, level: "no", why: NONSENSE, better: "" }));
+    if (bad.length) {
+      setNotes(bad);
+      return bad[0];
+    }
+    if (names.every((k) => checked.current[k] === fields[k])) {
+      setNotes([]);
+      return null;
+    }
+    setChecking(true);
+    const found = await send({ action: "check-text", ref, reason: reason.slice(0, 80), fields }).then((x) => x.notes ?? [], () => []);
+    setChecking(false);
+    // A box the engineer has already decided to keep is not questioned twice.
+    const fresh = found.filter((n) => checked.current[n.field] !== fields[n.field]);
+    checked.current = { ...checked.current, ...fields };
+    setNotes(fresh);
+    return fresh[0] ?? null;
+  }
+  return { notes, checking, check, clear, accept: (field: WritingField, text: string) => { checked.current[field] = text; clear(field); } };
+}
+const LOOK = { no: "Please rewrite the marked box so it makes sense.", unsure: "Look at the marked box. Change it, or press the button again to keep it.", ok: "Look at the marked box. Change it, or press the button again to keep it." };
+
+function Advice({ writing, field, use }: { writing: ReturnType<typeof useWriting>; field: WritingField; use: (text: string) => void }) {
+  const n = writing.notes.find((x) => x.field === field);
+  return (
+    <div role="status">
+      {n && (
+        <div data-advice={field} className={`space-y-2 rounded-lg border bg-white p-3 ${n.level === "no" ? "border-destructive" : "border-accent"}`}>
+          <p className={`font-semibold ${n.level === "no" ? "text-destructive" : ""}`}>{n.why || "Check the spelling."}</p>
+          {n.better && (
+            <>
+              <p><span className="block text-sm text-muted-foreground">Clearer wording, suggested by AI</span>{n.better}</p>
+              <button type="button" className={`${BTN} w-full`} onClick={() => { use(n.better); writing.accept(field, n.better); }}>Use this wording</button>
+            </>
+          )}
+        </div>
+      )}
+    </div>
+  );
+}
+
+type PartRow = { name: string; number: string; cost: string; qty: string };
+const NO_PART: PartRow = { name: "", number: "", cost: "", qty: "1" };
+const BLOCK = "space-y-3 rounded-xl border border-border bg-white p-3";
+
+// Sends one small form and keeps what was typed until it has gone.
+function useSending(key: string, reload: () => Promise<void>) {
+  const [busy, setBusy] = useState("");
+  const [error, setError] = useState("");
+  const [values, setValues] = useState<Draft>(() => readDraft(key));
+  const set = (name: string, value: string) => {
+    const now = { ...values, [name]: value };
+    setValues(now);
+    setError("");
+    try {
+      sessionStorage.setItem(DRAFT + key, JSON.stringify(now));
+    } catch {
+      /* storage unavailable: it can still be sent */
+    }
+  };
+  async function go(work: () => Promise<unknown>) {
+    setBusy("Sending…");
+    setError("");
+    let ok = false;
+    try {
+      await work();
+      clearDrafts(key);
+      ok = true;
+      await reload();
+    } catch (x) {
+      setError((x as Error).message);
+      const status = (x as { status?: number }).status;
+      if (status === 401 || status === 409) await reload();
+    }
+    setBusy("");
+    return ok;
+  }
+  return { busy, setBusy, error, setError, values, setValues, set, go };
+}
+
+const Pick = ({ label, value, options, onChange }: { label: string; value: string; options: readonly string[]; onChange: (v: string) => void }) => (
+  <label className="block font-bold">
+    {label}
+    <select value={value} onChange={(e) => onChange(e.target.value)} className={`${FIELD} min-h-12 font-normal`}>
+      <option value="">Choose</option>
+      {options.map((o) => <option key={o}>{o}</option>)}
+    </select>
+  </label>
+);
+const Send = ({ f, disabled = false, checking = false, children }: { f: ReturnType<typeof useSending>; disabled?: boolean; checking?: boolean; children: string }) => (
+  <>
+    <p role="alert" className={f.error ? "px-1 pt-1 font-medium text-destructive" : "sr-only"}>{f.error}</p>
+    <button className={MAIN} disabled={!!f.busy || disabled}>{f.busy || (checking ? "Checking the writing…" : children)}</button>
+  </>
+);
+
+function Cannot({ active, v, reload, box }: { active: boolean; v: Visit; reload: () => Promise<void>; box: Photos }) {
+  const f = useSending(`${v.ref}:cannot`, reload);
+  const writing = useWriting(v.ref);
+  const chosen = (["plate", "before"] as const).flatMap((w) => box.photos.filter((p) => p.when === w));
+  async function submit(e: FormEvent) {
+    e.preventDefault();
+    const { reason = "", detail = "", extra = "" } = f.values;
+    if (!reason || !detail.trim()) return f.setError(`Still to complete: ${[!reason && "reason", !detail.trim() && "what you found"].filter(Boolean).join(" and ")}.`);
+    if (reason.startsWith("Not worth repairing") && !chosen.length) return f.setError("Add a picture of the appliance or its rating plate, so the office can explain it to the customer.");
+    const look = await writing.check({ detail, extra }, reason);
+    if (look) return f.setError(LOOK[look.level]);
+    void f.go(async () => {
+      const ids: string[] = [];
+      for (const photo of chosen) ids.push(await box.upload(photo));
+      await send({ action: "cannot", ref: v.ref, reason, detail, extra, photos: ids, plate: chosen.filter((p) => p.when === "plate").length });
+    });
+  }
+  return (
+    <form method="post" onSubmit={submit} className="space-y-2">
+      <section className={BLOCK}>
+        <Pick label="Why can't it be repaired?" value={f.values.reason ?? ""} options={CANNOT} onChange={(x) => f.set("reason", x)} />
+        <label className="block font-bold">What you found<textarea rows={3} maxLength={1000} value={f.values.detail ?? ""} onChange={(e) => { f.set("detail", e.target.value); writing.clear("detail"); }} className={`${FIELD} font-normal`} /></label>
+        <Advice writing={writing} field="detail" use={(text) => f.set("detail", text)} />
+      </section>
+      {active && <section className={BLOCK}><h4 className="font-bold">Rating plate</h4><PhotoBox when="plate" title="Rating plate" box={box} /></section>}
+      {active && <section className={BLOCK}><h4 className="font-bold">Pictures of the problem</h4><PhotoBox when="before" title="Before the repair" box={box} /></section>}
+      <section className={BLOCK}><label className="block font-bold">Extra information<textarea rows={2} maxLength={1000} value={f.values.extra ?? ""} onChange={(e) => { f.set("extra", e.target.value); writing.clear("extra"); }} className={`${FIELD} font-normal`} /></label>
+        <Advice writing={writing} field="extra" use={(text) => f.set("extra", text)} /></section>
+      <Send f={f} disabled={box.adding || writing.checking} checking={writing.checking}>Send: can't repair</Send>
+    </form>
+  );
+}
+
+function NewDate({ v, today, reload }: { v: Visit; today: string; reload: () => Promise<void> }) {
+  const f = useSending(`${v.ref}:newdate`, reload);
+  const writing = useWriting(v.ref);
+  async function submit(e: FormEvent) {
+    e.preventDefault();
+    const { to_date = "", to_time = "", reason = "", extra = "" } = f.values;
+    if (!to_date || !reason) return f.setError(`Still to complete: ${[!to_date && "new date", !reason && "reason"].filter(Boolean).join(" and ")}.`);
+    if (to_date < today) return f.setError("The new date has already passed.");
+    if (to_date === v.visit_date && (!to_time || to_time === v.visit_time)) return f.setError("That is the date and time it already has.");
+    const look = await writing.check({ extra }, reason);
+    if (look) return f.setError(LOOK[look.level]);
+    void f.go(() => send({ action: "newdate", ref: v.ref, to_date, to_time, reason, extra }));
+  }
+  return (
+    <form method="post" noValidate onSubmit={submit} className="space-y-2">
+      <section className={BLOCK}>
+        <div className="grid grid-cols-2 gap-3">
+          <label className="block font-bold">New date<input type="date" min={today} value={f.values.to_date ?? ""} onChange={(e) => f.set("to_date", e.target.value)} className={`${FIELD} font-normal`} /></label>
+          <label className="block font-bold">Time, if known<input type="time" value={f.values.to_time ?? ""} onChange={(e) => f.set("to_time", e.target.value)} className={`${FIELD} font-normal`} /></label>
+        </div>
+        <Pick label="Reason" value={f.values.reason ?? ""} options={NEW_DATE} onChange={(x) => f.set("reason", x)} />
+        <label className="block font-bold">Extra information<textarea rows={2} maxLength={1000} value={f.values.extra ?? ""} onChange={(e) => { f.set("extra", e.target.value); writing.clear("extra"); }} className={`${FIELD} font-normal`} /></label>
+        <Advice writing={writing} field="extra" use={(text) => f.set("extra", text)} />
+        <p className="text-muted-foreground">The visit moves once the office accepts it.</p>
+      </section>
+      <Send f={f} disabled={writing.checking} checking={writing.checking}>Ask for this date</Send>
+    </form>
+  );
+}
+
+function Note({ v, reload }: { v: Visit; reload: () => Promise<void> }) {
+  const f = useSending(`${v.ref}:note`, reload);
+  const [saved, setSaved] = useState(false);
+  const writing = useWriting(v.ref);
+  async function submit(e: FormEvent) {
+    e.preventDefault();
+    const { how = "", text = "" } = f.values;
+    if (!how) return f.setError("Choose what happened.");
+    if (how === "Other" && !text.trim()) return f.setError("Write what happened.");
+    const look = await writing.check({ text }, how);
+    if (look) return f.setError(LOOK[look.level]);
+    if (await f.go(() => send({ action: "note", ref: v.ref, how, text }))) {
+      f.setValues({});
+      setSaved(true);
+    }
+  }
+  return (
+    <form method="post" onSubmit={(e) => void submit(e)} className="space-y-2">
+      <section className={BLOCK}>
+        <Pick label="What happened?" value={f.values.how ?? ""} options={CONTACT} onChange={(x) => { f.set("how", x); setSaved(false); }} />
+        <label className="block font-bold">Details<textarea rows={2} maxLength={500} value={f.values.text ?? ""} onChange={(e) => { f.set("text", e.target.value); writing.clear("text"); }} className={`${FIELD} font-normal`} /></label>
+        <Advice writing={writing} field="text" use={(text) => f.set("text", text)} />
+        <p className="text-muted-foreground">The time is saved for you. The visit stays in your diary.</p>
+      </section>
+      <p role="status" className={saved ? "px-1 font-semibold text-green-800" : "sr-only"}>{saved ? "Note saved." : ""}</p>
+      <Send f={f} disabled={writing.checking} checking={writing.checking}>Save the note</Send>
     </form>
   );
 }
@@ -852,12 +1115,23 @@ function Away({ v, engineer, reload, box }: { v: Visit; engineer: string; reload
   const [busy, setBusy] = useState("");
   const [error, setError] = useState("");
   const [note, setNote] = useState(() => readDraft(`${v.ref}:away`).note ?? "");
+  const writing = useWriting(v.ref);
+  const write = (text: string) => {
+    setNote(text);
+    try {
+      sessionStorage.setItem(`${DRAFT}${v.ref}:away`, JSON.stringify({ note: text }));
+    } catch {
+      /* storage unavailable: it can still be sent */
+    }
+  };
   const pictures = (when: When) => box.photos.filter((p) => p.when === when);
   useEffect(() => setError(""), [box.photos.length]);
   async function submit(e: FormEvent) {
     e.preventDefault();
     if (!pictures("door").length || !pictures("calls").length) return setError(`Still to add: ${[!pictures("door").length && "front door picture", !pictures("calls").length && "call log picture"].filter(Boolean).join(" and ")}.`);
     setError("");
+    const look = await writing.check({ extra: note });
+    if (look) return setError(LOOK[look.level]);
     try {
       const chosen = [...pictures("door"), ...pictures("calls")];
       const ids: string[] = [];
@@ -898,10 +1172,11 @@ function Away({ v, engineer, reload, box }: { v: Visit; engineer: string; reload
         <PhotoBox when="calls" title="Call log" help="A screenshot of your calls to this customer, with the times. Crop out other people's numbers." box={box} />
       </section>
       <section className={block}>
-        <label className="block font-bold">Extra information<textarea rows={2} maxLength={1000} value={note} placeholder="How long you waited, or what a neighbour said" onChange={(e) => { setNote(e.target.value); try { sessionStorage.setItem(`${DRAFT}${v.ref}:away`, JSON.stringify({ note: e.target.value })); } catch { /* storage unavailable */ } }} className={`${FIELD} font-normal`} /></label>
+        <label className="block font-bold">Extra information<textarea rows={2} maxLength={1000} value={note} placeholder="How long you waited, or what a neighbour said" onChange={(e) => { write(e.target.value); writing.clear("extra"); }} className={`${FIELD} font-normal`} /></label>
+        <Advice writing={writing} field="extra" use={write} />
       </section>
       <p role="alert" className={error ? "px-1 pt-1 font-medium text-destructive" : "sr-only"}>{error}</p>
-      <button className={MAIN} disabled={!!busy || box.adding}>{busy || (box.adding ? "Adding photos…" : "Send: customer not at home")}</button>
+      <button className={MAIN} disabled={!!busy || writing.checking || box.adding}>{busy || (writing.checking ? "Checking the writing…" : box.adding ? "Adding photos…" : "Send: customer not at home")}</button>
     </form>
   );
 }
