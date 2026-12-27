@@ -2,7 +2,7 @@ import { createHash, randomBytes, scrypt, timingSafeEqual } from "node:crypto";
 import { promisify } from "node:util";
 import { z } from "zod";
 import { fromOffice } from "./tracking.server";
-import type { Diary, Visit } from "./engineer-types";
+import { INSPECTION, type Diary, type Visit } from "./engineer-types";
 
 const COOKIE = "fa_engineer";
 const SESSION_DAYS = 14;
@@ -220,7 +220,10 @@ const electrical = z.object({
   volt: z.enum(["", "No voltage", "Voltage found", "Not used"]).default(""),
   why: words(300),
 }).refine((e) => (e.result === "Pass" ? e.visual === "Pass" && !!e.insulation && e.volt !== "Voltage found" : e.result === "Fail" || !!e.why));
+const check = z.enum(["", "OK", "Problem", "N/A"]).default("");
+const inspection = z.object({ checks: z.object(Object.fromEntries(Object.keys(INSPECTION).map((k) => [k, check]))), note: words(1000) }).optional();
 const report = {
+  inspection,
   model: words(80), serial: words(60), found: words(1000), work: words(2000), parts: words(200),
   tested: z.enum(["", "Yes", "No"]).default(""),
   photos: z.array(z.string().uuid()).max(MAX_PHOTOS).default([]),

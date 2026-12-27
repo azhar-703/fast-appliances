@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState, type FormEvent, type ReactNode } from
 import { createFileRoute } from "@tanstack/react-router";
 import { Building2, Camera, Check, House, MessageCircle, MessageSquare, Navigation, Package, Phone, X } from "lucide-react";
 import { arrivalWindow } from "@/lib/visit-window";
-import type { Diary, Visit } from "@/lib/api/engineer-types";
+import { INSPECTION, type Diary, type Visit } from "@/lib/api/engineer-types";
 
 // Private page for our engineers. It is not linked from the site or listed in the sitemap.
 export const Route = createFileRoute("/engineer")({
@@ -258,16 +258,30 @@ function Steps({ going, arrived }: { going: boolean; arrived: boolean }) {
   );
 }
 
+type Tab = "inspect" | "finish" | "part";
+const CHECKS = Object.entries(INSPECTION);
+
 function Card({ v, engineer, today, reload, next = false }: { v: Visit; engineer: string; today: string; reload: () => Promise<void>; next?: boolean }) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
-  const [open, setOpen] = useState<"finish" | "part" | null>(() => (Object.keys(readDraft(`${v.ref}:finish`)).length ? "finish" : Object.keys(readDraft(`${v.ref}:part`)).length ? "part" : null));
+  const [open, setOpen] = useState<Tab | null>(() => (Object.keys(readDraft(`${v.ref}:finish`)).length ? "finish" : Object.keys(readDraft(`${v.ref}:part`)).length ? "part" : null));
   const place = [v.address, v.postcode].filter(Boolean).join(", ");
   const closed = !isOpen(v);
   const arrived = !!v.arrived;
   const going = v.on_way || v.waiting === "way" || arrived;
   const late = v.visit_date < today;
   const box = usePhotos(v.ref);
+  const [checks, setChecks] = useState<Draft>(() => readDraft(`${v.ref}:inspect`));
+  const checked = CHECKS.filter(([k]) => checks[k]).length;
+  function setCheck(name: string, value: string) {
+    const now = { ...checks, [name]: value };
+    setChecks(now);
+    try {
+      sessionStorage.setItem(`${DRAFT}${v.ref}:inspect`, JSON.stringify(now));
+    } catch {
+      /* storage unavailable: the inspection still goes with the report */
+    }
+  }
 
   async function mark(action: "way" | "here") {
     setBusy(true);
@@ -282,7 +296,7 @@ function Card({ v, engineer, today, reload, next = false }: { v: Visit; engineer
     setBusy(false);
   }
   const row = (label: string, value: ReactNode) => value ? <div><dt className="text-sm text-muted-foreground">{label}</dt><dd className="whitespace-pre-line [overflow-wrap:anywhere]">{value}</dd></div> : null;
-  const toggle = (kind: "finish" | "part") => setOpen(open === kind ? null : kind);
+  const toggle = (kind: Tab) => setOpen(open === kind ? null : kind);
 
   if (closed) {
     return (
@@ -348,12 +362,19 @@ function Card({ v, engineer, today, reload, next = false }: { v: Visit; engineer
           </div>
         )}
         <div className="grid grid-cols-2 gap-2">
-          {(["finish", "part"] as const).map((kind) => (
-            <button key={kind} type="button" className={`${BTN} ${open === kind ? "border-primary !bg-primary text-white" : kind === "finish" && arrived ? "border-accent !bg-accent text-accent-foreground" : ""}`} aria-expanded={open === kind} onClick={() => toggle(kind)}>{kind === "finish" ? "Finished" : "Needs a part"}</button>
+          {(["inspect", "finish", "part"] as const).map((kind) => (
+            <button key={kind} type="button" className={`${BTN} ${kind === "inspect" ? "col-span-2" : ""} ${open === kind ? "border-primary !bg-primary text-white" : kind === "finish" && arrived ? "border-accent !bg-accent text-accent-foreground" : ""}`} aria-expanded={open === kind} onClick={() => toggle(kind)}>{kind === "finish" ? "Finished" : kind === "part" ? "Needs a part" : `General inspection${checked ? `, ${checked} of ${CHECKS.length}` : ""}`}</button>
           ))}
         </div>
+        <div hidden={open !== "inspect"} className="mt-4">
+          <Part title="General inspection">
+            <p className="text-muted-foreground">Saved as you go, and sent with your report.</p>
+            {CHECKS.map(([k, name]) => <Choice key={k} name={`${v.ref}-${k}`} legend={name} options={["OK", "Problem", "N/A"]} value={checks[k] ?? ""} onChange={(x) => setCheck(k, x)} />)}
+            <label className="block font-medium">Notes and advice given<textarea rows={3} maxLength={1000} value={checks.note ?? ""} onChange={(e) => setCheck("note", e.target.value)} className={FIELD} /></label>
+          </Part>
+        </div>
         {/* Both stay on the page while hidden, so switching between them never loses what was typed. */}
-        {(["finish", "part"] as const).map((kind) => <div key={kind} hidden={open !== kind}><Report kind={kind} v={v} today={today} reload={reload} box={box} /></div>)}
+        {(["finish", "part"] as const).map((kind) => <div key={kind} hidden={open !== kind}><Report kind={kind} v={v} today={today} reload={reload} box={box} checks={checks} /></div>)}
       </div>
     </article>
   );
@@ -365,7 +386,7 @@ function Choice({ name, legend, options, value, onChange }: { name: string; lege
       <legend className="font-medium">{legend}</legend>
       <div className="mt-1 flex gap-2">
         {options.map((o) => (
-          <label key={o} className={`flex min-h-12 flex-1 cursor-pointer items-center justify-center rounded-lg border px-1 text-center font-semibold leading-tight focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-ring ${value !== o ? "border-input bg-white" : ["Fail", "No", "Voltage found"].includes(o) ? "border-destructive bg-destructive text-white" : ["Pass", "Yes", "No voltage"].includes(o) ? "border-green-700 bg-green-700 text-white" : "border-primary bg-primary text-white"}`}>
+          <label key={o} className={`flex min-h-12 flex-1 cursor-pointer items-center justify-center rounded-lg border px-1 text-center font-semibold leading-tight focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-ring ${value !== o ? "border-input bg-white" : ["Fail", "No", "Voltage found", "Problem"].includes(o) ? "border-destructive bg-destructive text-white" : ["Pass", "Yes", "No voltage", "OK"].includes(o) ? "border-green-700 bg-green-700 text-white" : "border-primary bg-primary text-white"}`}>
             <input type="radio" name={name} value={o} required checked={value === o} onChange={() => onChange(o)} className="sr-only" />
             {o}
           </label>
@@ -502,7 +523,7 @@ function PhotoBox({ when, title, help, box, disabled = false }: { when: When; ti
   );
 }
 
-function Report({ kind, v, today, reload, box }: { kind: "finish" | "part"; v: Visit; today: string; reload: () => Promise<void>; box: Photos }) {
+function Report({ kind, v, today, reload, box, checks }: { kind: "finish" | "part"; v: Visit; today: string; reload: () => Promise<void>; box: Photos; checks: Draft }) {
   const [busy, setBusy] = useState("");
   const [error, setError] = useState("");
   const key = `${v.ref}:${kind}`;
@@ -543,7 +564,7 @@ function Report({ kind, v, today, reload, box }: { kind: "finish" | "part"; v: V
         ids.push(await box.upload(photo));
       }
       setBusy("Sending report…");
-      const report = { ref: v.ref, model: text("model"), serial: text("serial"), found: text("found"), work: text("work"), parts: text("parts"), tested: text("tested"), photos: ids, plate: chosen.filter((p) => p.when === "plate").length, before: chosen.filter((p) => p.when === "before").length };
+      const report = { ref: v.ref, model: text("model"), serial: text("serial"), found: text("found"), work: text("work"), parts: text("parts"), tested: text("tested"), inspection: Object.values(checks).some(Boolean) ? { checks: Object.fromEntries(CHECKS.map(([k]) => [k, checks[k] ?? ""])), note: checks.note ?? "" } : undefined, photos: ids, plate: chosen.filter((p) => p.when === "plate").length, before: chosen.filter((p) => p.when === "before").length };
       await send(finish
         ? { action: "finish", ...report, price: number("price"), amount: number("amount"), method: paid ? text("method") : "Cash", date: text("date"), electrical: { result, visual: text("visual"), earth: text("earth"), insulation: text("insulation"), fuse: text("fuse"), volt: text("volt"), why: text("why") } }
         : { action: "part", ...report, part: text("part"), part_due: text("part_due") });

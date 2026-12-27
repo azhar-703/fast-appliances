@@ -22,3 +22,15 @@ export type Visit = {
   waiting: "way" | "finish" | "part" | null;
 };
 export type Diary = { name: string; synced: string; today: string; visits: Visit[] };
+
+// The general inspection. The office software has the same list.
+export const INSPECTION = {
+  casing: "Outside and casing",
+  door: "Door, seal and hinges",
+  controls: "Controls and display",
+  hoses: "Hoses and water connections",
+  leaks: "Leaks",
+  filters: "Filters and vents",
+  noise: "Noise and vibration",
+  fitting: "Level and safely fitted",
+} as const;
