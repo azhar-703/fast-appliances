@@ -192,12 +192,12 @@ export async function getDiary(request: Request): Promise<Response> {
     if (!me) return reply(401, { error: "Please sign in." });
     const [rows, sent] = await Promise.all([
       run<{ ref: string; visit: Omit<Visit, "ref" | "waiting"> }[]>(db.from("engineer_visits").select("ref,visit").eq("engineer_id", me.engineer_id)),
-      run<{ ref: string; kind: "way" | "finish" | "part"; details: { arrived?: boolean } }[]>(db.from("engineer_updates").select("ref,kind,details").eq("engineer_id", me.engineer_id)),
+      run<{ ref: string; kind: "way" | "finish" | "part"; details: { arrived?: boolean; away?: boolean } }[]>(db.from("engineer_updates").select("ref,kind,details").eq("engineer_id", me.engineer_id)),
     ]);
     const visits = rows.map((r): Visit => {
       const waiting = sent.filter((u) => u.ref === r.ref);
       const mine = waiting.map((u) => u.kind);
-      return { ref: r.ref, ...r.visit, arrived: !!r.visit.arrived || waiting.some((u) => u.details.arrived === true), waiting: mine.find((k) => k !== "way") ?? mine[0] ?? null };
+      return { ref: r.ref, ...r.visit, arrived: !!r.visit.arrived || waiting.some((u) => u.details.arrived === true), away: waiting.some((u) => u.details.away === true), waiting: mine.find((k) => k !== "way") ?? mine[0] ?? null };
     });
     visits.sort((a, b) => a.visit_date.localeCompare(b.visit_date) || (a.visit_time || "99").localeCompare(b.visit_time || "99"));
     return reply(200, { name: person(me.name).name, synced: me.synced_at, today: today(), visits } satisfies Diary);
@@ -235,7 +235,7 @@ const gas = z.object({
 const yesNo = z.enum(["", "Yes", "No"]).default("");
 const report = {
   make: words(30), drum: yesNo, regas: yesNo, refrigerant: words(20), grams: z.string().trim().regex(/^(\d{1,4}(\.\d)?)?$/).default(""),
-  inspection,
+  inspection, extra: words(1000),
   model: words(80), serial: words(60), found: words(1000), work: words(2000), parts: words(200),
   tested: z.enum(["", "Yes", "No"]).default(""),
   photos: z.array(z.string().uuid()).max(MAX_PHOTOS).default([]),
@@ -260,6 +260,8 @@ const Action = z.discriminatedUnion("action", [
   z.object({ action: z.literal("here"), ref }),
   z.object({ action: z.literal("finish"), ref, price: amount, amount, method: z.enum(["Cash", "Card", "Bank transfer"]), date: day, ...report, electrical, gas: gas.optional(), work: z.string().trim().min(1).max(2000) }),
   z.object({ action: z.literal("part"), ref, part: z.string().trim().min(1).max(200), part_due: z.union([day, z.literal("")]).default(""), ...report, found: z.string().trim().min(1).max(1000) }),
+  // Nobody at home: the front door pictures come first, then the call log.
+  z.object({ action: z.literal("away"), ref, photos: z.array(z.string().uuid()).min(2).max(4), doors: z.number().int().min(1).max(3), extra: words(1000) }),
   z.object({ action: z.literal("read-plate"), ref, photo: z.string().uuid() }),
   z.object({ action: z.literal("photo"), ref, jpeg: z.string().max(PHOTO_CHARS).regex(/^\/9j\/[A-Za-z0-9+/]+={0,2}$/) }),
 ]);
@@ -315,9 +317,12 @@ export async function engineerAction(request: Request): Promise<Response> {
       const have = await run<{ id: string }[]>(db.from("engineer_photos").select("id").eq("ref", a.ref).eq("engineer_id", me.engineer_id).in("id", a.photos));
       if (have.length !== new Set(a.photos).size) return reply(400, { error: "Some photos did not arrive. Please add them again." });
     }
-    const { action, ref: r, ...details } = a;
+    if (a.action === "away" && a.doors >= a.photos.length) return reply(422, { error: "Add the call log picture too." });
+    const { action, ref: r, ...rest } = a;
+    // Sent as a part request marked "away", because the database only knows these kinds.
+    const details = action === "away" ? { ...rest, away: true } : rest;
     try {
-      await run(db.from("engineer_updates").insert({ ref: r, engineer_id: me.engineer_id, kind: action, details }));
+      await run(db.from("engineer_updates").insert({ ref: r, engineer_id: me.engineer_id, kind: action === "away" ? "part" : action, details }));
     } catch (e) {
       if ((e as { code?: string }).code === "23505") return reply(409, { error: "You have already sent this." });
       throw e;

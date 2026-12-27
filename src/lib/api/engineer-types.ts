@@ -18,6 +18,7 @@ export type Visit = {
   notes: string;
   on_way: boolean;
   arrived?: boolean;
+  away?: boolean; // the report that is waiting says nobody was at home
   // Sent from the phone, waiting for the office software to collect it.
   waiting: "way" | "finish" | "part" | null;
 };

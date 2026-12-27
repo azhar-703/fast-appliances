@@ -1,6 +1,6 @@
-import { useCallback, useEffect, useState, type FormEvent, type ReactNode } from "react";
+import { useCallback, useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { createFileRoute } from "@tanstack/react-router";
-import { Building2, Camera, Check, House, MessageCircle, MessageSquare, Navigation, Package, Phone, X } from "lucide-react";
+import { Building2, Camera, Check, ChevronDown, House, MessageCircle, MessageSquare, Navigation, Package, Phone, X } from "lucide-react";
 import { arrivalWindow } from "@/lib/visit-window";
 import { INSPECTION, type Diary, type Visit } from "@/lib/api/engineer-types";
 
@@ -21,7 +21,7 @@ export const Route = createFileRoute("/engineer")({
 const BTN = "inline-flex min-h-12 items-center justify-center gap-2 rounded-lg border border-input bg-white px-4 font-semibold disabled:opacity-60";
 const MAIN = "inline-flex min-h-13 w-full items-center justify-center rounded-lg bg-accent px-4 font-semibold text-accent-foreground disabled:opacity-60";
 const FIELD = "mt-1 block w-full rounded-lg border border-input bg-white px-3 py-2.5 text-base";
-const MAX_PHOTOS = { plate: 2, before: 6, after: 6 };
+const MAX_PHOTOS = { plate: 2, before: 6, after: 6, door: 2, calls: 2 };
 
 const gbp = (n: number) => new Intl.NumberFormat("en-GB", { style: "currency", currency: "GBP", minimumFractionDigits: n % 1 ? 2 : 0 }).format(n);
 const niceDate = (d: string) => new Date(`${d}T12:00:00Z`).toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" });
@@ -29,7 +29,8 @@ const owed = (v: Visit) => (v.price == null ? "No price agreed" : (v.balance ?? 
 const whatsapp = (phone: string) => phone.replace(/\D/g, "").replace(/^00/, "").replace(/^0/, "44");
 // Opens the phone's own messages app with the text written. The engineer presses send.
 const onWayText = (v: Visit, engineer: string) => `Hi${v.name ? ` ${v.name.split(" ")[0]}` : ""}, ${engineer} from Fast Appliances Repair 4U is on the way to you${v.appliance ? ` for your ${v.appliance.toLowerCase()}` : ""}. Any questions, call 07827 045534.`;
-const smsLink = (v: Visit, engineer: string) => `sms:+${whatsapp(v.phone)}?&body=${encodeURIComponent(onWayText(v, engineer))}`;
+const atDoorText = (v: Visit, engineer: string) => `Hi${v.name ? ` ${v.name.split(" ")[0]}` : ""}, ${engineer} from Fast Appliances Repair 4U is at your door now. Please come to the door or call 07827 045534.`;
+const smsLink = (v: Visit, text: string) => `sms:+${whatsapp(v.phone)}?&body=${encodeURIComponent(text)}`;
 
 const shift = (d: string, n: number) => new Date(Date.parse(`${d}T12:00:00Z`) + n * 864e5).toISOString().slice(0, 10);
 const isOpen = (v: Visit) => v.waiting !== "finish" && v.waiting !== "part";
@@ -300,41 +301,21 @@ function Steps({ going, arrived }: { going: boolean; arrived: boolean }) {
   );
 }
 
-// What must be done before a finished report can be sent.
-function ToFinish({ steps }: { steps: [string, boolean][] }) {
-  const left = steps.filter(([, done]) => !done).length;
-  return (
-    <section className="rounded-xl border border-border bg-white p-4">
-      <h4 className="text-lg font-bold">{left ? `To finish this job, ${left} left` : "Ready for the report"}</h4>
-      <ul className="mt-2 space-y-1.5">
-        {steps.map(([name, done]) => (
-          <li key={name} className={`flex items-center gap-2 ${done ? "text-green-800" : ""}`}>
-            <span className={`grid h-6 w-6 shrink-0 place-items-center rounded-full border ${done ? "border-green-700 bg-green-700 text-white" : "border-input"}`}>{done && <Check aria-label="Done" className="h-4 w-4" />}</span>{name}
-          </li>
-        ))}
-      </ul>
-      <p className="mt-2 text-sm text-muted-foreground">Then press Finished and fill in the whole report.</p>
-    </section>
-  );
-}
-
-type Tab = "inspect" | "finish" | "part";
+type Tab = "finish" | "part" | "away";
 const CHECKS = Object.entries(INSPECTION);
 
 function Card({ v, engineer, today, reload, next = false }: { v: Visit; engineer: string; today: string; reload: () => Promise<void>; next?: boolean }) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
-  const [open, setOpen] = useState<Tab | null>(() => (Object.keys(readDraft(`${v.ref}:finish`)).length ? "finish" : Object.keys(readDraft(`${v.ref}:part`)).length ? "part" : null));
+  const [open, setOpen] = useState<Tab | null>(() => (Object.keys(readDraft(`${v.ref}:part`)).length ? "part" : Object.keys(readDraft(`${v.ref}:finish`)).length ? "finish" : null));
   const place = [v.address, v.postcode].filter(Boolean).join(", ");
   const closed = !isOpen(v);
   const arrived = !!v.arrived;
   const going = v.on_way || v.waiting === "way" || arrived;
   const late = v.visit_date < today;
   const box = usePhotos(v.ref);
+  const folded = useRef(false);
   const [checks, setChecks] = useState<Draft>(() => readDraft(`${v.ref}:inspect`));
-  const checked = CHECKS.filter(([k]) => checks[k]).length;
-  const has = (when: When) => box.photos.some((p) => p.when === when);
-  const steps: [string, boolean][] = [["Rating plate picture", has("plate")], ["Before picture", has("before")], ["After picture", has("after")], [`General inspection, ${checked} of ${CHECKS.length}`, checked === CHECKS.length]];
   function setCheck(name: string, value: string) {
     const now = { ...checks, [name]: value };
     setChecks(now);
@@ -350,7 +331,7 @@ function Card({ v, engineer, today, reload, next = false }: { v: Visit; engineer
     setError("");
     try {
       await send({ action, ref: v.ref });
-      if (action === "way" && v.phone) window.location.href = smsLink(v, engineer);
+      if (action === "way" && v.phone) window.location.href = smsLink(v, onWayText(v, engineer));
     } catch (x) {
       setError((x as Error).message);
     }
@@ -358,7 +339,10 @@ function Card({ v, engineer, today, reload, next = false }: { v: Visit; engineer
     setBusy(false);
   }
   const row = (label: string, value: ReactNode) => value ? <div><dt className="text-sm text-muted-foreground">{label}</dt><dd className="whitespace-pre-line [overflow-wrap:anywhere]">{value}</dd></div> : null;
-  const toggle = (kind: Tab) => setOpen(open === kind ? null : kind);
+  // Once the engineer is there, the job sheet is open. Until then it stays out of the way.
+  const tab = open ?? (arrived || late ? "finish" : null);
+  const [unfolded, setUnfolded] = useState(next || going || late || !!open);
+  if ((next || going) && !unfolded && !folded.current) setUnfolded(true);
 
   if (closed) {
     return (
@@ -366,10 +350,19 @@ function Card({ v, engineer, today, reload, next = false }: { v: Visit; engineer
         <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-green-700 text-white"><Check aria-hidden className="h-5 w-5" /></span>
         <div>
           <h3 className="font-bold">{v.visit_time} {v.name}</h3>
-          <p role="status">{v.waiting === "finish" ? "Report sent" : "Part request sent"}</p>
+          <p role="status">{v.waiting === "finish" ? "Report sent" : v.away ? "Not at home report sent" : "Part request sent"}</p>
           <p className="text-sm text-muted-foreground">Job {v.ref}. It leaves your diary when the office collects it.</p>
         </div>
       </article>
+    );
+  }
+  if (!unfolded) {
+    return (
+      <button type="button" aria-expanded={false} onClick={() => setUnfolded(true)} className="flex w-full items-center gap-4 rounded-xl border border-border bg-white p-4 text-left">
+        <span className="shrink-0 text-xl font-bold">{v.visit_time || "No time"}</span>
+        <span className="min-w-0 flex-1"><span className="block truncate font-bold">{v.name || "No name"}</span><span className="block truncate text-muted-foreground">{[v.appliance, v.postcode].filter(Boolean).join(", ")}</span></span>
+        <ChevronDown aria-hidden className="h-5 w-5 shrink-0" />
+      </button>
     );
   }
   return (
@@ -401,7 +394,7 @@ function Card({ v, engineer, today, reload, next = false }: { v: Visit; engineer
         {going && !arrived && v.visit_date === today && <button type="button" className={`${MAIN} mb-2`} disabled={busy} onClick={() => void mark("here")}>{busy ? "Saving…" : "Arrived"}</button>}
         {going && !arrived && v.phone && (
           <div className="mb-2 grid grid-cols-2 gap-2">
-            <a className={BTN} href={smsLink(v, engineer)}><MessageSquare aria-hidden className="h-5 w-5" />Text again</a>
+            <a className={BTN} href={smsLink(v, onWayText(v, engineer))}><MessageSquare aria-hidden className="h-5 w-5" />Text again</a>
             <a className={BTN} target="_blank" rel="noopener noreferrer" href={`https://wa.me/${whatsapp(v.phone)}?text=${encodeURIComponent(onWayText(v, engineer))}`}><MessageCircle aria-hidden className="h-5 w-5" />WhatsApp</a>
           </div>
         )}
@@ -412,33 +405,21 @@ function Card({ v, engineer, today, reload, next = false }: { v: Visit; engineer
           {row("Fault", v.fault)}
           {v.part && <div className="flex gap-3 rounded-lg bg-secondary p-3"><Package aria-hidden className="mt-0.5 h-5 w-5 shrink-0" /><div><dt className="text-sm text-muted-foreground">Bring this part</dt><dd className="font-semibold">{v.part}{!v.part_here && <span className="block font-normal">Not marked as arrived. Check with the office.</span>}</dd></div></div>}
           {row("Notes", v.notes)}
-          {row("Phone", v.phone)}
-          {row("Job number", v.ref)}
+          {row("Job number and phone", [v.ref, v.phone].filter(Boolean).join(", "))}
         </dl>
       </div>
-      <div className="border-t border-border bg-secondary/60 p-4">
-        {(arrived || late || open || box.photos.length > 0) && (
-          <div className="mb-3 space-y-3">
-            <PhotoBox when="plate" title="Rating plate" help="The label with the model and serial number. Make sure it can be read." box={box} />
-            <PhotoBox when="before" title="Before the repair" help={`The appliance and the fault. Up to ${MAX_PHOTOS.before}.`} box={box} />
-            <PhotoBox when="after" title="After the repair" help={`Take this when the work is done: the new part fitted and the appliance working. Up to ${MAX_PHOTOS.after}.`} box={box} />
-            <ToFinish steps={steps} />
+      <div className="border-t border-border bg-secondary/60 p-3">
+        {!tab && <button type="button" className={`${BTN} w-full`} onClick={() => setOpen("finish")}>Open the job sheet</button>}
+        {tab && (
+          <div role="group" aria-label="How did the visit go?" className="mb-3 grid grid-cols-3 gap-1 rounded-xl border border-border bg-white p-1">
+            {([["finish", "Repair"], ["part", "Needs a part"], ["away", "Not at home"]] as const).map(([kind, name]) => (
+              <button key={kind} type="button" aria-pressed={tab === kind} className={`min-h-12 rounded-lg px-1 text-sm font-semibold leading-tight ${tab === kind ? "bg-primary text-white" : ""}`} onClick={() => setOpen(kind)}>{name}</button>
+            ))}
           </div>
         )}
-        <div className="grid grid-cols-2 gap-2">
-          {(["inspect", "finish", "part"] as const).map((kind) => (
-            <button key={kind} type="button" className={`${BTN} ${kind === "inspect" ? "col-span-2" : ""} ${open === kind ? "border-primary !bg-primary text-white" : kind === "finish" && arrived ? "border-accent !bg-accent text-accent-foreground" : ""}`} aria-expanded={open === kind} onClick={() => toggle(kind)}>{kind === "finish" ? "Finished" : kind === "part" ? "Needs a part" : `General inspection${checked ? `, ${checked} of ${CHECKS.length}` : ""}`}</button>
-          ))}
-        </div>
-        <div hidden={open !== "inspect"} className="mt-4">
-          <Part title="General inspection">
-            <p className="text-muted-foreground">Saved as you go, and sent with your report.</p>
-            {CHECKS.map(([k, name]) => <Choice key={k} name={`${v.ref}-${k}`} legend={name} options={["OK", "Problem", "N/A"]} value={checks[k] ?? ""} onChange={(x) => setCheck(k, x)} />)}
-            <label className="block font-medium">Notes and advice given<textarea rows={3} maxLength={1000} value={checks.note ?? ""} onChange={(e) => setCheck("note", e.target.value)} className={FIELD} /></label>
-          </Part>
-        </div>
-        {/* Both stay on the page while hidden, so switching between them never loses what was typed. */}
-        {(["finish", "part"] as const).map((kind) => <div key={kind} hidden={open !== kind}><Report kind={kind} v={v} today={today} reload={reload} box={box} checks={checks} steps={steps} /></div>)}
+        {/* Every form stays on the page while hidden, so switching between them never loses what was typed. */}
+        {(["finish", "part"] as const).map((kind) => <div key={kind} hidden={tab !== kind}><Report kind={kind} active={tab === kind} v={v} today={today} reload={reload} box={box} checks={checks} setCheck={setCheck} /></div>)}
+        <div hidden={tab !== "away"}><Away v={v} engineer={engineer} reload={reload} box={box} /></div>
       </div>
     </article>
   );
@@ -460,12 +441,26 @@ function Choice({ name, legend, options, value, onChange, plain = false }: { pla
   );
 }
 
-const Part = ({ title, children }: { title: string; children: ReactNode }) => (
-  <section className="space-y-3 rounded-xl border border-border bg-white p-4">
-    <h4 className="text-lg font-bold">{title}</h4>
-    {children}
-  </section>
-);
+const sees = (el: HTMLElement | null) => requestAnimationFrame(() => el?.scrollIntoView({ block: "start", behavior: "auto" }));
+
+// One line of the job sheet. It opens in place, and shows a tick when everything in it is done.
+function Step({ id, n, title, note, open, done, onOpen, next, children }: { id: string; n: number; title: string; note?: string; open: boolean; done: boolean; onOpen: () => void; next?: () => void; children: ReactNode }) {
+  return (
+    <section data-step={id} className="scroll-mt-3 rounded-xl border border-border bg-white">
+      <h4>
+        <button type="button" aria-expanded={open} onClick={onOpen} className="flex min-h-14 w-full items-center gap-3 px-3 py-2 text-left">
+          <span className={`grid h-8 w-8 shrink-0 place-items-center rounded-full border-2 text-sm font-bold ${done ? "border-green-700 bg-green-700 text-white" : open ? "border-primary bg-primary text-white" : "border-input"}`}>{done ? <Check aria-label="Done" className="h-4 w-4" /> : n}</span>
+          <span className="min-w-0 flex-1"><span className="block font-bold">{title}</span>{note && !open && <span className="block truncate text-sm font-normal text-muted-foreground">{note}</span>}</span>
+          <ChevronDown aria-hidden className={`h-5 w-5 shrink-0 ${open ? "rotate-180" : ""}`} />
+        </button>
+      </h4>
+      <div hidden={!open} className="space-y-3 px-3 pb-3 pt-1">
+        {children}
+        {next && <button type="button" className={`${BTN} w-full`} onClick={next}>Next step</button>}
+      </div>
+    </section>
+  );
+}
 
 // The office keeps the make and model together, for example "Bosch WAN28281GB".
 function splitModel(both: string) {
@@ -473,7 +468,7 @@ function splitModel(both: string) {
   return m ? { make: m[1], model: m[2] } : { make: "", model: both };
 }
 
-type When = "plate" | "before" | "after";
+type When = "plate" | "before" | "after" | "door" | "calls";
 // src is missing when the page reloaded: the photo has arrived, and only its small picture is kept.
 type Photo = { key: string; when: When; small: string; blurry?: boolean; src?: string; id?: string };
 
@@ -534,7 +529,13 @@ function usePhotos(ref: string) {
       try {
         const photo: Photo = { key: crypto.randomUUID(), when, ...(await prepare(file)) };
         setPhotos((all) => [...all, photo]);
-        const id = await upload(photo).catch(() => setNote("Some photos are waiting for a signal. They go with your report."));
+        // A short drop in signal is common, so try three times. After that the photo goes with the report.
+        let id: string | undefined;
+        for (const wait of [0, 1500, 4000]) {
+          if (wait) await new Promise((ok) => setTimeout(ok, wait));
+          id = await upload(photo).catch(() => undefined);
+          if (id) break;
+        }
         if (when === "plate" && id) void read(id);
       } catch (x) {
         setNote((x as Error).message);
@@ -551,17 +552,18 @@ function usePhotos(ref: string) {
 }
 type Photos = ReturnType<typeof usePhotos>;
 
-function PhotoBox({ when, title, help, box, disabled = false }: { when: When; title: string; help: string; box: Photos; disabled?: boolean }) {
+function PhotoBox({ when, title, help, box, disabled = false }: { when: When; title: string; help?: string; box: Photos; disabled?: boolean }) {
   const mine = box.photos.filter((p) => p.when === when);
   return (
-    <Part title={title}>
-      <p className="text-muted-foreground">{help}</p>
+    <div className="space-y-3">
+      {help && <p className="text-muted-foreground">{help}</p>}
       {mine.length > 0 && (
         <ul className="grid grid-cols-3 gap-2">
           {mine.map((p, i) => (
             <li key={p.key} className="relative">
               <img src={p.small} alt={`${title}, photo ${i + 1}`} className={`aspect-square w-full rounded-lg border border-border object-cover ${p.id ? "" : "opacity-60"}`} />
               {p.blurry && <span className="absolute inset-x-0 bottom-0 rounded-b-lg bg-red-700 py-1 text-center text-sm font-semibold text-white">Blurry?</span>}
+              {!p.id && !p.blurry && !box.adding && <span className="absolute inset-x-0 bottom-0 rounded-b-lg bg-primary py-1 text-center text-sm font-semibold text-white">Waiting to send</span>}
               {p.id && !p.blurry && <span className="absolute bottom-1 left-1 grid h-6 w-6 place-items-center rounded-full bg-green-700 text-white"><Check aria-label="Sent" className="h-4 w-4" /></span>}
               <button type="button" disabled={disabled || box.adding} aria-label={`Remove photo ${i + 1}`} className="absolute right-0 top-0 grid h-11 w-11 place-items-center" onClick={() => box.remove(p.key)}>
                 <span className="grid h-7 w-7 place-items-center rounded-full bg-primary text-white"><X aria-hidden className="h-4 w-4" /></span>
@@ -571,37 +573,31 @@ function PhotoBox({ when, title, help, box, disabled = false }: { when: When; ti
         </ul>
       )}
       {mine.some((p) => p.blurry) && <p role="status" className="font-medium text-destructive">A photo looks blurry. Hold the phone still, tap the screen to focus, then take it again and remove the blurry one.</p>}
+      {!box.adding && mine.some((p) => !p.id) && <p role="status">No signal for this picture yet. Keep this page open: it goes with your report.</p>}
       {when === "plate" && (
         <div role="status">
           {box.reading && <p className="font-medium">Reading the manufacturer, model and serial number…</p>}
-          {!box.reading && (box.plate.make || box.plate.model || box.plate.serial) && (
-            <div className="rounded-lg bg-secondary p-3">
-              <p><span className="text-muted-foreground">Manufacturer</span> <strong className="[overflow-wrap:anywhere]">{box.plate.make || "not clear"}</strong></p>
-              <p><span className="text-muted-foreground">Model number</span> <strong className="[overflow-wrap:anywhere]">{box.plate.model || "not clear"}</strong></p>
-              <p><span className="text-muted-foreground">Serial number</span> <strong className="[overflow-wrap:anywhere]">{box.plate.serial || "not clear"}</strong></p>
-              <p className="mt-1 text-sm">Read by AI. Check every character against the plate.</p>
-            </div>
-          )}
-          {!box.reading && box.plate.failed && <p>The numbers could not be read. Take a closer, sharper photo or type them in the report.</p>}
+          {!box.reading && (box.plate.make || box.plate.model || box.plate.serial) && <p className="font-medium">Filled in from the photo by AI. Check every character against the plate.</p>}
+          {!box.reading && box.plate.failed && <p>The numbers could not be read. Take a closer, sharper photo or type them below.</p>}
         </div>
       )}
       {mine.length < MAX_PHOTOS[when] && (
         <label className={`${BTN} w-full cursor-pointer focus-within:outline-2 focus-within:outline-ring`}>
-          <Camera aria-hidden className="h-5 w-5" />{box.adding ? "Adding…" : mine.length ? "Add more" : when === "plate" ? "Photograph the rating plate" : "Add photos"}
+          <Camera aria-hidden className="h-5 w-5" />{box.adding ? "Adding…" : mine.length ? "Add more" : when === "plate" ? "Photograph the rating plate" : when === "door" ? "Photograph the front door" : when === "calls" ? "Add the call log screenshot" : "Add photos"}
           <input type="file" accept="image/*" multiple className="sr-only" disabled={disabled || box.adding} onChange={(e) => { const input = e.currentTarget; void box.add(when, input.files).then(() => (input.value = "")); }} />
         </label>
       )}
       <p role="status" className={box.note ? "font-medium text-accent-ink" : "sr-only"}>{box.note}</p>
-    </Part>
+    </div>
   );
 }
 
-function Report({ kind, v, today, reload, box, checks, steps }: { kind: "finish" | "part"; v: Visit; today: string; reload: () => Promise<void>; box: Photos; checks: Draft; steps: [string, boolean][] }) {
+function Report({ kind, active, v, today, reload, box, checks, setCheck }: { kind: "finish" | "part"; active: boolean; v: Visit; today: string; reload: () => Promise<void>; box: Photos; checks: Draft; setCheck: (name: string, value: string) => void }) {
   const [busy, setBusy] = useState("");
   const [error, setError] = useState("");
   const key = `${v.ref}:${kind}`;
   const [draft] = useState(() => readDraft(key));
-  const [picks, setPicks] = useState<Draft>({ result: draft.result ?? "", visual: draft.visual ?? "", fuse: draft.fuse ?? "", volt: draft.volt ?? "", cls: draft.cls ?? "", socket: draft.socket ?? "", usesgas: draft.usesgas ?? "", drum: draft.drum ?? "", regas: draft.regas ?? "", refrigerant: draft.refrigerant ?? "", registered: draft.registered ?? "", flue: draft.flue ?? "", air: draft.air ?? "", tight: draft.tight ?? "", run: draft.run ?? "", gasresult: draft.gasresult ?? "", tested: draft.tested ?? "", method: draft.method ?? "", amount: draft.amount ?? "" });
+  const [picks, setPicks] = useState<Draft>({ result: draft.result ?? "", visual: draft.visual ?? "", fuse: draft.fuse ?? "", volt: draft.volt ?? "", cls: draft.cls ?? "", socket: draft.socket ?? "", usesgas: draft.usesgas ?? "", drum: draft.drum ?? "", regas: draft.regas ?? "", refrigerant: draft.refrigerant ?? "", registered: draft.registered ?? "", flue: draft.flue ?? "", air: draft.air ?? "", tight: draft.tight ?? "", run: draft.run ?? "", gasresult: draft.gasresult ?? "", tested: draft.tested ?? "", paidnow: draft.paidnow ?? "", method: draft.method ?? "", amount: draft.amount ?? (v.balance && v.balance > 0 ? String(v.balance) : "") });
   const pick = (name: string) => ({ name, value: picks[name], onChange: (x: string) => setPicks((p) => ({ ...p, [name]: x })) });
   const known = splitModel(v.model);
   const [make, setMake] = useState(draft.make ?? (box.plate.make || known.make));
@@ -632,22 +628,53 @@ function Report({ kind, v, today, reload, box, checks, steps }: { kind: "finish"
     value("leak") > 3.5 && "Protective conductor current is usually no more than 3.5 mA.",
     readings.cal && readings.cal < today && "The tester's calibration date has passed.",
   ].filter(Boolean) as string[];
-  const paid = Number(picks.amount.replace(/[£,\s]/g, "")) > 0;
+  const paid = picks.paidnow === "Yes";
+  const checked = CHECKS.filter(([k]) => checks[k]).length;
+
+  // Steps: a step is done when nothing in it is still missing.
+  const form = useRef<HTMLFormElement>(null);
+  const [done, setDone] = useState<string>("");
+  const [step, setStep] = useState(finish ? "plate" : "part");
+  const [, redraw] = useState(0);
+  const has = (when: When) => box.photos.some((p) => p.when === when);
+  const need: Record<string, boolean> = finish ? { plate: has("plate"), before: has("before"), after: has("after") } : {};
+  const sections = () => [...(form.current?.querySelectorAll<HTMLElement>("[data-step]") ?? [])];
+  const isDone = (el: HTMLElement) => need[el.dataset.step!] !== false && !el.querySelector(":is(input, select, textarea):invalid");
+  useEffect(() => {
+    const now = sections().filter(isDone).map((el) => el.dataset.step).join();
+    if (now !== done) {
+      setDone(now);
+      setError(""); // the message about what is missing is out of date
+    }
+  });
+  const finished = done ? done.split(",") : [];
+  const show = (id: string) => {
+    setStep(id);
+    if (id) sees(form.current?.querySelector(`[data-step="${id}"]`) ?? null);
+  };
+  function fail(id: string, message: string) {
+    setError(message);
+    show(id);
+  }
 
   async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    const missing = sections().filter((el) => !isDone(el));
+    if (missing.length) {
+      const names = missing.map((el) => el.querySelector("h4 .font-bold:not(.grid)")?.textContent?.toLowerCase());
+      return fail(missing[0].dataset.step!, `Still to complete: ${names.join(", ")}.`);
+    }
     const f = new FormData(e.currentTarget);
     const text = (k: string) => String(f.get(k) ?? "").trim();
     const number = (k: string) => Number(text(k).replace(/[£,\s]/g, ""));
-    if (finish && (!text("price") || !(number("price") >= 0) || !(number("amount") >= 0))) return setError("Enter the price and amount as numbers, for example 75.");
+    if (finish && !(number("price") >= 0)) return fail("payment", "Enter the price as a number, for example 75.");
+    if (finish && paid && !(number("amount") > 0)) return fail("payment", "Enter how much the customer paid, for example 75.");
     const reading = /^([<>]?\d{1,5}(\.\d{1,3})?)?$/;
-    if (finish && !["earth", "insulation", "loop", "touch", "leak"].every((k) => reading.test(text(k)))) return setError("Enter the test readings as numbers, for example 0.08 or >200.");
-    if (finish && result === "Pass" && text("visual") !== "Pass") return setError("A Pass needs the plug, cable and casing check to pass too.");
-    if (finish && result === "Pass" && text("volt") === "Voltage found") return setError("Voltage was found on the casing, so this can't be a Pass.");
-    if (gas && picks.registered !== "Yes") return setError("Only a Gas Safe registered engineer can finish this job. Call the office.");
-    if (gas && picks.gasresult === "Safe" && ["flue", "air", "tight", "run"].some((k) => picks[k] === "Problem")) return setError("A gas check has a problem, so the appliance can't be marked Safe.");
-    const missing = steps.filter(([, done]) => !done).map(([name]) => name.toLowerCase());
-    if (finish && missing.length) return setError(`Still to complete: ${missing.join("; ")}.`);
+    if (finish && !["earth", "insulation", "loop", "touch", "leak"].every((k) => reading.test(text(k)))) return fail("safety", "Enter the test readings as numbers, for example 0.08 or >200.");
+    if (finish && result === "Pass" && text("visual") !== "Pass") return fail("safety", "A Pass needs the plug, cable and casing check to pass too.");
+    if (finish && result === "Pass" && text("volt") === "Voltage found") return fail("safety", "Voltage was found on the casing, so this can't be a Pass.");
+    if (gas && picks.registered !== "Yes") return fail("safety", "Only a Gas Safe registered engineer can finish this job. Call the office.");
+    if (gas && picks.gasresult === "Safe" && ["flue", "air", "tight", "run"].some((k) => picks[k] === "Problem")) return fail("safety", "A gas check has a problem, so the appliance can't be marked Safe.");
     setError("");
     try {
       // Photos that already arrived keep their id, so only the rest are sent now. They go in order: rating plate, before, after.
@@ -658,9 +685,9 @@ function Report({ kind, v, today, reload, box, checks, steps }: { kind: "finish"
         ids.push(await box.upload(photo));
       }
       setBusy("Sending report…");
-      const report = { ref: v.ref, make: text("make"), model: text("model"), serial: text("serial"), found: text("found"), work: text("work"), parts: text("parts"), tested: text("tested"), drum: text("drum"), regas: text("regas"), refrigerant: text("refrigerant"), grams: text("grams"), inspection: Object.values(checks).some(Boolean) ? { checks: Object.fromEntries(CHECKS.map(([k]) => [k, checks[k] ?? ""])), note: checks.note ?? "" } : undefined, photos: ids, plate: chosen.filter((p) => p.when === "plate").length, before: chosen.filter((p) => p.when === "before").length };
+      const report = { ref: v.ref, make: text("make"), model: text("model"), serial: text("serial"), found: text("found"), work: text("work"), parts: text("parts"), tested: text("tested"), drum: text("drum"), regas: text("regas"), refrigerant: text("refrigerant"), grams: text("grams"), extra: text("extra"), inspection: Object.values(checks).some(Boolean) ? { checks: Object.fromEntries(CHECKS.map(([k]) => [k, checks[k] ?? ""])), note: checks.note ?? "" } : undefined, photos: ids, plate: chosen.filter((p) => p.when === "plate").length, before: chosen.filter((p) => p.when === "before").length };
       await send(finish
-        ? { action: "finish", ...report, price: number("price"), amount: number("amount"), method: paid ? text("method") : "Cash", date: text("date"), electrical: { result, visual: text("visual"), earth: text("earth"), insulation: text("insulation"), fuse: text("fuse"), volt: text("volt"), why: text("why"), cls: text("cls"), socket: text("socket"), loop: text("loop"), touch: text("touch"), leak: text("leak"), tester: text("tester"), cal: text("cal") }, gas: gas ? { licence: text("licence"), flue: text("flue"), air: text("air"), tight: text("tight"), run: text("run"), reading: text("gasreading"), result: text("gasresult"), note: text("gasnote") } : undefined }
+        ? { action: "finish", ...report, price: number("price"), amount: paid ? number("amount") : 0, method: paid ? text("method") : "Cash", date: text("date"), electrical: { result, visual: text("visual"), earth: text("earth"), insulation: text("insulation"), fuse: text("fuse"), volt: text("volt"), why: text("why"), cls: text("cls"), socket: text("socket"), loop: text("loop"), touch: text("touch"), leak: text("leak"), tester: text("tester"), cal: text("cal") }, gas: gas ? { licence: text("licence"), flue: text("flue"), air: text("air"), tight: text("tight"), run: text("run"), reading: text("gasreading"), result: text("gasresult"), note: text("gasnote") } : undefined }
         : { action: "part", ...report, part: text("part"), part_due: text("part_due") });
       clearDrafts(`${v.ref}:`);
       await reload();
@@ -674,15 +701,28 @@ function Report({ kind, v, today, reload, box, checks, steps }: { kind: "finish"
   }
 
   const label = "block font-medium";
+  const count = (when: When) => {
+    const n = box.photos.filter((p) => p.when === when).length;
+    return n ? `${n} picture${n === 1 ? "" : "s"}` : "";
+  };
   return (
-    <form method="post" onSubmit={submit} onInput={(e) => saveDraft(key, e.currentTarget)} className="mt-4 space-y-3">
-      {!finish && (
-        <Part title="Part needed">
-          <label className={label}>Part name or number<input name="part" required maxLength={200} defaultValue={draft.part} className={FIELD} /></label>
-          <label className={label}>Expected, if known<input type="date" name="part_due" min={today} defaultValue={draft.part_due} className={FIELD} /></label>
-        </Part>
-      )}
-      <Part title="Repair">
+    <form ref={form} method="post" noValidate onSubmit={submit} onInput={(e) => { saveDraft(key, e.currentTarget); redraw((n) => n + 1); }} className="space-y-2">
+      {finish ? (
+        <>
+          <Step id="plate" n={1} title="Rating plate" note={[make, model].filter(Boolean).join(" ")} open={step === "plate"} done={finished.includes("plate")} onOpen={() => setStep(step === "plate" ? "" : "plate")} next={() => show("before")}>
+            {active && <PhotoBox when="plate" title="Rating plate" help="Get close, hold still and make sure every number can be read." box={box} />}
+        <label className={label}>Manufacturer<input name="make" required={finish} placeholder="For example Bosch" maxLength={30} value={make} onChange={(e) => setMake(e.target.value)} className={FIELD} /></label>
+        <label className={label}>Model number<input name="model" required={finish} maxLength={80} value={model} onChange={(e) => setModel(e.target.value)} className={FIELD} /></label>
+        <label className={label}>Serial number<input name="serial" required={finish} placeholder={finish ? "Write Not readable if worn off" : undefined} maxLength={60} value={serial} onChange={(e) => setSerial(e.target.value)} className={FIELD} /></label>
+          </Step>
+          <Step id="before" n={2} title="Before pictures" note={count("before")} open={step === "before"} done={finished.includes("before")} onOpen={() => setStep(step === "before" ? "" : "before")} next={() => show("inspect")}>
+            {active && <PhotoBox when="before" title="Before the repair" help={`The appliance and the fault. Up to ${MAX_PHOTOS.before}.`} box={box} />}
+          </Step>
+          <Step id="inspect" n={3} title="General inspection" note={`${checked} of ${CHECKS.length} checked`} open={step === "inspect"} done={finished.includes("inspect")} onOpen={() => setStep(step === "inspect" ? "" : "inspect")} next={() => show("repair")}>
+            {CHECKS.map(([k, name]) => <Choice key={k} name={`${v.ref}-${k}`} legend={name} options={["OK", "Problem", "N/A"]} value={checks[k] ?? ""} onChange={(x) => setCheck(k, x)} />)}
+            <label className={label}>Notes and advice given<textarea rows={2} maxLength={1000} value={checks.note ?? ""} onChange={(e) => setCheck("note", e.target.value)} className={FIELD} /></label>
+          </Step>
+          <Step id="repair" n={4} title="Fault and repair" open={step === "repair"} done={finished.includes("repair")} onOpen={() => setStep(step === "repair" ? "" : "repair")} next={() => show("safety")}>
         <label className={label}>Fault found<textarea name="found" rows={3} required maxLength={1000} defaultValue={draft.found} className={FIELD} /></label>
         <label className={label}>{finish ? "Work done" : "Work done so far"}<textarea name="work" rows={3} required={finish} maxLength={2000} defaultValue={draft.work} className={FIELD} /></label>
         {finish && <label className={label}>Parts fitted<input name="parts" required placeholder="Write None if no parts" maxLength={200} defaultValue={draft.parts ?? v.part} className={FIELD} /></label>}
@@ -696,14 +736,10 @@ function Report({ kind, v, today, reload, box, checks, steps }: { kind: "finish"
           </>
         )}
         {finish && <Choice {...pick("tested")} legend="Tested and working" options={["Yes", "No"]} />}
-      </Part>
-      <Part title="Appliance">
-        <label className={label}>Manufacturer<input name="make" required={finish} placeholder="For example Bosch" maxLength={30} value={make} onChange={(e) => setMake(e.target.value)} className={FIELD} /></label>
-        <label className={label}>Model number<input name="model" required={finish} maxLength={80} value={model} onChange={(e) => setModel(e.target.value)} className={FIELD} /></label>
-        <label className={label}>Serial number<input name="serial" required={finish} placeholder={finish ? "Write Not readable if worn off" : undefined} maxLength={60} value={serial} onChange={(e) => setSerial(e.target.value)} className={FIELD} /></label>
-      </Part>
-      {finish && (
-        <Part title="Electrical safety test">
+            <label className={label}>Extra information, only the office sees this<textarea name="extra" rows={2} maxLength={1000} placeholder="Parking, access, advice, anything to remember" defaultValue={draft.extra} className={FIELD} /></label>
+          </Step>
+          <Step id="safety" n={5} title="Safety tests" note={result && `Electrical: ${result}`} open={step === "safety"} done={finished.includes("safety")} onOpen={() => setStep(step === "safety" ? "" : "safety")} next={() => show("after")}>
+            <h5 className="text-lg font-bold">Electrical</h5>
           <p className="text-sm text-muted-foreground">Choose Pass or Fail to record the readings. Do the tests in the order shown.</p>
           <Choice {...pick("result")} legend="Result" options={["Pass", "Fail", "Not tested"]} />
           {v.appliance.toLowerCase().includes("microwave") && <p className="rounded-lg bg-red-50 p-3 font-semibold text-red-800">Never run a microwave with its cover off. It holds about 4,000 volts inside.</p>}
@@ -740,10 +776,7 @@ function Report({ kind, v, today, reload, box, checks, steps }: { kind: "finish"
           )}
           {(result === "Fail" || result === "Not tested") && <label className={label}>{result === "Fail" ? "What failed" : "Why it was not tested"}<input name="why" required maxLength={300} defaultValue={draft.why} className={FIELD} /></label>}
           {result === "Fail" && <p role="alert" className="rounded-lg bg-red-50 p-3 font-semibold text-red-800">Unplug or isolate the appliance. Tell the customer not to use it, then call the office.</p>}
-        </Part>
-      )}
-      {finish && (
-        <Part title="Gas safety">
+            <h5 className="border-t border-border pt-4 text-lg font-bold">Gas</h5>
           <Choice {...pick("usesgas")} legend="Does this appliance use gas?" options={["No", "Yes"]} plain />
           {gas && (
             <>
@@ -764,20 +797,111 @@ function Report({ kind, v, today, reload, box, checks, steps }: { kind: "finish"
               )}
             </>
           )}
-        </Part>
-      )}
-      {finish && (
-        <Part title="Payment">
-          <div className="grid grid-cols-2 gap-3">
+          </Step>
+          <Step id="after" n={6} title="After pictures" note={count("after")} open={step === "after"} done={finished.includes("after")} onOpen={() => setStep(step === "after" ? "" : "after")} next={() => show("payment")}>
+            {active && <PhotoBox when="after" title="After the repair" help={`The new part fitted and the appliance working. Up to ${MAX_PHOTOS.after}.`} box={box} />}
+          </Step>
+          <Step id="payment" n={7} title="Payment" note={owed(v)} open={step === "payment"} done={finished.includes("payment")} onOpen={() => setStep(step === "payment" ? "" : "payment")}>
             <label className={label}>Total price (£)<input name="price" inputMode="decimal" required defaultValue={draft.price ?? v.price ?? ""} className={FIELD} /></label>
-            <label className={label}>Paid now (£)<input name="amount" inputMode="decimal" placeholder="0" value={picks.amount} onChange={(e) => pick("amount").onChange(e.target.value)} className={FIELD} /></label>
-          </div>
-          {paid && <Choice {...pick("method")} legend="Paid by" options={["Cash", "Card", "Bank transfer"]} />}
-          <label className={label}>Finished on<input type="date" name="date" required max={today} defaultValue={draft.date ?? (v.visit_date < today ? v.visit_date : today)} className={FIELD} /></label>
-        </Part>
+            <Choice {...pick("paidnow")} legend="Has the customer paid you today?" options={["Yes", "No"]} plain />
+            {paid && <label className={label}>Amount paid (£)<input name="amount" inputMode="decimal" required value={picks.amount} onChange={(e) => pick("amount").onChange(e.target.value)} className={FIELD} /></label>}
+            {paid && <Choice {...pick("method")} legend="Paid by" options={["Cash", "Card", "Bank transfer"]} plain />}
+            {v.visit_date < today ? <label className={label}>Finished on<input type="date" name="date" required max={today} defaultValue={draft.date ?? v.visit_date} className={FIELD} /></label> : <input type="hidden" name="date" value={today} />}
+          </Step>
+        </>
+      ) : (
+        <>
+          <Step id="part" n={1} title="Part needed" open={step === "part"} done={finished.includes("part")} onOpen={() => setStep(step === "part" ? "" : "part")} next={() => show("repair")}>
+          <label className={label}>Part name or number<input name="part" required maxLength={200} defaultValue={draft.part} className={FIELD} /></label>
+          <label className={label}>Expected, if known<input type="date" name="part_due" min={today} defaultValue={draft.part_due} className={FIELD} /></label>
+          </Step>
+          <Step id="repair" n={2} title="What you found" open={step === "repair"} done={finished.includes("repair")} onOpen={() => setStep(step === "repair" ? "" : "repair")} next={() => show("plate")}>
+        <label className={label}>Fault found<textarea name="found" rows={3} required maxLength={1000} defaultValue={draft.found} className={FIELD} /></label>
+        <label className={label}>{finish ? "Work done" : "Work done so far"}<textarea name="work" rows={3} required={finish} maxLength={2000} defaultValue={draft.work} className={FIELD} /></label>
+        {finish && <label className={label}>Parts fitted<input name="parts" required placeholder="Write None if no parts" maxLength={200} defaultValue={draft.parts ?? v.part} className={FIELD} /></label>}
+        {hasDrum && <Choice {...pick("drum")} legend="Drum changed?" options={["Yes", "No"]} plain />}
+        {cools && <Choice {...pick("regas")} legend="Regassed?" options={["Yes", "No"]} plain />}
+        {cools && picks.regas === "Yes" && (
+          <>
+            <p className="rounded-lg bg-secondary p-3 font-medium">Only if you are certified to handle refrigerant. R600a is flammable: keep flames and sparks away and air the room.</p>
+            <Choice {...pick("refrigerant")} legend="Refrigerant" options={["R600a", "R134a", "Other"]} plain />
+            <label className={label}>Amount put in (grams)<input name="grams" inputMode="decimal" required pattern="[0-9]{1,4}([.][0-9])?" title="A number of grams, for example 55" maxLength={6} placeholder="55" defaultValue={draft.grams} className={FIELD} /></label>
+          </>
+        )}
+        {finish && <Choice {...pick("tested")} legend="Tested and working" options={["Yes", "No"]} />}
+            <label className={label}>Extra information, only the office sees this<textarea name="extra" rows={2} maxLength={1000} placeholder="Parking, access, advice, anything to remember" defaultValue={draft.extra} className={FIELD} /></label>
+          </Step>
+          <Step id="plate" n={3} title="Pictures and appliance, if you can" note={[make, model].filter(Boolean).join(" ")} open={step === "plate"} done={has("plate") || has("before")} onOpen={() => setStep(step === "plate" ? "" : "plate")}>
+            {active && <PhotoBox when="plate" title="Rating plate" help="The rating plate helps the office order the right part." box={box} />}
+        <label className={label}>Manufacturer<input name="make" required={finish} placeholder="For example Bosch" maxLength={30} value={make} onChange={(e) => setMake(e.target.value)} className={FIELD} /></label>
+        <label className={label}>Model number<input name="model" required={finish} maxLength={80} value={model} onChange={(e) => setModel(e.target.value)} className={FIELD} /></label>
+        <label className={label}>Serial number<input name="serial" required={finish} placeholder={finish ? "Write Not readable if worn off" : undefined} maxLength={60} value={serial} onChange={(e) => setSerial(e.target.value)} className={FIELD} /></label>
+            {active && <PhotoBox when="before" title="Before the repair" help={`The appliance and the fault. Up to ${MAX_PHOTOS.before}.`} box={box} />}
+          </Step>
+        </>
       )}
-      <p role="alert" className={error ? "font-medium text-destructive" : "sr-only"}>{error}</p>
-      <button className={MAIN} disabled={!!busy || box.adding}>{busy || (box.adding ? "Adding photos…" : finish ? "Send report" : "Send to the office")}</button>
+      <p role="alert" className={error ? "px-1 pt-1 font-medium text-destructive" : "sr-only"}>{error}</p>
+      {finish && finished.length < 7 && !busy && <p className="px-1 pt-1 text-center text-muted-foreground">{finished.length} of 7 steps done</p>}
+      <button className={finish && finished.length < 7 ? `${BTN} w-full` : MAIN} disabled={!!busy || box.adding}>{busy || (box.adding ? "Adding photos…" : finish ? "Send report" : "Send to the office")}</button>
+    </form>
+  );
+}
+
+// Nobody answered the door. The two pictures show the engineer was there and tried to call.
+function Away({ v, engineer, reload, box }: { v: Visit; engineer: string; reload: () => Promise<void>; box: Photos }) {
+  const [busy, setBusy] = useState("");
+  const [error, setError] = useState("");
+  const [note, setNote] = useState(() => readDraft(`${v.ref}:away`).note ?? "");
+  const pictures = (when: When) => box.photos.filter((p) => p.when === when);
+  useEffect(() => setError(""), [box.photos.length]);
+  async function submit(e: FormEvent) {
+    e.preventDefault();
+    if (!pictures("door").length || !pictures("calls").length) return setError(`Still to add: ${[!pictures("door").length && "front door picture", !pictures("calls").length && "call log picture"].filter(Boolean).join(" and ")}.`);
+    setError("");
+    try {
+      const chosen = [...pictures("door"), ...pictures("calls")];
+      const ids: string[] = [];
+      for (const [i, photo] of chosen.entries()) {
+        if (!photo.id) setBusy(`Sending photo ${i + 1} of ${chosen.length}…`);
+        ids.push(await box.upload(photo));
+      }
+      setBusy("Sending…");
+      await send({ action: "away", ref: v.ref, photos: ids, doors: pictures("door").length, extra: note });
+      clearDrafts(`${v.ref}:`);
+      await reload();
+    } catch (x) {
+      setError((x as Error).message);
+      const status = (x as { status?: number }).status;
+      if (status === 400) box.forget();
+      if (status === 401 || status === 409) await reload();
+    }
+    setBusy("");
+  }
+  const block = "space-y-3 rounded-xl border border-border bg-white p-3";
+  return (
+    <form method="post" onSubmit={submit} className="space-y-2">
+      <section className={block}>
+        <h4 className="font-bold">1. Try the customer first</h4>
+        {v.phone ? (
+          <div className="grid grid-cols-2 gap-2">
+            <a className={BTN} href={`tel:${v.phone.replace(/\s/g, "")}`}><Phone aria-hidden className="h-5 w-5" />Call</a>
+            <a className={BTN} href={smsLink(v, atDoorText(v, engineer))}><MessageSquare aria-hidden className="h-5 w-5" />Text</a>
+          </div>
+        ) : <p>There is no phone number. Call the office.</p>}
+      </section>
+      <section className={block}>
+        <h4 className="font-bold">2. Front door picture</h4>
+        <PhotoBox when="door" title="Front door" help="Show the door and its number. No people, please." box={box} />
+      </section>
+      <section className={block}>
+        <h4 className="font-bold">3. Call log picture</h4>
+        <PhotoBox when="calls" title="Call log" help="A screenshot of your calls to this customer, with the times. Crop out other people's numbers." box={box} />
+      </section>
+      <section className={block}>
+        <label className="block font-bold">Extra information<textarea rows={2} maxLength={1000} value={note} placeholder="How long you waited, or what a neighbour said" onChange={(e) => { setNote(e.target.value); try { sessionStorage.setItem(`${DRAFT}${v.ref}:away`, JSON.stringify({ note: e.target.value })); } catch { /* storage unavailable */ } }} className={`${FIELD} font-normal`} /></label>
+      </section>
+      <p role="alert" className={error ? "px-1 pt-1 font-medium text-destructive" : "sr-only"}>{error}</p>
+      <button className={MAIN} disabled={!!busy || box.adding}>{busy || (box.adding ? "Adding photos…" : "Send: customer not at home")}</button>
     </form>
   );
 }
