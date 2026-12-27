@@ -2,6 +2,7 @@
 // Each page has its own wording so search engines treat it as a real page,
 // not a copy of the homepage with a different town name.
 import { EXTRA_AREAS } from "./seo-areas-extra";
+import { MORE_AREAS } from "./seo-areas-more";
 import { SERVICE_HERO } from "./job-photos";
 
 export const SITE_URL = "https://www.fastappliancesrepair.co.uk";
@@ -26,6 +27,8 @@ export type ServicePage = {
   faults: { name: string; detail: string }[];
   brands: string[];
   tips: { heading: string; body: string };
+  // Extra sections, shown after the list of faults.
+  more?: { heading: string; body: string[] }[];
   faqs: Faq[];
 };
 
@@ -136,7 +139,31 @@ export const SERVICES: ServicePage[] = [
       heading: "While you wait for the engineer",
       body: "Keep the doors closed as much as possible: a full freezer stays frozen for around a day if it isn't opened. Make sure the vents inside aren't blocked by food, and check there's a gap behind the appliance for air to flow.",
     },
+    more: [
+      {
+        heading: "Not cooling: what the clues mean",
+        body: [
+          "Fridge warm but freezer cold: air isn't reaching the fridge, usually because ice has blocked the channel or the fan has stopped. Both warm but the light works: the compressor, its relay or the control board is more likely. Everything dead: check the plug, the socket and the fuse box before you call.",
+          "Tell us which one you have when you book. Our guide to [a fridge that isn't cooling](/guides/fridge-not-cooling) has the checks you can do safely yourself."
+        ]
+      },
+      {
+        heading: "Repair or replace a fridge freezer?",
+        body: [
+          "Fans, thermostats, door seals, relays and defrost parts are usually worth replacing. A gas leak or a failed compressor is a bigger job, and on an older freestanding fridge a new one is often better value.",
+          "Built-in and American-style models cost much more to replace, so a repair makes sense more often. The engineer tells you which it is before you agree to any part."
+        ]
+      },
+      {
+        heading: "Fridge or freezer in a garage",
+        body: [
+          "Many fridge freezers aren't designed for a cold room. When the garage is colder than the fridge, the thermostat stops asking for cooling and the freezer slowly thaws. Try it indoors before paying for a repair, and read our guide to [a freezer that stops working in the garage](/guides/freezer-not-working-in-garage)."
+        ]
+      }
+    ],
     faqs: [
+      { q: "How much does a fridge freezer repair cost?", a: "£75 for a freestanding fridge or freezer, £90 for an integrated one and £110 for an American-style model. That covers the visit, finding the fault and labour on most repairs. Parts are extra and agreed with you first." },
+      { q: "Is it worth repairing a fridge?", a: "Often, if the fault is a fan, thermostat, seal or defrost part. If the compressor has failed or gas has leaked on an older fridge, a new one may be better value, and we'll tell you." },
       { q: "Do you repair American-style fridge freezers?", a: "Yes. American-style fridge freezers are a fixed £110 repair price, including side-by-side and French-door models with ice makers." },
       { q: "Can you re-gas a fridge?", a: "Our engineer will diagnose whether there is a sealed-system (gas) fault. If there is, we'll explain the options and cost honestly before any work." },
       { q: "How quickly can you come?", a: "Cooling faults are a priority. Call before 9pm and we aim to visit the same day, or tomorrow if that suits you better." },
@@ -172,7 +199,29 @@ export const SERVICES: ServicePage[] = [
       heading: "A note on safety",
       body: "Electric ovens and cookers run on a high-current circuit. If your oven is tripping the fuse box or smells of burning, switch it off at the cooker switch and don't try to open the back panel. Our engineers isolate and test the circuit before every repair.",
     },
+    more: [
+      {
+        heading: "Grill works but the oven doesn't",
+        body: [
+          "The grill and the fan oven use separate elements. When the grill glows but the oven stays cool, the element around the fan has usually failed. If the fan isn't turning either, the motor may be the cause. Our guide to [an oven that won't heat when the grill works](/guides/oven-not-heating-grill-works) explains the difference."
+        ]
+      },
+      {
+        heading: "Appliance engineer or electrician?",
+        body: [
+          "If the oven trips the electrics only when you switch it on, the fault is probably inside the oven, and that's our job. If the whole kitchen loses power, or the cooker switch is hot or scorched, call a registered electrician first and leave the cooker off."
+        ]
+      },
+      {
+        heading: "Repair or replace a built-in oven?",
+        body: [
+          "Elements, fan motors, thermostats and hinges are usually worth replacing. A new built-in oven also has to fit the housing and be connected, so include that cost when you compare. If the inside is badly corroded or a control board is no longer made, we'll say so."
+        ]
+      }
+    ],
     faqs: [
+      { q: "Is it worth repairing an oven?", a: "Usually, if it needs an element, fan motor or thermostat and the rest is in good condition. If it isn't worth it, you only pay the fixed price for the visit." },
+      { q: "Why does my oven keep switching itself off?", a: "Overheating is a common reason. A blocked vent, a failed cooling fan or a faulty thermostat can make the safety cut-out switch it off. Let it cool, and book a repair if it happens again." },
       { q: "Do you repair gas cookers?", a: "No. We repair electric ovens, cookers and hobs only. For gas appliances, please use a Gas Safe registered engineer." },
       { q: "How much is an oven repair?", a: "Our fixed repair price is £75 for a freestanding cooker and £90 for a built-in oven." },
       { q: "Can you replace an oven element or fan the same day?", a: "We carry common elements and fan motors in the van, so many repairs are finished on the first visit." },
@@ -207,7 +256,31 @@ export const SERVICES: ServicePage[] = [
       heading: "Quick check: the filter",
       body: "Take out the bottom basket and twist out the filter in the base of the dishwasher. Rinse it under the tap and check for broken glass. A blocked filter is the most common reason a dishwasher stops draining or cleaning properly.",
     },
+    more: [
+      {
+        heading: "Water left in the bottom",
+        body: [
+          "Scoop out the water, rinse the filter and check the hollow beneath it for glass or food, with the power off. Then look at the waste hose behind the machine and the pipe under the sink, because a blockage there stops the dishwasher emptying too.",
+          "If it's all clear and the water stays, the drain pump has probably failed. Our guide to [a dishwasher that isn't draining](/guides/dishwasher-not-draining) takes you through it."
+        ]
+      },
+      {
+        heading: "White film or gritty plates",
+        body: [
+          "We work in a hard water area, so limescale is a common cause of cloudy glasses. Fill the salt, set the hardness level from the manual and run an empty hot wash with a dishwasher cleaner.",
+          "Grit or food on the plates is different: that points to blocked spray arms, a tired wash pump or water that isn't getting hot. See our guide to [a dishwasher that isn't cleaning](/guides/dishwasher-not-cleaning)."
+        ]
+      },
+      {
+        heading: "Error codes",
+        body: [
+          "A code tells the engineer where to start, but it rarely names the exact part. On many Bosch, Siemens and Neff models, E24 and E25 point to draining. Our guide to [Bosch E24 and E25 codes](/guides/bosch-dishwasher-e24-e25) explains what to check. Write the code down before you switch the machine off."
+        ]
+      }
+    ],
     faqs: [
+      { q: "How much does a dishwasher repair cost?", a: "£75 for a freestanding dishwasher and £90 for an integrated one, covering the visit, diagnosis and labour on most repairs. Parts are extra and agreed with you first." },
+      { q: "Do you repair slimline dishwashers?", a: "Yes. A slimline dishwasher is the same fixed price as a full-size one." },
       { q: "My Bosch dishwasher shows E15. What does it mean?", a: "E15 means water has been detected in the base, so the leak protection has switched on. We find and fix the leak, then reset the system." },
       { q: "Do you repair integrated dishwashers?", a: "Yes. Integrated dishwashers have a £90 fixed repair price because the unit has to be carefully slid out of the kitchen run." },
       { q: "Is it worth repairing a dishwasher?", a: "Pumps, valves and heaters are usually far cheaper than a new dishwasher plus fitting. We'll tell you if it isn't worth it." },
@@ -740,6 +813,8 @@ export const AREAS: AreaPage[] = [
     distance: "about 6 miles from our Stanwell base",
     intro: [
       "We repair ovens, dishwashers, washing machines, fridges and dryers in Windsor homes, including appliances built into fitted kitchens. We cover Windsor, Old Windsor and Eton, and nearby Datchet.",
+      "Windsor is about six miles from our base in Stanwell. Call before 9pm and we aim to visit the same day, or book online and choose a 3-hour window tomorrow.",
+      "Send us the make, model and fault when you book. For a built-in appliance, a photo of the model label saves the most time.",
     ],
     neighbourhoods: ["Windsor town centre", "Clewer", "Dedworth", "Old Windsor", "Eton", "Eton Wick", "Datchet"],
     local: {
@@ -758,8 +833,22 @@ export const AREAS: AreaPage[] = [
         heading: "Parking near the town centre",
         body: "Parking is limited on many central Windsor streets. If you have a driveway, a visitor permit or a good place to stop, mention it when you book. It also helps to warn us about road closures for events near the castle.",
       },
+      {
+        heading: "Oven not heating properly?",
+        body: [
+          "If the grill works but the fan oven stays cool, the fan element is a common cause. If everything heats but food burns on one side, look at the fan or the thermostat instead.",
+          "Our guide to [an oven that won't heat when the grill works](/guides/oven-not-heating-grill-works) shows how to tell them apart safely.",
+        ],
+      },
+      {
+        heading: "Villages and towns nearby",
+        body: "See our pages for [Datchet, Langley and Wraysbury](/areas/datchet-langley-wraysbury), [Egham and Virginia Water](/areas/egham-windsor-slough), [Ascot and Sunningdale](/areas/ascot-sunningdale), [Slough](/areas/slough) and [Maidenhead](/areas/maidenhead).",
+      },
     ],
+    guides: HOME_TOWN_GUIDES,
     faqs: [
+      { q: "How much is an oven repair in Windsor?", a: "£90 for a built-in oven and £75 for a freestanding electric cooker. That covers the visit, finding the fault and labour on most repairs. Any part is priced and agreed first." },
+      { q: "How quickly can you get to Windsor?", a: "It's about six miles from our base. Call before 9pm and we aim to be with you the same day." },
       { q: "Will you need to take my kitchen apart?", a: "No. We repair integrated appliances in place, without taking the kitchen units apart." },
       { q: "Do you visit Old Windsor and Eton?", a: "Yes, both are in our Windsor area." },
       { q: "Can you repair a range cooker?", a: "We repair electric range cookers. We don't work on gas or the gas side of dual-fuel models, so please use a Gas Safe registered engineer for those." },
@@ -771,20 +860,38 @@ export const AREAS: AreaPage[] = [
     short: "Isleworth",
     title: "Appliance Repair Isleworth (TW7) | Same-Day | £75 Fixed",
     description:
-      "Same-day appliance repair in Isleworth, Osterley and St Margarets (TW7). Washers, fridges, ovens, dishwashers and dryers. £75 fixed, 60-day parts warranty.",
+      "Same-day appliance repair in Isleworth, Osterley and Spring Grove (TW7). Washers, fridges, ovens, dishwashers and dryers. £75 fixed, 60-day parts warranty.",
     h1: "Appliance repair in Isleworth",
     postcodes: ["TW7"],
     distance: "about 7 miles from our Stanwell base",
     intro: [
       "Isleworth sits between Hounslow and the river, an easy run along the A30 and A4 for our engineers. We cover the whole of TW7 for same-day and next-day appliance repairs.",
-      "From terraced houses near the old town to flats around Osterley and Spring Grove, we repair washing machines, fridge freezers, ovens, dishwashers and tumble dryers, with the price agreed before we start.",
+      "In Old Isleworth, Spring Grove, Osterley and Worton, we repair washing machines, fridge freezers, ovens, dishwashers and tumble dryers, with the price agreed before we start.",
     ],
-    neighbourhoods: ["Old Isleworth", "Spring Grove", "Osterley", "Worton", "Busch Corner", "St Margarets (TW7 side)"],
+    neighbourhoods: ["Old Isleworth", "Spring Grove", "Osterley", "Worton", "Busch Corner", "Woodlands"],
     local: {
       heading: "Tight kitchens",
       body: "If your washing machine or dishwasher is squeezed into a narrow gap, we slide it out and back carefully without damaging worktops or flooring, and check the hoses and waste pipes while it's out.",
     },
+    more: [
+      {
+        heading: "Hob ring not working?",
+        body: "If one ring on an electric hob is dead and the others work, the element or its switch has usually failed. If the whole hob is dead, check the cooker switch and the fuse box first. Our advice on [electric hob rings that stop working](/blog/cooker-hob-rings-not-working-isleworth) helps you tell which.",
+      },
+      {
+        heading: "Dishwasher finishing dirty?",
+        body: "Rinse the filter, clear the holes in the spray arms with a cocktail stick and check that nothing stops the arms turning. Still dirty, or the water never gets hot? Then the pump or heater needs testing. See our guide to [a dishwasher that isn't cleaning](/guides/dishwasher-not-cleaning).",
+      },
+      {
+        heading: "Towns next door",
+        body: "We also cover [Hounslow](/areas/hounslow), [Brentford](/areas/brentford) and [Twickenham](/areas/twickenham), at the same fixed price.",
+      },
+    ],
+    guides: HOME_TOWN_GUIDES,
     faqs: [
+      { q: "What postcode do you cover in Isleworth?", a: "All of TW7: Old Isleworth, Spring Grove, Osterley, Worton and Woodlands. St Margarets is mostly TW1, which is on our Twickenham page." },
+      { q: "Can you repair a washing machine in Isleworth?", a: "Yes, freestanding, integrated and washer dryers. Tell us the make, model and what it's doing, and the engineer can bring the parts that fault usually needs." },
+      { q: "Can my landlord pay for the repair?", a: "Yes. Ask them to approve the visit first, then give us their details when you book and we'll send them the invoice." },
       { q: "Do you cover Osterley and Spring Grove?", a: "Yes, all of TW7 including Osterley, Spring Grove and Old Isleworth." },
       { q: "How much is a repair in Isleworth?", a: "£75 for freestanding appliances, £90 for integrated and £110 for American-style fridge freezers." },
       { q: "Can you come the same day?", a: "Call before 9pm and we aim to reach you the same day. Tomorrow is fine too: book online and choose your window." },
@@ -917,25 +1024,31 @@ export const AREAS: AreaPage[] = [
   },
   {
     slug: "hanwell-ealing",
-    name: "Hanwell & Ealing",
-    short: "Hanwell & Ealing",
-    title: "Appliance Repair Hanwell & Ealing (W7, W13, W5) | Same-Day",
+    name: "Hanwell & West Ealing",
+    short: "Hanwell & West Ealing",
+    title: "Appliance Repair Hanwell & West Ealing (W7, W13) | Same-Day",
     description:
-      "Same-day appliance repair in Hanwell, West Ealing and Ealing. Washing machines, fridges, ovens, dishwashers and dryers. £75 fixed price, 60-day parts warranty.",
-    h1: "Appliance repair in Hanwell and Ealing",
-    postcodes: ["W7", "W13", "W5"],
+      "Same-day appliance repair in Hanwell, West Ealing and Boston Manor. Washing machines, fridges, ovens and dishwashers. £75 fixed, 60-day parts warranty.",
+    h1: "Appliance repair in Hanwell and West Ealing",
+    postcodes: ["W7", "W13"],
     distance: "about 10 miles from our Stanwell base",
     intro: [
-      "Hanwell, West Ealing and Ealing are just east of Southall, an area our engineers already cover every week. We offer same-day visits when you call before 9pm.",
-      "We repair washing machines, fridge freezers, ovens and cookers, dishwashers and tumble dryers across W7, W13 and W5, with a fixed repair price and a 60-day parts warranty.",
+      "Hanwell and West Ealing are just east of Southall, an area our engineers already cover every week. We offer same-day visits when you call before 9pm.",
+      "We repair washing machines, fridge freezers, ovens and cookers, dishwashers and tumble dryers across W7 and W13, with a fixed repair price and a 60-day parts warranty.",
     ],
-    neighbourhoods: ["Hanwell", "Boston Manor", "West Ealing", "Northfields", "Ealing Broadway", "Pitshanger"],
+    neighbourhoods: ["Hanwell", "West Ealing", "Boston Manor", "Drayton Green", "Elthorne"],
     local: {
-      heading: "Common repairs in Ealing",
+      heading: "Common repairs in Hanwell",
       body: "Washing machines that won't drain and fridge freezers that won't cool are common call-outs, and most are fixed in a single visit from parts we carry in the van.",
     },
+    more: [
+      {
+        heading: "Closer to Ealing Broadway?",
+        body: "For W5, including Ealing Broadway, South Ealing and Ealing Common, see [appliance repair in Ealing](/areas/ealing). The price is the same.",
+      },
+    ],
     faqs: [
-      { q: "Do you cover Northfields and Boston Manor?", a: "Yes, along with Hanwell, West Ealing, Ealing Broadway and Pitshanger." },
+      { q: "Do you cover Boston Manor and Drayton Green?", a: "Yes, along with the rest of W7 and W13." },
       { q: "How much is a washing machine repair in Hanwell?", a: "£75 for a freestanding washing machine, £90 for an integrated one." },
       { q: "Do you work weekends?", a: "Call us to check availability. We fit urgent repairs in as soon as we can." },
     ],
@@ -1068,6 +1181,7 @@ export const AREAS: AreaPage[] = [
     ],
   },
   ...EXTRA_AREAS,
+  ...MORE_AREAS,
 ];
 
 export const findService = (slug: string) => SERVICES.find((s) => s.slug === slug);
@@ -1092,8 +1206,10 @@ export const COMBO_SERVICE_SLUGS = [
   "dishwasher-repair",
   "tumble-dryer-repair",
 ];
+// One service page for a town outside the core towns, only where people search for it.
+export const SINGLE_COMBOS = ["washing-machine-repair/ealing", "washing-machine-repair/isleworth"];
 export const isComboPage = (serviceSlug: string, areaSlug: string) =>
-  COMBO_SERVICE_SLUGS.includes(serviceSlug) && CORE_AREA_SLUGS.includes(areaSlug);
+  (COMBO_SERVICE_SLUGS.includes(serviceSlug) && CORE_AREA_SLUGS.includes(areaSlug)) || SINGLE_COMBOS.includes(`${serviceSlug}/${areaSlug}`);
 export const comboHref = (serviceSlug: string, areaSlug: string) => `/${serviceSlug}/${areaSlug}`;
 
 // Photo at the top of each service page: a real photo from one of our jobs (see job-photos.ts).

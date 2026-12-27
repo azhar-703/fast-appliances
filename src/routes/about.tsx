@@ -9,7 +9,7 @@ import { CORE_AREA_SLUGS, AREAS, SERVICES, SITE_URL } from "@/lib/seo-pages";
 
 const TITLE = "About Fast Appliances Repair 4U | Stanwell Engineers";
 const DESCRIPTION =
-  "Fast Appliances Repair 4U is a local appliance repair company in Stanwell, near Staines. Fixed prices, 20+ years' experience and a 60-day warranty on the parts we fit.";
+  "Fast Appliances Repair 4U is a local appliance repair company in Stanwell, near Staines. Fixed prices, 20+ years' experience and a 60-day parts warranty.";
 
 export const Route = createFileRoute("/about")({
   head: () => ({

@@ -402,7 +402,28 @@ export const EXTRA_AREAS: AreaPage[] = [
       heading: "High-end appliances, handled with care",
       body: "We repair premium built-in appliances and American-style fridge freezers in place with genuine or manufacturer-approved parts, and protect floors and units while we work.",
     },
+    more: [
+      {
+        heading: "American-style fridge freezer faults",
+        body: "If the freezer side is cold but the fridge side is warm, ice is often blocking the air between them. If there's no ice or water from the door, check the water tap and the filter date first. Our guide to [an American fridge that isn't making ice](/guides/american-fridge-not-making-ice) has the next checks.",
+      },
+      {
+        heading: "Before we move a built-in appliance",
+        body: "Clear the cupboards on each side and tell us about stone, wood or newly laid floors. Photos of the appliance with its door open and closed help the engineer plan the work before arriving.",
+      },
+      {
+        heading: "Race days and gated roads",
+        body: "Traffic around Ascot is slow on race days, so an early or evening window works better. If your road or drive has a gate, give us the code or tell us who will let the engineer in.",
+      },
+      {
+        heading: "Towns nearby",
+        body: "We also have pages for [Windsor](/areas/windsor), [Egham and Virginia Water](/areas/egham-windsor-slough) and [Wokingham and Bracknell](/areas/wokingham-bracknell).",
+      },
+    ],
+    guides: ["american-fridge-not-making-ice", "fridge-not-cooling", "oven-not-heating-grill-works", "dishwasher-leaving-white-residue", "washing-machine-not-draining", "tumble-dryer-not-heating"],
     faqs: [
+      { q: "How much is an American-style fridge freezer repair in Ascot?", a: "£110 for the visit, finding the fault and labour on most repairs. Parts are extra and agreed with you first." },
+      { q: "Do you repair range cookers in Ascot?", a: "Yes, electric ones. We don't work on gas, so for a gas or dual-fuel cooker please use a Gas Safe registered engineer." },
       { q: "Do you cover Chertsey and Ottershaw?", a: "Yes, along with Ascot, Sunninghill, Sunningdale and Virginia Water." },
       PRICE_FAQ("Ascot"),
       { q: "Can you come the same day?", a: "Yes, usually. Call before 9pm and we aim to reach you the same day." },

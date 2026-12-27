@@ -841,6 +841,75 @@ export const LOCAL_COMBOS: Record<string, LocalCombo> = {
     guides: ["washing-machine-shaking", "washing-machine-noisy-when-spinning"],
     faqs: [],
   },
+  // ---------- Single pages outside the core towns ----------
+  "washing-machine-repair/ealing": {
+    lead: "Washing machine and washer dryer repairs in Ealing, W5 and W13. £75 freestanding or £90 integrated, with the price of any part agreed first.",
+    intro:
+      "Most washing machine faults show themselves at one point in the wash: filling, washing, draining or spinning. Knowing where yours stops tells us which parts to bring to Ealing.",
+    sections: [
+      {
+        heading: "Where in the wash does it stop?",
+        body: [
+          "At the start, with no water coming in: check the tap behind the machine is open and the hose isn't kinked. If both are fine, the inlet valve or the door lock may have failed.",
+          "Halfway, with the drum still: listen for a hum. A motor that hums without turning may have worn brushes or a slipped belt. If it's silent, note any code on the display.",
+          "At the end, with wet clothes: the machine probably couldn't empty, so it skipped the spin. Our guide to [a washing machine that won't drain](/guides/washing-machine-not-draining) starts with the filter.",
+        ],
+      },
+      {
+        heading: "What it costs in Ealing",
+        body: [
+          "One fixed price of £75 for a freestanding machine or £90 for an integrated one. There's no extra charge for travel to W5 or W13. If a bigger job needs more labour, we agree that with you before starting.",
+          "You choose whether to go ahead with a part once you know its price. If you decide against it, you only pay the fixed price.",
+        ],
+      },
+      {
+        heading: "Old machine or new fault?",
+        body: [
+          "Age matters less than the drum. Turn it by hand with the door open: it should move smoothly and quietly. A pump, lock or set of brushes is worth fitting on a machine with a good drum. A rough, rumbling drum means worn bearings, and that is when a new machine may be better value.",
+        ],
+      },
+    ],
+    photos: [J.boschIntegratedWasher, J.amicaWasher],
+    guides: ["washing-machine-keeps-stopping", "washing-machine-not-filling"],
+    faqs: [
+      { q: "Do you repair integrated washing machines in Ealing?", a: "Yes, for £90. We remove the cupboard door, slide the machine out, repair it and refit everything." },
+      { q: "Which makes do you repair?", a: "All the major ones, including Bosch, Neff, Siemens, Samsung, LG, Hotpoint, Beko and AEG." },
+      { q: "Can I book an evening visit?", a: "Call us and we'll tell you what is free. Online, you choose a 3-hour window yourself." },
+    ],
+  },
+  "washing-machine-repair/isleworth": {
+    lead: "Leaking, noisy or not spinning? Washing machine repairs across Isleworth, Osterley and Spring Grove (TW7), about 7 miles from our base.",
+    intro:
+      "A washing machine that has started to leak, bang or smell is giving you a warning. Dealing with it early often means a smaller repair, and it protects your floor as well.",
+    sections: [
+      {
+        heading: "Noises and what they mean",
+        body: [
+          "A rattle or scrape is often a coin or a hair grip, and it may be sitting in the pump filter. A bang on the spin points to worn shock absorbers, a loose weight or an uneven load. A roar that grows with speed is usually the drum bearings.",
+          "Record a few seconds on your phone and send it to us on WhatsApp. It helps more than a description. Our guide to [a washing machine that's noisy when spinning](/guides/washing-machine-noisy-when-spinning) goes through each sound.",
+        ],
+      },
+      {
+        heading: "Smell of burning? Stop there",
+        body: [
+          "Turn the machine off at the socket and don't run it again. A slipping belt, a worn motor or a failing heater can all cause it. Our guide to [a burning smell from a washing machine](/guides/washing-machine-burning-smell) covers what to do next.",
+        ],
+      },
+      {
+        heading: "Machines in a tight space",
+        body: [
+          "If your washing machine is wedged between units, clear the floor in front of it so it can slide out. We check the hoses and the waste pipe while it's out, then level it, because a machine that rocks wears out faster.",
+        ],
+      },
+    ],
+    photos: [J.aegIntegratedWasher, J.amicaWasher],
+    guides: ["washing-machine-leaking-from-bottom", "washing-machine-shaking"],
+    faqs: [
+      { q: "How much is a washing machine repair in Isleworth?", a: "£75 freestanding or £90 integrated, covering the visit, diagnosis and labour on most repairs. Parts are extra, and you agree the price before we fit one." },
+      { q: "Do you cover Osterley and Spring Grove?", a: "Yes, all of TW7." },
+      { q: "Can you come the same day?", a: "Call before 9pm and we aim to. You can also book online for tomorrow and pick a 3-hour window." },
+    ],
+  },
   "fridge-freezer-repair/southall": {
     lead: "Large or second fridge freezer not coping in Southall? Repairs in UB1 and UB2: £75 freestanding, £90 integrated, £110 American-style.",
     intro:

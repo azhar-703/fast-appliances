@@ -3,6 +3,7 @@ import { createFileRoute, notFound } from "@tanstack/react-router";
 import { SeoPageLayout, LinkGrid, FaultList, PriceTable } from "@/components/SeoPageLayout";
 import { ExplodedWasher } from "@/components/ExplodedWasher";
 import { JobPhotoGallery } from "@/components/JobPhotoGallery";
+import { withLinks } from "@/lib/with-links";
 import { SERVICE_GALLERY, SERVICE_HERO } from "@/lib/job-photos";
 import { BRANDS } from "@/lib/seo-brands";
 import { AREAS, PROVIDER_REF, SERVICES, SITE_URL, SERVICE_IMAGES, comboHref, findService, isComboPage } from "@/lib/seo-pages";
@@ -71,6 +72,15 @@ function ServicePageView() {
         <h2 className="display text-3xl sm:text-4xl">Common {page.name.toLowerCase()} faults we fix</h2>
         <FaultList faults={page.faults} />
       </section>
+
+      {page.more?.map((s) => (
+        <section key={s.heading} className="mt-12">
+          <h2 className="display text-3xl sm:text-4xl">{s.heading}</h2>
+          {s.body.map((p) => (
+            <p key={p} className="mt-3 max-w-[70ch] leading-relaxed text-muted-foreground">{withLinks(p)}</p>
+          ))}
+        </section>
+      ))}
 
       {(SERVICE_GALLERY[page.slug]?.length ?? 0) > 1 && (
         <section className="mt-14 lg:mt-16">

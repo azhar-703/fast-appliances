@@ -11,6 +11,7 @@ export const REVIEWS = [
 // Google reviews that name a town, shown first on that town's page. Also copied word for word.
 export const TOWN_REVIEWS: Record<string, { name: string; text: string; tag: string }[]> = {
   "egham-windsor-slough": [{ name: "Keith M.", text: "Best oven repairs in Egham Surrey", tag: "Oven, Egham" }],
+  windsor: [{ name: "Dianne", text: "Quick oven repair in Windsor", tag: "Oven, Windsor" }],
   southall: [{ name: "Rav S.", text: "Prompt repairs reasonable price in southall area", tag: "Southall" }],
   uxbridge: [
     { name: "Jagroop S.", text: "Fast and reliable service, called and came on the same day in Uxbridge, will use again", tag: "Uxbridge" },
