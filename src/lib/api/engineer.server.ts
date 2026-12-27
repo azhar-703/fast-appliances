@@ -232,7 +232,9 @@ const gas = z.object({
   licence: z.string().trim().regex(/^\d{5,8}$/), flue: z.enum(["OK", "Problem", "N/A"]), air: okay, tight: okay, run: okay,
   reading: z.string().trim().min(1).max(100), result: z.enum(["Safe", "At Risk", "Immediately Dangerous"]), note: words(500),
 }).refine((g) => (g.result === "Safe" ? ![g.flue, g.air, g.tight, g.run].includes("Problem") : !!g.note));
+const yesNo = z.enum(["", "Yes", "No"]).default("");
 const report = {
+  drum: yesNo, regas: yesNo, refrigerant: words(20), grams: z.string().trim().regex(/^(\d{1,4}(\.\d)?)?$/).default(""),
   inspection,
   model: words(80), serial: words(60), found: words(1000), work: words(2000), parts: words(200),
   tested: z.enum(["", "Yes", "No"]).default(""),
@@ -282,6 +284,7 @@ export async function engineerAction(request: Request): Promise<Response> {
     const mine = await run<{ visit: { visit_date: string } } | null>(db.from("engineer_visits").select("visit").eq("ref", a.ref).eq("engineer_id", me.engineer_id).maybeSingle());
     if (!mine) return reply(404, { error: "This visit is no longer in your diary. Ask the office." });
     if (a.action === "finish" && a.date > today()) return reply(400, { error: "The finish date can't be in the future." });
+    if (a.action === "finish" && a.regas === "Yes" && !(a.refrigerant && a.grams)) return reply(422, { error: "Enter the refrigerant and how many grams went in." });
     if (a.action === "finish") {
       const missing = notDone(a);
       if (missing.length) return reply(422, { error: `Still to complete: ${missing.join(", ")}.` });

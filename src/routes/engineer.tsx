@@ -550,7 +550,7 @@ function Report({ kind, v, today, reload, box, checks, steps }: { kind: "finish"
   const [error, setError] = useState("");
   const key = `${v.ref}:${kind}`;
   const [draft] = useState(() => readDraft(key));
-  const [picks, setPicks] = useState<Draft>({ result: draft.result ?? "", visual: draft.visual ?? "", fuse: draft.fuse ?? "", volt: draft.volt ?? "", cls: draft.cls ?? "", socket: draft.socket ?? "", usesgas: draft.usesgas ?? "", registered: draft.registered ?? "", flue: draft.flue ?? "", air: draft.air ?? "", tight: draft.tight ?? "", run: draft.run ?? "", gasresult: draft.gasresult ?? "", tested: draft.tested ?? "", method: draft.method ?? "", amount: draft.amount ?? "" });
+  const [picks, setPicks] = useState<Draft>({ result: draft.result ?? "", visual: draft.visual ?? "", fuse: draft.fuse ?? "", volt: draft.volt ?? "", cls: draft.cls ?? "", socket: draft.socket ?? "", usesgas: draft.usesgas ?? "", drum: draft.drum ?? "", regas: draft.regas ?? "", refrigerant: draft.refrigerant ?? "", registered: draft.registered ?? "", flue: draft.flue ?? "", air: draft.air ?? "", tight: draft.tight ?? "", run: draft.run ?? "", gasresult: draft.gasresult ?? "", tested: draft.tested ?? "", method: draft.method ?? "", amount: draft.amount ?? "" });
   const pick = (name: string) => ({ name, value: picks[name], onChange: (x: string) => setPicks((p) => ({ ...p, [name]: x })) });
   const [model, setModel] = useState(draft.model ?? (box.plate.model || v.model));
   const [serial, setSerial] = useState(draft.serial ?? box.plate.serial ?? "");
@@ -564,6 +564,8 @@ function Report({ kind, v, today, reload, box, checks, steps }: { kind: "finish"
   }
   const finish = kind === "finish";
   const { result, cls } = picks;
+  const hasDrum = finish && /washing|dryer/i.test(v.appliance);
+  const cools = finish && /fridge|freezer|refrigerat|cooler/i.test(v.appliance);
   const gas = finish && picks.usesgas === "Yes";
   const [readings, setReadings] = useState<Draft>({ insulation: draft.insulation ?? "", touch: draft.touch ?? "", leak: draft.leak ?? "", cal: draft.cal ?? "" });
   const typed = (name: string) => ({ name, value: readings[name], onChange: (e: { target: { value: string } }) => setReadings((r) => ({ ...r, [name]: e.target.value })) });
@@ -602,7 +604,7 @@ function Report({ kind, v, today, reload, box, checks, steps }: { kind: "finish"
         ids.push(await box.upload(photo));
       }
       setBusy("Sending report…");
-      const report = { ref: v.ref, model: text("model"), serial: text("serial"), found: text("found"), work: text("work"), parts: text("parts"), tested: text("tested"), inspection: Object.values(checks).some(Boolean) ? { checks: Object.fromEntries(CHECKS.map(([k]) => [k, checks[k] ?? ""])), note: checks.note ?? "" } : undefined, photos: ids, plate: chosen.filter((p) => p.when === "plate").length, before: chosen.filter((p) => p.when === "before").length };
+      const report = { ref: v.ref, model: text("model"), serial: text("serial"), found: text("found"), work: text("work"), parts: text("parts"), tested: text("tested"), drum: text("drum"), regas: text("regas"), refrigerant: text("refrigerant"), grams: text("grams"), inspection: Object.values(checks).some(Boolean) ? { checks: Object.fromEntries(CHECKS.map(([k]) => [k, checks[k] ?? ""])), note: checks.note ?? "" } : undefined, photos: ids, plate: chosen.filter((p) => p.when === "plate").length, before: chosen.filter((p) => p.when === "before").length };
       await send(finish
         ? { action: "finish", ...report, price: number("price"), amount: number("amount"), method: paid ? text("method") : "Cash", date: text("date"), electrical: { result, visual: text("visual"), earth: text("earth"), insulation: text("insulation"), fuse: text("fuse"), volt: text("volt"), why: text("why"), cls: text("cls"), socket: text("socket"), loop: text("loop"), touch: text("touch"), leak: text("leak"), tester: text("tester"), cal: text("cal") }, gas: gas ? { licence: text("licence"), flue: text("flue"), air: text("air"), tight: text("tight"), run: text("run"), reading: text("gasreading"), result: text("gasresult"), note: text("gasnote") } : undefined }
         : { action: "part", ...report, part: text("part"), part_due: text("part_due") });
@@ -630,6 +632,15 @@ function Report({ kind, v, today, reload, box, checks, steps }: { kind: "finish"
         <label className={label}>Fault found<textarea name="found" rows={3} required maxLength={1000} defaultValue={draft.found} className={FIELD} /></label>
         <label className={label}>{finish ? "Work done" : "Work done so far"}<textarea name="work" rows={3} required={finish} maxLength={2000} defaultValue={draft.work} className={FIELD} /></label>
         {finish && <label className={label}>Parts fitted<input name="parts" required placeholder="Write None if no parts" maxLength={200} defaultValue={draft.parts ?? v.part} className={FIELD} /></label>}
+        {hasDrum && <Choice {...pick("drum")} legend="Drum changed?" options={["Yes", "No"]} plain />}
+        {cools && <Choice {...pick("regas")} legend="Regassed?" options={["Yes", "No"]} plain />}
+        {cools && picks.regas === "Yes" && (
+          <>
+            <p className="rounded-lg bg-secondary p-3 font-medium">Only if you are certified to handle refrigerant. R600a is flammable: keep flames and sparks away and air the room.</p>
+            <Choice {...pick("refrigerant")} legend="Refrigerant" options={["R600a", "R134a", "Other"]} plain />
+            <label className={label}>Amount put in (grams)<input name="grams" inputMode="decimal" required pattern="[0-9]{1,4}([.][0-9])?" title="A number of grams, for example 55" maxLength={6} placeholder="55" defaultValue={draft.grams} className={FIELD} /></label>
+          </>
+        )}
         {finish && <Choice {...pick("tested")} legend="Tested and working" options={["Yes", "No"]} />}
       </Part>
       <Part title="Appliance">
