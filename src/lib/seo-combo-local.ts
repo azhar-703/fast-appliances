@@ -374,7 +374,7 @@ export const LOCAL_COMBOS: Record<string, LocalCombo> = {
     guides: ["appliance-keeps-tripping-electrics", "oven-not-heating-grill-works"],
     faqs: [
       { q: "The oven has tripped the power. How do I get my lights back?", a: "Turn the oven off at its wall switch, then reset the switch in the fuse box. If it won't stay on with the oven off, the fault is elsewhere and you need an electrician." },
-      { q: "How soon can an engineer reach Hayes?", a: "It's around 20 minutes from Stanwell. Call before 9pm and we aim to come the same day, with next-day slots as well." },
+      { q: "How soon can an engineer reach Hayes?", a: "It's around 20 minutes from Stanwell. Call before 9pm and we aim to come the same day, or you can choose a 3-hour window tomorrow." },
     ],
   },
   "dishwasher-repair/hayes": {

@@ -32,6 +32,7 @@ function Section({ id, title, children }: { id?: string; title: string; children
 function PrivacyPage() {
   return (
     <SeoPageLayout
+      closing={{ title: "A question about your details?", text: "Call us, or email fastappliancesrepair4u@gmail.com." }}
       h1="Privacy notice"
       lead="This notice explains what personal information we collect when you book a repair or contact us, why we need it, and your rights. Last updated: 25 December 2026."
       crumbs={[{ name: "Privacy notice", href: "/privacy" }]}

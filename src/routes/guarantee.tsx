@@ -5,7 +5,7 @@ import { JOB_PHOTOS, corrected } from "@/lib/job-photos";
 
 const TITLE = "Our 60-Day Parts Warranty | Fast Appliances Repair 4U";
 const DESCRIPTION =
-  "Every repair comes with a 60-day warranty on the parts we fit. If a part we fitted fails, we replace it free of charge. Fixed prices, genuine parts.";
+  "Every repair comes with a 60-day warranty on the parts we fit. If one fails, the replacement part is free. See what's covered and how to claim.";
 
 export const Route = createFileRoute("/guarantee")({
   head: () => ({
@@ -30,6 +30,7 @@ const CLAIM_STEPS = [
 function GuaranteePage() {
   return (
     <SeoPageLayout
+      closing={{ title: "Has a part we fitted failed?", text: "Call us with your name and the date of the repair, and we'll book a return visit." }}
       h1="Our 60-day parts warranty"
       heroImage={corrected(JOB_PHOTOS.integratedDishwasher).src}
       heroAlt={`${JOB_PHOTOS.integratedDishwasher.alt}, from one of our jobs`}

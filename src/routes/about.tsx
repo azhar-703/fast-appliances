@@ -8,7 +8,7 @@ import { CORE_AREA_SLUGS, AREAS, SERVICES, SITE_URL } from "@/lib/seo-pages";
 
 const TITLE = "About Fast Appliances Repair 4U | Stanwell Engineers";
 const DESCRIPTION =
-  "Fast Appliances Repair 4U is a local appliance repair company in Stanwell, near Staines. Fixed prices, genuine parts and a 60-day warranty on the parts we fit.";
+  "Fast Appliances Repair 4U is a local appliance repair company in Stanwell, near Staines. Fixed prices, 20+ years' experience and a 60-day warranty on the parts we fit.";
 
 export const Route = createFileRoute("/about")({
   head: () => ({
@@ -35,7 +35,7 @@ const PROMISES = [
   {
     icon: MapPin,
     title: "Experienced local engineers",
-    text: "We bring more than 20 years of appliance repair experience to every job. Our engineers are based locally, not in a distant call centre, so when you call before 9pm we can usually be with you the same day. Next-day slots are always available.",
+    text: "We bring more than 20 years of appliance repair experience to every job. Our engineers are based locally, not in a distant call centre, so when you call before 9pm we can usually be with you the same day. If tomorrow is easier, choose a 3-hour window online.",
   },
   {
     icon: PoundSterling,
@@ -46,7 +46,7 @@ const PROMISES = [
   {
     icon: ShieldCheck,
     title: "Parts you can trust",
-    text: "We fit manufacturer-approved parts wherever possible, and every repair is covered by a 60-day warranty on parts. If a part we fitted fails in that time, we replace it free of charge. We're fully insured with public liability cover.",
+    text: "We fit manufacturer-approved parts wherever possible, and each one has a 60-day warranty. If it fails in that time, the replacement part is free, and you pay our usual fixed price for the return visit. We're fully insured with public liability cover.",
   },
 ];
 
@@ -56,6 +56,7 @@ const ABOUT_REVIEWS = REVIEWS.filter((r) => ["Jagroop S.", "Gabriel R.", "Shahee
 function AboutPage() {
   return (
     <SeoPageLayout
+      closing={{ title: "Talk to us", text: "Call and tell us what's gone wrong. We'll give you the price and a time before you decide." }}
       h1="About Fast Appliances Repair 4U Ltd"
       lead="We're a local domestic appliance repair company based in Stanwell, a few minutes from Staines and Heathrow. We fix washing machines, fridge freezers, ovens, dishwashers, tumble dryers and microwaves in people's homes, usually in a single visit."
       crumbs={[{ name: "About us", href: "/about" }]}

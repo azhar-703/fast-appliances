@@ -78,7 +78,7 @@ export const SERVICES: ServicePage[] = [
     h1: "Washing machine repair in Staines & West London",
     intro: [
       "A washing machine that stops mid-cycle, won't drain or leaves clothes soaking wet can put a whole household on hold. Our local engineers repair freestanding and integrated washing machines across Staines, Ashford, Stanwell, Hayes and the surrounding towns, usually in a single visit.",
-      "Call before 9pm and we'll aim to be with you the same day. You'll know the price before we start: a fixed repair price, with every repair backed by a 60-day warranty on parts.",
+      "Call before 9pm and we'll aim to be with you the same day. You'll know the price before we start: a fixed repair price, with a 60-day warranty on any part we fit.",
     ],
     prices: [
       { label: "Freestanding washing machine", price: 75 },
@@ -102,7 +102,7 @@ export const SERVICES: ServicePage[] = [
     faqs: [
       { q: "Is it worth repairing my washing machine?", a: "If the machine is under about 10 years old and the drum and bearings are in good shape, a repair is usually much cheaper than a new machine. Our engineer will tell you honestly if it isn't worth fixing." },
       { q: "How much does a washing machine repair cost?", a: "Our fixed repair price is £75 for a freestanding washing machine and £90 for an integrated one." },
-      { q: "Can you come today?", a: "If you call before 9pm we aim to visit the same day. Next-day appointments are always available." },
+      { q: "Can you come today?", a: "Often, yes. Call before 9pm and we aim to visit the same day. If tomorrow is better, choose a 3-hour window online." },
       { q: "Do you repair washer dryers?", a: "Yes. We repair washer dryers as well as standard washing machines, including drying faults." },
     ],
   },
@@ -139,7 +139,7 @@ export const SERVICES: ServicePage[] = [
     faqs: [
       { q: "Do you repair American-style fridge freezers?", a: "Yes. American-style fridge freezers are a fixed £110 repair price, including side-by-side and French-door models with ice makers." },
       { q: "Can you re-gas a fridge?", a: "Our engineer will diagnose whether there is a sealed-system (gas) fault. If there is, we'll explain the options and cost honestly before any work." },
-      { q: "How quickly can you come?", a: "Cooling faults are a priority. Call before 9pm and we aim to visit the same day; next-day slots are always available." },
+      { q: "How quickly can you come?", a: "Cooling faults are a priority. Call before 9pm and we aim to visit the same day, or tomorrow if that suits you better." },
       { q: "Should I switch it off?", a: "If it is making a burning smell or tripping the electrics, switch it off at the wall. Otherwise leave it running with the doors closed until we arrive." },
     ],
   },
@@ -258,7 +258,7 @@ export const SERVICES: ServicePage[] = [
     h1: "Microwave repair in Staines & West London",
     intro: [
       "Built-in microwaves and combination microwave ovens are often worth repairing, especially when they sit in a matching bank of kitchen appliances and a replacement would mean refitting the housing. Our engineers repair built-in and freestanding microwaves across Staines, Ashford, Stanwell, Hayes and nearby towns.",
-      "Call before 9pm and we aim to visit the same day. The repair price is fixed and agreed before we start, and the work carries a 60-day warranty on parts.",
+      "Call before 9pm and we aim to visit the same day. The repair price is fixed and agreed before we start, and any part we fit has a 60-day warranty.",
     ],
     prices: [
       { label: "Freestanding microwave", price: 75 },
@@ -280,7 +280,7 @@ export const SERVICES: ServicePage[] = [
     faqs: [
       { q: "Is it worth repairing a microwave?", a: "Built-in and combination microwaves usually are, because a replacement often means refitting the housing. For a cheap freestanding microwave, our engineer will tell you honestly if replacing it makes more sense." },
       { q: "How much does a microwave repair cost?", a: "Our fixed repair price is £75 for a freestanding microwave and £90 for a built-in or combination model." },
-      { q: "Can you come today?", a: "If you call before 9pm we aim to visit the same day. Next-day appointments are always available." },
+      { q: "Can you come today?", a: "We aim to, if you call before 9pm. You can also book a 3-hour window for tomorrow." },
     ],
   },
 ];
@@ -315,11 +315,11 @@ export const AREAS: AreaPage[] = [
       { q: "Do you cover Laleham and Egham Hythe?", a: "Yes, both are covered, along with the rest of TW18." },
       { q: "What if my appliance isn't worth repairing?", a: "The engineer will tell you honestly. If you decide not to go ahead with a part, you only pay the fixed price for the visit." },
       { q: "How do I pay?", a: "The fixed price is paid to the engineer at the start of the visit, by cash or card. If a part is needed, you pay for it once you have agreed the price, before it is ordered or fitted." },
-      { q: "What does the 60-day parts warranty cover?", a: "The parts we fit. If one of them fails within 60 days, we replace it free of charge. This doesn't affect your statutory rights." },
-      { q: "How do I book a repair in Staines?", a: "Call or WhatsApp 07827 045534, or book online on this website. Tell us the make, model and fault, and we'll give you a time window." },
+      { q: "What does the 60-day parts warranty cover?", a: "The parts we fit. If one of them fails within 60 days, the replacement part is free. Labour for the return visit is charged at our usual fixed price. This doesn't affect your statutory rights." },
+      { q: "How do I book a repair in Staines?", a: "Call or WhatsApp 07827 045534, or book online on this website. Tell us the make, model and fault. Online, you choose a 3-hour window yourself." },
       { q: "My appliance is still under the manufacturer's warranty. Can you help?", a: "Contact the manufacturer first, because a repair by someone else may affect their warranty. Once it's out of warranty, we can repair it." },
       { q: "Do you repair American-style fridge freezers in Staines?", a: "Yes. The fixed price for an American-style fridge freezer is £110, covering the visit, diagnosis and labour on most repairs. Parts are priced and agreed with you first." },
-      { q: "Can I book for tomorrow?", a: "Yes. Next-day appointments are always available, and same-day visits are often possible if you call before 9pm." },
+      { q: "Can I book for tomorrow?", a: "Yes. Choose Tomorrow on the booking form, then the 3-hour window you want. Same-day visits are often possible too, if you call before 9pm." },
       { q: "Do you repair gas cookers in Staines?", a: "No. We repair electric ovens, cookers and hobs only. For gas, you need a Gas Safe registered engineer." },
     ],
   },
@@ -355,14 +355,14 @@ export const AREAS: AreaPage[] = [
     faqs: [
       { q: "Which Ashford do you cover?", a: "Ashford, Middlesex, postcode TW15. It is in the borough of Spelthorne in Surrey, near Staines and Heathrow." },
       { q: "Do you charge a call-out fee on top?", a: "No extra call-out fee is added. Our fixed price of £75 for freestanding and £90 for integrated appliances includes the visit, diagnosis and labour on most repairs." },
-      { q: "Can I book for tomorrow morning?", a: "Yes, next-day appointments are always available." },
+      { q: "Can I book for tomorrow morning?", a: "Yes. Choose 8am to 11am or 11am to 2pm when you book online, or tell us on the phone." },
       { q: "Do you cover Ashford Common and Chattern Hill?", a: "Yes, along with the rest of TW15, including the streets around Ashford station and Clockhouse Lane." },
       { q: "Which brands do you repair?", a: "All the major brands, including Bosch, Hotpoint, Indesit, Beko, Samsung, LG, Whirlpool, AEG and Miele." },
       { q: "Do you repair gas cookers in Ashford?", a: "No. We repair electric ovens, cookers and hobs only. For gas, please use a Gas Safe registered engineer." },
       { q: "When do I pay?", a: "At the start of the visit, by cash or card. Any replacement part is priced and agreed with you first, and paid for before it is ordered or fitted." },
       { q: "Do you repair American-style fridge freezers in Ashford?", a: "Yes. The fixed price for an American-style fridge freezer is £110, covering the visit, diagnosis and labour on most repairs." },
-      { q: "What if the part fails after the repair?", a: "Every repair has a 60-day warranty on the parts we fit. If one fails in that time, call or WhatsApp us and we'll replace it free of charge." },
-      { q: "Can I book on WhatsApp?", a: "Yes. Send the make, model and fault to 07827 045534 on WhatsApp, with a photo of the model label if you can, and we'll give you a time window." },
+      { q: "What if the part fails after the repair?", a: "Call or WhatsApp us. If a part we fitted fails within 60 days, the replacement part is free and you pay our usual fixed price for the return visit." },
+      { q: "Can I book on WhatsApp?", a: "Yes. Send the make, model and fault to 07827 045534 on WhatsApp, with a photo of the model label if you can, and we'll agree a 3-hour window with you." },
       { q: "What if my appliance isn't worth repairing?", a: "The engineer will tell you honestly if a repair isn't worth it. If you decide not to go ahead with a part, you only pay the fixed price." },
       { q: "My appliance is still under the manufacturer's warranty. What should I do?", a: "Contact the manufacturer first, because a repair by someone else may affect their warranty. Once it's out of warranty, we can repair it." },
       { q: "Can you work with my landlord or letting agent?", a: "Yes. Tenants can book directly, and we can send the invoice to the landlord or letting agent." },
@@ -391,14 +391,14 @@ export const AREAS: AreaPage[] = [
     guides: HOME_TOWN_GUIDES,
     faqs: [
       { q: "Where are you based?", a: "Our engineers are based in Stanwell, TW19, and cover up to 50 miles around." },
-      { q: "Can you come within a few hours?", a: "In Stanwell we often can. Call before 9pm and we'll give you a time window." },
+      { q: "Can you come within a few hours?", a: "In Stanwell we often can. Call before 9pm and we'll tell you which 3-hour window we can do." },
       { q: "Do you repair appliances in Stanwell Moor?", a: "Yes, Stanwell Moor and the whole of TW19 are covered." },
       { q: "Do you cover Wraysbury?", a: "Yes. Wraysbury is in TW19, a short drive from our base." },
       { q: "Is there a call-out fee?", a: "No separate call-out fee. The fixed price, £75 for freestanding and £90 for integrated appliances, covers the visit, diagnosis and labour on most repairs." },
       { q: "Do you repair gas cookers?", a: "No. We repair electric appliances only. For gas, please use a Gas Safe registered engineer." },
       { q: "How do I pay?", a: "Pay the engineer at the start of the visit, by cash or card. Parts are priced and agreed with you first, and paid for before they are ordered or fitted." },
       { q: "Do you repair integrated appliances?", a: "Yes. Integrated washing machines, dishwashers and fridge freezers are repaired in place for a fixed £90, without taking the kitchen units apart." },
-      { q: "Is the repair guaranteed?", a: "Yes. Every repair carries a 60-day warranty on the parts we fit. If a part fails in that time, we replace it free of charge." },
+      { q: "Is the repair guaranteed?", a: "The parts we fit are, for 60 days. If one fails in that time, the new part is free. Labour for the return visit is our usual fixed price." },
       { q: "What if a part has to be ordered?", a: "We tell you the price first. Once you agree and pay for it, we order it. If you cancel before it is ordered or fitted, you get the part payment back in full." },
       { q: "Do you repair American-style fridge freezers?", a: "Yes. The fixed price for an American-style fridge freezer is £110, covering the visit, diagnosis and labour on most repairs." },
       { q: "Can you work with my landlord or letting agent?", a: "Yes. Tenants can book directly, and we can send the invoice to the landlord or letting agent." },
@@ -514,7 +514,7 @@ export const AREAS: AreaPage[] = [
     },
     guides: HOME_TOWN_GUIDES,
     faqs: [
-      { q: "How quickly can you get to Hayes?", a: "We're about 20 minutes away in Stanwell. Call before 9pm and we aim to visit the same day; next-day slots are almost always available." },
+      { q: "How quickly can you get to Hayes?", a: "We're about 20 minutes away in Stanwell. Call before 9pm and we aim to visit the same day. If you'd rather wait, book tomorrow online." },
       { q: "Do you cover Harlington, Yeading and Hayes End?", a: "Yes, all of UB3 and UB4, including Botwell, Wood End, Cranford and Hayes Park." },
       { q: "Can you repair integrated appliances in new-build flats?", a: "Yes. Integrated washing machines, washer dryers, dishwashers and fridges are a fixed £90 repair price, and we work without damaging the kitchen units." },
       { q: "Do you work for landlords in Hayes?", a: "Yes. Tenants can book directly, and we can send the invoice to the landlord or letting agent." },
@@ -547,7 +547,7 @@ export const AREAS: AreaPage[] = [
       { q: "Can you repair range cookers and double ovens?", a: "Yes, electric ones. We repair electric range cookers, double ovens and hobs, including fan, element and thermostat faults. For gas, please use a Gas Safe registered engineer." },
       { q: "Do you repair American-style fridge freezers in Southall?", a: "Yes, for a fixed £110, including ice makers and water dispensers." },
       { q: "Is the price the same in Southall?", a: "Yes. Our fixed repair price is the same everywhere we cover: £75 freestanding, £90 integrated and £110 American-style." },
-      { q: "How do I book a repair in Southall?", a: "Call or WhatsApp 07827 045534, or book online on this website. Tell us the make, model, fault and your postcode, and we'll give you a time window." },
+      { q: "How do I book a repair in Southall?", a: "Call or WhatsApp 07827 045534, or book online on this website. Give us the make, model, fault and your postcode, then choose the 3 hours that suit you." },
     ],
   },
   {
@@ -573,7 +573,7 @@ export const AREAS: AreaPage[] = [
     faqs: [
       { q: "Do you cover Hillingdon and Ickenham?", a: "Yes, along with Cowley, Hillingdon Heath, Swakeleys and all of UB8 and UB10." },
       { q: "Can a tenant book a repair?", a: "Yes. Tenants can book directly. If your landlord is paying, let us know and we'll invoice them." },
-      { q: "How fast can you come to Uxbridge?", a: "Call before 9pm and we aim to visit the same day; next-day appointments are almost always available." },
+      { q: "How fast can you come to Uxbridge?", a: "Call before 9pm and we aim to visit the same day. For tomorrow, pick a morning, afternoon or evening window online." },
       { q: "How much is an appliance repair in Uxbridge?", a: "£75 for a freestanding appliance, £90 for an integrated one and £110 for an American-style fridge freezer. That covers the visit, diagnosis and labour on most repairs. Any part is priced and agreed with you first." },
       { q: "What if my appliance isn't worth repairing?", a: "The engineer will tell you honestly. If you decide not to go ahead with a part, you only pay the fixed price for the visit." },
     ],
@@ -595,7 +595,7 @@ export const AREAS: AreaPage[] = [
     neighbourhoods: ["West Drayton", "Yiewsley", "Harmondsworth", "Sipson", "Longford", "Drayton Garden Village", "Thorney"],
     local: {
       heading: "A time that suits you",
-      body: "Tell us when you're home and we'll offer a time window that fits, including evenings when we have space.",
+      body: "Choose the 3 hours when you'll be home, today or tomorrow. The last window runs from 7pm to 10pm.",
     },
     guides: HOME_TOWN_GUIDES,
     faqs: [
@@ -642,7 +642,7 @@ export const AREAS: AreaPage[] = [
     faqs: [
       { q: "Do you cover Upper Halliford and Littleton?", a: "Yes, as well as Sunbury-on-Thames, Sunbury Common and Shepperton." },
       { q: "How much is a built-in oven repair?", a: "Integrated (built-in) appliances are a fixed £90 repair price." },
-      { q: "Is there a warranty?", a: "Every repair comes with a 60-day warranty on the parts we fit. If one fails in that time, we replace it free of charge." },
+      { q: "Is there a warranty?", a: "Yes, 60 days on every part we fit. If one fails, the replacement is free and the return visit is charged at our usual fixed price." },
       { q: "Is there a call-out fee in Sunbury or Shepperton?", a: "No separate call-out fee. The fixed price covers the visit, finding the fault and labour on most repairs. Parts are extra and agreed with you first." },
       { q: "Do you repair washer dryers in Shepperton?", a: "Yes. A freestanding washer dryer is £75 and a built-in one is £90. Tell us whether the washing or the drying has stopped working." },
       { q: "Do you repair gas cookers?", a: "No. We repair electric appliances only. For gas, please use a Gas Safe registered engineer." },
@@ -787,7 +787,7 @@ export const AREAS: AreaPage[] = [
     faqs: [
       { q: "Do you cover Osterley and Spring Grove?", a: "Yes, all of TW7 including Osterley, Spring Grove and Old Isleworth." },
       { q: "How much is a repair in Isleworth?", a: "£75 for freestanding appliances, £90 for integrated and £110 for American-style fridge freezers." },
-      { q: "Can you come the same day?", a: "Call before 9pm and we aim to reach you the same day; next-day slots are always available." },
+      { q: "Can you come the same day?", a: "Call before 9pm and we aim to reach you the same day. Tomorrow is fine too: book online and choose your window." },
     ],
   },
   {
@@ -837,7 +837,7 @@ export const AREAS: AreaPage[] = [
     faqs: [
       { q: "Do you cover Hampton and Hampton Hill?", a: "Yes, as well as Teddington, Hampton Wick and Fulwell." },
       { q: "Is there a call-out charge?", a: "No extra call-out charge is added. Our fixed price of £75 freestanding and £90 integrated includes the visit, diagnosis and labour on most repairs." },
-      { q: "What warranty do I get?", a: "Every repair is guaranteed for 60 days on parts." },
+      { q: "What warranty do I get?", a: "60 days on the parts we fit. A failed part is replaced free, and you pay our usual fixed price for the return visit." },
     ],
   },
   {
@@ -961,7 +961,7 @@ export const AREAS: AreaPage[] = [
     },
     faqs: [
       { q: "Do you cover Wealdstone and Kenton?", a: "Yes, along with Harrow, Harrow on the Hill, South Harrow, West Harrow and Rayners Lane." },
-      { q: "Can you come the same day to Harrow?", a: "Call early. Before 9pm we aim to reach you the same day, and next-day slots are always available." },
+      { q: "Can you come the same day to Harrow?", a: "Often. The earlier you call, the better the chance, and we take calls for same-day visits until 9pm." },
       { q: "How much does it cost?", a: "£75 freestanding, £90 integrated and £110 American-style fridge freezers." },
     ],
   },
@@ -982,12 +982,12 @@ export const AREAS: AreaPage[] = [
     neighbourhoods: ["Reading town centre", "Caversham", "Earley", "Woodley", "Tilehurst", "Whitley", "Southcote", "Lower Earley", "Emmer Green"],
     local: {
       heading: "Plan ahead for the fastest slot",
-      body: "Because Reading is further from our base, we group visits by area. Call in the morning and we can usually fit you in the same day; next-day slots in Reading are always available. You pay the same fixed price as everywhere else we cover, with no extra travel charge.",
+      body: "Because Reading is further from our base, we group visits by area. Call in the morning and we can usually fit you in the same day; if not, book a 3-hour window for tomorrow. You pay the same fixed price as everywhere else we cover, with no extra travel charge.",
     },
     faqs: [
       { q: "Do you charge extra to come to Reading?", a: "No. Our fixed repair price is the same across our whole area: £75 freestanding, £90 integrated and £110 American-style fridge freezers." },
       { q: "Do you cover Woodley, Earley and Caversham?", a: "Yes, along with Tilehurst, Whitley, Southcote, Emmer Green and the town centre." },
-      { q: "Can you come the same day?", a: "Call in the morning for the best chance of a same-day visit in Reading; next-day appointments are always available." },
+      { q: "Can you come the same day?", a: "Call in the morning for the best chance, because we plan the Reading visits together. You can also book for tomorrow online." },
       { q: "Do you repair appliances in student houses?", a: "Yes, and we can invoice the landlord or letting agent directly." },
     ],
   },
@@ -1013,7 +1013,7 @@ export const AREAS: AreaPage[] = [
     faqs: [
       { q: "Do you cover Crowthorne and Sandhurst?", a: "Yes, along with Wokingham, Winnersh, Finchampstead, Bracknell, Binfield and Warfield." },
       { q: "Is there a travel charge for Wokingham?", a: "No. The fixed repair price is the same across our whole service area." },
-      { q: "How soon can you come?", a: "Call before midday for the best chance of a same-day visit; next-day slots are always available." },
+      { q: "How soon can you come?", a: "Call before midday and we may be able to come today. Otherwise, choose a 3-hour window tomorrow." },
     ],
   },
   {

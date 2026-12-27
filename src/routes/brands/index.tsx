@@ -29,6 +29,7 @@ export const Route = createFileRoute("/brands/")({
   }),
   component: () => (
     <SeoPageLayout
+      closing={{ title: "Can't see your brand?", text: "Call us with the make and model number, and we'll tell you whether we can repair it." }}
       h1="Brands we repair"
       lead="Our engineers repair all major domestic appliance brands. These are the ones we see most often in homes across Staines, Ashford, Hayes and West London."
       crumbs={[{ name: "Brands", href: "/brands" }]}

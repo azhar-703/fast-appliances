@@ -49,6 +49,7 @@ function PostGrid({ title, posts }: { title: string; posts: BlogPost[] }) {
 function BlogIndex() {
   return (
     <SeoPageLayout
+      closing={{ title: "Rather have someone look at it?", text: "Call us, tell us what's wrong, and we'll arrange a visit." }}
       h1="Appliance repair advice from our engineers"
       lead="Start with a fault guide if something has stopped working. Below those you'll find our oven and cooker articles."
       crumbs={[{ name: "Blog", href: "/blog" }]}

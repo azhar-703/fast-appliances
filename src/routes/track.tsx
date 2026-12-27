@@ -8,7 +8,7 @@ import { trackJob, type Stage, type TrackResult } from "@/lib/api/tracking.funct
 
 const TITLE = "Track Your Repair | Fast Appliances Repair 4U";
 const DESCRIPTION =
-  "Check your appliance repair online. Enter your job reference and postcode to see your visit time, whether a part is on order and what happens next.";
+  "Check your appliance repair online. Enter your job reference and postcode to see your 3-hour visit window, whether a part is on order and what happens next.";
 
 export const Route = createFileRoute("/track")({
   head: () => ({
@@ -99,8 +99,9 @@ function TrackPage() {
   const progress = job && steps(job);
   return (
     <SeoPageLayout
+      closing={{ title: "Can't find your repair?", text: "Call us with your name and postcode and we'll look it up." }}
       h1="Track your repair"
-      lead="Enter your job reference and postcode to see your visit time and what happens next."
+      lead="Enter your job reference and postcode to see when we're coming and what happens next."
       crumbs={[{ name: "Track your repair", href: "/track" }]}
       faqs={[
         { q: "Where is my job reference?", a: "It's in your confirmation email or in our WhatsApp message. It is one or two letters and six numbers, for example W123456." },
@@ -152,7 +153,7 @@ function TrackPage() {
           ) : (
             <section>
               <h2 className="display text-3xl sm:text-4xl">What you'll see</h2>
-              <p className="mt-3 text-lg leading-relaxed text-muted-foreground">Your visit day and time, whether a part is on order and when we expect it. We don't show your name, address or phone number here.</p>
+              <p className="mt-3 text-lg leading-relaxed text-muted-foreground">Your visit day and 3-hour window, whether a part is on order and when we expect it. We don't show your name, address or phone number here.</p>
             </section>
           )}
         </div>

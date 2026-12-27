@@ -19,6 +19,7 @@ export function SeoPageLayout({
   bookHref = "/?book=1",
   heroImage,
   heroAlt,
+  closing = { title: "Ready to book?", text: "Call before 9pm and we'll aim to come the same day, or book online and choose a 3-hour window." },
 }: {
   h1: string;
   lead: string;
@@ -29,6 +30,8 @@ export function SeoPageLayout({
   bookHref?: string;
   heroImage?: string;
   heroAlt?: string;
+  // The last block on the page, next to the phone number.
+  closing?: { title: string; text: string };
 }) {
   const breadcrumb = {
     "@context": "https://schema.org",
@@ -131,9 +134,9 @@ export function SeoPageLayout({
         <section className="bg-accent text-accent-foreground">
           <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 px-5 py-14 lg:py-20 sm:px-6 lg:flex-row lg:items-center">
             <div>
-              <h2 className="display text-4xl sm:text-6xl">Get it fixed today.</h2>
+              <h2 className="display text-4xl sm:text-6xl">{closing.title}</h2>
               <p className="mt-3 max-w-xl text-lg">
-                Call before 9pm for a same-day visit. Fixed price agreed upfront, and any part we fit is covered for 60 days.
+                {closing.text}
               </p>
             </div>
             <a

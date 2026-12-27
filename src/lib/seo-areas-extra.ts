@@ -55,7 +55,7 @@ export const EXTRA_AREAS: AreaPage[] = [
     faqs: [
       { q: "Do you cover Byfleet and Knaphill?", a: "Yes, along with Horsell, St John's, Goldsworth Park, Old Woking and Sheerwater." },
       PRICE_FAQ("Woking"),
-      { q: "How quickly can you come to Woking?", a: "Call before 9pm and we aim to visit the same day; next-day slots are always available." },
+      { q: "How quickly can you come to Woking?", a: "Call before 9pm and we aim to visit the same day. Online, you can book a 3-hour window for today or tomorrow." },
     ],
   },
   {
@@ -80,7 +80,7 @@ export const EXTRA_AREAS: AreaPage[] = [
     faqs: [
       { q: "Do you cover Merrow and Burpham?", a: "Yes, along with Stoughton, Onslow Village, Park Barn, Shalford and Send." },
       PRICE_FAQ("Guildford"),
-      { q: "Can you come the same day to Guildford?", a: "Call in the morning for the best chance of a same-day visit; next-day slots are always available." },
+      { q: "Can you come the same day to Guildford?", a: "Often, if you call in the morning. If today is too short notice, book a 3-hour window for tomorrow." },
     ],
   },
   {
@@ -155,7 +155,7 @@ export const EXTRA_AREAS: AreaPage[] = [
     faqs: [
       { q: "Do you cover Carshalton and Purley?", a: "Yes, along with Sutton, Cheam, Wallington, Croydon, South Croydon and Addiscombe." },
       PRICE_FAQ("Croydon"),
-      { q: "How soon can you come?", a: "Call in the morning for the best chance of a same-day visit; next-day appointments are always available." },
+      { q: "How soon can you come?", a: "A morning call gives you the best chance of a visit today. For tomorrow, book online and choose the 3 hours that suit you." },
     ],
   },
   {
@@ -230,7 +230,7 @@ export const EXTRA_AREAS: AreaPage[] = [
     faqs: [
       { q: "Do you cover Marlow and Bourne End?", a: "Yes, along with High Wycombe, Downley, Hazlemere, Loudwater and Flackwell Heath." },
       PRICE_FAQ("High Wycombe"),
-      { q: "Can you come the same day?", a: "Call in the morning for the best chance; next-day appointments are always available." },
+      { q: "Can you come the same day?", a: "It's possible if you ring us in the morning. If not, we can come tomorrow, in a 3-hour window you choose." },
     ],
   },
   {
@@ -245,7 +245,7 @@ export const EXTRA_AREAS: AreaPage[] = [
     distance: "about 22 to 26 miles from our Stanwell base, via the M25 and A413",
     intro: [
       "We repair appliances in Amersham, Chesham, Little Chalfont and Chalfont St Giles, covering the HP5, HP6, HP7 and HP8 postcodes, with same-day visits when you call early.",
-      "Our engineers fix electric washing machines, fridge freezers, ovens and cookers, dishwashers, tumble dryers and microwaves, and every repair has a 60-day warranty on parts.",
+      "Our engineers fix electric washing machines, fridge freezers, ovens and cookers, dishwashers, tumble dryers and microwaves, and any part we fit has a 60-day warranty.",
     ],
     neighbourhoods: ["Amersham Old Town", "Amersham-on-the-Hill", "Chesham", "Chesham Bois", "Little Chalfont", "Chalfont St Giles", "Hyde Heath", "Chartridge"],
     local: {
@@ -275,12 +275,12 @@ export const EXTRA_AREAS: AreaPage[] = [
     neighbourhoods: ["Berkhamsted town centre", "Northchurch", "Potten End", "Bourne End (Herts)", "Tring", "Wigginton", "Aldbury", "Wilstone"],
     local: {
       heading: "Book early for the best slot",
-      body: "Berkhamsted and Tring are up the A41, so we plan visits in advance. Next-day appointments are always available, and same-day when we have engineers nearby.",
+      body: "Berkhamsted and Tring are up the A41, so we plan visits in advance. The next day is usually the easiest to arrange. We come the same day when an engineer is nearby.",
     },
     faqs: [
       { q: "Do you cover Tring and Northchurch?", a: "Yes, along with Berkhamsted, Potten End, Wigginton and Aldbury." },
       PRICE_FAQ("Berkhamsted"),
-      { q: "Can you come the same day?", a: "Sometimes. Call in the morning; next-day slots are always available." },
+      { q: "Can you come the same day?", a: "Sometimes, if an engineer is already nearby. Call in the morning to ask, or book for tomorrow." },
     ],
   },
   {
@@ -355,7 +355,7 @@ export const EXTRA_AREAS: AreaPage[] = [
     faqs: [
       { q: "Do you cover Harpenden and Kings Langley?", a: "Yes, along with St Albans, Marshalswick, London Colney, Hemel Hempstead, Apsley and Leverstock Green." },
       PRICE_FAQ("St Albans"),
-      { q: "Can you come the same day?", a: "Call in the morning for the best chance; next-day slots are always available." },
+      { q: "Can you come the same day?", a: "Sometimes. It depends where our engineers are that day, so call as early as you can. Otherwise, choose a 3-hour window tomorrow." },
     ],
   },
   {
@@ -430,7 +430,7 @@ export const EXTRA_AREAS: AreaPage[] = [
     faqs: [
       { q: "Do you cover Wargrave and Shiplake?", a: "Yes, along with Henley town centre, Remenham and Harpsden." },
       PRICE_FAQ("Henley"),
-      { q: "Can you come the same day?", a: "Call in the morning for the best chance; next-day appointments are always available." },
+      { q: "Can you come the same day?", a: "Ask us early in the day and we'll tell you honestly. You can also book tomorrow online, morning, afternoon or evening." },
     ],
   },
   {
@@ -505,7 +505,7 @@ export const EXTRA_AREAS: AreaPage[] = [
     faqs: [
       { q: "Do you cover Horley and Dorking?", a: "Yes, along with Reigate, Redhill, Merstham, Crawley, Three Bridges and Pound Hill." },
       PRICE_FAQ("Crawley"),
-      { q: "Can you come the same day?", a: "Call in the morning for the best chance; next-day appointments are always available." },
+      { q: "Can you come the same day?", a: "If you call first thing, we'll try. For a definite plan, book tomorrow and pick your 3-hour window." },
     ],
   },
   {

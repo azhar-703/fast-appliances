@@ -1,3 +1,4 @@
+import { serviceClosing } from "@/lib/closing";
 import { createFileRoute, notFound } from "@tanstack/react-router";
 import { SeoPageLayout, LinkGrid, FaultList, PriceTable } from "@/components/SeoPageLayout";
 import { ExplodedWasher } from "@/components/ExplodedWasher";
@@ -43,6 +44,7 @@ function ServicePageView() {
   };
   return (
     <SeoPageLayout
+      closing={serviceClosing(page.slug)}
       h1={page.h1}
       lead={page.intro[0]}
       crumbs={[{ name: `${page.name} repair`, href: `/${page.slug}` }]}
