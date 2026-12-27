@@ -72,19 +72,61 @@ async function send(body: object): Promise<{ id?: string; off?: boolean; plate?:
   return answer;
 }
 
-// Phone photos are several MB. This makes them small enough for a weak signal, and redrawing
-// them also drops the hidden location a phone saves inside each photo.
-async function shrink(file: File, size: number): Promise<string> {
-  const image = await createImageBitmap(file).catch(() => {
-    throw new Error("That photo can't be opened. Take it again or choose another.");
-  });
+const PHOTO_CHARS = 2_600_000; // a little under the website's limit
+
+function draw(image: ImageBitmap, size: number) {
   const scale = Math.min(1, size / Math.max(image.width, image.height));
   const canvas = document.createElement("canvas");
   canvas.width = Math.round(image.width * scale);
   canvas.height = Math.round(image.height * scale);
-  canvas.getContext("2d")!.drawImage(image, 0, 0, canvas.width, canvas.height);
+  const paint = canvas.getContext("2d")!;
+  paint.imageSmoothingQuality = "high";
+  paint.drawImage(image, 0, 0, canvas.width, canvas.height);
+  return canvas;
+}
+
+// How crisp the sharpest parts of the photo are. Our real job photos score 57 or more, and blurred ones under 45.
+function looksBlurry(image: ImageBitmap) {
+  const canvas = draw(image, 800);
+  const { width: w, height: h } = canvas;
+  const { data } = canvas.getContext("2d")!.getImageData(0, 0, w, h);
+  const grey = new Float32Array(w * h);
+  for (let n = 0; n < grey.length; n++) grey[n] = 0.3 * data[n * 4] + 0.59 * data[n * 4 + 1] + 0.11 * data[n * 4 + 2];
+  const scores: number[] = [];
+  const tiles = 8; // the background may be soft, so only the crispest tiles count
+  for (let row = 0; row < tiles; row++) {
+    for (let col = 0; col < tiles; col++) {
+      let count = 0, sum = 0, squares = 0;
+      for (let y = Math.max(1, Math.floor((row * h) / tiles)); y < Math.min(h - 1, Math.floor(((row + 1) * h) / tiles)); y++) {
+        for (let x = Math.max(1, Math.floor((col * w) / tiles)); x < Math.min(w - 1, Math.floor(((col + 1) * w) / tiles)); x++) {
+          const at = y * w + x;
+          const edge = grey[at - 1] + grey[at + 1] + grey[at - w] + grey[at + w] - 4 * grey[at];
+          count++;
+          sum += edge;
+          squares += edge * edge;
+        }
+      }
+      if (count) scores.push(squares / count - (sum / count) ** 2);
+    }
+  }
+  return (scores.sort((p, q) => q - p)[5] ?? 0) < 45;
+}
+
+// Keeps photos large enough to read a rating plate, but small enough to send. Redrawing them also
+// drops the hidden location a phone saves inside each photo.
+async function prepare(file: File) {
+  const image = await createImageBitmap(file).catch(() => {
+    throw new Error("That photo can't be opened. Take it again or choose another.");
+  });
+  const large = draw(image, 2400);
+  let src = "";
+  for (const quality of [0.9, 0.82, 0.72, 0.6, 0.45]) {
+    src = large.toDataURL("image/jpeg", quality);
+    if (src.length < PHOTO_CHARS) break;
+  }
+  const photo = { src, small: draw(image, 360).toDataURL("image/jpeg", 0.8), blurry: looksBlurry(image) };
   image.close();
-  return canvas.toDataURL("image/jpeg", 0.75);
+  return photo;
 }
 
 function EngineerPage() {
@@ -425,9 +467,15 @@ const Part = ({ title, children }: { title: string; children: ReactNode }) => (
   </section>
 );
 
+// The office keeps the make and model together, for example "Bosch WAN28281GB".
+function splitModel(both: string) {
+  const m = /^([A-Za-z][A-Za-z&'-]+)\s+(\S.*)$/.exec(both.trim());
+  return m ? { make: m[1], model: m[2] } : { make: "", model: both };
+}
+
 type When = "plate" | "before" | "after";
 // src is missing when the page reloaded: the photo has arrived, and only its small picture is kept.
-type Photo = { key: string; when: When; small: string; src?: string; id?: string };
+type Photo = { key: string; when: When; small: string; blurry?: boolean; src?: string; id?: string };
 
 function readPhotos(ref: string): Photo[] {
   try {
@@ -462,7 +510,7 @@ function usePhotos(ref: string) {
       const answer = await send({ action: "read-plate", ref, photo });
       if (!answer.off) {
         const p = answer.plate;
-        const found: Draft = p && (p.model || p.serial) ? { model: p.model && `${p.make} ${p.model}`.trim(), serial: p.serial } : { failed: "yes" };
+        const found: Draft = p && (p.make || p.model || p.serial) ? { make: p.make, model: p.model, serial: p.serial } : { failed: "yes" };
         setPlate(found);
         sessionStorage.setItem(`${DRAFT}${ref}:plate`, JSON.stringify(found));
       }
@@ -484,7 +532,7 @@ function usePhotos(ref: string) {
     setAdding(true);
     for (const file of chosen.slice(0, room)) {
       try {
-        const photo: Photo = { key: crypto.randomUUID(), when, src: await shrink(file, 1600), small: await shrink(file, 240) };
+        const photo: Photo = { key: crypto.randomUUID(), when, ...(await prepare(file)) };
         setPhotos((all) => [...all, photo]);
         const id = await upload(photo).catch(() => setNote("Some photos are waiting for a signal. They go with your report."));
         if (when === "plate" && id) void read(id);
@@ -513,7 +561,8 @@ function PhotoBox({ when, title, help, box, disabled = false }: { when: When; ti
           {mine.map((p, i) => (
             <li key={p.key} className="relative">
               <img src={p.small} alt={`${title}, photo ${i + 1}`} className={`aspect-square w-full rounded-lg border border-border object-cover ${p.id ? "" : "opacity-60"}`} />
-              {p.id && <span className="absolute bottom-1 left-1 grid h-6 w-6 place-items-center rounded-full bg-green-700 text-white"><Check aria-label="Sent" className="h-4 w-4" /></span>}
+              {p.blurry && <span className="absolute inset-x-0 bottom-0 rounded-b-lg bg-red-700 py-1 text-center text-sm font-semibold text-white">Blurry?</span>}
+              {p.id && !p.blurry && <span className="absolute bottom-1 left-1 grid h-6 w-6 place-items-center rounded-full bg-green-700 text-white"><Check aria-label="Sent" className="h-4 w-4" /></span>}
               <button type="button" disabled={disabled || box.adding} aria-label={`Remove photo ${i + 1}`} className="absolute right-0 top-0 grid h-11 w-11 place-items-center" onClick={() => box.remove(p.key)}>
                 <span className="grid h-7 w-7 place-items-center rounded-full bg-primary text-white"><X aria-hidden className="h-4 w-4" /></span>
               </button>
@@ -521,13 +570,15 @@ function PhotoBox({ when, title, help, box, disabled = false }: { when: When; ti
           ))}
         </ul>
       )}
+      {mine.some((p) => p.blurry) && <p role="status" className="font-medium text-destructive">A photo looks blurry. Hold the phone still, tap the screen to focus, then take it again and remove the blurry one.</p>}
       {when === "plate" && (
         <div role="status">
-          {box.reading && <p className="font-medium">Reading the model and serial number…</p>}
-          {!box.reading && (box.plate.model || box.plate.serial) && (
+          {box.reading && <p className="font-medium">Reading the manufacturer, model and serial number…</p>}
+          {!box.reading && (box.plate.make || box.plate.model || box.plate.serial) && (
             <div className="rounded-lg bg-secondary p-3">
-              <p><span className="text-muted-foreground">Model</span> <strong className="[overflow-wrap:anywhere]">{box.plate.model || "not clear"}</strong></p>
-              <p><span className="text-muted-foreground">Serial</span> <strong className="[overflow-wrap:anywhere]">{box.plate.serial || "not clear"}</strong></p>
+              <p><span className="text-muted-foreground">Manufacturer</span> <strong className="[overflow-wrap:anywhere]">{box.plate.make || "not clear"}</strong></p>
+              <p><span className="text-muted-foreground">Model number</span> <strong className="[overflow-wrap:anywhere]">{box.plate.model || "not clear"}</strong></p>
+              <p><span className="text-muted-foreground">Serial number</span> <strong className="[overflow-wrap:anywhere]">{box.plate.serial || "not clear"}</strong></p>
               <p className="mt-1 text-sm">Read by AI. Check every character against the plate.</p>
             </div>
           )}
@@ -552,15 +603,18 @@ function Report({ kind, v, today, reload, box, checks, steps }: { kind: "finish"
   const [draft] = useState(() => readDraft(key));
   const [picks, setPicks] = useState<Draft>({ result: draft.result ?? "", visual: draft.visual ?? "", fuse: draft.fuse ?? "", volt: draft.volt ?? "", cls: draft.cls ?? "", socket: draft.socket ?? "", usesgas: draft.usesgas ?? "", drum: draft.drum ?? "", regas: draft.regas ?? "", refrigerant: draft.refrigerant ?? "", registered: draft.registered ?? "", flue: draft.flue ?? "", air: draft.air ?? "", tight: draft.tight ?? "", run: draft.run ?? "", gasresult: draft.gasresult ?? "", tested: draft.tested ?? "", method: draft.method ?? "", amount: draft.amount ?? "" });
   const pick = (name: string) => ({ name, value: picks[name], onChange: (x: string) => setPicks((p) => ({ ...p, [name]: x })) });
-  const [model, setModel] = useState(draft.model ?? (box.plate.model || v.model));
+  const known = splitModel(v.model);
+  const [make, setMake] = useState(draft.make ?? (box.plate.make || known.make));
+  const [model, setModel] = useState(draft.model ?? (box.plate.model || known.model));
   const [serial, setSerial] = useState(draft.serial ?? box.plate.serial ?? "");
   // Fills in what the plate says, but never replaces something the engineer typed.
-  const { model: plateModel, serial: plateSerial } = box.plate;
-  const [filled, setFilled] = useState({ model: plateModel, serial: plateSerial });
-  if (plateModel !== filled.model || plateSerial !== filled.serial) {
-    if (plateModel && (!model || model === v.model || model === filled.model)) setModel(plateModel);
+  const { make: plateMake, model: plateModel, serial: plateSerial } = box.plate;
+  const [filled, setFilled] = useState({ make: plateMake, model: plateModel, serial: plateSerial });
+  if (plateMake !== filled.make || plateModel !== filled.model || plateSerial !== filled.serial) {
+    if (plateMake && (!make || make === known.make || make === filled.make)) setMake(plateMake);
+    if (plateModel && (!model || model === known.model || model === filled.model)) setModel(plateModel);
     if (plateSerial && (!serial || serial === filled.serial)) setSerial(plateSerial);
-    setFilled({ model: plateModel, serial: plateSerial });
+    setFilled({ make: plateMake, model: plateModel, serial: plateSerial });
   }
   const finish = kind === "finish";
   const { result, cls } = picks;
@@ -604,7 +658,7 @@ function Report({ kind, v, today, reload, box, checks, steps }: { kind: "finish"
         ids.push(await box.upload(photo));
       }
       setBusy("Sending report…");
-      const report = { ref: v.ref, model: text("model"), serial: text("serial"), found: text("found"), work: text("work"), parts: text("parts"), tested: text("tested"), drum: text("drum"), regas: text("regas"), refrigerant: text("refrigerant"), grams: text("grams"), inspection: Object.values(checks).some(Boolean) ? { checks: Object.fromEntries(CHECKS.map(([k]) => [k, checks[k] ?? ""])), note: checks.note ?? "" } : undefined, photos: ids, plate: chosen.filter((p) => p.when === "plate").length, before: chosen.filter((p) => p.when === "before").length };
+      const report = { ref: v.ref, make: text("make"), model: text("model"), serial: text("serial"), found: text("found"), work: text("work"), parts: text("parts"), tested: text("tested"), drum: text("drum"), regas: text("regas"), refrigerant: text("refrigerant"), grams: text("grams"), inspection: Object.values(checks).some(Boolean) ? { checks: Object.fromEntries(CHECKS.map(([k]) => [k, checks[k] ?? ""])), note: checks.note ?? "" } : undefined, photos: ids, plate: chosen.filter((p) => p.when === "plate").length, before: chosen.filter((p) => p.when === "before").length };
       await send(finish
         ? { action: "finish", ...report, price: number("price"), amount: number("amount"), method: paid ? text("method") : "Cash", date: text("date"), electrical: { result, visual: text("visual"), earth: text("earth"), insulation: text("insulation"), fuse: text("fuse"), volt: text("volt"), why: text("why"), cls: text("cls"), socket: text("socket"), loop: text("loop"), touch: text("touch"), leak: text("leak"), tester: text("tester"), cal: text("cal") }, gas: gas ? { licence: text("licence"), flue: text("flue"), air: text("air"), tight: text("tight"), run: text("run"), reading: text("gasreading"), result: text("gasresult"), note: text("gasnote") } : undefined }
         : { action: "part", ...report, part: text("part"), part_due: text("part_due") });
@@ -644,7 +698,8 @@ function Report({ kind, v, today, reload, box, checks, steps }: { kind: "finish"
         {finish && <Choice {...pick("tested")} legend="Tested and working" options={["Yes", "No"]} />}
       </Part>
       <Part title="Appliance">
-        <label className={label}>Make and model<input name="model" required={finish} maxLength={80} value={model} onChange={(e) => setModel(e.target.value)} className={FIELD} /></label>
+        <label className={label}>Manufacturer<input name="make" required={finish} placeholder="For example Bosch" maxLength={30} value={make} onChange={(e) => setMake(e.target.value)} className={FIELD} /></label>
+        <label className={label}>Model number<input name="model" required={finish} maxLength={80} value={model} onChange={(e) => setModel(e.target.value)} className={FIELD} /></label>
         <label className={label}>Serial number<input name="serial" required={finish} placeholder={finish ? "Write Not readable if worn off" : undefined} maxLength={60} value={serial} onChange={(e) => setSerial(e.target.value)} className={FIELD} /></label>
       </Part>
       {finish && (

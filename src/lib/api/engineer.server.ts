@@ -208,7 +208,7 @@ export async function getDiary(request: Request): Promise<Response> {
 }
 
 const MAX_PHOTOS = 14;
-const PHOTO_CHARS = 1_400_000; // about 1 MB: the page shrinks photos well below this
+const PHOTO_CHARS = 2_800_000; // about 2 MB: the page keeps photos below this
 const words = (max: number) => z.string().trim().max(max).default("");
 // Readings as the tester shows them, for example 0.08 or >200.
 const reading = z.string().trim().regex(/^([<>]?\d{1,5}(\.\d{1,3})?)?$/).default("");
@@ -234,7 +234,7 @@ const gas = z.object({
 }).refine((g) => (g.result === "Safe" ? ![g.flue, g.air, g.tight, g.run].includes("Problem") : !!g.note));
 const yesNo = z.enum(["", "Yes", "No"]).default("");
 const report = {
-  drum: yesNo, regas: yesNo, refrigerant: words(20), grams: z.string().trim().regex(/^(\d{1,4}(\.\d)?)?$/).default(""),
+  make: words(30), drum: yesNo, regas: yesNo, refrigerant: words(20), grams: z.string().trim().regex(/^(\d{1,4}(\.\d)?)?$/).default(""),
   inspection,
   model: words(80), serial: words(60), found: words(1000), work: words(2000), parts: words(200),
   tested: z.enum(["", "Yes", "No"]).default(""),
@@ -244,10 +244,10 @@ const report = {
   before: z.number().int().min(0).max(MAX_PHOTOS).default(0),
 };
 // A job is finished only when every section is done. The page says the same before it sends.
-function notDone(a: { found: string; model: string; serial: string; parts: string; tested: string; photos: string[]; plate: number; before: number; inspection?: { checks: Record<string, string> } }) {
+function notDone(a: { make: string; found: string; model: string; serial: string; parts: string; tested: string; photos: string[]; plate: number; before: number; inspection?: { checks: Record<string, string> } }) {
   const missing: [string, unknown][] = [
     ["rating plate picture", a.plate > 0], ["before picture", a.before > 0], ["general inspection", Object.keys(INSPECTION).every((k) => a.inspection?.checks[k])],
-    ["fault found", a.found], ["parts fitted", a.parts], ["tested and working", a.tested], ["make and model", a.model], ["serial number", a.serial],
+    ["fault found", a.found], ["parts fitted", a.parts], ["tested and working", a.tested], ["manufacturer", a.make], ["model number", a.model], ["serial number", a.serial],
     ["after picture", a.photos.length > a.plate + a.before],
   ];
   return missing.filter(([, done]) => !done).map(([name]) => name);
