@@ -17,7 +17,9 @@ import { Route as FaqsRouteImport } from './routes/faqs'
 import { Route as GuaranteeRouteImport } from './routes/guarantee'
 import { Route as PricingRouteImport } from './routes/pricing'
 import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as TrackRouteImport } from './routes/track'
 import { Route as ServiceAreaRouteImport } from './routes/$service_.$area'
+import { Route as ApiJobStatusRouteImport } from './routes/api/job-status'
 import { Route as AreasIndexRouteImport } from './routes/areas/index'
 import { Route as AreasAreaRouteImport } from './routes/areas/$area'
 import { Route as BlogIndexRouteImport } from './routes/blog/index'
@@ -67,9 +69,19 @@ const PrivacyRoute = PrivacyRouteImport.update({
   path: '/privacy',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TrackRoute = TrackRouteImport.update({
+  id: '/track',
+  path: '/track',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ServiceAreaRoute = ServiceAreaRouteImport.update({
   id: '/$service_/$area',
   path: '/$service/$area',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiJobStatusRoute = ApiJobStatusRouteImport.update({
+  id: '/api/job-status',
+  path: '/api/job-status',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AreasIndexRoute = AreasIndexRouteImport.update({
@@ -122,7 +134,9 @@ export interface FileRoutesByFullPath {
   '/guarantee': typeof GuaranteeRoute
   '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
+  '/track': typeof TrackRoute
   '/$service/$area': typeof ServiceAreaRoute
+  '/api/job-status': typeof ApiJobStatusRoute
   '/areas/$area': typeof AreasAreaRoute
   '/blog/$post': typeof BlogPostRoute
   '/brands/$brand': typeof BrandsBrandRoute
@@ -141,7 +155,9 @@ export interface FileRoutesByTo {
   '/guarantee': typeof GuaranteeRoute
   '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
+  '/track': typeof TrackRoute
   '/$service/$area': typeof ServiceAreaRoute
+  '/api/job-status': typeof ApiJobStatusRoute
   '/areas/$area': typeof AreasAreaRoute
   '/blog/$post': typeof BlogPostRoute
   '/brands/$brand': typeof BrandsBrandRoute
@@ -161,7 +177,9 @@ export interface FileRoutesById {
   '/guarantee': typeof GuaranteeRoute
   '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
+  '/track': typeof TrackRoute
   '/$service_/$area': typeof ServiceAreaRoute
+  '/api/job-status': typeof ApiJobStatusRoute
   '/areas/$area': typeof AreasAreaRoute
   '/blog/$post': typeof BlogPostRoute
   '/brands/$brand': typeof BrandsBrandRoute
@@ -182,7 +200,9 @@ export interface FileRouteTypes {
     | '/guarantee'
     | '/pricing'
     | '/privacy'
+    | '/track'
     | '/$service/$area'
+    | '/api/job-status'
     | '/areas/$area'
     | '/blog/$post'
     | '/brands/$brand'
@@ -201,7 +221,9 @@ export interface FileRouteTypes {
     | '/guarantee'
     | '/pricing'
     | '/privacy'
+    | '/track'
     | '/$service/$area'
+    | '/api/job-status'
     | '/areas/$area'
     | '/blog/$post'
     | '/brands/$brand'
@@ -220,7 +242,9 @@ export interface FileRouteTypes {
     | '/guarantee'
     | '/pricing'
     | '/privacy'
+    | '/track'
     | '/$service_/$area'
+    | '/api/job-status'
     | '/areas/$area'
     | '/blog/$post'
     | '/brands/$brand'
@@ -240,7 +264,9 @@ export interface RootRouteChildren {
   GuaranteeRoute: typeof GuaranteeRoute
   PricingRoute: typeof PricingRoute
   PrivacyRoute: typeof PrivacyRoute
+  TrackRoute: typeof TrackRoute
   ServiceAreaRoute: typeof ServiceAreaRoute
+  ApiJobStatusRoute: typeof ApiJobStatusRoute
   AreasAreaRoute: typeof AreasAreaRoute
   BlogPostRoute: typeof BlogPostRoute
   BrandsBrandRoute: typeof BrandsBrandRoute
@@ -309,11 +335,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PrivacyRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/track': {
+      id: '/track'
+      path: '/track'
+      fullPath: '/track'
+      preLoaderRoute: typeof TrackRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/$service_/$area': {
       id: '/$service_/$area'
       path: '/$service/$area'
       fullPath: '/$service/$area'
       preLoaderRoute: typeof ServiceAreaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/job-status': {
+      id: '/api/job-status'
+      path: '/api/job-status'
+      fullPath: '/api/job-status'
+      preLoaderRoute: typeof ApiJobStatusRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/areas/': {
@@ -384,7 +424,9 @@ const rootRouteChildren: RootRouteChildren = {
   GuaranteeRoute: GuaranteeRoute,
   PricingRoute: PricingRoute,
   PrivacyRoute: PrivacyRoute,
+  TrackRoute: TrackRoute,
   ServiceAreaRoute: ServiceAreaRoute,
+  ApiJobStatusRoute: ApiJobStatusRoute,
   AreasAreaRoute: AreasAreaRoute,
   BlogPostRoute: BlogPostRoute,
   BrandsBrandRoute: BrandsBrandRoute,

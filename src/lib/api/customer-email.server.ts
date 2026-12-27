@@ -77,6 +77,7 @@ export async function sendCustomerConfirmation(b: CustomerConfirmation): Promise
     ...rows.map(([k, v]) => `${k}: ${v}`),
     "",
     "We'll call you to confirm your time slot. Parts are priced separately and only fitted if you agree.",
+    `Track your repair: https://www.fastappliancesrepair.co.uk/track?ref=${b.ref}`,
     `Need to change or cancel? Call ${PHONE_DISPLAY} or reply to this email with your job reference.`,
     "",
     "Fast Appliances Repair 4U",
@@ -91,6 +92,7 @@ export async function sendCustomerConfirmation(b: CustomerConfirmation): Promise
     .map(([k, v]) => `<tr><td style="color:#555;vertical-align:top">${esc(k)}</td><td><strong>${esc(v)}</strong></td></tr>`)
     .join("")}</table>
 <p>We'll call you to confirm your time slot. Parts are priced separately and only fitted if you agree.</p>
+<p><a href="https://www.fastappliancesrepair.co.uk/track?ref=${esc(b.ref)}">Track your repair</a> with this reference and your postcode.</p>
 <p>Need to change or cancel? Call <a href="tel:${PHONE_TEL}">${PHONE_DISPLAY}</a> or reply to this email with your job reference.</p>
 <p style="color:#555;margin-top:24px">Fast Appliances Repair 4U<br>${PHONE_DISPLAY}<br><a href="https://fastappliancesrepair.co.uk">fastappliancesrepair.co.uk</a></p>
 </div>`;

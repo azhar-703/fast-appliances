@@ -2,6 +2,14 @@ import { createFileRoute, notFound } from "@tanstack/react-router";
 import { SeoPageLayout, LinkGrid, FaultList } from "@/components/SeoPageLayout";
 import { CORE_AREA_SLUGS, AREAS, PROVIDER_REF, SITE_URL } from "@/lib/seo-pages";
 import { BRANDS, GUIDES, findBrand } from "@/lib/seo-brands";
+import { JOB_PHOTOS, corrected } from "@/lib/job-photos";
+
+// Brands we have our own job photo of.
+const BRAND_PHOTOS: Record<string, { src: string; alt: string }> = {
+  bosch: corrected(JOB_PHOTOS.boschTumbleDryer),
+  hotpoint: JOB_PHOTOS.hotpointDishwasher,
+  samsung: corrected(JOB_PHOTOS.samsungMicrowave),
+};
 
 export const Route = createFileRoute("/brands/$brand")({
   loader: ({ params }) => {
@@ -47,6 +55,8 @@ function BrandPageView() {
         { name: page.name, href: `/brands/${page.slug}` },
       ]}
       faqs={page.faqs}
+      heroImage={BRAND_PHOTOS[page.slug]?.src}
+      heroAlt={BRAND_PHOTOS[page.slug] && `${BRAND_PHOTOS[page.slug].alt}, from one of our jobs`}
       jsonLd={[serviceLd]}
     >
       {page.intro.slice(1).map((p) => (

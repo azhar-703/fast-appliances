@@ -70,7 +70,7 @@ export const SERVICES: ServicePage[] = [
     name: "Washing machine",
     title: "Washing Machine Repair Staines & West London | £75 Fixed",
     description:
-      "Washing machine not draining, spinning or turning on? Same-day washing machine repair in Staines, Ashford, Hayes & West London. £75 fixed, 60-day warranty.",
+      "Washing machine not draining, spinning or turning on? Same-day washing machine repair in Staines, Hayes & West London. £75 fixed, 60-day parts warranty.",
     h1: "Washing machine repair in Staines & West London",
     intro: [
       "A washing machine that stops mid-cycle, won't drain or leaves clothes soaking wet can put a whole household on hold. Our local engineers repair freestanding and integrated washing machines across Staines, Ashford, Stanwell, Hayes and the surrounding towns, usually in a single visit.",
@@ -107,7 +107,7 @@ export const SERVICES: ServicePage[] = [
     name: "Fridge freezer",
     title: "Fridge Freezer Repair Staines & West London | Same-Day",
     description:
-      "Fridge not cooling or freezer icing up? Same-day fridge freezer repair, incl. American-style, in Staines, Hayes & West London. From £75, 60-day warranty.",
+      "Fridge not cooling or freezer icing up? Same-day fridge freezer repair, incl. American-style, in Staines, Hayes & West London. From £75, 60-day parts warranty.",
     h1: "Fridge and freezer repair in Staines & West London",
     intro: [
       "When a fridge or freezer stops cooling, every hour counts: food goes off and freezers start to defrost. We prioritise cooling faults and aim to reach you the same day if you call before 9pm.",
@@ -144,7 +144,7 @@ export const SERVICES: ServicePage[] = [
     name: "Oven and cooker",
     title: "Oven & Cooker Repair Staines & West London | £75 Fixed Price",
     description:
-      "Oven not heating, fan not working or hob faulty? Same-day oven and cooker repair in Staines, Ashford, Hayes & West London. £75 fixed, 60-day warranty.",
+      "Oven not heating, fan not working or hob faulty? Same-day oven and cooker repair in Staines, Ashford, Hayes & West London. £75 fixed, 60-day parts warranty.",
     h1: "Oven and cooker repair in Staines & West London",
     intro: [
       "An oven that won't heat up or a fan that has gone quiet usually needs a single part, and most oven faults can be fixed in one visit. We repair electric ovens, built-in single and double ovens, freestanding cookers and electric hobs.",
@@ -180,11 +180,11 @@ export const SERVICES: ServicePage[] = [
     name: "Dishwasher",
     title: "Dishwasher Repair Staines & West London | £75 Fixed Price",
     description:
-      "Dishwasher not draining, not cleaning or showing an error? Same-day dishwasher repair in Staines, Ashford, Hayes & West London. £75 fixed, 60-day warranty.",
+      "Dishwasher not draining, not cleaning or showing an error? Same-day dishwasher repair in Staines, Hayes & West London. £75 fixed, 60-day parts warranty.",
     h1: "Dishwasher repair in Staines & West London",
     intro: [
       "Most dishwasher problems come down to water not getting in, not getting out, or not getting hot. Our engineers repair freestanding, slimline and fully integrated dishwashers, usually on the first visit.",
-      "We cover Staines, Ashford, Stanwell, Egham, Feltham, Hayes and the surrounding towns, with same-day visits when you call before 9pm and a 60-day warranty on every repair.",
+      "We cover Staines, Ashford, Stanwell, Egham, Feltham, Hayes and the surrounding towns, with same-day visits when you call before 9pm and a 60-day warranty on the parts we fit.",
     ],
     prices: [
       { label: "Freestanding dishwasher", price: 75 },
@@ -215,7 +215,7 @@ export const SERVICES: ServicePage[] = [
     name: "Tumble dryer",
     title: "Tumble Dryer Repair Staines & West London | £75 Fixed Price",
     description:
-      "Tumble dryer not heating, not turning or stopping early? Same-day tumble dryer repair in Staines, Ashford, Hayes & West London. £75 fixed, 60-day warranty.",
+      "Tumble dryer not heating, not turning or stopping early? Same-day tumble dryer repair in Staines, Hayes & West London. £75 fixed, 60-day parts warranty.",
     h1: "Tumble dryer repair in Staines & West London",
     intro: [
       "We repair vented, condenser and heat-pump tumble dryers, freestanding and integrated. Most faults, from a dryer that won't heat to one that won't turn, can be fixed in a single visit.",
@@ -250,7 +250,7 @@ export const SERVICES: ServicePage[] = [
     name: "Microwave",
     title: "Microwave Repair Staines & West London | From £75",
     description:
-      "Microwave not heating, sparking or turntable stuck? Built-in & freestanding microwave repair in Staines, Ashford & West London. From £75, 60-day warranty.",
+      "Microwave not heating, sparking or turntable stuck? Built-in & freestanding microwave repair in Staines, Ashford & West London. From £75, 60-day parts warranty.",
     h1: "Microwave repair in Staines & West London",
     intro: [
       "Built-in microwaves and combination microwave ovens are often worth repairing, especially when they sit in a matching bank of kitchen appliances and a replacement would mean refitting the housing. Our engineers repair built-in and freestanding microwaves across Staines, Ashford, Stanwell, Hayes and nearby towns.",
@@ -288,26 +288,20 @@ export const AREAS: AreaPage[] = [
     short: "Staines",
     title: "Appliance Repair Staines-upon-Thames (TW18) | Same-Day | £75",
     description:
-      "Same-day appliance repair in Staines-upon-Thames. Washing machines, fridges, ovens, dishwashers and dryers. Local engineers, £75 fixed, 60-day warranty.",
+      "Same-day appliance repair in Staines-upon-Thames. Washing machines, fridges, ovens, dishwashers and dryers. Local engineers, £75 fixed, 60-day parts warranty.",
     h1: "Appliance repair in Staines-upon-Thames",
     postcodes: ["TW18"],
     distance: "about 2 miles from our Stanwell base",
     intro: [
-      "Staines-upon-Thames is right on our doorstep. Our engineers are based in Stanwell, a few minutes away, so Staines is one of the areas where we can most often get to you the same day.",
-      "We repair washing machines, fridge freezers, ovens, dishwashers, tumble dryers and microwaves in homes, flats and rental properties across the TW18 postcode, from the town centre and riverside flats to Laleham and Egham Hythe.",
-      "When you book, tell us the make, model and fault, or send a photo of the model label on WhatsApp. The engineer can then bring the most likely parts, so most Staines repairs are finished in one visit.",
+      "Washing machine, fridge, oven or dishwasher not working? Our engineers are based in Stanwell, about two miles from Staines, so we can often be with you the same day.",
+      "We cover the whole of TW18, from the town centre and the riverside to Laleham, Egham Hythe and Penton Park.",
+      "When you book, send us the make, model and fault, or a photo of the model label on WhatsApp. It helps the engineer bring the right parts.",
     ],
     neighbourhoods: ["Staines town centre", "Laleham", "Egham Hythe", "Knowle Green", "Shortwood", "Riverside", "Penton Park"],
     local: {
-      heading: "Flats, rentals and integrated kitchens",
-      body: "We repair integrated washing machines, dishwashers and fridge freezers in place for a £90 fixed price. If you're a landlord or letting agent, we can get a repair done quickly between tenants and invoice you directly.",
+      heading: "Flats, rentals and fitted kitchens",
+      body: "Built-in washing machines, dishwashers and fridge freezers are a fixed £90. In a flat, tell us the floor, the entry code and where to park. If a landlord or letting agent is paying, give us their details when you book and we'll send them the invoice.",
     },
-    more: [
-      {
-        heading: "What we repair in Staines",
-        body: "Washing machines and washer dryers, fridge freezers including American-style models, electric ovens, cookers and hobs, dishwashers, tumble dryers and microwaves. We repair all the major brands, from Bosch, Hotpoint and Beko to Samsung, LG and Miele. We work on electric appliances only; for gas cookers and hobs you need a Gas Safe registered engineer.",
-      },
-    ],
     guides: HOME_TOWN_GUIDES,
     faqs: [
       { q: "Do you cover all of TW18?", a: "Yes, all of Staines-upon-Thames and Laleham are well within our 50-mile service area." },
@@ -317,7 +311,7 @@ export const AREAS: AreaPage[] = [
       { q: "Do you cover Laleham and Egham Hythe?", a: "Yes, both are covered, along with the rest of TW18." },
       { q: "What if my appliance isn't worth repairing?", a: "The engineer will tell you honestly. If you decide not to go ahead with a part, you only pay the fixed price for the visit." },
       { q: "How do I pay?", a: "The fixed price is paid to the engineer at the start of the visit, by cash or card. If a part is needed, you pay for it once you have agreed the price, before it is ordered or fitted." },
-      { q: "What does the 60-day warranty cover?", a: "The parts we fit. If one of them fails within 60 days, we replace it free of charge. This doesn't affect your statutory rights." },
+      { q: "What does the 60-day parts warranty cover?", a: "The parts we fit. If one of them fails within 60 days, we replace it free of charge. This doesn't affect your statutory rights." },
       { q: "How do I book a repair in Staines?", a: "Call or WhatsApp 07827 045534, or book online on this website. Tell us the make, model and fault, and we'll give you a time window." },
       { q: "My appliance is still under the manufacturer's warranty. Can you help?", a: "Contact the manufacturer first, because a repair by someone else may affect their warranty. Once it's out of warranty, we can repair it." },
       { q: "Do you repair American-style fridge freezers in Staines?", a: "Yes. The fixed price for an American-style fridge freezer is £110, covering the visit, diagnosis and labour on most repairs. Parts are priced and agreed with you first." },
@@ -336,21 +330,15 @@ export const AREAS: AreaPage[] = [
     postcodes: ["TW15"],
     distance: "about 2 miles from our Stanwell base",
     intro: [
-      "Ashford in Middlesex is one of our busiest areas. It's next door to our Stanwell base, so our engineers are often already nearby and can fit in same-day visits when you call before 9pm.",
-      "We repair all major domestic appliances across TW15, including family homes around Ashford Common and the flats near the station, with a fixed repair price and a 60-day warranty.",
-      "Booking takes a couple of minutes by phone or WhatsApp. Send the make, model and fault, with a photo of the model label if you can, so the engineer can bring the right parts.",
+      "This is Ashford in Middlesex, TW15, between Staines and Feltham. Our engineers are based in Stanwell, about two miles away, so same-day visits are often possible when you call before 9pm.",
+      "We cover the town centre, Ashford Common, Chattern Hill, Clockhouse Lane and the streets around the station. We don't cover Ashford in Kent.",
+      "When you book, tell us what the appliance is doing and read us the model number if you can find it. The engineer can then bring the parts that fault usually needs.",
     ],
     neighbourhoods: ["Ashford town centre", "Ashford Common", "Chattern Hill", "Clockhouse Lane", "Ashford Manor", "near Ashford station"],
     local: {
-      heading: "Common repairs in Ashford",
-      body: "Worn bearings, blocked pumps and failed heaters are everyday faults on washing machines and dishwashers. Most are fixed in one visit from parts we carry in the van.",
+      heading: "Is it worth repairing?",
+      body: "As a rough guide, a repair makes sense when the total comes to less than half the price of a similar new appliance. If yours isn't worth fixing, the engineer will say so, and you only pay the fixed price for the visit.",
     },
-    more: [
-      {
-        heading: "What we repair in Ashford",
-        body: "Freestanding and integrated washing machines, washer dryers, fridge freezers, American-style fridge freezers, electric ovens and hobs, dishwashers, tumble dryers and microwaves. Integrated appliances are repaired in place, without taking the kitchen units apart. We don't work on gas appliances; for those you need a Gas Safe registered engineer.",
-      },
-    ],
     guides: HOME_TOWN_GUIDES,
     faqs: [
       { q: "Is this Ashford in Middlesex or Kent?", a: "We cover Ashford in Middlesex (Surrey), postcode TW15, near Staines and Heathrow, not Ashford in Kent." },
@@ -379,21 +367,15 @@ export const AREAS: AreaPage[] = [
     postcodes: ["TW19"],
     distance: "where our engineers are based",
     intro: [
-      "Stanwell is our home. Our engineers are based here, so Stanwell, Stanwell Moor and the streets around Heathrow's southern edge get the fastest response we can offer.",
-      "Whether it's a washing machine that won't drain, a fridge that has stopped cooling or an oven that won't heat, we'll aim to be with you the same day if you call before 9pm.",
-      "Stanwell, Stanwell Moor and Wraysbury share the TW19 postcode, and all of it is covered. Tell us the make, model and fault when you book, and the engineer can bring the most likely parts.",
+      "Our engineers are based here in Stanwell, so this is the area we can usually reach fastest. Call before 9pm and we aim to visit the same day.",
+      "TW19 covers Stanwell, Stanwell Moor and Wraysbury, and we visit all three.",
+      "Tell us the make, model and fault when you book, so the engineer can bring the parts that fault usually needs.",
     ],
     neighbourhoods: ["Stanwell village", "Stanwell Moor", "Wraysbury", "Town Lane", "Long Lane", "Bedfont Road area"],
     local: {
-      heading: "Your local repair team",
-      body: "Being based in Stanwell means short travel times, so we can often fit in an urgent visit between other jobs. You get the same fixed price, the same genuine parts and the same 60-day warranty, from engineers who live and work locally.",
+      heading: "Urgent repairs close to base",
+      body: "Short journeys make it easier to fit an urgent visit between other jobs, such as a freezer that is thawing or a washing machine stuck full of water. Tell us if it's urgent when you call. The price is the same as in every other town.",
     },
-    more: [
-      {
-        heading: "What we repair in Stanwell",
-        body: "Washing machines, washer dryers, fridge freezers, American-style fridge freezers, electric ovens, cookers and hobs, dishwashers, tumble dryers and microwaves, freestanding or integrated. We repair all the major brands. We work on electric appliances only; for gas, please use a Gas Safe registered engineer.",
-      },
-    ],
     guides: HOME_TOWN_GUIDES,
     faqs: [
       { q: "Where are you based?", a: "Our engineers are based in Stanwell, TW19, and cover up to 50 miles around." },
@@ -422,14 +404,14 @@ export const AREAS: AreaPage[] = [
     postcodes: ["TW13", "TW14"],
     distance: "about 4 miles from our Stanwell base",
     intro: [
-      "Our engineers drive through Bedfont and Feltham every day, so repairs in TW13 and TW14 fit easily into our route.",
-      "We repair washing machines, fridge freezers, ovens, cookers, dishwashers and tumble dryers in houses and flats, with the price agreed before any work.",
-      "When you book, send the make, model and fault, with a photo of the model label if you can. The engineer can then bring the likely parts and finish most jobs in a single visit.",
+      "Feltham, Bedfont, Hanworth and Hatton are about four miles from our Stanwell base. Call before 9pm and we aim to visit the same day.",
+      "We repair freestanding and built-in appliances in houses and flats across TW13 and TW14, and you know the price before we start.",
+      "Send the make, model and fault when you book, with a photo of the model label if you can.",
     ],
     neighbourhoods: ["Feltham", "Bedfont", "East Bedfont", "Hanworth", "Hatton"],
     local: {
-      heading: "Repairs near Heathrow",
-      body: "Washing machine drain pumps, fridge freezer fans and oven elements are common repairs, and most are finished in a single visit.",
+      heading: "Before the engineer arrives",
+      body: "Clear the space around the appliance and check you can reach its plug or switch. If a washing machine or dishwasher is leaking, turn off its water tap and leave the machine switched off until the visit.",
     },
     more: [
       {
@@ -502,25 +484,19 @@ export const AREAS: AreaPage[] = [
     short: "Hayes",
     title: "Appliance Repair Hayes (UB3, UB4) | Same-Day | £75 Fixed",
     description:
-      "Appliance repair in Hayes, Harlington and Yeading (UB3, UB4). Same-day washing machine, fridge, oven and dishwasher repairs. £75 fixed, 60-day warranty.",
+      "Appliance repair in Hayes, Harlington and Yeading (UB3, UB4). Same-day washing machine, fridge, oven and dishwasher repairs. £75 fixed, 60-day parts warranty.",
     h1: "Appliance repair in Hayes",
     postcodes: ["UB3", "UB4"],
     distance: "about 6 miles from our Stanwell base, straight up the A312 or the M4",
     intro: [
-      "From our base in Stanwell we can be in Hayes Town, Harlington or Yeading in around 20 minutes, so same-day visits are usually possible when you call before 9pm.",
-      "We repair washing machines, washer dryers, fridge freezers, ovens, cookers, hobs, dishwashers and tumble dryers in houses and flats across UB3 and UB4, at one fixed price with a 60-day warranty.",
+      "Hayes is about six miles from our Stanwell base. Call before 9pm and we aim to visit Hayes Town, Harlington or Yeading the same day.",
+      "We repair freestanding and built-in appliances in houses and flats across UB3 and UB4, at one fixed price with a 60-day warranty on the parts we fit.",
     ],
     neighbourhoods: ["Hayes Town", "Botwell", "Harlington", "Hayes End", "Yeading", "Wood End", "Cranford", "Hayes Park"],
     local: {
       heading: "Integrated and freestanding appliances",
       body: "We repair integrated washer dryers, dishwashers and fridges in place, without taking the kitchen apart, for a fixed £90. Freestanding washing machines, cookers and fridge freezers are a fixed £75.",
     },
-    more: [
-      {
-        heading: "What we repair in Hayes",
-        body: "Washing machines and washer dryers, fridge freezers including American-style models, electric ovens, cookers and hobs, dishwashers, tumble dryers and microwaves. We repair the major brands, including Bosch, Samsung, Hotpoint, Beko, LG and Indesit. We work on electric appliances only; for gas, please use a Gas Safe registered engineer.",
-      },
-    ],
     guides: HOME_TOWN_GUIDES,
     faqs: [
       { q: "How quickly can you get to Hayes?", a: "We're about 20 minutes away in Stanwell. Call before 9pm and we aim to visit the same day; next-day slots are almost always available." },
@@ -537,25 +513,19 @@ export const AREAS: AreaPage[] = [
     short: "Southall",
     title: "Appliance Repair Southall (UB1, UB2) | Same-Day | £75 Fixed",
     description:
-      "Appliance repair in Southall, Norwood Green and Dormers Wells (UB1, UB2). Same-day washer, fridge, oven and cooker repairs. £75 fixed, 60-day warranty.",
+      "Appliance repair in Southall, Norwood Green and Dormers Wells (UB1, UB2). Same-day washer, fridge, oven and cooker repairs. £75 fixed, 60-day parts warranty.",
     h1: "Appliance repair in Southall",
     postcodes: ["UB1", "UB2"],
     distance: "about 8 miles from our Stanwell base",
     intro: [
       "We repair appliances across Southall, from the streets around The Broadway and King Street to Norwood Green, Dormers Wells and Havelock. Call before 9pm and we aim to be with you the same day.",
-      "Our engineers fix washing machines, fridge freezers, ovens, cookers, hobs, dishwashers and tumble dryers across UB1 and UB2, with one fixed price and a 60-day warranty on every repair.",
+      "The price is fixed across UB1 and UB2, and every part we fit has a 60-day warranty.",
     ],
     neighbourhoods: ["Southall Broadway", "Old Southall", "Norwood Green", "Dormers Wells", "Havelock", "Mount Pleasant", "Southall Green", "Featherstone"],
     local: {
       heading: "Large washers, range cookers and American fridges",
       body: "We repair large-capacity washing machines, electric range cookers, double ovens and electric hobs, plus American-style fridge freezers with water and ice dispensers for a fixed £110.",
     },
-    more: [
-      {
-        heading: "What we repair in Southall",
-        body: "Washing machines and washer dryers, fridge freezers, electric ovens, cookers and hobs, dishwashers, tumble dryers and microwaves, freestanding or integrated. The engineer finds the fault first, then gives you the price of any part before fitting it. We work on electric appliances only; for gas, please use a Gas Safe registered engineer.",
-      },
-    ],
     guides: HOME_TOWN_GUIDES,
     faqs: [
       { q: "Do you cover all of Southall?", a: "Yes, all of UB1 and UB2, including Norwood Green, Dormers Wells, Havelock and Southall Green." },
@@ -576,20 +546,14 @@ export const AREAS: AreaPage[] = [
     postcodes: ["UB8", "UB10"],
     distance: "about 8 miles from our Stanwell base, up the A408",
     intro: [
-      "We cover Uxbridge town centre, Hillingdon, Ickenham, Cowley and the streets around Brunel University for same-day and next-day appliance repairs. Call before 9pm and we aim to visit the same day.",
-      "We repair washing machines, fridge freezers, ovens, cookers, dishwashers and tumble dryers in family homes, flats and shared houses across UB8 and UB10, at one fixed price with a 60-day warranty.",
+      "We cover Uxbridge town centre, Hillingdon, Ickenham, Cowley and the streets around Brunel University. Call before 9pm and we aim to visit the same day.",
+      "We repair appliances in family homes, flats and shared houses across UB8 and UB10, at one fixed price with a 60-day warranty on the parts we fit.",
     ],
     neighbourhoods: ["Uxbridge town centre", "Hillingdon", "Ickenham", "Cowley", "Hillingdon Heath", "Swakeleys", "Brunel University area", "Colham Green"],
     local: {
       heading: "Student lets and shared houses",
       body: "We repair washing machines and fridges in shared and rented houses for tenants, landlords and letting agents, and we can invoice the landlord or agent directly.",
     },
-    more: [
-      {
-        heading: "What we repair in Uxbridge",
-        body: "Electric ovens, cookers and hobs, washing machines and washer dryers, fridge freezers including American-style models, dishwashers, tumble dryers and microwaves. Built-in appliances are repaired in place for a fixed £90. We work on electric appliances only; for gas, please use a Gas Safe registered engineer.",
-      },
-    ],
     guides: HOME_TOWN_GUIDES,
     faqs: [
       { q: "Do you cover Hillingdon and Ickenham?", a: "Yes, along with Cowley, Hillingdon Heath, Swakeleys and all of UB8 and UB10." },
@@ -610,20 +574,14 @@ export const AREAS: AreaPage[] = [
     postcodes: ["UB7"],
     distance: "about 4 miles from our Stanwell base, just north of Heathrow",
     intro: [
-      "West Drayton is one of the closest towns to our Stanwell base, just the other side of Heathrow. That makes same-day repairs in West Drayton, Yiewsley, Harmondsworth and Sipson some of the quickest we do.",
-      "We repair washing machines, fridge freezers, ovens, cookers, dishwashers and tumble dryers across UB7, with a fixed repair price and a 60-day warranty on parts.",
+      "West Drayton is about four miles from our Stanwell base, just the other side of Heathrow. Call before 9pm and we aim to visit the same day.",
+      "We cover all of UB7, including Yiewsley, Harmondsworth, Sipson and Longford, at one fixed price with a 60-day warranty on the parts we fit.",
     ],
     neighbourhoods: ["West Drayton", "Yiewsley", "Harmondsworth", "Sipson", "Longford", "Drayton Garden Village", "Thorney"],
     local: {
-      heading: "Close to our base",
-      body: "We're about 15 minutes away in Stanwell, so we can often offer early or evening slots. Tell us when you're home and we'll give you a time window that fits.",
+      heading: "A time that suits you",
+      body: "Tell us when you're home and we'll offer a time window that fits, including evenings when we have space.",
     },
-    more: [
-      {
-        heading: "What we repair in West Drayton",
-        body: "Washing machines, washer dryers, fridge freezers, electric ovens, cookers and hobs, dishwashers, tumble dryers and microwaves. Freestanding appliances are £75, integrated ones £90 and American-style fridge freezers £110, with parts priced and agreed first. We work on electric appliances only; for gas, please use a Gas Safe registered engineer.",
-      },
-    ],
     guides: HOME_TOWN_GUIDES,
     faqs: [
       { q: "Do you cover Yiewsley, Harmondsworth and Sipson?", a: "Yes, all of UB7, including Longford and Drayton Garden Village." },
@@ -637,7 +595,7 @@ export const AREAS: AreaPage[] = [
     short: "Sunbury & Shepperton",
     title: "Appliance Repair Sunbury-on-Thames & Shepperton (TW16, TW17)",
     description:
-      "Same-day appliance repair in Sunbury-on-Thames, Shepperton and Upper Halliford. Washers, fridges, ovens and dishwashers. £75 fixed, 60-day warranty.",
+      "Same-day appliance repair in Sunbury-on-Thames, Shepperton and Upper Halliford. Washers, fridges, ovens and dishwashers. £75 fixed, 60-day parts warranty.",
     h1: "Appliance repair in Sunbury-on-Thames and Shepperton",
     postcodes: ["TW16", "TW17"],
     distance: "about 5 miles from our Stanwell base",
@@ -766,7 +724,7 @@ export const AREAS: AreaPage[] = [
     short: "Isleworth",
     title: "Appliance Repair Isleworth (TW7) | Same-Day | £75 Fixed",
     description:
-      "Same-day appliance repair in Isleworth, Osterley and St Margarets (TW7). Washers, fridges, ovens, dishwashers and dryers. £75 fixed, 60-day warranty.",
+      "Same-day appliance repair in Isleworth, Osterley and St Margarets (TW7). Washers, fridges, ovens, dishwashers and dryers. £75 fixed, 60-day parts warranty.",
     h1: "Appliance repair in Isleworth",
     postcodes: ["TW7"],
     distance: "about 7 miles from our Stanwell base",
@@ -791,7 +749,7 @@ export const AREAS: AreaPage[] = [
     short: "Twickenham",
     title: "Appliance Repair Twickenham (TW1, TW2) | Same-Day | £75",
     description:
-      "Same-day appliance repair in Twickenham, Whitton and Strawberry Hill (TW1, TW2). Washing machine, fridge, oven and dishwasher repairs. 60-day warranty.",
+      "Same-day appliance repair in Twickenham, Whitton and Strawberry Hill (TW1, TW2). Washing machine, fridge, oven and dishwasher repairs. 60-day parts warranty.",
     h1: "Appliance repair in Twickenham",
     postcodes: ["TW1", "TW2"],
     distance: "about 8 miles from our Stanwell base",
@@ -816,7 +774,7 @@ export const AREAS: AreaPage[] = [
     short: "Teddington",
     title: "Appliance Repair Teddington (TW11) | Same-Day | £75 Fixed",
     description:
-      "Same-day appliance repair in Teddington and Hampton Wick (TW11). Washers, fridge freezers, ovens, dishwashers and dryers. £75 fixed, 60-day warranty.",
+      "Same-day appliance repair in Teddington and Hampton Wick (TW11). Washers, fridge freezers, ovens, dishwashers and dryers. £75 fixed, 60-day parts warranty.",
     h1: "Appliance repair in Teddington",
     postcodes: ["TW11", "TW12"],
     distance: "about 8 miles from our Stanwell base",
@@ -841,13 +799,13 @@ export const AREAS: AreaPage[] = [
     short: "Richmond",
     title: "Appliance Repair Richmond (TW9, TW10) | Same-Day | £75",
     description:
-      "Same-day appliance repair in Richmond, Kew and Ham (TW9, TW10). Washing machine, fridge, oven and dishwasher repairs by local engineers. 60-day warranty.",
+      "Same-day appliance repair in Richmond, Kew and Ham (TW9, TW10). Washing machine, fridge, oven and dishwasher repairs by local engineers. 60-day parts warranty.",
     h1: "Appliance repair in Richmond",
     postcodes: ["TW9", "TW10"],
     distance: "about 9 miles from our Stanwell base",
     intro: [
       "We repair domestic appliances across Richmond, Kew, Ham and Petersham, covering TW9 and TW10 for same-day and next-day visits.",
-      "Washing machines, fridge freezers, built-in ovens, dishwashers and tumble dryers are all repaired on site wherever possible, with a fixed repair price and a 60-day warranty.",
+      "Washing machines, fridge freezers, built-in ovens, dishwashers and tumble dryers are all repaired on site wherever possible, with a fixed repair price and a 60-day parts warranty.",
     ],
     neighbourhoods: ["Richmond town centre", "Kew", "North Sheen", "East Sheen (TW10 side)", "Ham", "Petersham", "Richmond Hill"],
     local: {
@@ -866,7 +824,7 @@ export const AREAS: AreaPage[] = [
     short: "Kingston",
     title: "Appliance Repair Kingston upon Thames (KT1, KT2) | Same-Day",
     description:
-      "Same-day appliance repair in Kingston upon Thames, Surbiton and Norbiton. Washers, fridges, ovens, dishwashers and dryers. £75 fixed, 60-day warranty.",
+      "Same-day appliance repair in Kingston upon Thames, Surbiton and Norbiton. Washers, fridges, ovens, dishwashers and dryers. £75 fixed, 60-day parts warranty.",
     h1: "Appliance repair in Kingston upon Thames",
     postcodes: ["KT1", "KT2", "KT6"],
     distance: "about 10 miles from our Stanwell base",
@@ -891,13 +849,13 @@ export const AREAS: AreaPage[] = [
     short: "Chiswick",
     title: "Appliance Repair Chiswick (W4) | Same-Day | £75 Fixed Price",
     description:
-      "Same-day appliance repair in Chiswick, Gunnersbury and Turnham Green (W4). Washing machine, fridge, oven and dishwasher repairs. 60-day warranty.",
+      "Same-day appliance repair in Chiswick, Gunnersbury and Turnham Green (W4). Washing machine, fridge, oven and dishwasher repairs. 60-day parts warranty.",
     h1: "Appliance repair in Chiswick",
     postcodes: ["W4"],
     distance: "about 11 miles from our Stanwell base, straight along the A4",
     intro: [
       "Chiswick is a straight run along the A4 from our Stanwell base, and we cover all of W4 for same-day and next-day appliance repairs.",
-      "We repair integrated and freestanding washing machines, dishwashers, fridge freezers, built-in ovens and tumble dryers, with a fixed price agreed before any work and a 60-day warranty.",
+      "We repair integrated and freestanding washing machines, dishwashers, fridge freezers, built-in ovens and tumble dryers, with a fixed price agreed before any work and a 60-day parts warranty.",
     ],
     neighbourhoods: ["Chiswick High Road", "Turnham Green", "Gunnersbury", "Grove Park", "Strand on the Green", "Bedford Park"],
     local: {
@@ -916,13 +874,13 @@ export const AREAS: AreaPage[] = [
     short: "Hanwell & Ealing",
     title: "Appliance Repair Hanwell & Ealing (W7, W13, W5) | Same-Day",
     description:
-      "Same-day appliance repair in Hanwell, West Ealing and Ealing. Washing machines, fridges, ovens, dishwashers and dryers. £75 fixed price, 60-day warranty.",
+      "Same-day appliance repair in Hanwell, West Ealing and Ealing. Washing machines, fridges, ovens, dishwashers and dryers. £75 fixed price, 60-day parts warranty.",
     h1: "Appliance repair in Hanwell and Ealing",
     postcodes: ["W7", "W13", "W5"],
     distance: "about 10 miles from our Stanwell base",
     intro: [
       "Hanwell, West Ealing and Ealing are just east of Southall, an area our engineers already cover every week. We offer same-day visits when you call before 9pm.",
-      "We repair washing machines, fridge freezers, ovens and cookers, dishwashers and tumble dryers across W7, W13 and W5, with a fixed repair price and a 60-day warranty.",
+      "We repair washing machines, fridge freezers, ovens and cookers, dishwashers and tumble dryers across W7, W13 and W5, with a fixed repair price and a 60-day parts warranty.",
     ],
     neighbourhoods: ["Hanwell", "Boston Manor", "West Ealing", "Northfields", "Ealing Broadway", "Pitshanger"],
     local: {
@@ -941,7 +899,7 @@ export const AREAS: AreaPage[] = [
     short: "Harrow",
     title: "Appliance Repair Harrow (HA1, HA2, HA3) | Same-Day | £75",
     description:
-      "Appliance repair in Harrow, South Harrow, Wealdstone and Rayners Lane. Washing machine, fridge, oven and dishwasher repairs. £75 fixed, 60-day warranty.",
+      "Appliance repair in Harrow, South Harrow, Wealdstone and Rayners Lane. Washing machine, fridge, oven and dishwasher repairs. £75 fixed, 60-day parts warranty.",
     h1: "Appliance repair in Harrow",
     postcodes: ["HA1", "HA2", "HA3"],
     distance: "about 14 miles from our Stanwell base",
@@ -966,7 +924,7 @@ export const AREAS: AreaPage[] = [
     short: "Reading",
     title: "Appliance Repair Reading | Same-Day Engineers | £75 Fixed",
     description:
-      "Appliance repair in Reading, Earley, Woodley, Caversham and Tilehurst. Washing machine, fridge, oven and dishwasher repairs. £75 fixed, 60-day warranty.",
+      "Appliance repair in Reading, Earley, Woodley, Caversham and Tilehurst. Washing machine, fridge, oven and dishwasher repairs. £75 fixed, 60-day parts warranty.",
     h1: "Appliance repair in Reading",
     postcodes: ["RG1", "RG2", "RG4", "RG5", "RG6", "RG30", "RG31"],
     distance: "about 28 miles from our Stanwell base, straight down the M4",
@@ -992,7 +950,7 @@ export const AREAS: AreaPage[] = [
     short: "Wokingham & Bracknell",
     title: "Appliance Repair Wokingham & Bracknell | Same-Day | £75",
     description:
-      "Appliance repair in Wokingham, Bracknell, Crowthorne, Binfield and Finchampstead. Washers, fridges, ovens and dishwashers. £75 fixed, 60-day warranty.",
+      "Appliance repair in Wokingham, Bracknell, Crowthorne, Binfield and Finchampstead. Washers, fridges, ovens and dishwashers. £75 fixed, 60-day parts warranty.",
     h1: "Appliance repair in Wokingham and Bracknell",
     postcodes: ["RG40", "RG41", "RG12", "RG42", "RG45"],
     distance: "about 18 to 22 miles from our Stanwell base",
@@ -1017,13 +975,13 @@ export const AREAS: AreaPage[] = [
     short: "Maidenhead",
     title: "Appliance Repair Maidenhead (SL6) | Same-Day | £75 Fixed",
     description:
-      "Same-day appliance repair in Maidenhead, Cookham, Bray and Twyford. Washing machine, fridge, oven and dishwasher repairs. £75 fixed price, 60-day warranty.",
+      "Same-day appliance repair in Maidenhead, Cookham, Bray and Twyford. Washing machine, fridge, oven and dishwasher repairs. £75 fixed, 60-day parts warranty.",
     h1: "Appliance repair in Maidenhead",
     postcodes: ["SL6", "RG10"],
     distance: "about 14 miles from our Stanwell base along the M4",
     intro: [
       "Maidenhead sits between Slough and Reading on the M4, so our engineers pass through regularly. We cover Maidenhead, Cookham, Bray and Twyford for same-day and next-day repairs.",
-      "We repair washing machines, fridge freezers (including American-style), ovens, dishwashers and tumble dryers across SL6 and RG10, with the price agreed before any work and a 60-day warranty.",
+      "We repair washing machines, fridge freezers (including American-style), ovens, dishwashers and tumble dryers across SL6 and RG10, with the price agreed before any work and a 60-day parts warranty.",
     ],
     neighbourhoods: ["Maidenhead town centre", "Furze Platt", "Pinkneys Green", "Cox Green", "Bray", "Cookham", "Holyport", "Twyford"],
     local: {
@@ -1042,13 +1000,13 @@ export const AREAS: AreaPage[] = [
     short: "Harlow",
     title: "Appliance Repair Harlow (CM17-CM20) | Same-Day | £75",
     description:
-      "Appliance repair in Harlow, Old Harlow, Church Langley and Potter Street. Washers, fridge freezers, ovens and dishwashers. £75 fixed, 60-day warranty.",
+      "Appliance repair in Harlow, Old Harlow, Church Langley and Potter Street. Washers, fridge freezers, ovens and dishwashers. £75 fixed, 60-day parts warranty.",
     h1: "Appliance repair in Harlow",
     postcodes: ["CM17", "CM18", "CM19", "CM20"],
     distance: "at the far edge of our area, reached round the M25 and M11",
     intro: [
       "We cover Harlow and its neighbourhoods for washing machine, fridge freezer, oven, dishwasher and tumble dryer repairs. Harlow is at the far edge of our service area, so we plan Harlow visits in advance and group them together.",
-      "Call or WhatsApp us with the appliance and the fault, and we'll book you the earliest slot. You pay the same fixed repair price as everywhere else we cover, and the work has a 60-day warranty.",
+      "Call or WhatsApp us with the appliance and the fault, and we'll book you the earliest slot. You pay the same fixed repair price as everywhere else we cover, and the work has a 60-day parts warranty.",
     ],
     neighbourhoods: ["Harlow town centre", "Old Harlow", "Church Langley", "Newhall", "Potter Street", "Great Parndon", "Harlow Mill", "The Stow"],
     local: {

@@ -52,6 +52,10 @@ export default {
         301,
       );
     }
+    // One address per page: /pricing/ goes to /pricing for good.
+    if ((request.method === "GET" || request.method === "HEAD") && /[^/]\/+$/.test(url.pathname) && !url.pathname.startsWith("/_")) {
+      return Response.redirect(`https://www.fastappliancesrepair.co.uk${url.pathname.replace(/\/+$/, "")}${url.search}`, 301);
+    }
     try {
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);

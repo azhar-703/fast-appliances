@@ -305,7 +305,7 @@ export const BLOG_POSTS_1: BlogPost[] = [
         heading: "How we work with landlords and agents",
         body: [
           "We can take the booking from you, your landlord or your agent, and invoice the landlord or agent directly if they agree. Tell us when you book. The engineer reports back what was wrong and what was fixed, so everyone has a record.",
-          "The fixed price is £75 for a freestanding cooker or £90 for a built-in oven, covering the visit, diagnosis and labour on most repairs. Parts are priced and agreed before fitting, and every repair has a 60-day warranty.",
+          "The fixed price is £75 for a freestanding cooker or £90 for a built-in oven, covering the visit, diagnosis and labour on most repairs. Parts are priced and agreed before fitting, and every part we fit has a 60-day warranty.",
         ],
       },
       {

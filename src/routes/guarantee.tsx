@@ -1,8 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { SeoPageLayout } from "@/components/SeoPageLayout";
 import { SITE_URL, PHONE_DISPLAY } from "@/lib/seo-pages";
+import { JOB_PHOTOS, corrected } from "@/lib/job-photos";
 
-const TITLE = "Our 60-Day Repair Warranty | Fast Appliances Repair 4U";
+const TITLE = "Our 60-Day Parts Warranty | Fast Appliances Repair 4U";
 const DESCRIPTION =
   "Every repair comes with a 60-day warranty on the parts we fit. If a part we fitted fails, we replace it free of charge. Fixed prices, genuine parts.";
 
@@ -20,10 +21,18 @@ export const Route = createFileRoute("/guarantee")({
   component: GuaranteePage,
 });
 
+const CLAIM_STEPS = [
+  { title: "Tell us", text: `Call or WhatsApp ${PHONE_DISPLAY} with your name, address and the date of the repair.` },
+  { title: "We visit", text: "The engineer checks whether the part we fitted has failed or there is a new fault." },
+  { title: "We replace the part", text: "If our part has failed within 60 days, the replacement part is free." },
+];
+
 function GuaranteePage() {
   return (
     <SeoPageLayout
-      h1="Our 60-day repair warranty"
+      h1="Our 60-day parts warranty"
+      heroImage={corrected(JOB_PHOTOS.integratedDishwasher).src}
+      heroAlt={`${JOB_PHOTOS.integratedDishwasher.alt}, from one of our jobs`}
       lead="Every repair we do comes with a 60-day warranty on the parts we fit. If a part we fitted fails within 60 days, we replace it free of charge; labour for the return visit is charged at our usual fixed price. This warranty is in addition to, and does not affect, your statutory rights."
       crumbs={[{ name: "Warranty", href: "/guarantee" }]}
       faqs={[
@@ -35,11 +44,34 @@ function GuaranteePage() {
     >
       <section>
         <h2 className="display text-3xl sm:text-4xl">What's covered</h2>
-        <ul className="mt-4 list-disc space-y-2 pl-5 leading-relaxed text-muted-foreground">
-          <li>Parts we fitted, for 60 days from the repair date</li>
-          <li>Labour is not covered: a return visit is charged at our usual fixed price</li>
-          <li>A free replacement if a part we fitted fails</li>
-        </ul>
+        <div className="mt-6 grid gap-x-12 gap-y-8 sm:grid-cols-2">
+          <div className="border-t-2 border-primary pt-5">
+            <h3 className="text-xl font-bold">Covered</h3>
+            <ul className="mt-3 list-disc space-y-2 pl-5 leading-relaxed text-muted-foreground">
+              <li>Every part we fitted, for 60 days from the repair date</li>
+              <li>A free replacement if one of those parts fails</li>
+            </ul>
+          </div>
+          <div className="border-t-2 border-primary pt-5">
+            <h3 className="text-xl font-bold">Not covered</h3>
+            <ul className="mt-3 list-disc space-y-2 pl-5 leading-relaxed text-muted-foreground">
+              <li>Labour: a return visit is charged at our usual fixed price</li>
+              <li>A new, unrelated fault</li>
+              <li>Parts we didn't fit</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+      <section className="mt-14 lg:mt-16">
+        <h2 className="display text-3xl sm:text-4xl">How to make a claim</h2>
+        <ol className="mt-6 grid gap-x-10 gap-y-6 sm:grid-cols-3">
+          {CLAIM_STEPS.map((c, i) => (
+            <li key={c.title} className="border-t-2 border-primary pt-5">
+              <h3 className="text-lg font-bold">{i + 1}. {c.title}</h3>
+              <p className="mt-1.5 leading-relaxed text-muted-foreground">{c.text}</p>
+            </li>
+          ))}
+        </ol>
       </section>
       <section className="mt-14 lg:mt-16">
         <h2 className="display text-3xl sm:text-4xl">Fully insured</h2>

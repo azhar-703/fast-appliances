@@ -7,3 +7,22 @@ export const REVIEWS = [
   { name: "Shaheena S.", text: "Wonderful service..very reasonable and reliable.", tag: "Google review" },
   { name: "Keith M.", text: "Best oven repairs in Egham Surrey", tag: "Oven, Egham" },
 ];
+
+// Google reviews that name a town, shown first on that town's page. Also copied word for word.
+export const TOWN_REVIEWS: Record<string, { name: string; text: string; tag: string }[]> = {
+  southall: [{ name: "Rav S.", text: "Prompt repairs reasonable price in southall area", tag: "Southall" }],
+  uxbridge: [
+    { name: "Jagroop S.", text: "Fast and reliable service, called and came on the same day in Uxbridge, will use again", tag: "Uxbridge" },
+    { name: "Uday K.", text: "We are based in Uxbridge and had an issue with the Electrolux oven.Mohammed came to our house and repaied it in an hour.We have good experience with him.", tag: "Uxbridge" },
+  ],
+};
+const GENERAL = [
+  { name: "Rozer R.", text: "Mr Mohammed is the best Engineer I have ever seen. He came on 25th when nobody available and fixed my Washing Machine.", tag: "Washing machine" },
+  ...REVIEWS.filter((r) => r.tag === "Google review"),
+];
+// Three reviews for a town page: its own first, then others in a different order on each page.
+export function reviewsFor(slug: string, index: number) {
+  const own = TOWN_REVIEWS[slug] ?? [];
+  const rest = GENERAL.map((_, i) => GENERAL[(i + index) % GENERAL.length]);
+  return [...own, ...rest].slice(0, 3);
+}

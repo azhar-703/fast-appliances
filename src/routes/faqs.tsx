@@ -30,6 +30,7 @@ const GROUPS: FaqGroup[] = [
       { q: "How do I book?", a: `Call or WhatsApp ${PHONE_DISPLAY}, or book online and choose a time.` },
       { q: "What should I have ready?", a: "Your postcode, the type and brand of the appliance, whether it's freestanding or built in, and what it's doing wrong. The model number helps too. It's usually on a label inside the door or on the back." },
       { q: "How should I get ready for the engineer?", a: "Clear the space around the appliance and empty it if you can. Someone needs to be at home to let the engineer in." },
+      { q: "How do I check my booking?", a: "Use the Track your repair page (fastappliancesrepair.co.uk/track). Enter your job reference and postcode to see your visit time and whether a part is on order." },
       { q: "Can I change or cancel my booking?", a: `Yes. Call ${PHONE_DISPLAY} as soon as you can, and have your job reference ready if you booked online.` },
       { q: "Can a tenant or letting agent book?", a: "Yes. If a landlord or agent is paying, tell us when you book and we'll send them the invoice." },
     ],
@@ -49,7 +50,7 @@ const GROUPS: FaqGroup[] = [
   {
     title: "After the repair",
     faqs: [
-      { q: "What does the 60-day warranty cover?", a: "Any part we fit. If it fails within 60 days, we replace the part free of charge. Labour for the return visit is charged at our usual fixed price. This does not affect your statutory rights." },
+      { q: "What does the 60-day parts warranty cover?", a: "Any part we fit. If it fails within 60 days, we replace the part free of charge. Labour for the return visit is charged at our usual fixed price. This does not affect your statutory rights." },
       { q: "What if a different fault appears?", a: "A new, unrelated fault is a new repair, charged at our usual fixed price." },
       { q: "What if I'm not happy with the repair?", a: `Tell us straight away on ${PHONE_DISPLAY}. We aim to reply the same day and put things right.` },
       { q: "Are you insured?", a: "Yes. We have public liability cover." },
