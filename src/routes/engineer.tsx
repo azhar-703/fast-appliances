@@ -763,7 +763,7 @@ function Report({ kind, active, v, today, reload, box, checks, setCheck }: { kin
     if (finish && !(number("price") >= 0)) return fail("payment", "Enter the price as a number, for example 75.");
     if (finish && paid && !(number("amount") > 0)) return fail("payment", "Enter how much the customer paid, for example 75.");
     const reading = /^([<>]?\d{1,5}(\.\d{1,3})?)?$/;
-    if (finish && !["earth", "insulation", "loop", "touch", "leak", "volts", "amps", "watts"].every((k) => reading.test(text(k)))) return fail("safety", "Enter the test readings as numbers, for example 0.08 or >200.");
+    if (finish && !["earth", "insulation", "loop", "loop2", "touch", "leak", "volts", "amps", "watts"].every((k) => reading.test(text(k)))) return fail("safety", "Enter the test readings as numbers, for example 0.08 or >200.");
     if (finish && result === "Pass" && text("visual") !== "Pass") return fail("safety", "A Pass needs the plug, cable and casing check to pass too.");
     if (finish && result === "Pass" && text("volt") === "Voltage found") return fail("safety", "Voltage was found on the casing, so this can't be a Pass.");
     if (gas && picks.registered !== "Yes") return fail("safety", "Only a Gas Safe registered engineer can finish this job. Call the office.");
@@ -781,7 +781,7 @@ function Report({ kind, active, v, today, reload, box, checks, setCheck }: { kin
       setBusy("Sending report…");
       const report = { ref: v.ref, make: text("make"), model: text("model"), serial: text("serial"), found: text("found"), work: text("work"), parts: text("parts"), tested: text("tested"), recall: text("recall"), drum: text("drum"), regas: text("regas"), refrigerant: text("refrigerant"), grams: text("grams"), extra: text("extra"), inspection: Object.values(checks).some(Boolean) ? { checks: Object.fromEntries(CHECKS.map(([k]) => [k, checks[k] ?? ""])), note: checks.note ?? "" } : undefined, photos: ids, plate: chosen.filter((p) => p.when === "plate").length, before: chosen.filter((p) => p.when === "before").length };
       await send(finish
-        ? { action: "finish", ...report, price: number("price"), amount: paid ? number("amount") : 0, method: paid ? text("method") : "Cash", date: text("date"), electrical: { result, visual: text("visual"), earth: text("earth"), insulation: text("insulation"), fuse: text("fuse"), volt: text("volt"), why: text("why"), cls: text("cls"), socket: text("socket"), loop: text("loop"), touch: text("touch"), leak: text("leak"), volts: text("volts"), amps: text("amps"), watts: text("watts"), tester: text("tester"), cal: text("cal") }, gas: gas ? { licence: text("licence"), flue: text("flue"), air: text("air"), tight: text("tight"), run: text("run"), reading: text("gasreading"), result: text("gasresult"), note: text("gasnote") } : undefined }
+        ? { action: "finish", ...report, price: number("price"), amount: paid ? number("amount") : 0, method: paid ? text("method") : "Cash", date: text("date"), electrical: { result, visual: text("visual"), earth: text("earth"), insulation: text("insulation"), fuse: text("fuse"), volt: text("volt"), why: text("why"), cls: text("cls"), socket: text("socket"), loop: text("loop"), loop2: text("loop2"), touch: text("touch"), leak: text("leak"), volts: text("volts"), amps: text("amps"), watts: text("watts"), tester: text("tester"), cal: text("cal") }, gas: gas ? { licence: text("licence"), flue: text("flue"), air: text("air"), tight: text("tight"), run: text("run"), reading: text("gasreading"), result: text("gasresult"), note: text("gasnote") } : undefined }
         : { action: "part", ...report, part: parts.map((p) => `${Number(p.qty) > 1 ? `${p.qty} x ` : ""}${p.name.trim()}${p.number.trim() ? ` (${p.number.trim()})` : ""}`).join(", ").slice(0, 200), part_due: text("part_due"), special: picks.special === "Yes", quote: parts.map((p) => ({ name: p.name, number: p.number, cost: p.cost.trim() ? Number(p.cost) : null, qty: Number(p.qty) })) });
       clearDrafts(`${v.ref}:`);
       await reload();
@@ -846,13 +846,19 @@ function Report({ kind, active, v, today, reload, box, checks, setCheck }: { kin
             <>
               <Choice {...pick("socket")} legend="1. Socket earth and polarity" options={["OK", "Fault", "Not tested"]} />
               {picks.socket === "Fault" && <p role="alert" className="rounded-lg bg-red-50 p-3 font-semibold text-red-800">Don't carry on. Tell the customer the socket needs an electrician first, then call the office.</p>}
-              <label className={label}>Earth loop at the socket (Ω), if measured<input name="loop" maxLength={10} placeholder="0.45" defaultValue={draft.loop} className={FIELD} /></label>
               <Choice {...pick("cls")} legend="2. Type of appliance" options={["Class I", "Class II"]} />
               <p className="text-sm text-muted-foreground">Class I has an earth. Class II is double insulated and shows a square inside a square.</p>
               <Choice {...pick("visual")} legend="3. Plug, cable and casing" options={["Pass", "Fail"]} />
-              <div className="grid grid-cols-2 gap-3">
+              <div className="space-y-3">
                 {cls !== "Class II" && <label className={label}>4. Earth (Ω)<input name="earth" required={result === "Pass"} maxLength={10} placeholder="0.08" defaultValue={draft.earth} className={FIELD} /></label>}
-                <label className={label}>5. Insulation (MΩ)<input {...typed("insulation")} required={result === "Pass"} maxLength={10} placeholder=">200" className={FIELD} /></label>
+                <fieldset className="space-y-2 rounded-lg border border-border p-3">
+                  <legend className="px-1 font-semibold">5. Insulation and earth loop (ELI)</legend>
+                  <div className="grid grid-cols-3 items-end gap-2">
+                    <label className={label}>Insulation (MΩ)<input {...typed("insulation")} required={result === "Pass"} maxLength={10} placeholder=">200" className={FIELD} /></label>
+                    <label className={label}>ELI 1 (Ω)<input name="loop" maxLength={10} placeholder="0.45" defaultValue={draft.loop} className={FIELD} /></label>
+                    <label className={label}>ELI 2 (Ω)<input name="loop2" maxLength={10} placeholder="0.45" defaultValue={draft.loop2} className={FIELD} /></label>
+                  </div>
+                </fieldset>
               </div>
               <div className="grid grid-cols-2 items-end gap-3">
                 <label className={label}>6. Touch current (mA)<input {...typed("touch")} maxLength={10} placeholder="0.10" className={FIELD} /></label>
