@@ -99,10 +99,11 @@ export async function officeSync(request: Request): Promise<Response> {
   }
 }
 
-// Removes photos an hour old that no waiting report uses: the office has them, or the report was never sent.
+// Removes photos two days old that no waiting report uses. Photos are sent as they are taken, so the
+// ones from before a repair can wait hours for their report.
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 async function clearPhotos(db: any) {
-  const old = await run<{ id: string }[]>(db.from("engineer_photos").select("id").lt("created_at", new Date(Date.now() - 3_600_000).toISOString()));
+  const old = await run<{ id: string }[]>(db.from("engineer_photos").select("id").lt("created_at", new Date(Date.now() - 48 * 3_600_000).toISOString()));
   if (!old.length) return;
   const waiting = await run<{ details: { photos?: string[] } }[]>(db.from("engineer_updates").select("details"));
   const used = new Set(waiting.flatMap((u) => u.details.photos ?? []));
@@ -137,6 +138,15 @@ function tooMany(visitor: string) {
     return false;
   }
   return ++h.n > 20;
+}
+
+// Each reading costs a little, so one engineer gets 60 a day.
+const readings = new Map<string, number>();
+function mayRead(engineer: number) {
+  const key = `${today()}:${engineer}`;
+  if (!readings.has(key)) for (const k of readings.keys()) if (!k.startsWith(today())) readings.delete(k);
+  readings.set(key, (readings.get(key) ?? 0) + 1);
+  return readings.get(key)! <= 60;
 }
 
 const cookie = (value: string, maxAge: number) => `${COOKIE}=${value}; Path=/api/engineer; Max-Age=${maxAge}; HttpOnly; Secure; SameSite=Strict`;
@@ -197,7 +207,7 @@ export async function getDiary(request: Request): Promise<Response> {
   }
 }
 
-const MAX_PHOTOS = 8;
+const MAX_PHOTOS = 14;
 const PHOTO_CHARS = 1_400_000; // about 1 MB: the page shrinks photos well below this
 const words = (max: number) => z.string().trim().max(max).default("");
 // Readings as the tester shows them, for example 0.08 or >200.
@@ -207,12 +217,16 @@ const electrical = z.object({
   visual: z.enum(["", "Pass", "Fail"]).default(""),
   earth: reading, insulation: reading,
   fuse: z.enum(["", "3A", "5A", "13A", "No plug"]).default(""),
+  volt: z.enum(["", "No voltage", "Voltage found", "Not used"]).default(""),
   why: words(300),
-}).refine((e) => (e.result === "Pass" ? e.visual === "Pass" && !!e.insulation : e.result === "Fail" || !!e.why));
+}).refine((e) => (e.result === "Pass" ? e.visual === "Pass" && !!e.insulation && e.volt !== "Voltage found" : e.result === "Fail" || !!e.why));
 const report = {
   model: words(80), serial: words(60), found: words(1000), work: words(2000), parts: words(200),
   tested: z.enum(["", "Yes", "No"]).default(""),
   photos: z.array(z.string().uuid()).max(MAX_PHOTOS).default([]),
+  // The photos come in this order: rating plate, before the work, after the work. These say how many are in the first two.
+  plate: z.number().int().min(0).max(MAX_PHOTOS).default(0),
+  before: z.number().int().min(0).max(MAX_PHOTOS).default(0),
 };
 const amount = z.number().min(0).max(100000);
 const Action = z.discriminatedUnion("action", [
@@ -222,6 +236,7 @@ const Action = z.discriminatedUnion("action", [
   z.object({ action: z.literal("here"), ref }),
   z.object({ action: z.literal("finish"), ref, price: amount, amount, method: z.enum(["Cash", "Card", "Bank transfer"]), date: day, ...report, electrical, work: z.string().trim().min(1).max(2000) }),
   z.object({ action: z.literal("part"), ref, part: z.string().trim().min(1).max(200), part_due: z.union([day, z.literal("")]).default(""), ...report, found: z.string().trim().min(1).max(1000) }),
+  z.object({ action: z.literal("read-plate"), ref, photo: z.string().uuid() }),
   z.object({ action: z.literal("photo"), ref, jpeg: z.string().max(PHOTO_CHARS).regex(/^\/9j\/[A-Za-z0-9+/]+={0,2}$/) }),
 ]);
 
@@ -248,6 +263,13 @@ export async function engineerAction(request: Request): Promise<Response> {
     if ((a.action === "way" || a.action === "here") && mine.visit.visit_date !== today()) return reply(400, { error: "This visit is not today." });
     const sent = await run<{ kind: string }[]>(db.from("engineer_updates").select("kind").eq("ref", a.ref));
     if (sent.some((u) => u.kind !== "way" || a.action === "way")) return reply(409, { error: "You have already sent this. The office has not collected it yet." });
+    if (a.action === "read-plate") {
+      const { plateReaderOn, readRatingPlate } = await import("./rating-plate.server");
+      if (!plateReaderOn() || !mayRead(me.engineer_id)) return reply(200, { ok: true, off: true });
+      const photo = await run<{ jpeg: string } | null>(db.from("engineer_photos").select("jpeg").eq("id", a.photo).eq("ref", a.ref).eq("engineer_id", me.engineer_id).maybeSingle());
+      if (!photo) return reply(404, { error: "That photo is no longer here. Please take it again." });
+      return reply(200, { ok: true, plate: await readRatingPlate(photo.jpeg) });
+    }
     // Arriving replaces an "on the way" the office has not collected. Its new id means the office always sees it.
     if (a.action === "here") {
       await run(db.from("engineer_updates").delete().eq("ref", a.ref).eq("engineer_id", me.engineer_id).eq("kind", "way"));
