@@ -303,7 +303,7 @@ function Steps({ going, arrived }: { going: boolean; arrived: boolean }) {
 }
 
 type Tab = "finish" | "part" | "away" | "cannot" | "newdate" | "note";
-const TABS: [Tab, string][] = [["finish", "Repair"], ["part", "Needs parts"], ["away", "Not at home"], ["cannot", "Can't repair"], ["newdate", "New date"], ["note", "Add a note"]];
+const TABS: [Tab, string][] = [["finish", "Repaired"], ["part", "Needs parts"], ["away", "Customer not at home"], ["cannot", "Can't repair"], ["newdate", "Change the date"], ["note", "Add a note"]];
 const SENT_AS = { away: "Not at home report sent", cannot: "Can't repair report sent", newdate: "New date sent to the office" };
 const CHECKS = Object.entries(INSPECTION);
 
@@ -363,7 +363,7 @@ function Card({ v, engineer, today, reload, next = false }: { v: Visit; engineer
     return (
       <button type="button" aria-expanded={false} onClick={() => setUnfolded(true)} className="flex w-full items-center gap-4 rounded-xl border border-border bg-white p-4 text-left">
         <span className="shrink-0 text-xl font-bold">{v.visit_time || "No time"}</span>
-        <span className="min-w-0 flex-1"><span className="block truncate font-bold">{v.name || "No name"}</span><span className="block truncate text-muted-foreground">{[v.appliance, v.postcode].filter(Boolean).join(", ")}</span></span>
+        <span className="min-w-0 flex-1"><span className="block truncate font-bold">{v.name || "No name"}</span><span className="block truncate text-muted-foreground">{[v.appliance, v.fault].filter(Boolean).join(": ")}</span><span className="block truncate text-sm text-muted-foreground">{[v.postcode, v.ref].filter(Boolean).join(", ")}</span></span>
         <ChevronDown aria-hidden className="h-5 w-5 shrink-0" />
       </button>
     );
@@ -378,16 +378,18 @@ function Card({ v, engineer, today, reload, next = false }: { v: Visit; engineer
           </div>
           <span className={`shrink-0 rounded-lg px-3 py-1.5 font-bold ${(v.balance ?? 0) > 0 ? "bg-primary text-white" : "bg-secondary"}`}>{owed(v)}</span>
         </div>
-        {v.visit_time && <p className="mt-1 text-muted-foreground">Customer told {arrivalWindow(v.visit_time).replace("between ", "").replace(" and ", " to ")}</p>}
-        {v.client && (
-          <p className="mt-4 inline-flex max-w-full items-center gap-2 rounded-lg border border-border bg-secondary px-3 py-1.5 font-semibold [overflow-wrap:anywhere]">
-            {v.client.toLowerCase() === "private" ? <House aria-hidden className="h-4 w-4 shrink-0" /> : <Building2 aria-hidden className="h-4 w-4 shrink-0" />}
-            {v.client.toLowerCase() === "private" ? "Private job" : `Job for ${v.client}`}
-          </p>
-        )}
+        <p className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-muted-foreground">
+          {v.visit_time && <span>Customer told {arrivalWindow(v.visit_time).replace("between ", "").replace(" and ", " to ")}</span>}
+          {v.client && (
+            <span className="inline-flex max-w-full items-center gap-1.5 font-semibold text-foreground [overflow-wrap:anywhere]">
+              {v.client.toLowerCase() === "private" ? <House aria-hidden className="h-4 w-4 shrink-0" /> : <Building2 aria-hidden className="h-4 w-4 shrink-0" />}
+              {v.client.toLowerCase() === "private" ? "Private job" : `Job for ${v.client}`}
+            </span>
+          )}
+        </p>
         <h3 className="mt-3 text-lg font-bold">{v.name || "No name"}</h3>
         <p className="[overflow-wrap:anywhere]">{place || "Ask the office for the address"}</p>
-        <div className="mt-4 flex gap-2">
+        <div className="mt-3 flex gap-2">
           {place && <a className={`${BTN} flex-1`} target="_blank" rel="noopener noreferrer" href={`https://www.google.com/maps/dir/?api=1&travelmode=driving&dir_action=navigate&destination=${encodeURIComponent(place)}`}><Navigation aria-hidden className="h-5 w-5" />Navigate</a>}
           {v.phone && <a className={`${BTN} flex-1`} href={`tel:${v.phone.replace(/\s/g, "")}`}><Phone aria-hidden className="h-5 w-5" />Call</a>}
         </div>
@@ -403,24 +405,28 @@ function Card({ v, engineer, today, reload, next = false }: { v: Visit; engineer
         )}
         </div>
         {v.visit_date === today && <Steps going={going} arrived={arrived} />}
-        <dl className="mt-4 space-y-2.5 border-t border-border pt-4">
+        <dl className="mt-3 space-y-2 border-t border-border pt-3">
           {row("Appliance", [v.appliance, v.model].filter(Boolean).join(", "))}
           {row("Fault", v.fault)}
           {v.part && <div className="flex gap-3 rounded-lg bg-secondary p-3"><Package aria-hidden className="mt-0.5 h-5 w-5 shrink-0" /><div><dt className="text-sm text-muted-foreground">Bring this part</dt><dd className="font-semibold">{v.part}{!v.part_here && <span className="block font-normal">Not marked as arrived. Check with the office.</span>}</dd></div></div>}
           {row("Notes", v.notes)}
+        </dl>
+        <details className="mt-2">
+          <summary className="flex min-h-11 cursor-pointer items-center font-semibold underline underline-offset-4">{v.contacts?.length ? `Job number and contact notes (${v.contacts.length})` : "Job number and phone"}</summary>
+        <dl className="space-y-2">
           {!!v.contacts?.length && row("Contact with the customer", v.contacts.slice(-3).map((c) => `${new Date(c.at).toLocaleString("en-GB", { weekday: "short", hour: "2-digit", minute: "2-digit", timeZone: "Europe/London" })}, ${c.text}`).join("\n"))}
           {row("Job number and phone", [v.ref, v.phone].filter(Boolean).join(", "))}
         </dl>
+        </details>
       </div>
       <div className="border-t border-border bg-secondary/60 p-3">
-        {!tab && <button type="button" className={`${BTN} w-full`} onClick={() => setOpen("finish")}>Open the job sheet</button>}
-        {tab && (
-          <div role="group" aria-label="How did the visit go?" className="mb-3 grid grid-cols-3 gap-1 rounded-xl border border-border bg-white p-1">
-            {TABS.map(([kind, name]) => (
-              <button key={kind} type="button" aria-pressed={tab === kind} className={`min-h-12 rounded-lg px-1 text-sm font-semibold leading-tight ${tab === kind ? "bg-primary text-white" : ""}`} onClick={() => setOpen(kind)}>{name}</button>
-            ))}
-          </div>
-        )}
+        <label className={`flex items-center gap-3 font-bold ${tab ? "mb-3" : ""}`}>
+          <span className="shrink-0">Update job</span>
+          <select value={tab ?? ""} onChange={(e) => setOpen((e.target.value || null) as Tab | null)} className="min-h-12 min-w-0 flex-1 rounded-lg border border-input bg-white px-3 text-base font-semibold">
+            {!tab && <option value="">Choose what happened</option>}
+            {TABS.map(([kind, name]) => <option key={kind} value={kind}>{name}</option>)}
+          </select>
+        </label>
         {/* Every form stays on the page while hidden, so switching between them never loses what was typed. */}
         {(["finish", "part"] as const).map((kind) => <div key={kind} hidden={tab !== kind}><Report kind={kind} active={tab === kind} v={v} today={today} reload={reload} box={box} checks={checks} setCheck={setCheck} /></div>)}
         <div hidden={tab !== "away"}><Away v={v} engineer={engineer} reload={reload} box={box} /></div>
@@ -432,19 +438,20 @@ function Card({ v, engineer, today, reload, next = false }: { v: Visit; engineer
   );
 }
 
+const BAD = ["Fail", "Voltage found", "Problem", "Fault", "At Risk", "Immediately Dangerous"];
+const GOOD = ["Pass", "No voltage", "OK", "Safe"];
+// One question on one line: the words on the left and a drop-down box on the right.
 function Choice({ name, legend, options, value, onChange, plain = false }: { plain?: boolean; name: string; legend: string; options: string[]; value: string; onChange: (v: string) => void }) {
+  const bad = BAD.includes(value) || (!plain && value === "No");
+  const good = GOOD.includes(value) || (!plain && value === "Yes");
   return (
-    <fieldset>
-      <legend className="font-medium">{legend}</legend>
-      <div className="mt-1 flex gap-2">
-        {options.map((o) => (
-          <label key={o} className={`flex min-h-12 flex-1 cursor-pointer items-center justify-center rounded-lg border px-1 text-center font-semibold leading-tight focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-ring ${value !== o ? "border-input bg-white" : plain ? "border-primary bg-primary text-white" : ["Fail", "No", "Voltage found", "Problem", "Fault", "At Risk", "Immediately Dangerous"].includes(o) ? "border-destructive bg-destructive text-white" : ["Pass", "Yes", "No voltage", "OK", "Safe"].includes(o) ? "border-green-700 bg-green-700 text-white" : "border-primary bg-primary text-white"}`}>
-            <input type="radio" name={name} value={o} required checked={value === o} onChange={() => onChange(o)} className="sr-only" />
-            {o}
-          </label>
-        ))}
-      </div>
-    </fieldset>
+    <label className="flex items-center justify-between gap-3 font-medium leading-snug">
+      <span className="min-w-0 flex-1">{legend}</span>
+      <select name={name} required value={value} onChange={(e) => onChange(e.target.value)} className={`min-h-12 w-36 shrink-0 rounded-lg border bg-white px-2 text-base font-semibold ${bad ? "border-destructive text-destructive" : good ? "border-green-700 text-green-800" : "border-input"}`}>
+        <option value="">Choose</option>
+        {options.map((o) => <option key={o}>{o}</option>)}
+      </select>
+    </label>
   );
 }
 
@@ -764,9 +771,9 @@ function Report({ kind, active, v, today, reload, box, checks, setCheck }: { kin
             <Advice writing={writing} field="note" use={(text) => setCheck("note", text)} />
           </Step>
           <Step id="repair" n={4} title="Fault and repair" open={step === "repair"} done={finished.includes("repair")} onOpen={() => setStep(step === "repair" ? "" : "repair")} next={() => void reads(false).then((ok) => ok && show("safety"))} busy={writing.checking}>
-        <label className={label}>Fault found<textarea name="found" rows={3} required maxLength={1000} defaultValue={draft.found} onChange={() => writing.clear("found")} className={FIELD} /></label>
+        <label className={label}>Fault found<textarea name="found" rows={2} required maxLength={1000} defaultValue={draft.found} onChange={() => writing.clear("found")} className={FIELD} /></label>
         <Advice writing={writing} field="found" use={rewrite("found")} />
-        <label className={label}>{finish ? "Work done" : "Work done so far"}<textarea name="work" rows={3} required={finish} maxLength={2000} defaultValue={draft.work} onChange={() => writing.clear("work")} className={FIELD} /></label>
+        <label className={label}>{finish ? "Work done" : "Work done so far"}<textarea name="work" rows={2} required={finish} maxLength={2000} defaultValue={draft.work} onChange={() => writing.clear("work")} className={FIELD} /></label>
         <Advice writing={writing} field="work" use={rewrite("work")} />
         {finish && <label className={label}>Parts fitted<input name="parts" required placeholder="Write None if no parts" maxLength={200} defaultValue={draft.parts ?? v.part} className={FIELD} /></label>}
         {hasDrum && <Choice {...pick("drum")} legend="Drum changed?" options={["Yes", "No"]} plain />}
@@ -779,7 +786,7 @@ function Report({ kind, active, v, today, reload, box, checks, setCheck }: { kin
           </>
         )}
         {finish && <Choice {...pick("tested")} legend="Tested and working" options={["Yes", "No"]} />}
-        {finish && <Choice {...pick("recall")} legend="Recall? The same fault came back after our repair" options={["Yes", "No"]} plain />}
+        {finish && <Choice {...pick("recall")} legend="Recall? Same fault came back" options={["Yes", "No"]} plain />}
             <label className={label}>Extra information, only the office sees this<textarea name="extra" rows={2} maxLength={1000} placeholder="Parking, access, advice, anything to remember" defaultValue={draft.extra} onChange={() => writing.clear("extra")} className={FIELD} /></label>
         <Advice writing={writing} field="extra" use={rewrite("extra")} />
           </Step>
@@ -834,7 +841,7 @@ function Report({ kind, active, v, today, reload, box, checks, setCheck }: { kin
                   <Choice {...pick("flue")} legend="Flue working" options={["OK", "Problem", "N/A"]} />
                   <Choice {...pick("air")} legend="Air supply and ventilation" options={["OK", "Problem"]} />
                   <label className={label}>Operating pressure, heat input or combustion reading<input name="gasreading" required maxLength={100} placeholder="For example 20 mbar" defaultValue={draft.gasreading} className={FIELD} /></label>
-                  <Choice {...pick("run")} legend="Safe operation: flames, controls and flame safety device" options={["OK", "Problem"]} />
+                  <Choice {...pick("run")} legend="Flames, controls and flame safety device" options={["OK", "Problem"]} />
                   <Choice {...pick("gasresult")} legend="Gas result" options={["Safe", "At Risk", "Immediately Dangerous"]} />
                   {picks.gasresult && picks.gasresult !== "Safe" && <p role="alert" className="rounded-lg bg-red-50 p-3 font-semibold text-red-800">Follow the unsafe situations procedure. Tell the customer not to use it, label it, and call the office before you leave.</p>}
                   <label className={label}>Gas notes<textarea name="gasnote" rows={2} required={!!picks.gasresult && picks.gasresult !== "Safe"} maxLength={500} defaultValue={draft.gasnote} className={FIELD} /></label>
@@ -875,9 +882,9 @@ function Report({ kind, active, v, today, reload, box, checks, setCheck }: { kin
           <Choice {...pick("special")} legend="Special order, can't be returned?" options={["Yes", "No"]} plain />
           </Step>
           <Step id="repair" n={2} title="What you found" open={step === "repair"} done={finished.includes("repair")} onOpen={() => setStep(step === "repair" ? "" : "repair")} next={() => void reads(false).then((ok) => ok && show("plate"))} busy={writing.checking}>
-        <label className={label}>Fault found<textarea name="found" rows={3} required maxLength={1000} defaultValue={draft.found} onChange={() => writing.clear("found")} className={FIELD} /></label>
+        <label className={label}>Fault found<textarea name="found" rows={2} required maxLength={1000} defaultValue={draft.found} onChange={() => writing.clear("found")} className={FIELD} /></label>
         <Advice writing={writing} field="found" use={rewrite("found")} />
-        <label className={label}>{finish ? "Work done" : "Work done so far"}<textarea name="work" rows={3} required={finish} maxLength={2000} defaultValue={draft.work} onChange={() => writing.clear("work")} className={FIELD} /></label>
+        <label className={label}>{finish ? "Work done" : "Work done so far"}<textarea name="work" rows={2} required={finish} maxLength={2000} defaultValue={draft.work} onChange={() => writing.clear("work")} className={FIELD} /></label>
         <Advice writing={writing} field="work" use={rewrite("work")} />
         {finish && <label className={label}>Parts fitted<input name="parts" required placeholder="Write None if no parts" maxLength={200} defaultValue={draft.parts ?? v.part} className={FIELD} /></label>}
         {hasDrum && <Choice {...pick("drum")} legend="Drum changed?" options={["Yes", "No"]} plain />}
@@ -890,7 +897,7 @@ function Report({ kind, active, v, today, reload, box, checks, setCheck }: { kin
           </>
         )}
         {finish && <Choice {...pick("tested")} legend="Tested and working" options={["Yes", "No"]} />}
-        {finish && <Choice {...pick("recall")} legend="Recall? The same fault came back after our repair" options={["Yes", "No"]} plain />}
+        {finish && <Choice {...pick("recall")} legend="Recall? Same fault came back" options={["Yes", "No"]} plain />}
             <label className={label}>Extra information, only the office sees this<textarea name="extra" rows={2} maxLength={1000} placeholder="Parking, access, advice, anything to remember" defaultValue={draft.extra} onChange={() => writing.clear("extra")} className={FIELD} /></label>
         <Advice writing={writing} field="extra" use={rewrite("extra")} />
           </Step>
@@ -1038,7 +1045,7 @@ function Cannot({ active, v, reload, box }: { active: boolean; v: Visit; reload:
     <form method="post" onSubmit={submit} className="space-y-2">
       <section className={BLOCK}>
         <Pick label="Why can't it be repaired?" value={f.values.reason ?? ""} options={CANNOT} onChange={(x) => f.set("reason", x)} />
-        <label className="block font-bold">What you found<textarea rows={3} maxLength={1000} value={f.values.detail ?? ""} onChange={(e) => { f.set("detail", e.target.value); writing.clear("detail"); }} className={`${FIELD} font-normal`} /></label>
+        <label className="block font-bold">What you found<textarea rows={2} maxLength={1000} value={f.values.detail ?? ""} onChange={(e) => { f.set("detail", e.target.value); writing.clear("detail"); }} className={`${FIELD} font-normal`} /></label>
         <Advice writing={writing} field="detail" use={(text) => f.set("detail", text)} />
       </section>
       {active && <section className={BLOCK}><h4 className="font-bold">Rating plate</h4><PhotoBox when="plate" title="Rating plate" box={box} /></section>}
