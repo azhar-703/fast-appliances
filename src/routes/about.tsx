@@ -122,7 +122,7 @@ function AboutPage() {
             </figure>
           ))}
         </div>
-        <a href="/#reviews" className="mt-6 inline-block font-bold underline underline-offset-4">Read more reviews</a>
+        <p className="mt-6 flex flex-wrap gap-x-6 gap-y-2"><a href="/#reviews" className="font-bold underline underline-offset-4">Read more reviews</a><a href="/review" className="font-bold underline underline-offset-4">Leave a review</a></p>
       </section>
 
       <section className="mt-14 lg:mt-16">

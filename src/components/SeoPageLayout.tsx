@@ -237,7 +237,7 @@ const FOOTER_COLUMNS: { title: string; links: FooterLink[] }[] = [
       { href: "https://g.page/r/CUUe1SDtnxxYEAE", label: "Google" },
       { href: "https://www.facebook.com/profile.php?id=61598084720707", label: "Facebook" },
       { href: "https://www.instagram.com/fastappliancesrepair4u/", label: "Instagram" },
-      { href: "https://g.page/r/CUUe1SDtnxxYEAE/review", label: "Leave us a review" },
+      { href: "/review", label: "Leave us a review" },
     ],
   },
 ];

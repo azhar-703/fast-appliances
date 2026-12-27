@@ -133,6 +133,7 @@ function TrackPage() {
               <p className="text-muted-foreground">Job {job.ref}{job.appliance ? `, ${job.appliance.toLowerCase()}` : ""}</p>
               <h2 className="display mt-2 text-3xl sm:text-4xl">{info.title}</h2>
               <p className="mt-3 text-lg leading-relaxed">{info.text}</p>
+              {job.stage === "finished" && <a href="/review" className="mt-6 inline-flex rounded-lg bg-accent px-6 py-3.5 font-bold text-accent-foreground hover:bg-accent-hover">Leave a review</a>}
               {progress.at >= 0 && (
                 <ol className="mt-8 space-y-4">
                   {progress.list.map((s, i) => (

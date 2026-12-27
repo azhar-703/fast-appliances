@@ -407,6 +407,8 @@ function Index() {
         <div className="mx-auto max-w-6xl px-5 sm:px-6">
           <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
             <h2 className="display max-w-2xl text-4xl sm:text-5xl">Rated 4.8 from 294 Google reviews</h2>
+            <div className="flex flex-wrap gap-3">
+            <a href="/review" className="inline-flex items-center rounded-lg bg-accent px-5 py-2.5 text-sm font-bold text-accent-foreground hover:bg-accent-hover">Leave a review</a>
             <a
               href="https://www.google.com/maps/search/?api=1&query=Fast+Appliances+Repair+Services"
               target="_blank"
@@ -415,6 +417,7 @@ function Index() {
             >
               <GoogleG className="h-5 w-5" /> Read all reviews on Google
             </a>
+            </div>
           </div>
           <p className="mt-6 text-sm text-muted-foreground">A few of our Google reviews, copied exactly as they were written, typos and all. You can read every one of them, good and bad, on Google.</p>
           <div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
