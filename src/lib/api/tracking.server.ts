@@ -64,13 +64,21 @@ const Update = z.array(
   }),
 ).min(1).max(200);
 
-// Status changes sent by the office software. TRACK_KEY is set in Hostinger.
-export async function saveUpdates(request: Request): Promise<Response> {
-  const reply = (status: number, body: object) => Response.json(body, { status, headers: { "Cache-Control": "no-store" } });
+const reply = (status: number, body: object) => Response.json(body, { status, headers: { "Cache-Control": "no-store" } });
+
+// Only the office software knows TRACK_KEY, which is set in Hostinger. Anyone else gets the refusal returned here.
+export function fromOffice(request: Request): Response | null {
   const key = process.env.TRACK_KEY?.trim() ?? "";
   if (key.length < 24) return reply(503, { error: "Tracking is not set up on the website yet." });
   const sha = (s: string) => createHash("sha256").update(s).digest();
   if (!timingSafeEqual(sha(request.headers.get("authorization") ?? ""), sha(`Bearer ${key}`))) return reply(401, { error: "Wrong key." });
+  return null;
+}
+
+// Status changes sent by the office software.
+export async function saveUpdates(request: Request): Promise<Response> {
+  const refused = fromOffice(request);
+  if (refused) return refused;
   const text = await request.text();
   if (text.length > 100_000) return reply(413, { error: "Too big." });
   let body: unknown;
