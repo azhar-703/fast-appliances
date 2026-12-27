@@ -240,7 +240,7 @@ const electrical = z.object({
   tester: words(80), cal: z.union([day, z.literal("")]).default(""),
   volt: z.enum(["", "No voltage", "Voltage found", "Not used"]).default(""),
   why: words(300),
-}).refine((e) => (e.result === "Pass" ? e.visual === "Pass" && !!e.insulation && e.volt !== "Voltage found" && !!e.cls && !!e.tester && (e.cls === "Class II" || !!e.earth) : e.result === "Fail" || !!e.why));
+}).refine((e) => (e.result === "Pass" ? e.visual === "Pass" && !!e.insulation && e.volt !== "Voltage found" && !!e.cls && (e.cls === "Class II" || !!e.earth) : e.result === "Fail" || !!e.why));
 const check = z.enum(["", "OK", "Problem", "N/A"]).default("");
 const inspection = z.object({ checks: z.object(Object.fromEntries(Object.keys(INSPECTION).map((k) => [k, check]))), note: words(1000) }).optional();
 // Only for a gas appliance. The checks are the ones regulation 26(9) of the gas safety regulations asks for after work.
