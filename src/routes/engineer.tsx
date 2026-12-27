@@ -672,7 +672,7 @@ function Report({ kind, active, v, today, reload, box, checks, setCheck }: { kin
   const hasDrum = finish && /washing|dryer/i.test(v.appliance);
   const cools = finish && /fridge|freezer|refrigerat|cooler/i.test(v.appliance);
   const gas = finish && picks.usesgas === "Yes";
-  const [readings, setReadings] = useState<Draft>({ insulation: draft.insulation ?? "", touch: draft.touch ?? "", leak: draft.leak ?? "", cal: draft.cal ?? "" });
+  const [readings, setReadings] = useState<Draft>({ insulation: draft.insulation ?? "", touch: draft.touch ?? "", leak: draft.leak ?? "", volts: draft.volts ?? "", amps: draft.amps ?? "", cal: draft.cal ?? "" });
   const typed = (name: string) => ({ name, value: readings[name], onChange: (e: { target: { value: string } }) => setReadings((r) => ({ ...r, [name]: e.target.value })) });
   const value = (name: string) => (readings[name].trim() ? Number(readings[name].replace(/[<>\s]/g, "")) : NaN);
   // The usual limits. Some appliances may differ, so a reading outside them needs a reason and doesn't stop the report.
@@ -682,6 +682,12 @@ function Report({ kind, active, v, today, reload, box, checks, setCheck }: { kin
     value("touch") > 0.5 && "Touch current is usually no more than 0.5 mA.",
     value("leak") > 3.5 && "Protective conductor current is usually no more than 3.5 mA.",
     readings.cal && readings.cal < today && "The tester's calibration date has passed.",
+  ].filter(Boolean) as string[];
+  // Advice about the supply and the fuse. It is about the home or the plug, so it never questions the test result.
+  const rated = parseInt(picks.fuse) || 13;
+  const supply = [
+    (value("volts") < 216 || value("volts") > 253) && "The supply is usually between 216 and 253 volts. Check the reading, and tell the customer if it stays outside that.",
+    picks.fuse !== "No plug" && value("amps") > rated && `That is more than ${/^\d/.test(picks.fuse) ? `the ${rated} A fuse` : "a 13 A plug"} should carry. Check the fuse and the fault.`,
   ].filter(Boolean) as string[];
   const paid = picks.paidnow === "Yes";
   const checked = CHECKS.filter(([k]) => checks[k]).length;
@@ -757,7 +763,7 @@ function Report({ kind, active, v, today, reload, box, checks, setCheck }: { kin
     if (finish && !(number("price") >= 0)) return fail("payment", "Enter the price as a number, for example 75.");
     if (finish && paid && !(number("amount") > 0)) return fail("payment", "Enter how much the customer paid, for example 75.");
     const reading = /^([<>]?\d{1,5}(\.\d{1,3})?)?$/;
-    if (finish && !["earth", "insulation", "loop", "touch", "leak"].every((k) => reading.test(text(k)))) return fail("safety", "Enter the test readings as numbers, for example 0.08 or >200.");
+    if (finish && !["earth", "insulation", "loop", "touch", "leak", "volts", "amps", "watts"].every((k) => reading.test(text(k)))) return fail("safety", "Enter the test readings as numbers, for example 0.08 or >200.");
     if (finish && result === "Pass" && text("visual") !== "Pass") return fail("safety", "A Pass needs the plug, cable and casing check to pass too.");
     if (finish && result === "Pass" && text("volt") === "Voltage found") return fail("safety", "Voltage was found on the casing, so this can't be a Pass.");
     if (gas && picks.registered !== "Yes") return fail("safety", "Only a Gas Safe registered engineer can finish this job. Call the office.");
@@ -775,7 +781,7 @@ function Report({ kind, active, v, today, reload, box, checks, setCheck }: { kin
       setBusy("Sending report…");
       const report = { ref: v.ref, make: text("make"), model: text("model"), serial: text("serial"), found: text("found"), work: text("work"), parts: text("parts"), tested: text("tested"), recall: text("recall"), drum: text("drum"), regas: text("regas"), refrigerant: text("refrigerant"), grams: text("grams"), extra: text("extra"), inspection: Object.values(checks).some(Boolean) ? { checks: Object.fromEntries(CHECKS.map(([k]) => [k, checks[k] ?? ""])), note: checks.note ?? "" } : undefined, photos: ids, plate: chosen.filter((p) => p.when === "plate").length, before: chosen.filter((p) => p.when === "before").length };
       await send(finish
-        ? { action: "finish", ...report, price: number("price"), amount: paid ? number("amount") : 0, method: paid ? text("method") : "Cash", date: text("date"), electrical: { result, visual: text("visual"), earth: text("earth"), insulation: text("insulation"), fuse: text("fuse"), volt: text("volt"), why: text("why"), cls: text("cls"), socket: text("socket"), loop: text("loop"), touch: text("touch"), leak: text("leak"), tester: text("tester"), cal: text("cal") }, gas: gas ? { licence: text("licence"), flue: text("flue"), air: text("air"), tight: text("tight"), run: text("run"), reading: text("gasreading"), result: text("gasresult"), note: text("gasnote") } : undefined }
+        ? { action: "finish", ...report, price: number("price"), amount: paid ? number("amount") : 0, method: paid ? text("method") : "Cash", date: text("date"), electrical: { result, visual: text("visual"), earth: text("earth"), insulation: text("insulation"), fuse: text("fuse"), volt: text("volt"), why: text("why"), cls: text("cls"), socket: text("socket"), loop: text("loop"), touch: text("touch"), leak: text("leak"), volts: text("volts"), amps: text("amps"), watts: text("watts"), tester: text("tester"), cal: text("cal") }, gas: gas ? { licence: text("licence"), flue: text("flue"), air: text("air"), tight: text("tight"), run: text("run"), reading: text("gasreading"), result: text("gasresult"), note: text("gasnote") } : undefined }
         : { action: "part", ...report, part: parts.map((p) => `${Number(p.qty) > 1 ? `${p.qty} x ` : ""}${p.name.trim()}${p.number.trim() ? ` (${p.number.trim()})` : ""}`).join(", ").slice(0, 200), part_due: text("part_due"), special: picks.special === "Yes", quote: parts.map((p) => ({ name: p.name, number: p.number, cost: p.cost.trim() ? Number(p.cost) : null, qty: Number(p.qty) })) });
       clearDrafts(`${v.ref}:`);
       await reload();
@@ -833,10 +839,10 @@ function Report({ kind, active, v, today, reload, box, checks, setCheck }: { kin
           </Step>
           <Step id="safety" n={5} title="Safety tests" note={result && `Electrical: ${result}`} open={step === "safety"} done={finished.includes("safety")} onOpen={() => setStep(step === "safety" ? "" : "safety")} next={() => show("after")}>
             <h5 className="text-lg font-bold">Electrical</h5>
-          <p className="text-sm text-muted-foreground">Choose Pass or Fail to record the readings. Do the tests in the order shown.</p>
+          <p className="text-sm text-muted-foreground">Do the tests in the order shown and write each reading.</p>
           <Choice {...pick("result")} legend="Result" options={["Pass", "Fail", "Not tested"]} />
           {v.appliance.toLowerCase().includes("microwave") && <p className="rounded-lg bg-red-50 p-3 font-semibold text-red-800">Never run a microwave with its cover off. It holds about 4,000 volts inside.</p>}
-          {(result === "Pass" || result === "Fail") && (
+          {result !== "Not tested" && (
             <>
               <Choice {...pick("socket")} legend="1. Socket earth and polarity" options={["OK", "Fault", "Not tested"]} />
               {picks.socket === "Fault" && <p role="alert" className="rounded-lg bg-red-50 p-3 font-semibold text-red-800">Don't carry on. Tell the customer the socket needs an electrician first, then call the office.</p>}
@@ -853,8 +859,18 @@ function Report({ kind, active, v, today, reload, box, checks, setCheck }: { kin
                 {cls !== "Class II" && <label className={label}>Earth leakage (mA)<input {...typed("leak")} maxLength={10} placeholder="0.50" className={FIELD} /></label>}
               </div>
               <p className="text-sm text-muted-foreground">Leave the currents empty if your tester can't measure them.</p>
-              <Choice {...pick("fuse")} legend="7. Plug fuse" options={["3A", "5A", "13A", "No plug"]} />
-              <Choice {...pick("volt")} legend="8. Volt stick on the casing" options={["No voltage", "Voltage found", "Not used"]} />
+              <fieldset className="space-y-2 rounded-lg border border-border p-3">
+                <legend className="px-1 font-semibold">7. Running readings, if measured</legend>
+                <div className="grid grid-cols-3 items-end gap-2">
+                  <label className={label}>Voltage (V)<input {...typed("volts")} inputMode="decimal" maxLength={10} placeholder="235" className={FIELD} /></label>
+                  <label className={label}>Current (A)<input {...typed("amps")} inputMode="decimal" maxLength={10} placeholder="8.5" className={FIELD} /></label>
+                  <label className={label}>Power (W)<input name="watts" inputMode="decimal" maxLength={10} placeholder="2000" defaultValue={draft.watts} className={FIELD} /></label>
+                </div>
+                <p className="text-sm text-muted-foreground">Use a plug-in meter with the covers on, while the appliance is running.</p>
+                {supply.map((x) => <p key={x} role="status" className="font-medium text-accent-ink">{x}</p>)}
+              </fieldset>
+              <Choice {...pick("fuse")} legend="8. Plug fuse" options={["3A", "5A", "13A", "No plug"]} />
+              <Choice {...pick("volt")} legend="9. Volt stick on the casing" options={["No voltage", "Voltage found", "Not used"]} />
               {picks.volt === "Voltage found" && <p role="alert" className="rounded-lg bg-red-50 p-3 font-semibold text-red-800">Stop. Turn it off at the socket or the fuse box, keep everyone away from it, then call the office.</p>}
               <p className="text-sm text-muted-foreground">A volt stick is only a quick check. Before touching any wiring, prove it is dead with a two-pole tester.</p>
               <label className={label}>Tester used, make and serial number<input name="tester" required maxLength={80} defaultValue={draft.tester} className={FIELD} /></label>

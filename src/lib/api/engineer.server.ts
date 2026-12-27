@@ -236,6 +236,7 @@ const electrical = z.object({
   cls: z.enum(["", "Class I", "Class II"]).default(""),
   socket: z.enum(["", "OK", "Fault", "Not tested"]).default(""),
   loop: reading, touch: reading, leak: reading,
+  volts: reading, amps: reading, watts: reading,
   tester: words(80), cal: z.union([day, z.literal("")]).default(""),
   volt: z.enum(["", "No voltage", "Voltage found", "Not used"]).default(""),
   why: words(300),
