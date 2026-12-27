@@ -13,12 +13,15 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as ServiceRouteImport } from './routes/$service'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as ContactRouteImport } from './routes/contact'
+import { Route as EngineerRouteImport } from './routes/engineer'
 import { Route as FaqsRouteImport } from './routes/faqs'
 import { Route as GuaranteeRouteImport } from './routes/guarantee'
 import { Route as PricingRouteImport } from './routes/pricing'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as TrackRouteImport } from './routes/track'
 import { Route as ServiceAreaRouteImport } from './routes/$service_.$area'
+import { Route as ApiEngineerRouteImport } from './routes/api/engineer'
+import { Route as ApiEngineerSyncRouteImport } from './routes/api/engineer-sync'
 import { Route as ApiJobStatusRouteImport } from './routes/api/job-status'
 import { Route as AreasIndexRouteImport } from './routes/areas/index'
 import { Route as AreasAreaRouteImport } from './routes/areas/$area'
@@ -49,6 +52,11 @@ const ContactRoute = ContactRouteImport.update({
   path: '/contact',
   getParentRoute: () => rootRouteImport,
 } as any)
+const EngineerRoute = EngineerRouteImport.update({
+  id: '/engineer',
+  path: '/engineer',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const FaqsRoute = FaqsRouteImport.update({
   id: '/faqs',
   path: '/faqs',
@@ -77,6 +85,16 @@ const TrackRoute = TrackRouteImport.update({
 const ServiceAreaRoute = ServiceAreaRouteImport.update({
   id: '/$service_/$area',
   path: '/$service/$area',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiEngineerRoute = ApiEngineerRouteImport.update({
+  id: '/api/engineer',
+  path: '/api/engineer',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiEngineerSyncRoute = ApiEngineerSyncRouteImport.update({
+  id: '/api/engineer-sync',
+  path: '/api/engineer-sync',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiJobStatusRoute = ApiJobStatusRouteImport.update({
@@ -130,12 +148,15 @@ export interface FileRoutesByFullPath {
   '/$service': typeof ServiceRoute
   '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
+  '/engineer': typeof EngineerRoute
   '/faqs': typeof FaqsRoute
   '/guarantee': typeof GuaranteeRoute
   '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
   '/track': typeof TrackRoute
   '/$service/$area': typeof ServiceAreaRoute
+  '/api/engineer': typeof ApiEngineerRoute
+  '/api/engineer-sync': typeof ApiEngineerSyncRoute
   '/api/job-status': typeof ApiJobStatusRoute
   '/areas/$area': typeof AreasAreaRoute
   '/blog/$post': typeof BlogPostRoute
@@ -151,12 +172,15 @@ export interface FileRoutesByTo {
   '/$service': typeof ServiceRoute
   '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
+  '/engineer': typeof EngineerRoute
   '/faqs': typeof FaqsRoute
   '/guarantee': typeof GuaranteeRoute
   '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
   '/track': typeof TrackRoute
   '/$service/$area': typeof ServiceAreaRoute
+  '/api/engineer': typeof ApiEngineerRoute
+  '/api/engineer-sync': typeof ApiEngineerSyncRoute
   '/api/job-status': typeof ApiJobStatusRoute
   '/areas/$area': typeof AreasAreaRoute
   '/blog/$post': typeof BlogPostRoute
@@ -173,12 +197,15 @@ export interface FileRoutesById {
   '/$service': typeof ServiceRoute
   '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
+  '/engineer': typeof EngineerRoute
   '/faqs': typeof FaqsRoute
   '/guarantee': typeof GuaranteeRoute
   '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
   '/track': typeof TrackRoute
   '/$service_/$area': typeof ServiceAreaRoute
+  '/api/engineer': typeof ApiEngineerRoute
+  '/api/engineer-sync': typeof ApiEngineerSyncRoute
   '/api/job-status': typeof ApiJobStatusRoute
   '/areas/$area': typeof AreasAreaRoute
   '/blog/$post': typeof BlogPostRoute
@@ -196,12 +223,15 @@ export interface FileRouteTypes {
     | '/$service'
     | '/about'
     | '/contact'
+    | '/engineer'
     | '/faqs'
     | '/guarantee'
     | '/pricing'
     | '/privacy'
     | '/track'
     | '/$service/$area'
+    | '/api/engineer'
+    | '/api/engineer-sync'
     | '/api/job-status'
     | '/areas/$area'
     | '/blog/$post'
@@ -217,12 +247,15 @@ export interface FileRouteTypes {
     | '/$service'
     | '/about'
     | '/contact'
+    | '/engineer'
     | '/faqs'
     | '/guarantee'
     | '/pricing'
     | '/privacy'
     | '/track'
     | '/$service/$area'
+    | '/api/engineer'
+    | '/api/engineer-sync'
     | '/api/job-status'
     | '/areas/$area'
     | '/blog/$post'
@@ -238,12 +271,15 @@ export interface FileRouteTypes {
     | '/$service'
     | '/about'
     | '/contact'
+    | '/engineer'
     | '/faqs'
     | '/guarantee'
     | '/pricing'
     | '/privacy'
     | '/track'
     | '/$service_/$area'
+    | '/api/engineer'
+    | '/api/engineer-sync'
     | '/api/job-status'
     | '/areas/$area'
     | '/blog/$post'
@@ -260,12 +296,15 @@ export interface RootRouteChildren {
   ServiceRoute: typeof ServiceRoute
   AboutRoute: typeof AboutRoute
   ContactRoute: typeof ContactRoute
+  EngineerRoute: typeof EngineerRoute
   FaqsRoute: typeof FaqsRoute
   GuaranteeRoute: typeof GuaranteeRoute
   PricingRoute: typeof PricingRoute
   PrivacyRoute: typeof PrivacyRoute
   TrackRoute: typeof TrackRoute
   ServiceAreaRoute: typeof ServiceAreaRoute
+  ApiEngineerRoute: typeof ApiEngineerRoute
+  ApiEngineerSyncRoute: typeof ApiEngineerSyncRoute
   ApiJobStatusRoute: typeof ApiJobStatusRoute
   AreasAreaRoute: typeof AreasAreaRoute
   BlogPostRoute: typeof BlogPostRoute
@@ -305,6 +344,13 @@ declare module '@tanstack/react-router' {
       path: '/contact'
       fullPath: '/contact'
       preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/engineer': {
+      id: '/engineer'
+      path: '/engineer'
+      fullPath: '/engineer'
+      preLoaderRoute: typeof EngineerRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/faqs': {
@@ -347,6 +393,20 @@ declare module '@tanstack/react-router' {
       path: '/$service/$area'
       fullPath: '/$service/$area'
       preLoaderRoute: typeof ServiceAreaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/engineer': {
+      id: '/api/engineer'
+      path: '/api/engineer'
+      fullPath: '/api/engineer'
+      preLoaderRoute: typeof ApiEngineerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/engineer-sync': {
+      id: '/api/engineer-sync'
+      path: '/api/engineer-sync'
+      fullPath: '/api/engineer-sync'
+      preLoaderRoute: typeof ApiEngineerSyncRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/job-status': {
@@ -420,12 +480,15 @@ const rootRouteChildren: RootRouteChildren = {
   ServiceRoute: ServiceRoute,
   AboutRoute: AboutRoute,
   ContactRoute: ContactRoute,
+  EngineerRoute: EngineerRoute,
   FaqsRoute: FaqsRoute,
   GuaranteeRoute: GuaranteeRoute,
   PricingRoute: PricingRoute,
   PrivacyRoute: PrivacyRoute,
   TrackRoute: TrackRoute,
   ServiceAreaRoute: ServiceAreaRoute,
+  ApiEngineerRoute: ApiEngineerRoute,
+  ApiEngineerSyncRoute: ApiEngineerSyncRoute,
   ApiJobStatusRoute: ApiJobStatusRoute,
   AreasAreaRoute: AreasAreaRoute,
   BlogPostRoute: BlogPostRoute,

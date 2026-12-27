@@ -48,11 +48,14 @@ export function resetConsent() {
   location.reload();
 }
 
+// The engineer diary shows customers' details, so nothing there is ever counted or sent to Google.
+const isPrivate = () => location.pathname.startsWith("/engineer");
+
 let loaded = false;
 
 // Records an event only if the visitor accepted analytics. Never pass customer details.
 export function trackEvent(name: string, params: Record<string, string> = {}) {
-  if (!loaded) return;
+  if (!loaded || isPrivate()) return;
   window.gtag("event", name, { ...params, page_path: location.pathname });
 }
 
@@ -75,6 +78,7 @@ function loadGa() {
   document.addEventListener(
     "click",
     (e) => {
+      if (isPrivate()) return;
       const a = (e.target as HTMLElement | null)?.closest?.("a");
       const href = a?.getAttribute("href") ?? "";
       if (href.startsWith("tel:")) window.gtag("event", "click_call", { link_url: href, page_path: location.pathname });
@@ -91,7 +95,7 @@ export function Analytics() {
   const [ask, setAsk] = useState(false);
 
   useEffect(() => {
-    if (!GA_MEASUREMENT_ID) return;
+    if (!GA_MEASUREMENT_ID || isPrivate()) return;
     const c = readConsent();
     if (c === "granted") loadGa();
     else if (c !== "denied") setAsk(true);
