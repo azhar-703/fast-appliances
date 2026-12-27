@@ -672,14 +672,13 @@ function Report({ kind, active, v, today, reload, box, checks, setCheck }: { kin
   const hasDrum = finish && /washing|dryer/i.test(v.appliance);
   const cools = finish && /fridge|freezer|refrigerat|cooler/i.test(v.appliance);
   const gas = finish && picks.usesgas === "Yes";
-  const [readings, setReadings] = useState<Draft>({ insulation: draft.insulation ?? "", touch: draft.touch ?? "", leak: draft.leak ?? "", volts: draft.volts ?? "", amps: draft.amps ?? "", cal: draft.cal ?? "" });
+  const [readings, setReadings] = useState<Draft>({ insulation: draft.insulation ?? "", leak: draft.leak ?? "", volts: draft.volts ?? "", amps: draft.amps ?? "", cal: draft.cal ?? "" });
   const typed = (name: string) => ({ name, value: readings[name], onChange: (e: { target: { value: string } }) => setReadings((r) => ({ ...r, [name]: e.target.value })) });
   const value = (name: string) => (readings[name].trim() ? Number(readings[name].replace(/[<>\s]/g, "")) : NaN);
   // The usual limits. Some appliances may differ, so a reading outside them needs a reason and doesn't stop the report.
   const least = cls === "Class II" ? 2 : 1;
   const odd = [
     value("insulation") < least && `Insulation is usually at least ${least} MΩ for ${cls || "Class I"}. Heating appliances can read lower.`,
-    value("touch") > 0.5 && "Touch current is usually no more than 0.5 mA.",
     value("leak") > 3.5 && "Protective conductor current is usually no more than 3.5 mA.",
     readings.cal && readings.cal < today && "The tester's calibration date has passed.",
   ].filter(Boolean) as string[];
@@ -763,7 +762,7 @@ function Report({ kind, active, v, today, reload, box, checks, setCheck }: { kin
     if (finish && !(number("price") >= 0)) return fail("payment", "Enter the price as a number, for example 75.");
     if (finish && paid && !(number("amount") > 0)) return fail("payment", "Enter how much the customer paid, for example 75.");
     const reading = /^([<>]?\d{1,5}(\.\d{1,3})?)?$/;
-    if (finish && !["earth", "insulation", "loop", "loop2", "touch", "leak", "volts", "amps", "watts"].every((k) => reading.test(text(k)))) return fail("safety", "Enter the test readings as numbers, for example 0.08 or >200.");
+    if (finish && !["earth", "insulation", "loop", "loop2", "leak", "volts", "amps", "watts"].every((k) => reading.test(text(k)))) return fail("safety", "Enter the test readings as numbers, for example 0.08 or >200.");
     if (finish && result === "Pass" && text("visual") !== "Pass") return fail("safety", "A Pass needs the plug, cable and casing check to pass too.");
     if (finish && result === "Pass" && text("volt") === "Voltage found") return fail("safety", "Voltage was found on the casing, so this can't be a Pass.");
     if (gas && picks.registered !== "Yes") return fail("safety", "Only a Gas Safe registered engineer can finish this job. Call the office.");
@@ -781,7 +780,7 @@ function Report({ kind, active, v, today, reload, box, checks, setCheck }: { kin
       setBusy("Sending report…");
       const report = { ref: v.ref, make: text("make"), model: text("model"), serial: text("serial"), found: text("found"), work: text("work"), parts: text("parts"), tested: text("tested"), recall: text("recall"), drum: text("drum"), regas: text("regas"), refrigerant: text("refrigerant"), grams: text("grams"), extra: text("extra"), inspection: Object.values(checks).some(Boolean) ? { checks: Object.fromEntries(CHECKS.map(([k]) => [k, checks[k] ?? ""])), note: checks.note ?? "" } : undefined, photos: ids, plate: chosen.filter((p) => p.when === "plate").length, before: chosen.filter((p) => p.when === "before").length };
       await send(finish
-        ? { action: "finish", ...report, price: number("price"), amount: paid ? number("amount") : 0, method: paid ? text("method") : "Cash", date: text("date"), electrical: { result, visual: text("visual"), earth: text("earth"), insulation: text("insulation"), fuse: text("fuse"), volt: text("volt"), why: text("why"), cls: text("cls"), socket: text("socket"), loop: text("loop"), loop2: text("loop2"), touch: text("touch"), leak: text("leak"), volts: text("volts"), amps: text("amps"), watts: text("watts"), tester: text("tester"), cal: text("cal") }, gas: gas ? { licence: text("licence"), flue: text("flue"), air: text("air"), tight: text("tight"), run: text("run"), reading: text("gasreading"), result: text("gasresult"), note: text("gasnote") } : undefined }
+        ? { action: "finish", ...report, price: number("price"), amount: paid ? number("amount") : 0, method: paid ? text("method") : "Cash", date: text("date"), electrical: { result, visual: text("visual"), earth: text("earth"), insulation: text("insulation"), fuse: text("fuse"), volt: text("volt"), why: text("why"), cls: text("cls"), socket: text("socket"), loop: text("loop"), loop2: text("loop2"), leak: text("leak"), volts: text("volts"), amps: text("amps"), watts: text("watts"), tester: text("tester"), cal: text("cal") }, gas: gas ? { licence: text("licence"), flue: text("flue"), air: text("air"), tight: text("tight"), run: text("run"), reading: text("gasreading"), result: text("gasresult"), note: text("gasnote") } : undefined }
         : { action: "part", ...report, part: parts.map((p) => `${Number(p.qty) > 1 ? `${p.qty} x ` : ""}${p.name.trim()}${p.number.trim() ? ` (${p.number.trim()})` : ""}`).join(", ").slice(0, 200), part_due: text("part_due"), special: picks.special === "Yes", quote: parts.map((p) => ({ name: p.name, number: p.number, cost: p.cost.trim() ? Number(p.cost) : null, qty: Number(p.qty) })) });
       clearDrafts(`${v.ref}:`);
       await reload();
@@ -860,11 +859,7 @@ function Report({ kind, active, v, today, reload, box, checks, setCheck }: { kin
                   </div>
                 </fieldset>
               </div>
-              <div className="grid grid-cols-2 items-end gap-3">
-                <label className={label}>6. Touch current (mA)<input {...typed("touch")} maxLength={10} placeholder="0.10" className={FIELD} /></label>
-                {cls !== "Class II" && <label className={label}>Earth leakage (mA)<input {...typed("leak")} maxLength={10} placeholder="0.50" className={FIELD} /></label>}
-              </div>
-              <p className="text-sm text-muted-foreground">Leave the currents empty if your tester can't measure them.</p>
+              {cls !== "Class II" && <label className={label}>6. Earth leakage (mA), if your tester measures it<input {...typed("leak")} maxLength={10} placeholder="0.50" className={FIELD} /></label>}
               <fieldset className="space-y-2 rounded-lg border border-border p-3">
                 <legend className="px-1 font-semibold">7. Running readings, if measured</legend>
                 <div className="grid grid-cols-3 items-end gap-2">
