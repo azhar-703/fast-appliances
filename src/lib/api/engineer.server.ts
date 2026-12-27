@@ -217,11 +217,21 @@ const electrical = z.object({
   visual: z.enum(["", "Pass", "Fail"]).default(""),
   earth: reading, insulation: reading,
   fuse: z.enum(["", "3A", "5A", "13A", "No plug"]).default(""),
+  cls: z.enum(["", "Class I", "Class II"]).default(""),
+  socket: z.enum(["", "OK", "Fault", "Not tested"]).default(""),
+  loop: reading, touch: reading, leak: reading,
+  tester: words(80), cal: z.union([day, z.literal("")]).default(""),
   volt: z.enum(["", "No voltage", "Voltage found", "Not used"]).default(""),
   why: words(300),
-}).refine((e) => (e.result === "Pass" ? e.visual === "Pass" && !!e.insulation && e.volt !== "Voltage found" : e.result === "Fail" || !!e.why));
+}).refine((e) => (e.result === "Pass" ? e.visual === "Pass" && !!e.insulation && e.volt !== "Voltage found" && !!e.cls && !!e.tester && (e.cls === "Class II" || !!e.earth) : e.result === "Fail" || !!e.why));
 const check = z.enum(["", "OK", "Problem", "N/A"]).default("");
 const inspection = z.object({ checks: z.object(Object.fromEntries(Object.keys(INSPECTION).map((k) => [k, check]))), note: words(1000) }).optional();
+// Only for a gas appliance. The checks are the ones regulation 26(9) of the gas safety regulations asks for after work.
+const okay = z.enum(["OK", "Problem"]);
+const gas = z.object({
+  licence: z.string().trim().regex(/^\d{5,8}$/), flue: z.enum(["OK", "Problem", "N/A"]), air: okay, tight: okay, run: okay,
+  reading: z.string().trim().min(1).max(100), result: z.enum(["Safe", "At Risk", "Immediately Dangerous"]), note: words(500),
+}).refine((g) => (g.result === "Safe" ? ![g.flue, g.air, g.tight, g.run].includes("Problem") : !!g.note));
 const report = {
   inspection,
   model: words(80), serial: words(60), found: words(1000), work: words(2000), parts: words(200),
@@ -231,13 +241,22 @@ const report = {
   plate: z.number().int().min(0).max(MAX_PHOTOS).default(0),
   before: z.number().int().min(0).max(MAX_PHOTOS).default(0),
 };
+// A job is finished only when every section is done. The page says the same before it sends.
+function notDone(a: { found: string; model: string; serial: string; parts: string; tested: string; photos: string[]; plate: number; before: number; inspection?: { checks: Record<string, string> } }) {
+  const missing: [string, unknown][] = [
+    ["rating plate picture", a.plate > 0], ["before picture", a.before > 0], ["general inspection", Object.keys(INSPECTION).every((k) => a.inspection?.checks[k])],
+    ["fault found", a.found], ["parts fitted", a.parts], ["tested and working", a.tested], ["make and model", a.model], ["serial number", a.serial],
+    ["after picture", a.photos.length > a.plate + a.before],
+  ];
+  return missing.filter(([, done]) => !done).map(([name]) => name);
+}
 const amount = z.number().min(0).max(100000);
 const Action = z.discriminatedUnion("action", [
   z.object({ action: z.literal("sign-in"), email: z.string().min(1).max(120), password: z.string().min(1).max(200) }),
   z.object({ action: z.literal("sign-out") }),
   z.object({ action: z.literal("way"), ref }),
   z.object({ action: z.literal("here"), ref }),
-  z.object({ action: z.literal("finish"), ref, price: amount, amount, method: z.enum(["Cash", "Card", "Bank transfer"]), date: day, ...report, electrical, work: z.string().trim().min(1).max(2000) }),
+  z.object({ action: z.literal("finish"), ref, price: amount, amount, method: z.enum(["Cash", "Card", "Bank transfer"]), date: day, ...report, electrical, gas: gas.optional(), work: z.string().trim().min(1).max(2000) }),
   z.object({ action: z.literal("part"), ref, part: z.string().trim().min(1).max(200), part_due: z.union([day, z.literal("")]).default(""), ...report, found: z.string().trim().min(1).max(1000) }),
   z.object({ action: z.literal("read-plate"), ref, photo: z.string().uuid() }),
   z.object({ action: z.literal("photo"), ref, jpeg: z.string().max(PHOTO_CHARS).regex(/^\/9j\/[A-Za-z0-9+/]+={0,2}$/) }),
@@ -263,6 +282,10 @@ export async function engineerAction(request: Request): Promise<Response> {
     const mine = await run<{ visit: { visit_date: string } } | null>(db.from("engineer_visits").select("visit").eq("ref", a.ref).eq("engineer_id", me.engineer_id).maybeSingle());
     if (!mine) return reply(404, { error: "This visit is no longer in your diary. Ask the office." });
     if (a.action === "finish" && a.date > today()) return reply(400, { error: "The finish date can't be in the future." });
+    if (a.action === "finish") {
+      const missing = notDone(a);
+      if (missing.length) return reply(422, { error: `Still to complete: ${missing.join(", ")}.` });
+    }
     if ((a.action === "way" || a.action === "here") && mine.visit.visit_date !== today()) return reply(400, { error: "This visit is not today." });
     const sent = await run<{ kind: string }[]>(db.from("engineer_updates").select("kind").eq("ref", a.ref));
     if (sent.some((u) => u.kind !== "way" || a.action === "way")) return reply(409, { error: "You have already sent this. The office has not collected it yet." });

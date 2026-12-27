@@ -258,6 +258,24 @@ function Steps({ going, arrived }: { going: boolean; arrived: boolean }) {
   );
 }
 
+// What must be done before a finished report can be sent.
+function ToFinish({ steps }: { steps: [string, boolean][] }) {
+  const left = steps.filter(([, done]) => !done).length;
+  return (
+    <section className="rounded-xl border border-border bg-white p-4">
+      <h4 className="text-lg font-bold">{left ? `To finish this job, ${left} left` : "Ready for the report"}</h4>
+      <ul className="mt-2 space-y-1.5">
+        {steps.map(([name, done]) => (
+          <li key={name} className={`flex items-center gap-2 ${done ? "text-green-800" : ""}`}>
+            <span className={`grid h-6 w-6 shrink-0 place-items-center rounded-full border ${done ? "border-green-700 bg-green-700 text-white" : "border-input"}`}>{done && <Check aria-label="Done" className="h-4 w-4" />}</span>{name}
+          </li>
+        ))}
+      </ul>
+      <p className="mt-2 text-sm text-muted-foreground">Then press Finished and fill in the whole report.</p>
+    </section>
+  );
+}
+
 type Tab = "inspect" | "finish" | "part";
 const CHECKS = Object.entries(INSPECTION);
 
@@ -273,6 +291,8 @@ function Card({ v, engineer, today, reload, next = false }: { v: Visit; engineer
   const box = usePhotos(v.ref);
   const [checks, setChecks] = useState<Draft>(() => readDraft(`${v.ref}:inspect`));
   const checked = CHECKS.filter(([k]) => checks[k]).length;
+  const has = (when: When) => box.photos.some((p) => p.when === when);
+  const steps: [string, boolean][] = [["Rating plate picture", has("plate")], ["Before picture", has("before")], ["After picture", has("after")], [`General inspection, ${checked} of ${CHECKS.length}`, checked === CHECKS.length]];
   function setCheck(name: string, value: string) {
     const now = { ...checks, [name]: value };
     setChecks(now);
@@ -359,6 +379,8 @@ function Card({ v, engineer, today, reload, next = false }: { v: Visit; engineer
           <div className="mb-3 space-y-3">
             <PhotoBox when="plate" title="Rating plate" help="The label with the model and serial number. Make sure it can be read." box={box} />
             <PhotoBox when="before" title="Before the repair" help={`The appliance and the fault. Up to ${MAX_PHOTOS.before}.`} box={box} />
+            <PhotoBox when="after" title="After the repair" help={`Take this when the work is done: the new part fitted and the appliance working. Up to ${MAX_PHOTOS.after}.`} box={box} />
+            <ToFinish steps={steps} />
           </div>
         )}
         <div className="grid grid-cols-2 gap-2">
@@ -374,19 +396,19 @@ function Card({ v, engineer, today, reload, next = false }: { v: Visit; engineer
           </Part>
         </div>
         {/* Both stay on the page while hidden, so switching between them never loses what was typed. */}
-        {(["finish", "part"] as const).map((kind) => <div key={kind} hidden={open !== kind}><Report kind={kind} v={v} today={today} reload={reload} box={box} checks={checks} /></div>)}
+        {(["finish", "part"] as const).map((kind) => <div key={kind} hidden={open !== kind}><Report kind={kind} v={v} today={today} reload={reload} box={box} checks={checks} steps={steps} /></div>)}
       </div>
     </article>
   );
 }
 
-function Choice({ name, legend, options, value, onChange }: { name: string; legend: string; options: string[]; value: string; onChange: (v: string) => void }) {
+function Choice({ name, legend, options, value, onChange, plain = false }: { plain?: boolean; name: string; legend: string; options: string[]; value: string; onChange: (v: string) => void }) {
   return (
     <fieldset>
       <legend className="font-medium">{legend}</legend>
       <div className="mt-1 flex gap-2">
         {options.map((o) => (
-          <label key={o} className={`flex min-h-12 flex-1 cursor-pointer items-center justify-center rounded-lg border px-1 text-center font-semibold leading-tight focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-ring ${value !== o ? "border-input bg-white" : ["Fail", "No", "Voltage found", "Problem"].includes(o) ? "border-destructive bg-destructive text-white" : ["Pass", "Yes", "No voltage", "OK"].includes(o) ? "border-green-700 bg-green-700 text-white" : "border-primary bg-primary text-white"}`}>
+          <label key={o} className={`flex min-h-12 flex-1 cursor-pointer items-center justify-center rounded-lg border px-1 text-center font-semibold leading-tight focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-ring ${value !== o ? "border-input bg-white" : plain ? "border-primary bg-primary text-white" : ["Fail", "No", "Voltage found", "Problem", "Fault", "At Risk", "Immediately Dangerous"].includes(o) ? "border-destructive bg-destructive text-white" : ["Pass", "Yes", "No voltage", "OK", "Safe"].includes(o) ? "border-green-700 bg-green-700 text-white" : "border-primary bg-primary text-white"}`}>
             <input type="radio" name={name} value={o} required checked={value === o} onChange={() => onChange(o)} className="sr-only" />
             {o}
           </label>
@@ -523,12 +545,12 @@ function PhotoBox({ when, title, help, box, disabled = false }: { when: When; ti
   );
 }
 
-function Report({ kind, v, today, reload, box, checks }: { kind: "finish" | "part"; v: Visit; today: string; reload: () => Promise<void>; box: Photos; checks: Draft }) {
+function Report({ kind, v, today, reload, box, checks, steps }: { kind: "finish" | "part"; v: Visit; today: string; reload: () => Promise<void>; box: Photos; checks: Draft; steps: [string, boolean][] }) {
   const [busy, setBusy] = useState("");
   const [error, setError] = useState("");
   const key = `${v.ref}:${kind}`;
   const [draft] = useState(() => readDraft(key));
-  const [picks, setPicks] = useState<Draft>({ result: draft.result ?? "", visual: draft.visual ?? "", fuse: draft.fuse ?? "", volt: draft.volt ?? "", tested: draft.tested ?? "", method: draft.method ?? "", amount: draft.amount ?? "" });
+  const [picks, setPicks] = useState<Draft>({ result: draft.result ?? "", visual: draft.visual ?? "", fuse: draft.fuse ?? "", volt: draft.volt ?? "", cls: draft.cls ?? "", socket: draft.socket ?? "", usesgas: draft.usesgas ?? "", registered: draft.registered ?? "", flue: draft.flue ?? "", air: draft.air ?? "", tight: draft.tight ?? "", run: draft.run ?? "", gasresult: draft.gasresult ?? "", tested: draft.tested ?? "", method: draft.method ?? "", amount: draft.amount ?? "" });
   const pick = (name: string) => ({ name, value: picks[name], onChange: (x: string) => setPicks((p) => ({ ...p, [name]: x })) });
   const [model, setModel] = useState(draft.model ?? (box.plate.model || v.model));
   const [serial, setSerial] = useState(draft.serial ?? box.plate.serial ?? "");
@@ -540,9 +562,21 @@ function Report({ kind, v, today, reload, box, checks }: { kind: "finish" | "par
     if (plateSerial && (!serial || serial === filled.serial)) setSerial(plateSerial);
     setFilled({ model: plateModel, serial: plateSerial });
   }
-  const { result } = picks;
-  const paid = Number(picks.amount.replace(/[£,\s]/g, "")) > 0;
   const finish = kind === "finish";
+  const { result, cls } = picks;
+  const gas = finish && picks.usesgas === "Yes";
+  const [readings, setReadings] = useState<Draft>({ insulation: draft.insulation ?? "", touch: draft.touch ?? "", leak: draft.leak ?? "", cal: draft.cal ?? "" });
+  const typed = (name: string) => ({ name, value: readings[name], onChange: (e: { target: { value: string } }) => setReadings((r) => ({ ...r, [name]: e.target.value })) });
+  const value = (name: string) => (readings[name].trim() ? Number(readings[name].replace(/[<>\s]/g, "")) : NaN);
+  // The usual limits. Some appliances may differ, so a reading outside them needs a reason and doesn't stop the report.
+  const least = cls === "Class II" ? 2 : 1;
+  const odd = [
+    value("insulation") < least && `Insulation is usually at least ${least} MΩ for ${cls || "Class I"}. Heating appliances can read lower.`,
+    value("touch") > 0.5 && "Touch current is usually no more than 0.5 mA.",
+    value("leak") > 3.5 && "Protective conductor current is usually no more than 3.5 mA.",
+    readings.cal && readings.cal < today && "The tester's calibration date has passed.",
+  ].filter(Boolean) as string[];
+  const paid = Number(picks.amount.replace(/[£,\s]/g, "")) > 0;
 
   async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -551,13 +585,17 @@ function Report({ kind, v, today, reload, box, checks }: { kind: "finish" | "par
     const number = (k: string) => Number(text(k).replace(/[£,\s]/g, ""));
     if (finish && (!text("price") || !(number("price") >= 0) || !(number("amount") >= 0))) return setError("Enter the price and amount as numbers, for example 75.");
     const reading = /^([<>]?\d{1,5}(\.\d{1,3})?)?$/;
-    if (finish && !(reading.test(text("earth")) && reading.test(text("insulation")))) return setError("Enter the test readings as numbers, for example 0.08 or >200.");
+    if (finish && !["earth", "insulation", "loop", "touch", "leak"].every((k) => reading.test(text(k)))) return setError("Enter the test readings as numbers, for example 0.08 or >200.");
     if (finish && result === "Pass" && text("visual") !== "Pass") return setError("A Pass needs the plug, cable and casing check to pass too.");
     if (finish && result === "Pass" && text("volt") === "Voltage found") return setError("Voltage was found on the casing, so this can't be a Pass.");
+    if (gas && picks.registered !== "Yes") return setError("Only a Gas Safe registered engineer can finish this job. Call the office.");
+    if (gas && picks.gasresult === "Safe" && ["flue", "air", "tight", "run"].some((k) => picks[k] === "Problem")) return setError("A gas check has a problem, so the appliance can't be marked Safe.");
+    const missing = steps.filter(([, done]) => !done).map(([name]) => name.toLowerCase());
+    if (finish && missing.length) return setError(`Still to complete: ${missing.join("; ")}.`);
     setError("");
     try {
       // Photos that already arrived keep their id, so only the rest are sent now. They go in order: rating plate, before, after.
-      const chosen = (["plate", "before", ...(finish ? ["after"] : [])] as When[]).flatMap((w) => box.photos.filter((p) => p.when === w));
+      const chosen = (["plate", "before", "after"] as const).flatMap((w) => box.photos.filter((p) => p.when === w));
       const ids: string[] = [];
       for (const [i, photo] of chosen.entries()) {
         if (!photo.id) setBusy(`Sending photo ${i + 1} of ${chosen.length}…`);
@@ -566,7 +604,7 @@ function Report({ kind, v, today, reload, box, checks }: { kind: "finish" | "par
       setBusy("Sending report…");
       const report = { ref: v.ref, model: text("model"), serial: text("serial"), found: text("found"), work: text("work"), parts: text("parts"), tested: text("tested"), inspection: Object.values(checks).some(Boolean) ? { checks: Object.fromEntries(CHECKS.map(([k]) => [k, checks[k] ?? ""])), note: checks.note ?? "" } : undefined, photos: ids, plate: chosen.filter((p) => p.when === "plate").length, before: chosen.filter((p) => p.when === "before").length };
       await send(finish
-        ? { action: "finish", ...report, price: number("price"), amount: number("amount"), method: paid ? text("method") : "Cash", date: text("date"), electrical: { result, visual: text("visual"), earth: text("earth"), insulation: text("insulation"), fuse: text("fuse"), volt: text("volt"), why: text("why") } }
+        ? { action: "finish", ...report, price: number("price"), amount: number("amount"), method: paid ? text("method") : "Cash", date: text("date"), electrical: { result, visual: text("visual"), earth: text("earth"), insulation: text("insulation"), fuse: text("fuse"), volt: text("volt"), why: text("why"), cls: text("cls"), socket: text("socket"), loop: text("loop"), touch: text("touch"), leak: text("leak"), tester: text("tester"), cal: text("cal") }, gas: gas ? { licence: text("licence"), flue: text("flue"), air: text("air"), tight: text("tight"), run: text("run"), reading: text("gasreading"), result: text("gasresult"), note: text("gasnote") } : undefined }
         : { action: "part", ...report, part: text("part"), part_due: text("part_due") });
       clearDrafts(`${v.ref}:`);
       await reload();
@@ -589,37 +627,79 @@ function Report({ kind, v, today, reload, box, checks }: { kind: "finish" | "par
         </Part>
       )}
       <Part title="Repair">
-        <label className={label}>Fault found<textarea name="found" rows={3} required={!finish} maxLength={1000} defaultValue={draft.found} className={FIELD} /></label>
+        <label className={label}>Fault found<textarea name="found" rows={3} required maxLength={1000} defaultValue={draft.found} className={FIELD} /></label>
         <label className={label}>{finish ? "Work done" : "Work done so far"}<textarea name="work" rows={3} required={finish} maxLength={2000} defaultValue={draft.work} className={FIELD} /></label>
-        {finish && <label className={label}>Parts fitted<input name="parts" maxLength={200} defaultValue={draft.parts ?? v.part} className={FIELD} /></label>}
+        {finish && <label className={label}>Parts fitted<input name="parts" required placeholder="Write None if no parts" maxLength={200} defaultValue={draft.parts ?? v.part} className={FIELD} /></label>}
         {finish && <Choice {...pick("tested")} legend="Tested and working" options={["Yes", "No"]} />}
       </Part>
       <Part title="Appliance">
-        <label className={label}>Make and model<input name="model" maxLength={80} value={model} onChange={(e) => setModel(e.target.value)} className={FIELD} /></label>
-        <label className={label}>Serial number<input name="serial" maxLength={60} value={serial} onChange={(e) => setSerial(e.target.value)} className={FIELD} /></label>
+        <label className={label}>Make and model<input name="model" required={finish} maxLength={80} value={model} onChange={(e) => setModel(e.target.value)} className={FIELD} /></label>
+        <label className={label}>Serial number<input name="serial" required={finish} placeholder={finish ? "Write Not readable if worn off" : undefined} maxLength={60} value={serial} onChange={(e) => setSerial(e.target.value)} className={FIELD} /></label>
       </Part>
       {finish && (
         <Part title="Electrical safety test">
+          <p className="text-sm text-muted-foreground">Choose Pass or Fail to record the readings. Do the tests in the order shown.</p>
           <Choice {...pick("result")} legend="Result" options={["Pass", "Fail", "Not tested"]} />
+          {v.appliance.toLowerCase().includes("microwave") && <p className="rounded-lg bg-red-50 p-3 font-semibold text-red-800">Never run a microwave with its cover off. It holds about 4,000 volts inside.</p>}
           {(result === "Pass" || result === "Fail") && (
             <>
-              <Choice {...pick("visual")} legend="Plug, cable and casing" options={["Pass", "Fail"]} />
+              <Choice {...pick("socket")} legend="1. Socket earth and polarity" options={["OK", "Fault", "Not tested"]} />
+              {picks.socket === "Fault" && <p role="alert" className="rounded-lg bg-red-50 p-3 font-semibold text-red-800">Don't carry on. Tell the customer the socket needs an electrician first, then call the office.</p>}
+              <label className={label}>Earth loop at the socket (Ω), if measured<input name="loop" maxLength={10} placeholder="0.45" defaultValue={draft.loop} className={FIELD} /></label>
+              <Choice {...pick("cls")} legend="2. Type of appliance" options={["Class I", "Class II"]} />
+              <p className="text-sm text-muted-foreground">Class I has an earth. Class II is double insulated and shows a square inside a square.</p>
+              <Choice {...pick("visual")} legend="3. Plug, cable and casing" options={["Pass", "Fail"]} />
               <div className="grid grid-cols-2 gap-3">
-                <label className={label}>Earth (Ω)<input name="earth" maxLength={10} placeholder="0.08" defaultValue={draft.earth} className={FIELD} /></label>
-                <label className={label}>Insulation (MΩ)<input name="insulation" required={result === "Pass"} maxLength={10} placeholder=">200" defaultValue={draft.insulation} className={FIELD} /></label>
+                {cls !== "Class II" && <label className={label}>4. Earth (Ω)<input name="earth" required={result === "Pass"} maxLength={10} placeholder="0.08" defaultValue={draft.earth} className={FIELD} /></label>}
+                <label className={label}>5. Insulation (MΩ)<input {...typed("insulation")} required={result === "Pass"} maxLength={10} placeholder=">200" className={FIELD} /></label>
               </div>
-              <p className="text-sm text-muted-foreground">Leave earth empty only if the appliance is double insulated.</p>
-              <Choice {...pick("fuse")} legend="Plug fuse" options={["3A", "5A", "13A", "No plug"]} />
-              <Choice {...pick("volt")} legend="Volt stick on the casing" options={["No voltage", "Voltage found", "Not used"]} />
+              <div className="grid grid-cols-2 items-end gap-3">
+                <label className={label}>6. Touch current (mA)<input {...typed("touch")} maxLength={10} placeholder="0.10" className={FIELD} /></label>
+                {cls !== "Class II" && <label className={label}>Earth leakage (mA)<input {...typed("leak")} maxLength={10} placeholder="0.50" className={FIELD} /></label>}
+              </div>
+              <p className="text-sm text-muted-foreground">Leave the currents empty if your tester can't measure them.</p>
+              <Choice {...pick("fuse")} legend="7. Plug fuse" options={["3A", "5A", "13A", "No plug"]} />
+              <Choice {...pick("volt")} legend="8. Volt stick on the casing" options={["No voltage", "Voltage found", "Not used"]} />
               {picks.volt === "Voltage found" && <p role="alert" className="rounded-lg bg-red-50 p-3 font-semibold text-red-800">Stop. Turn it off at the socket or the fuse box, keep everyone away from it, then call the office.</p>}
               <p className="text-sm text-muted-foreground">A volt stick is only a quick check. Before touching any wiring, prove it is dead with a two-pole tester.</p>
+              <label className={label}>Tester used, make and serial number<input name="tester" required maxLength={80} defaultValue={draft.tester} className={FIELD} /></label>
+              <label className={label}>Calibration due, if known<input type="date" {...typed("cal")} className={FIELD} /></label>
+              {odd.length > 0 && (
+                <div role="status" className="rounded-lg border border-accent p-3">
+                  {odd.map((o) => <p key={o} className="font-medium">{o}</p>)}
+                  {result === "Pass" && <label className={`${label} mt-2`}>Why it is still a Pass<input name="why" required maxLength={300} defaultValue={draft.why} className={FIELD} /></label>}
+                </div>
+              )}
             </>
           )}
           {(result === "Fail" || result === "Not tested") && <label className={label}>{result === "Fail" ? "What failed" : "Why it was not tested"}<input name="why" required maxLength={300} defaultValue={draft.why} className={FIELD} /></label>}
           {result === "Fail" && <p role="alert" className="rounded-lg bg-red-50 p-3 font-semibold text-red-800">Unplug or isolate the appliance. Tell the customer not to use it, then call the office.</p>}
         </Part>
       )}
-      {finish && <PhotoBox when="after" title="After the repair" help={`The new part fitted and the appliance working. Up to ${MAX_PHOTOS.after}.`} box={box} disabled={!!busy} />}
+      {finish && (
+        <Part title="Gas safety">
+          <Choice {...pick("usesgas")} legend="Does this appliance use gas?" options={["No", "Yes"]} plain />
+          {gas && (
+            <>
+              <Choice {...pick("registered")} legend="Are you Gas Safe registered for this type of appliance?" options={["Yes", "No"]} />
+              {picks.registered === "No" && <p role="alert" className="rounded-lg bg-red-50 p-3 font-semibold text-red-800">Stop. It is against the law to work on it. Leave the gas parts alone and call the office.</p>}
+              {picks.registered === "Yes" && (
+                <>
+                  <label className={label}>Your Gas Safe licence number<input name="licence" inputMode="numeric" required pattern="[0-9]{5,8}" title="The number on your Gas Safe ID card" maxLength={8} defaultValue={draft.licence} className={FIELD} /></label>
+                  <Choice {...pick("tight")} legend="Gas tightness, no leaks" options={["OK", "Problem"]} />
+                  <Choice {...pick("flue")} legend="Flue working" options={["OK", "Problem", "N/A"]} />
+                  <Choice {...pick("air")} legend="Air supply and ventilation" options={["OK", "Problem"]} />
+                  <label className={label}>Operating pressure, heat input or combustion reading<input name="gasreading" required maxLength={100} placeholder="For example 20 mbar" defaultValue={draft.gasreading} className={FIELD} /></label>
+                  <Choice {...pick("run")} legend="Safe operation: flames, controls and flame safety device" options={["OK", "Problem"]} />
+                  <Choice {...pick("gasresult")} legend="Gas result" options={["Safe", "At Risk", "Immediately Dangerous"]} />
+                  {picks.gasresult && picks.gasresult !== "Safe" && <p role="alert" className="rounded-lg bg-red-50 p-3 font-semibold text-red-800">Follow the unsafe situations procedure. Tell the customer not to use it, label it, and call the office before you leave.</p>}
+                  <label className={label}>Gas notes<textarea name="gasnote" rows={2} required={!!picks.gasresult && picks.gasresult !== "Safe"} maxLength={500} defaultValue={draft.gasnote} className={FIELD} /></label>
+                </>
+              )}
+            </>
+          )}
+        </Part>
+      )}
       {finish && (
         <Part title="Payment">
           <div className="grid grid-cols-2 gap-3">
