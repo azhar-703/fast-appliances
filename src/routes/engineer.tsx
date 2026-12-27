@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { createFileRoute } from "@tanstack/react-router";
-import { Building2, Camera, Check, ChevronDown, House, MessageCircle, MessageSquare, Navigation, Package, Phone, X } from "lucide-react";
+import { Building2, Calendar, Camera, Check, ChevronDown, DoorClosed, House, MessageCircle, MessageSquare, Navigation, Package, Pencil, Phone, TriangleAlert, X } from "lucide-react";
 import { arrivalWindow } from "@/lib/visit-window";
 import { CANNOT, CONTACT, INSPECTION, NEW_DATE, type Diary, type Visit } from "@/lib/api/engineer-types";
 import { nonsense, NONSENSE, type WritingField, type WritingNote } from "@/lib/api/writing";
@@ -303,7 +303,14 @@ function Steps({ going, arrived }: { going: boolean; arrived: boolean }) {
 }
 
 type Tab = "finish" | "part" | "away" | "cannot" | "newdate" | "note";
-const TABS: [Tab, string][] = [["finish", "Repaired"], ["part", "Needs parts"], ["away", "Customer not at home"], ["cannot", "Can't repair"], ["newdate", "Change the date"], ["note", "Add a note"]];
+const TABS = [
+  ["finish", "Repaired", Check, "bg-green-100 text-green-800"],
+  ["part", "Needs parts", Package, "bg-amber-100 text-amber-900"],
+  ["away", "Customer not at home", DoorClosed, "bg-amber-100 text-amber-900"],
+  ["cannot", "Can't repair", TriangleAlert, "bg-red-100 text-red-800"],
+  ["newdate", "Change the date", Calendar, "bg-sky-100 text-sky-900"],
+  ["note", "Add a note", Pencil, "bg-secondary"],
+] as const;
 const SENT_AS = { away: "Not at home report sent", cannot: "Can't repair report sent", newdate: "New date sent to the office" };
 const CHECKS = Object.entries(INSPECTION);
 
@@ -342,8 +349,16 @@ function Card({ v, engineer, today, reload, next = false }: { v: Visit; engineer
     setBusy(false);
   }
   const row = (label: string, value: ReactNode) => value ? <div><dt className="text-sm text-muted-foreground">{label}</dt><dd className="whitespace-pre-line [overflow-wrap:anywhere]">{value}</dd></div> : null;
-  // Once the engineer is there, the job sheet is open. Until then it stays out of the way.
-  const tab = open ?? (arrived || late ? "finish" : null);
+  // "Update job" opens a panel over the page. Its forms stay on the page while it is shut, so nothing typed is lost.
+  const panel = useRef<HTMLDialogElement>(null);
+  const [over, setOver] = useState(false);
+  useEffect(() => {
+    if (!over || closed) return; // a sent report takes the panel away
+    if (!panel.current?.open) panel.current?.showModal();
+    document.body.style.overflow = "hidden"; // the page behind stays still
+    return () => { document.body.style.overflow = ""; };
+  }, [over, closed]);
+  const tab = open;
   const [unfolded, setUnfolded] = useState(next || going || late || !!open);
   if ((next || going) && !unfolded && !folded.current) setUnfolded(true);
 
@@ -420,20 +435,46 @@ function Card({ v, engineer, today, reload, next = false }: { v: Visit; engineer
         </details>
       </div>
       <div className="border-t border-border bg-secondary/60 p-3">
-        <label className={`flex items-center gap-3 font-bold ${tab ? "mb-3" : ""}`}>
-          <span className="shrink-0">Update job</span>
-          <select value={tab ?? ""} onChange={(e) => setOpen((e.target.value || null) as Tab | null)} className="min-h-12 min-w-0 flex-1 rounded-lg border border-input bg-white px-3 text-base font-semibold">
-            {!tab && <option value="">Choose what happened</option>}
-            {TABS.map(([kind, name]) => <option key={kind} value={kind}>{name}</option>)}
-          </select>
-        </label>
-        {/* Every form stays on the page while hidden, so switching between them never loses what was typed. */}
-        {(["finish", "part"] as const).map((kind) => <div key={kind} hidden={tab !== kind}><Report kind={kind} active={tab === kind} v={v} today={today} reload={reload} box={box} checks={checks} setCheck={setCheck} /></div>)}
-        <div hidden={tab !== "away"}><Away v={v} engineer={engineer} reload={reload} box={box} /></div>
-        <div hidden={tab !== "cannot"}><Cannot active={tab === "cannot"} v={v} reload={reload} box={box} /></div>
-        <div hidden={tab !== "newdate"}><NewDate v={v} today={today} reload={reload} /></div>
-        <div hidden={tab !== "note"}><Note v={v} reload={reload} /></div>
+        <button type="button" aria-haspopup="dialog" className={arrived || late ? MAIN : `${BTN} w-full`} onClick={() => setOver(true)}>Update job</button>
+        {tab && <p className="mt-2 text-center text-sm text-muted-foreground">Started: {TABS.find(([k]) => k === tab)?.[1]}</p>}
       </div>
+      <dialog
+        ref={panel}
+        aria-label={`Update job ${v.ref}`}
+        onClose={(e) => e.target === panel.current && setOver(false)}
+        onClick={(e) => e.target === panel.current && panel.current?.close()}
+        className="fixed inset-x-0 bottom-0 top-auto m-0 mx-auto max-h-[92dvh] w-full max-w-2xl overflow-y-auto overscroll-contain rounded-t-2xl bg-white p-0 text-foreground backdrop:bg-black/60"
+      >
+        <div className="p-4 pb-8">
+          <div className="sticky top-0 z-10 -mx-4 -mt-4 mb-3 flex items-start justify-between gap-3 bg-white px-4 pb-3 pt-4">
+            <div className="min-w-0">
+              <h2 className="text-xl font-bold leading-tight">Update job</h2>
+              <p className="truncate text-sm text-muted-foreground">{v.ref}, {v.name || "no name"}</p>
+            </div>
+            <button type="button" aria-label="Close" className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-border" onClick={() => panel.current?.close()}><X aria-hidden className="h-5 w-5" /></button>
+          </div>
+          <div className="space-y-2.5">
+            {TABS.map(([kind, name, Icon, colour]) => (
+              <section key={kind} data-kind={kind} className={`scroll-mt-20 rounded-xl border ${tab === kind ? "border-2 border-accent" : "border-border"}`}>
+                <h3>
+                  <button type="button" aria-expanded={tab === kind} className="flex min-h-16 w-full items-center gap-3 px-3 py-2 text-left font-bold" onClick={(e) => { const row = e.currentTarget.closest("section"); setOpen(tab === kind ? null : kind); if (tab !== kind) sees(row); }}>
+                    <span className={`grid h-10 w-10 shrink-0 place-items-center rounded-full ${colour}`}><Icon aria-hidden className="h-5 w-5" /></span>
+                    <span className="flex-1">{name}</span>
+                    <ChevronDown aria-hidden className={`h-5 w-5 shrink-0 ${tab === kind ? "rotate-180" : ""}`} />
+                  </button>
+                </h3>
+                <div hidden={tab !== kind} className="rounded-b-xl bg-secondary/60 p-2">
+                  {(kind === "finish" || kind === "part") && <Report kind={kind} active={over && tab === kind} v={v} today={today} reload={reload} box={box} checks={checks} setCheck={setCheck} />}
+                  {kind === "away" && <Away v={v} engineer={engineer} reload={reload} box={box} />}
+                  {kind === "cannot" && <Cannot active={over && tab === "cannot"} v={v} reload={reload} box={box} />}
+                  {kind === "newdate" && <NewDate v={v} today={today} reload={reload} />}
+                  {kind === "note" && <Note v={v} reload={reload} />}
+                </div>
+              </section>
+            ))}
+          </div>
+        </div>
+      </dialog>
     </article>
   );
 }
@@ -460,7 +501,7 @@ const sees = (el: HTMLElement | null) => requestAnimationFrame(() => el?.scrollI
 // One line of the job sheet. It opens in place, and shows a tick when everything in it is done.
 function Step({ id, n, title, note, open, done, onOpen, next, busy = false, children }: { busy?: boolean; id: string; n: number; title: string; note?: string; open: boolean; done: boolean; onOpen: () => void; next?: () => void; children: ReactNode }) {
   return (
-    <section data-step={id} className="scroll-mt-3 rounded-xl border border-border bg-white">
+    <section data-step={id} className="scroll-mt-20 rounded-xl border border-border bg-white">
       <h4>
         <button type="button" aria-expanded={open} onClick={onOpen} className="flex min-h-14 w-full items-center gap-3 px-3 py-2 text-left">
           <span className={`grid h-8 w-8 shrink-0 place-items-center rounded-full border-2 text-sm font-bold ${done ? "border-green-700 bg-green-700 text-white" : open ? "border-primary bg-primary text-white" : "border-input"}`}>{done ? <Check aria-label="Done" className="h-4 w-4" /> : n}</span>
