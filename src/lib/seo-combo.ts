@@ -43,6 +43,7 @@ function pickTitle(service: ServicePage, area: AreaPage) {
   const from = Math.min(...service.prices.map((p) => p.price));
   const pc = area.postcodes.length <= 2 ? ` (${area.postcodes.join(", ")})` : "";
   const options = [
+    ...(area.titleName ? [`${name} Repair ${area.titleName}${pc} | £${from}`] : []),
     `${name} Repair ${area.short}${pc} | Same-Day | £${from}`,
     `${name} Repair ${area.short} | Same-Day | £${from}`,
     `${name} Repair ${area.short} | Same-Day`,

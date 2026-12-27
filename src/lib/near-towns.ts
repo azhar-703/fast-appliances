@@ -8,6 +8,8 @@ export const NEAR_TOWNS: Record<string, { photo: JobPhoto; nearby: string[] }> =
   ashford: { photo: corrected(J.americanFridgeFreezer), nearby: ["stanwell", "staines-upon-thames", "feltham-hounslow", "sunbury-shepperton", "hounslow", "twickenham"] },
   "feltham-hounslow": { photo: corrected(J.boschTumbleDryer), nearby: ["hounslow", "ashford", "stanwell", "sunbury-shepperton", "twickenham", "isleworth"] },
   hounslow: { photo: corrected(J.ceramicHob), nearby: ["feltham-hounslow", "isleworth", "southall", "hayes", "twickenham", "stanwell"] },
+  "sunbury-shepperton": { photo: corrected(J.integratedDishwasher), nearby: ["ashford", "staines-upon-thames", "feltham-hounslow", "stanwell", "twickenham", "hounslow"] },
+  "egham-windsor-slough": { photo: corrected(J.ceramicHob), nearby: ["staines-upon-thames", "stanwell", "ashford", "windsor", "slough", "sunbury-shepperton"] },
   hayes: { photo: corrected(J.aegIntegratedWasher), nearby: ["west-drayton", "southall", "uxbridge", "hounslow", "hanwell-ealing", "stanwell"] },
   southall: { photo: corrected(J.stovesRangeCooker), nearby: ["hayes", "hanwell-ealing", "hounslow", "west-drayton", "uxbridge", "isleworth"] },
   uxbridge: { photo: corrected(J.integratedDishwasher), nearby: ["west-drayton", "hayes", "southall", "gerrards-cross-beaconsfield", "harrow", "stanwell"] },
