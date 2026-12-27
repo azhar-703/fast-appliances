@@ -2,7 +2,8 @@ import { AREAS as AREA_PAGES } from "@/lib/seo-pages";
 import { ChristmasOffer, OfferPrice, xmasOfferOn, XMAS_DISCOUNT } from "@/components/ChristmasOffer";
 import { createFileRoute } from "@tanstack/react-router";
 import { useState, useEffect, type FormEvent } from "react";
-import { createBooking, emailBookingBackup, getBookedSlots, getBookingEmailKey } from "@/lib/api/checkout.functions";
+import { createBooking, emailBookingBackup, getBookingEmailKey } from "@/lib/api/checkout.functions";
+import { VISIT_WINDOWS, arrivalWindow } from "@/lib/visit-window";
 import {
   Phone,
   ShieldCheck,
@@ -635,12 +636,6 @@ function Index() {
     </div>
   );
 }
-const TIME_SLOTS = Array.from({ length: 8 }, (_, i) => {
-  const hour = 8 + i * 2;
-  const label =
-    hour === 12 ? "12:00 pm" : hour < 12 ? `${hour}:00 am` : `${hour - 12}:00 pm`;
-  return { value: `${hour}:00`, label };
-});
 // Which appliance each service covers, with the letter code used in job references.
 type ApplianceChoice = { label: string; code: "W" | "F" | "D" | "DH" | "C" | "O" | "M" };
 const APPLIANCE_CHOICES: Record<string, ApplianceChoice[]> = {
@@ -736,8 +731,6 @@ function BookingDialog({
   const [step, setStep] = useState(0);
   const [data, setData] = useState<BookingData>(EMPTY);
   const [done, setDone] = useState(false);
-  const [bookedTimes, setBookedTimes] = useState<string[]>([]);
-  const [loadingSlots, setLoadingSlots] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [emailed, setEmailed] = useState(false);
   const [jobRef, setJobRef] = useState("");
@@ -772,25 +765,6 @@ function BookingDialog({
   const currentHour = now.getHours();
   const selectedDate =
     data.day === "today" ? todayStr : data.day === "tomorrow" ? tomorrowStr : "";
-  useEffect(() => {
-    if (!selectedDate) return;
-    let cancelled = false;
-    setLoadingSlots(true);
-    getBookedSlots({ data: { date: selectedDate } })
-      .then((res) => {
-        if (cancelled) return;
-        setBookedTimes(res?.times ?? []);
-        setLoadingSlots(false);
-      })
-      .catch(() => {
-        if (cancelled) return;
-        setBookedTimes([]);
-        setLoadingSlots(false);
-      });
-    return () => {
-      cancelled = true;
-    };
-  }, [selectedDate]);
   const reset = () => {
     setStep(0);
     setData(EMPTY);
@@ -802,7 +776,6 @@ function BookingDialog({
     setOtherMake(false);
     setTouched({});
     setUnknownPostcode("");
-    setBookedTimes([]);
   };
   const close = () => {
     onClose();
@@ -870,16 +843,6 @@ function BookingDialog({
         setJobRef(result.ref);
         setConfirmationSent(!!result.confirmationSent);
       }
-      if (result && result.error === "slot_taken") {
-        setSubmitting(false);
-        setError(
-          "Sorry, that slot was just booked by someone else. Please pick another time.",
-        );
-        const refreshed = await getBookedSlots({ data: { date: selectedDate } });
-        setBookedTimes(refreshed?.times ?? []);
-        update("time", "");
-        return;
-      }
     } catch {
       // Database not available: carry on, the message below still reaches us.
     }
@@ -907,7 +870,7 @@ function BookingDialog({
     setSubmitting(false);
     setDone(true);
   };
-  const slotLabel = TIME_SLOTS.find((s) => s.value === data.time)?.label ?? data.time;
+  const slotLabel = VISIT_WINDOWS.find((s) => s.value === data.time)?.label ?? data.time;
   const dayLabel = data.day === "today" ? "Today" : "Tomorrow";
   const buildMessage = (ref: string) => service
     ? [
@@ -917,7 +880,7 @@ function BookingDialog({
         `Brand: ${data.manufacturer.trim()}`,
         `Model number: ${data.model.trim() || "not given"}`,
         `Fault: ${data.fault.trim()}`,
-        `When: ${dayLabel} ${selectedDate}, around ${slotLabel}`,
+        `When: ${dayLabel} ${selectedDate}, ${data.time ? arrivalWindow(data.time) : ""}`,
         `Name: ${data.name.trim()}`,
         `Phone: ${data.phone.trim()}`,
         `Email: ${data.email.trim()}`,
@@ -1182,46 +1145,31 @@ function BookingDialog({
                     </div>
                   </Field>
                   {data.day && (
-                    <Field label="Preferred time (8am – 10pm)">
-                      {loadingSlots ? (
-                        <p className="text-xs text-muted-foreground">
-                          Checking availability…
-                        </p>
-                      ) : (
-                        <div className="grid max-h-64 grid-cols-3 gap-2 overflow-y-auto pr-1">
-                          {TIME_SLOTS.map((slot) => {
-                            const hour = parseInt(slot.value.split(":")[0], 10);
-                            const isPast =
-                              data.day === "today" && hour <= currentHour;
-                            const isBooked = bookedTimes.includes(slot.value);
-                            const disabled = isPast || isBooked;
-                            return (
-                              <button
-                                key={slot.value}
-                                type="button"
-                                disabled={disabled}
-                                onClick={() => update("time", slot.value)}
-                                className={`rounded-lg border px-2 py-2 text-xs font-medium transition-colors ${
-                                  data.time === slot.value
-                                    ? "border-accent bg-accent/10 text-foreground"
-                                    : "border-border bg-card text-muted-foreground hover:bg-muted"
-                                } disabled:cursor-not-allowed disabled:line-through disabled:opacity-40`}
-                                title={
-                                  isBooked
-                                    ? "Already booked"
-                                    : isPast
-                                      ? "Time has passed"
-                                      : ""
-                                }
-                              >
-                                {slot.label}
-                              </button>
-                            );
-                          })}
-                        </div>
-                      )}
-                      <p className="mt-2 text-[11px] text-muted-foreground">
-                        Greyed-out slots are already booked or no longer available.
+                    <Field label="When suits you?">
+                      <div className="grid grid-cols-2 gap-2">
+                        {VISIT_WINDOWS.map((slot) => {
+                          // Today, a window closes an hour before it ends.
+                          const closed = data.day === "today" && currentHour >= slot.endHour - 1;
+                          return (
+                            <button
+                              key={slot.value}
+                              type="button"
+                              disabled={closed}
+                              onClick={() => update("time", slot.value)}
+                              className={`rounded-lg border px-3 py-3 text-sm font-medium transition-colors ${
+                                data.time === slot.value
+                                  ? "border-accent bg-accent/10 text-foreground"
+                                  : "border-border bg-card text-muted-foreground hover:bg-muted"
+                              } disabled:cursor-not-allowed disabled:line-through disabled:opacity-40`}
+                              title={closed ? "Too late for this time today" : ""}
+                            >
+                              {slot.label}
+                            </button>
+                          );
+                        })}
+                      </div>
+                      <p className="mt-2 text-xs text-muted-foreground">
+                        The engineer arrives within the 3 hours you choose.
                       </p>
                     </Field>
                   )}

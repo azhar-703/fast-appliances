@@ -4,6 +4,7 @@
 //   GMAIL_APP_PASSWORD  a 16-character Google "app password" for that account
 // Optional: BOOKING_EMAIL_TO (defaults to the business inbox).
 import nodemailer from "nodemailer";
+import { arrivalWindow } from "@/lib/visit-window";
 
 export const BUSINESS_EMAIL = "fastappliancesrepair4u@gmail.com";
 
@@ -28,13 +29,6 @@ function ukDate(iso: string) {
   return d.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 }
 
-function ukTime(t: string) {
-  const [h, m] = t.split(":").map(Number);
-  const suffix = h >= 12 ? "pm" : "am";
-  const hour = h % 12 === 0 ? 12 : h % 12;
-  return `${hour}:${String(m).padStart(2, "0")} ${suffix}`;
-}
-
 export async function sendBookingEmail(b: BookingEmail): Promise<boolean> {
   const user = process.env.GMAIL_USER?.trim() || BUSINESS_EMAIL;
   const pass = process.env.GMAIL_APP_PASSWORD?.replace(/\s+/g, "");
@@ -43,7 +37,7 @@ export async function sendBookingEmail(b: BookingEmail): Promise<boolean> {
     return false;
   }
   const to = process.env.BOOKING_EMAIL_TO?.trim() || BUSINESS_EMAIL;
-  const when = `${ukDate(b.bookingDate)}, around ${ukTime(b.bookingTime)}`;
+  const when = `${ukDate(b.bookingDate)}, ${arrivalWindow(b.bookingTime)}`;
   const phoneDigits = b.phone.replace(/[^\d+]/g, "");
   const rows: [string, string][] = [
     ["Appliance", `${b.serviceTitle} (${b.installType})`],
@@ -87,7 +81,7 @@ ${b.savedToDatabase ? "" : '<p style="color:#b00">This booking could not be save
       from: `"Fast Appliances website" <${user}>`,
       to,
       replyTo: `"${b.customerName.replace(/"/g, "")}" <${b.email}>`,
-      subject: `New booking: ${b.serviceTitle}, ${ukDate(b.bookingDate)} ${ukTime(b.bookingTime)}, ${b.postcode}`,
+      subject: `New booking: ${b.serviceTitle}, ${ukDate(b.bookingDate)} ${arrivalWindow(b.bookingTime)}, ${b.postcode}`,
       text,
       html,
     });

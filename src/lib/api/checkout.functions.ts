@@ -41,9 +41,6 @@ export const createBooking = createServerFn({ method: "POST" })
       })
       .select("id")
       .single();
-    if (insertError?.code === "23505") {
-      return { ok: false as const, error: "slot_taken" as const };
-    }
     if (insertError || !inserted) console.error("Booking insert failed:", insertError);
     // Job reference (appliance letter code + six numbers), then email the customer their
     // confirmation. Both happen whether or not the database save worked.
@@ -137,24 +134,4 @@ export const emailBookingBackup = createServerFn({ method: "POST" })
       console.error("[booking-backup] Gmail send failed:", err);
       return { ok: false as const };
     }
-  });
-export const getBookedSlots = createServerFn({ method: "GET" })
-  .inputValidator(
-    z.object({
-      date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
-    }),
-  )
-  .handler(async ({ data }) => {
-    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    const { data: rows, error } = await supabaseAdmin
-      .from("bookings")
-      .select("booking_time")
-      .eq("booking_date", data.date);
-    if (error) {
-      console.error("getBookedSlots failed:", error);
-      return { times: [] as string[] };
-    }
-    return {
-      times: (rows ?? []).map((r) => (r.booking_time as string).slice(0, 5)),
-    };
   });
