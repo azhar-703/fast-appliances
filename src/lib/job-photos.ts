@@ -16,11 +16,11 @@ export const JOB_PHOTOS = {
   americanFridgeFreezer: photo("american-fridge-freezer-repair", "American-style fridge freezer repair"),
   fridgeEvaporator: photo("fridge-evaporator-repair", "Fridge evaporator repair"),
   stovesRangeCooker: photo("stoves-electric-range-cooker-repair", "Stoves electric range cooker repair"),
-  ceramicHob: photo("ceramic-hob-repair", "Ceramic hob repair"),
+  ceramicHob: photo("ceramic-hob-heating-repair", "Ceramic hob repair"),
   builtInDoubleOven: photo("built-in-double-oven-repair", "Built-in double oven repair"),
   integratedDishwasher: photo("integrated-dishwasher-open-repair", "Integrated dishwasher repair"),
   hotpointDishwasher: photo("hotpoint-dishwasher-repair", "Hotpoint dishwasher repair"),
-  boschTumbleDryer: photo("bosch-tumble-dryer-repair", "Bosch tumble dryer repair"),
+  boschTumbleDryer: photo("bosch-classixx-tumble-dryer-repair", "Bosch tumble dryer repair"),
   samsungMicrowave: photo("samsung-microwave-repair", "Samsung microwave repair"),
 };
 
@@ -44,12 +44,12 @@ export const SERVICE_GALLERY: Record<string, JobPhoto[]> = {
   "dishwasher-repair": [J.integratedDishwasher, J.hotpointDishwasher],
 };
 
-// Gallery on the homepage. The service list above it already shows the other photos.
+// Gallery on the homepage.
 export const HOME_GALLERY: JobPhoto[] = [
   J.ceramicHob,
   J.aegIntegratedWasher,
   J.builtInDoubleOven,
-  J.fridgeEvaporator,
+  J.americanFridgeFreezer,
   J.boschTumbleDryer,
   J.hotpointDishwasher,
 ];

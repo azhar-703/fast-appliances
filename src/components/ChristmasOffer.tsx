@@ -10,7 +10,7 @@ export function ChristmasOffer() {
       href="/?book=1"
       className="block border-b border-white/15 bg-primary px-4 py-2 text-center text-sm font-medium text-white hover:bg-black"
     >
-      Christmas offer: £15 off all appliance repairs, until 6 January. <span className="whitespace-nowrap font-bold text-accent underline underline-offset-2">Book now</span>
+      Christmas offer: £15 off all appliance repairs, until 6&nbsp;January. <span className="whitespace-nowrap font-bold text-accent underline underline-offset-2">Book now</span>
     </a>
   );
 }

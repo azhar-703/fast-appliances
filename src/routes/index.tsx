@@ -20,6 +20,7 @@ import {
   ChevronLeft,
   Award,
   MapPin,
+  Umbrella,
   Users,
   PoundSterling,
   Sparkles,
@@ -142,6 +143,8 @@ type Service = {
   pages: { href: string; label: string }[];
   photo: JobPhoto;
 };
+// "Washing Machines" is saved with each booking, so only the wording on screen changes.
+const shown = (title: string) => title[0] + title.slice(1).toLowerCase();
 const services: Service[] = [
   {
     icon: WashingMachine,
@@ -347,7 +350,7 @@ function Index() {
             { icon: Award, t: "20+ years' experience", d: "repairing home appliances" },
             { icon: PoundSterling, t: "One fixed price", d: "labour included on most repairs" },
             { icon: ShieldCheck, t: "60-day parts warranty", d: "on every part we fit" },
-            { icon: ShieldCheck, t: "Fully insured", d: "public liability cover" },
+            { icon: Umbrella, t: "Fully insured", d: "public liability cover" },
             { icon: Clock, t: "Same-day visits", d: "when you call before 9pm" },
             { icon: MapPin, t: "Based in Stanwell", d: "minutes from Staines" },
           ].map(({ icon: Icon, t, d }) => (
@@ -372,9 +375,9 @@ function Index() {
             {services.map((service) => (
               <li key={service.title} className="flex flex-col rounded-xl bg-white p-6">
                 <service.icon aria-hidden="true" strokeWidth={1.5} className="h-12 w-12 text-accent" />
-                <h3 className="mt-4 text-2xl font-bold tracking-tight">{service.title}</h3>
+                <h3 className="mt-4 text-2xl font-bold tracking-tight">{shown(service.title)}</h3>
                 <p className="mt-2 text-[15px] leading-relaxed text-muted-foreground">{service.desc}</p>
-                <p className="mb-5 mt-3 text-sm">
+                <p className="mb-5 mt-auto pt-3 text-sm">
                   {service.pages.map((p) => (
                     <a key={p.href} href={p.href} className="font-medium underline decoration-border underline-offset-4 hover:decoration-accent">
                       {p.label}
@@ -384,7 +387,7 @@ function Index() {
                 <button
                   type="button"
                   onClick={() => setActiveService(service)}
-                  className="mt-auto w-full rounded-lg bg-primary px-5 py-3 text-[15px] font-bold text-white hover:bg-black focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
+                  className="w-full rounded-lg bg-primary px-5 py-3 text-[15px] font-bold text-white hover:bg-black focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
                 >
                   Book this repair
                 </button>
@@ -923,7 +926,7 @@ function BookingDialog({
                 </div>
                 <div>
                   <DialogTitle className="text-xl tracking-tight">
-                    Book {service.title}
+                    Book {shown(service.title)}
                   </DialogTitle>
                   <DialogDescription className="text-xs">
                     Step {step} of 4
@@ -1345,7 +1348,7 @@ function DetailsView({ service, onBook }: { service: Service; onBook: () => void
           </div>
           <div className="text-left">
             <DialogTitle className="text-3xl font-semibold tracking-tight">
-              {service.title}
+              {shown(service.title)}
             </DialogTitle>
             <DialogDescription className="mt-1 text-sm">
               {service.desc}

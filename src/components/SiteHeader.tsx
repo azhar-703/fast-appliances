@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import { Menu, Phone } from "lucide-react";
 import logo from "@/assets/logo.png";
 import { PHONE_DISPLAY, PHONE_TEL } from "@/lib/seo-pages";
@@ -12,14 +13,21 @@ const NAV = [
   { href: "/contact", label: "Contact" },
 ];
 
-// The header on every page. The round logo hangs below the bar, so it stays large
-// without the bar taking up much of the screen.
+// The header on every page. At the top of a page the round logo hangs below the bar. Once
+// the visitor scrolls it shrinks to fit inside, so it never covers the text underneath.
 export function SiteHeader({ bookHref = "/#services" }: { bookHref?: string }) {
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    const check = () => setScrolled(window.scrollY > 60);
+    check();
+    window.addEventListener("scroll", check, { passive: true });
+    return () => window.removeEventListener("scroll", check);
+  }, []);
   return (
     <header className="sticky top-0 z-50 border-b border-border bg-white">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5 sm:px-6 lg:h-20">
         <a href="/" className="relative z-10 shrink-0 self-start pt-1.5 lg:pt-2" aria-label="Fast Appliances Repair 4U Ltd, home">
-          <img src={logo} alt="Fast Appliances Repair 4U Ltd" width={256} height={256} className="h-20 w-20 rounded-full ring-4 ring-white lg:h-28 lg:w-28" />
+          <img src={logo} alt="Fast Appliances Repair 4U Ltd" width={256} height={256} className={`rounded-full ring-white transition-[width,height] duration-200 ${scrolled ? "h-[52px] w-[52px] lg:h-16 lg:w-16" : "h-20 w-20 ring-4 lg:h-28 lg:w-28"}`} />
         </a>
         <nav aria-label="Main" className="hidden items-center gap-4 text-sm xl:gap-6 xl:text-[15px] font-medium text-foreground/80 lg:flex">
           {NAV.map((n) => (
