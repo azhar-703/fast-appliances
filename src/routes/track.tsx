@@ -3,6 +3,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Check, Loader2 } from "lucide-react";
 import { SeoPageLayout } from "@/components/SeoPageLayout";
 import { PHONE_DISPLAY, PHONE_TEL, SITE_URL } from "@/lib/seo-pages";
+import { arrivalWindow } from "@/lib/visit-window";
 import { trackJob, type Stage, type TrackResult } from "@/lib/api/tracking.functions";
 
 const TITLE = "Track Your Repair | Fast Appliances Repair 4U";
@@ -28,7 +29,7 @@ const niceDate = (d: string) => new Date(`${d}T12:00:00Z`).toLocaleDateString("e
 const today = () => new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/London" }).format(new Date());
 
 function describe(j: Found): { title: string; text: string } {
-  const visit = j.visitDate ? `${niceDate(j.visitDate)}${j.visitTime ? `, around ${j.visitTime}` : ""}` : "";
+  const visit = j.visitDate ? `${niceDate(j.visitDate)}${j.visitTime ? `, ${arrivalWindow(j.visitTime)}` : ""}` : "";
   const passed = !!j.visitDate && j.visitDate < today();
   const text: Record<Stage, { title: string; text: string }> = {
     received: passed

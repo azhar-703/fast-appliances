@@ -2,6 +2,7 @@
 // Gmail (GMAIL_USER + GMAIL_APP_PASSWORD, set in Hostinger). Never throws.
 import { randomInt } from "node:crypto";
 import nodemailer from "nodemailer";
+import { arrivalWindow } from "@/lib/visit-window";
 
 const BUSINESS_EMAIL = "fastappliancesrepair4u@gmail.com";
 const PHONE_DISPLAY = "07827 045534";
@@ -40,13 +41,6 @@ function ukDate(iso: string) {
   return d.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 }
 
-function ukTime(t: string) {
-  const [h, m] = t.split(":").map(Number);
-  const suffix = h >= 12 ? "pm" : "am";
-  const hour = h % 12 === 0 ? 12 : h % 12;
-  return `${hour}:${String(m).padStart(2, "0")} ${suffix}`;
-}
-
 export async function sendCustomerConfirmation(b: CustomerConfirmation): Promise<boolean> {
   const pass = process.env.GMAIL_APP_PASSWORD?.replace(/\s+/g, "");
   if (!pass) {
@@ -55,7 +49,7 @@ export async function sendCustomerConfirmation(b: CustomerConfirmation): Promise
   }
   const user = process.env.GMAIL_USER?.trim() || BUSINESS_EMAIL;
   const firstName = b.customerName.trim().split(/\s+/)[0] || "there";
-  const when = `${ukDate(b.bookingDate)}, around ${ukTime(b.bookingTime)}`;
+  const when = `${ukDate(b.bookingDate)}, ${arrivalWindow(b.bookingTime)}`;
   const rows: [string, string][] = [
     ["Job reference", b.ref],
     ["Appliance", `${b.serviceTitle} (${b.installType})`],
