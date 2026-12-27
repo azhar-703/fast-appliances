@@ -18,6 +18,7 @@ import { Route as FaqsRouteImport } from './routes/faqs'
 import { Route as GuaranteeRouteImport } from './routes/guarantee'
 import { Route as PricingRouteImport } from './routes/pricing'
 import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as ReviewRouteImport } from './routes/review'
 import { Route as TrackRouteImport } from './routes/track'
 import { Route as ServiceAreaRouteImport } from './routes/$service_.$area'
 import { Route as ApiEngineerRouteImport } from './routes/api/engineer'
@@ -75,6 +76,11 @@ const PricingRoute = PricingRouteImport.update({
 const PrivacyRoute = PrivacyRouteImport.update({
   id: '/privacy',
   path: '/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ReviewRoute = ReviewRouteImport.update({
+  id: '/review',
+  path: '/review',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TrackRoute = TrackRouteImport.update({
@@ -153,6 +159,7 @@ export interface FileRoutesByFullPath {
   '/guarantee': typeof GuaranteeRoute
   '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
+  '/review': typeof ReviewRoute
   '/track': typeof TrackRoute
   '/$service/$area': typeof ServiceAreaRoute
   '/api/engineer': typeof ApiEngineerRoute
@@ -177,6 +184,7 @@ export interface FileRoutesByTo {
   '/guarantee': typeof GuaranteeRoute
   '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
+  '/review': typeof ReviewRoute
   '/track': typeof TrackRoute
   '/$service/$area': typeof ServiceAreaRoute
   '/api/engineer': typeof ApiEngineerRoute
@@ -202,6 +210,7 @@ export interface FileRoutesById {
   '/guarantee': typeof GuaranteeRoute
   '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
+  '/review': typeof ReviewRoute
   '/track': typeof TrackRoute
   '/$service_/$area': typeof ServiceAreaRoute
   '/api/engineer': typeof ApiEngineerRoute
@@ -228,6 +237,7 @@ export interface FileRouteTypes {
     | '/guarantee'
     | '/pricing'
     | '/privacy'
+    | '/review'
     | '/track'
     | '/$service/$area'
     | '/api/engineer'
@@ -252,6 +262,7 @@ export interface FileRouteTypes {
     | '/guarantee'
     | '/pricing'
     | '/privacy'
+    | '/review'
     | '/track'
     | '/$service/$area'
     | '/api/engineer'
@@ -276,6 +287,7 @@ export interface FileRouteTypes {
     | '/guarantee'
     | '/pricing'
     | '/privacy'
+    | '/review'
     | '/track'
     | '/$service_/$area'
     | '/api/engineer'
@@ -301,6 +313,7 @@ export interface RootRouteChildren {
   GuaranteeRoute: typeof GuaranteeRoute
   PricingRoute: typeof PricingRoute
   PrivacyRoute: typeof PrivacyRoute
+  ReviewRoute: typeof ReviewRoute
   TrackRoute: typeof TrackRoute
   ServiceAreaRoute: typeof ServiceAreaRoute
   ApiEngineerRoute: typeof ApiEngineerRoute
@@ -379,6 +392,13 @@ declare module '@tanstack/react-router' {
       path: '/privacy'
       fullPath: '/privacy'
       preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/review': {
+      id: '/review'
+      path: '/review'
+      fullPath: '/review'
+      preLoaderRoute: typeof ReviewRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/track': {
@@ -485,6 +505,7 @@ const rootRouteChildren: RootRouteChildren = {
   GuaranteeRoute: GuaranteeRoute,
   PricingRoute: PricingRoute,
   PrivacyRoute: PrivacyRoute,
+  ReviewRoute: ReviewRoute,
   TrackRoute: TrackRoute,
   ServiceAreaRoute: ServiceAreaRoute,
   ApiEngineerRoute: ApiEngineerRoute,
