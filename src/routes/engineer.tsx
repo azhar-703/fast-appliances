@@ -496,6 +496,33 @@ function Choice({ name, legend, options, value, onChange, plain = false }: { pla
   );
 }
 
+// Two to four answers side by side, big enough for a thumb.
+function Tap({ name, legend, help, options, value, onChange, off = [] }: { name: string; legend: string; help?: string; options: { v: string; tone?: "ok" | "no" }[]; value: string; onChange: (v: string) => void; off?: string[] }) {
+  return (
+    <fieldset className="border-t border-border pt-3">
+      <legend className="float-left mb-2 w-full font-semibold leading-snug">{legend}{help && <span className="block text-sm font-normal text-muted-foreground">{help}</span>}</legend>
+      <div className="clear-both flex overflow-hidden rounded-lg border border-input bg-white">
+        {options.map(({ v, tone }, i) => (
+          <label key={v} className={`relative flex-1 cursor-pointer has-[:focus-visible]:outline-2 has-[:focus-visible]:-outline-offset-2 has-[:focus-visible]:outline-ring ${i ? "border-l border-input" : ""}`}>
+            <input type="radio" name={name} value={v} required checked={value === v} disabled={off.includes(v)} onChange={() => onChange(v)} className="absolute inset-0 h-full w-full cursor-pointer opacity-0" />
+            <span className={`grid min-h-12 place-items-center px-1 text-center font-semibold leading-tight ${value === v ? (tone === "ok" ? "bg-green-700 text-white" : tone === "no" ? "bg-red-700 text-white" : "bg-primary text-white") : off.includes(v) ? "bg-secondary text-muted-foreground line-through" : ""}`}>{v}</span>
+          </label>
+        ))}
+      </div>
+    </fieldset>
+  );
+}
+
+// The usual limits, the same as in the office software. A reading outside its limit needs a reason; it doesn't stop a Pass.
+// Earth: between the IET rule (0.1 Ω plus the lead) and 0.3 Ω after a repair (EN 50678). ELI: 80% of the 1.37 Ω in BS 7671 Table 41.3.
+const LIMITS = [
+  { k: "earth", label: "Earth continuity", unit: "Ω", eg: "0.08", limit: () => "Up to 0.2 Ω", ok: (n: number) => n <= 0.2 },
+  { k: "insulation", label: "Insulation", unit: "MΩ", eg: ">200", limit: (cls: string) => `At least ${cls === "Class II" ? 2 : 1} MΩ. With a heating element, 0.3 MΩ or more can be acceptable: say why`, ok: (n: number, cls: string) => n >= (cls === "Class II" ? 2 : 1) },
+  { k: "loop", label: "ELI 1, earth loop", unit: "Ω", eg: "0.45", limit: () => "Up to 1.1 Ω on a 32 A Type B breaker", ok: (n: number) => n <= 1.1 },
+  { k: "loop2", label: "ELI 2, earth loop", unit: "Ω", eg: "0.45", limit: () => "Up to 1.1 Ω on a 32 A Type B breaker", ok: (n: number) => n <= 1.1 },
+];
+const READING = /^[<>]?\d{1,5}(\.\d{1,3})?$/;
+
 const sees = (el: HTMLElement | null) => requestAnimationFrame(() => el?.scrollIntoView({ block: "start", behavior: "auto" }));
 
 // One line of the job sheet. It opens in place, and shows a tick when everything in it is done.
@@ -672,14 +699,16 @@ function Report({ kind, active, v, today, reload, box, checks, setCheck }: { kin
   const hasDrum = finish && /washing|dryer/i.test(v.appliance);
   const cools = finish && /fridge|freezer|refrigerat|cooler/i.test(v.appliance);
   const gas = finish && picks.usesgas === "Yes";
-  const [readings, setReadings] = useState<Draft>({ insulation: draft.insulation ?? "" });
-  const typed = (name: string) => ({ name, value: readings[name], onChange: (e: { target: { value: string } }) => setReadings((r) => ({ ...r, [name]: e.target.value })) });
-  const value = (name: string) => (readings[name].trim() ? Number(readings[name].replace(/[<>\s]/g, "")) : NaN);
-  // The usual limits. Some appliances may differ, so a reading outside them needs a reason and doesn't stop the report.
-  const least = cls === "Class II" ? 2 : 1;
-  const odd = [
-    value("insulation") < least && `Insulation is usually at least ${least} MΩ for ${cls || "Class I"}. Heating appliances can read lower.`,
-  ].filter(Boolean) as string[];
+  const [readings, setReadings] = useState<Draft>({ earth: draft.earth ?? "", insulation: draft.insulation ?? "", loop: draft.loop ?? "", loop2: draft.loop2 ?? "" });
+  const asked = LIMITS.filter(({ k }) => !(k === "earth" && cls === "Class II"));
+  const mark = ({ k, ok }: (typeof LIMITS)[number]) => {
+    const w = readings[k].trim();
+    return !w ? "" : !READING.test(w) ? "Number only" : ok(Number(w.replace(/[<>]/, "")), cls) ? "OK" : "Check";
+  };
+  const odd = asked.filter((l) => mark(l) === "Check").map((l) => l.label.split(",")[0]);
+  const noPass = picks.volt === "Yes" || picks.visual === "Fail";
+  // A Pass is taken away when a later answer rules it out.
+  const check = (name: string, rulesOut: string) => ({ ...pick(name), onChange: (x: string) => setPicks((p) => ({ ...p, [name]: x, result: x === rulesOut && p.result === "Pass" ? "" : p.result })) });
   const paid = picks.paidnow === "Yes";
   const checked = CHECKS.filter(([k]) => checks[k]).length;
 
@@ -830,39 +859,34 @@ function Report({ kind, active, v, today, reload, box, checks, setCheck }: { kin
           </Step>
           <Step id="safety" n={5} title="Safety tests" note={result && `Electrical: ${result}`} open={step === "safety"} done={finished.includes("safety")} onOpen={() => setStep(step === "safety" ? "" : "safety")} next={() => show("after")}>
             <h5 className="text-lg font-bold">Electrical</h5>
-          <p className="text-sm text-muted-foreground">Do the tests in the order shown and write each reading.</p>
-          {result !== "Not tested" && <Choice {...pick("volt")} legend="1. Volt stick: voltage on the casing?" options={["No", "Yes"]} plain />}
-          {result !== "Not tested" && picks.volt === "Yes" && <p role="alert" className="rounded-lg bg-red-50 p-3 font-semibold text-red-800">Stop. Turn it off at the socket or the fuse box, keep everyone away from it, then call the office.</p>}
-          <Choice {...pick("result")} legend="Result" options={["Pass", "Fail", "Not tested"]} />
           {v.appliance.toLowerCase().includes("microwave") && <p className="rounded-lg bg-red-50 p-3 font-semibold text-red-800">Never run a microwave with its cover off. It holds about 4,000 volts inside.</p>}
           {result !== "Not tested" && (
             <>
-              <Choice {...pick("socket")} legend="2. Socket earth and polarity" options={["OK", "Fault", "Not tested"]} />
+              <Tap {...check("volt", "Yes")} legend="Volt stick: voltage on the casing?" options={[{ v: "No", tone: "ok" }, { v: "Yes", tone: "no" }]} />
+              {picks.volt === "Yes" && <p role="alert" className="rounded-lg bg-red-50 p-3 font-semibold text-red-800">Stop. Turn it off at the socket or the fuse box, keep everyone away from it, then call the office. This can't be a Pass.</p>}
+              <Tap {...pick("socket")} legend="Socket earth and polarity" options={[{ v: "OK", tone: "ok" }, { v: "Fault", tone: "no" }, { v: "Not tested" }]} />
               {picks.socket === "Fault" && <p role="alert" className="rounded-lg bg-red-50 p-3 font-semibold text-red-800">Don't carry on. Tell the customer the socket needs an electrician first, then call the office.</p>}
-              <Choice {...pick("cls")} legend="3. Type of appliance" options={["Class I", "Class II"]} />
-              <p className="text-sm text-muted-foreground">Class I has an earth. Class II is double insulated and shows a square inside a square.</p>
-              <Choice {...pick("visual")} legend="4. Plug, cable and casing" options={["Pass", "Fail"]} />
-              <div className="space-y-3">
-                {cls !== "Class II" && <label className={label}>5. Earth (Ω)<input name="earth" required={result === "Pass"} maxLength={10} placeholder="0.08" defaultValue={draft.earth} className={FIELD} /></label>}
-                <fieldset className="space-y-2 rounded-lg border border-border p-3">
-                  <legend className="px-1 font-semibold">6. Insulation and earth loop (ELI)</legend>
-                  <div className="grid grid-cols-3 items-end gap-2">
-                    <label className={label}>Insulation (MΩ)<input {...typed("insulation")} required={result === "Pass"} maxLength={10} placeholder=">200" className={FIELD} /></label>
-                    <label className={label}>ELI 1 (Ω)<input name="loop" maxLength={10} placeholder="0.45" defaultValue={draft.loop} className={FIELD} /></label>
-                    <label className={label}>ELI 2 (Ω)<input name="loop2" maxLength={10} placeholder="0.45" defaultValue={draft.loop2} className={FIELD} /></label>
-                  </div>
-                </fieldset>
-              </div>
-              <Choice {...pick("fuse")} legend="7. Plug fuse" options={["3A", "5A", "13A", "No plug"]} />
-              {odd.length > 0 && (
-                <div role="status" className="rounded-lg border border-accent p-3">
-                  {odd.map((o) => <p key={o} className="font-medium">{o}</p>)}
-                  {result === "Pass" && <label className={`${label} mt-2`}>Why it is still a Pass<input name="why" required maxLength={300} defaultValue={draft.why} className={FIELD} /></label>}
-                </div>
-              )}
+              <Tap {...pick("cls")} legend="Type of appliance" help="Class I has an earth. Class II shows a square inside a square." options={[{ v: "Class I" }, { v: "Class II" }]} />
+              <Tap {...check("visual", "Fail")} legend="Plug, cable and casing" options={[{ v: "Pass", tone: "ok" }, { v: "Fail", tone: "no" }]} />
+              <Tap {...pick("fuse")} legend="Plug fuse" options={[{ v: "3A" }, { v: "5A" }, { v: "13A" }, { v: "No plug" }]} />
+              <h6 className="border-t border-border pt-4 font-bold">Readings</h6>
+              {asked.map((l) => {
+                const m = mark(l);
+                return (
+                  <label key={l.k} className="block font-semibold">
+                    {l.label}<span className="block text-sm font-normal text-muted-foreground">{l.limit(cls)}</span>
+                    <span className="mt-1 flex items-center gap-2">
+                      <input name={l.k} inputMode={l.k === "insulation" ? "text" : "decimal"} value={readings[l.k]} onChange={(e) => { const x = e.target.value; setReadings((r) => ({ ...r, [l.k]: x })); }} required={result === "Pass" && (l.k === "earth" || l.k === "insulation")} pattern="[<>]?[0-9]{1,5}([.][0-9]{1,3})?" maxLength={10} placeholder={l.eg} className="block min-h-12 w-full min-w-0 flex-1 rounded-lg border border-input bg-white px-3 text-base font-normal" />
+                      <span className="w-8 font-normal text-muted-foreground">{l.unit}</span>
+                      <span aria-live="polite" className={`w-16 text-sm font-bold leading-tight ${m === "OK" ? "text-green-800" : "text-accent-ink"}`}>{m}</span>
+                    </span>
+                  </label>
+                );
+              })}
             </>
           )}
-          {(result === "Fail" || result === "Not tested") && <label className={label}>{result === "Fail" ? "What failed" : "Why it was not tested"}<input name="why" required maxLength={300} defaultValue={draft.why} className={FIELD} /></label>}
+          <Tap {...pick("result")} legend="Electrical test result" options={[{ v: "Pass", tone: "ok" }, { v: "Fail", tone: "no" }, { v: "Not tested" }]} off={result !== "Not tested" && noPass ? ["Pass"] : []} />
+          {(result === "Fail" || result === "Not tested" || (result === "Pass" && odd.length > 0)) && <label className={label}>{result === "Fail" ? "What failed" : result === "Pass" ? `Why it is still a Pass (${odd.join(", ")})` : "Why it was not tested"}<input name="why" required maxLength={300} defaultValue={draft.why} className={FIELD} /></label>}
           {result === "Fail" && <p role="alert" className="rounded-lg bg-red-50 p-3 font-semibold text-red-800">Unplug or isolate the appliance. Tell the customer not to use it, then call the office.</p>}
             <h5 className="border-t border-border pt-4 text-lg font-bold">Gas</h5>
           <Choice {...pick("usesgas")} legend="Does this appliance use gas?" options={["No", "Yes"]} plain />
