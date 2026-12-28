@@ -468,9 +468,29 @@ export const AREAS: AreaPage[] = [
         heading: "Fridge not cold enough?",
         body: "Check that the dial hasn't been knocked, the door closes fully and food isn't blocking the vents inside. If it's still warm the next day, or frozen food is thawing, book a visit. Our [Ashford fridge freezer page](/fridge-freezer-repair/ashford) has prices and common faults.",
       },
+      {
+        heading: "Washing machine full of water or making a noise?",
+        body: "Turn it off at the socket and leave the door shut while there's water inside. Our page on [washing machine repair in Ashford](/washing-machine-repair/ashford) explains what each sign means and what it costs to put right.",
+      },
+      {
+        heading: "Oven slow to heat, or hob ring not working?",
+        body: "One dead ring usually means that ring or its switch. A slow oven usually means a tired element. We repair electric ovens, cookers and hobs, and our page on [oven and cooker repair in Ashford](/oven-cooker-repair/ashford) has more.",
+      },
+      {
+        heading: "Dishwashers and tumble dryers",
+        body: [
+          "For water left in the bottom or plates that come out dirty, see [dishwasher repair in Ashford](/dishwasher-repair/ashford). For a dryer that runs but doesn't dry, see [tumble dryer repair in Ashford](/tumble-dryer-repair/ashford).",
+          "If two appliances have a fault, tell us about both when you book, so we can allow enough time and bring the right parts.",
+        ],
+      },
+      {
+        heading: "Your nearest repair base",
+        body: "We work from Stanwell, just north of Ashford. That makes Ashford, Middlesex one of the quickest places for us to reach, along with [Stanwell](/areas/stanwell) and [Staines](/areas/staines-upon-thames).",
+      },
     ],
     guides: HOME_TOWN_GUIDES,
     faqs: [
+      { q: "How much is an appliance repair in Ashford, Middlesex?", a: "£75 for a freestanding appliance, £90 for an integrated one and £110 for an American-style fridge freezer. That covers the visit, diagnosis and labour on most repairs. Parts are extra and agreed first." },
       { q: "Which Ashford do you cover?", a: "Ashford, Middlesex, postcode TW15. It is in the borough of Spelthorne in Surrey, near Staines and Heathrow." },
       { q: "Do you charge a call-out fee on top?", a: "No extra call-out fee is added. Our fixed price of £75 for freestanding and £90 for integrated appliances includes the visit, diagnosis and labour on most repairs." },
       { q: "Can I book for tomorrow morning?", a: "Yes. Choose 8am to 11am or 11am to 2pm when you book online, or tell us on the phone." },

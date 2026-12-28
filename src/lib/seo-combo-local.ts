@@ -158,8 +158,15 @@ export const LOCAL_COMBOS: Record<string, LocalCombo> = {
   "washing-machine-repair/ashford": {
     lead: "Noisy, shaking or stuck washing machine in TW15? We're next door in Stanwell and cover all of Ashford, Middlesex.",
     intro:
-      "A washing machine in a busy family home does a lot of spinning, and noise is often the first warning. Here's how to tell a cheap fault from an expensive one, so you can decide whether the machine is worth repairing.",
+      "Whether yours is noisy, full of water or completely dead, this page explains the likely causes, what a repair costs in TW15 and when a new machine would be the better choice.",
     sections: [
+      {
+        heading: "Full of water, or clothes still soaking?",
+        body: [
+          "These are usually the same fault. If the machine can't empty, it skips the spin, so everything comes out dripping. Look at the filter behind the small flap at the bottom front. Put towels and a shallow tray down first, and open it slowly.",
+          "If the filter is clear, check that the hose behind the machine isn't squashed against the wall. After that, the likely cause is the pump. Our guide to [a washing machine that won't drain](/guides/washing-machine-not-draining) goes through it step by step.",
+        ],
+      },
       {
         heading: "What the noise is telling you",
         body: [
@@ -434,10 +441,25 @@ export const LOCAL_COMBOS: Record<string, LocalCombo> = {
 
   // ---------- Uxbridge: shared houses, tenants and landlords ----------
   "washing-machine-repair/uxbridge": {
-    lead: "Washing machine repairs for homes, tenants and landlords in Uxbridge, Hillingdon, Cowley and Ickenham.",
+    lead: "Washing machine not spinning, draining or starting? We repair all the main makes at home in Uxbridge, Hillingdon, Cowley and Ickenham, from £75.",
     intro:
-      "In a shared house, one washing machine may do the work of three. It's often overfilled, and nobody is quite sure when the filter was last cleaned. That's why blocked pumps and broken door locks come up in rented homes.",
+      "Tell us what the machine does, or doesn't do, and we'll bring the parts that fault usually needs. Here is what the common signs mean, what a repair costs in UB8 and UB10, and what to do if you rent.",
     sections: [
+      {
+        heading: "What has your washing machine stopped doing?",
+        body: [
+          "It won't start: check the socket with a lamp or a kettle, then press the door until it clicks. If the lights come on but nothing happens, the door lock is a common cause.",
+          "It won't drain: listen for the pump at the end of the wash. A hum with no water moving often means something is stuck in it. No sound at all can mean the pump has failed.",
+          "It drains but won't spin: take out half the load and try again. If it still won't spin, the motor brushes, the belt or a sensor may need replacing. Our guide to [a washing machine that won't spin](/guides/washing-machine-not-spinning) has the checks to try first.",
+        ],
+      },
+      {
+        heading: "What a washing machine repair costs in Uxbridge",
+        body: [
+          "It's a fixed £75 for a freestanding machine or £90 for an integrated one, wherever you are in UB8 or UB10. The price covers the visit, finding the fault and the labour on most repairs.",
+          "If it needs a part, we give you the price before we fit it, and the part has a 60-day warranty. If you'd rather not go ahead, you pay only for the visit.",
+        ],
+      },
       {
         heading: "For tenants: before you report it",
         body: [

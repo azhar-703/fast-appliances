@@ -44,12 +44,6 @@ export const LOCAL_EXTRAS: Record<string, LocalExtra> = {
         ],
       },
       {
-        heading: "Rented homes and shared houses",
-        body: [
-          "If you rent, ask your landlord or agent before booking, because the machine may be theirs to repair. They can book with us directly, or you can book and we will invoice them once they have agreed. Someone needs to be at home to let the engineer in.",
-        ],
-      },
-      {
         heading: "Washer dryers",
         body: [
           "We repair washer dryers as well. If yours washes but leaves clothes wet, tell us whether it still spins fast at the end. Good spinning with no heat points to the drying side. Poor spinning points to the drain or the motor.",
@@ -59,6 +53,36 @@ export const LOCAL_EXTRAS: Record<string, LocalExtra> = {
     faqs: [
       { q: "My washing machine is noisy. Is it the bearings?", a: "A rumble that gets louder as the drum speeds up often means worn bearings. A rattle or a scrape can be a coin or a bra wire, which is a much simpler job. Send us the model number so we can check whether the bearings can be changed separately." },
       { q: "Should I buy the parts myself before you come?", a: "It's better to wait. A fault can have more than one cause, and parts differ between models that look the same. We find the fault first, then give you the price of the right part." },
+    ],
+  },
+  "washing-machine-repair/ashford": {
+    sections: [
+      {
+        heading: "What a washing machine repair costs in Ashford",
+        body: [
+          "You pay one fixed price: £75 for a freestanding machine, or £90 for one built in behind a kitchen door. That covers the visit, the diagnosis and the labour on most repairs. We don't add a call-out fee for Ashford, Middlesex.",
+          "Not every repair needs a part. A coin in the pump or a blocked filter often doesn't. When one is needed, you hear the price first and decide. Any part we fit has a 60-day warranty.",
+        ],
+      },
+      {
+        heading: "Dead, or won't start?",
+        body: [
+          "Try something else in the same socket. If that doesn't work either, the problem is the socket or the fuse box, not the machine. If the socket is fine, check the fuse in the plug.",
+          "If the machine trips the electrics, switch it off at the wall and leave it off until it has been looked at. A heater or motor that has let water in is a common reason, and we test for that safely at the visit.",
+        ],
+      },
+      {
+        heading: "Getting it done in one visit",
+        body: [
+          "We're about two miles away in Stanwell, so Ashford is one of our shortest trips. Send us the make, the model number and what the machine is doing. The model number is usually on a label inside the door.",
+          "Call before 9pm and we aim to come the same day. If you'd rather plan ahead, choose a 3-hour window online. Washer dryers are the same fixed price as washing machines.",
+        ],
+      },
+    ],
+    faqs: [
+      { q: "How much is a washing machine repair in Ashford, Middlesex?", a: "£75 for a freestanding machine or £90 for an integrated one. That covers the visit, diagnosis and labour on most repairs. Parts are extra and you agree the price before we fit one." },
+      { q: "Do you repair washer dryers in TW15?", a: "Yes, at the same fixed price as a washing machine. Tell us whether the fault is in the washing or the drying." },
+      { q: "How quickly can you get to Ashford?", a: "Our engineers are based about two miles away in Stanwell. Call before 9pm and we aim to visit the same day." },
     ],
   },
   "washing-machine-repair/southall": {
