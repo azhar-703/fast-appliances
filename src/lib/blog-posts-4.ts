@@ -9,12 +9,31 @@ export const BLOG_POSTS_4: BlogPost[] = [
     area: "watford",
     service: S,
     date: D,
-    title: "Oven Symbols Explained: Is It Really Broken? Watford",
+    title: "Oven Symbols Explained: Fan, Grill, Defrost and More",
     description:
-      "Oven not cooking properly? You may be on the wrong setting. Oven symbols explained (fan, grill, defrost, base heat) from our engineers covering Watford.",
-    h1: "Oven not cooking right? Check the setting before you call",
-    lead: "Some 'faulty oven' calls turn out to be an oven on the wrong setting, especially a new or unfamiliar oven, or one used by a visiting relative at Christmas. Here's a quick guide to the common symbols.",
+      "What do the oven symbols mean? A quick guide to fan, grill, defrost, base heat, eco and light, and which setting to use for roasting, baking and pizza.",
+    h1: "Oven symbols explained: what each setting does",
+    lead: "The symbols on an oven dial show where the heat comes from: lines are heating elements and a fan is a fan. Once you know that, most of them make sense. Some ovens that seem faulty are only on the wrong setting.",
     sections: [
+      {
+        heading: "Oven symbols at a glance",
+        body: [
+          "Fan inside a circle: fan oven. Even heat for roasting, baking and more than one shelf.",
+          "Lines at the top and bottom of a square: conventional heat with no fan. Good for cakes and bread on one shelf.",
+          "Fan with lines top and bottom: fan-assisted heat. Faster than conventional heat and good for joints and pies.",
+          "One line at the bottom: base heat, for crisp pastry and pizza bases.",
+          "Zigzag line at the top: grill. A zigzag with a fan is a fan grill, for thicker pieces of meat.",
+          "Fan on its own, or a snowflake or water drop: defrost. The fan runs without heat.",
+          "Light bulb: the oven light only, with no heat.",
+          "Makers draw these slightly differently, so check your manual if one doesn't match.",
+        ],
+      },
+      {
+        heading: "Which setting should I use?",
+        body: [
+          "Roast meat and vegetables: fan oven, or fan-assisted. Cakes: conventional heat on the middle shelf, or fan with the temperature about 20°C lower. Pizza: fan with base heat if you have it, or base heat for the last few minutes. Cheese on toast: grill. If a recipe gives one temperature, it's often for a conventional oven, so reduce it by about 20°C for a fan oven.",
+        ],
+      },
       {
         heading: "The settings that cause the most confusion",
         body: [
@@ -45,6 +64,8 @@ export const BLOG_POSTS_4: BlogPost[] = [
       },
     ],
     faqs: [
+      { q: "What does the fan oven symbol look like?", a: "A fan, usually with a circle around it. A fan with no circle and no lines is often the defrost setting, which doesn't heat." },
+      { q: "What is the symbol for grill?", a: "A zigzag line at the top of the square. If there's a fan underneath, the grill and fan work together." },
       {
         q: "Why is my oven fan running but no heat?",
         a: "Check you're not on the defrost setting (fan only). If you're on true fan and it's still cold, the fan element has probably failed.",

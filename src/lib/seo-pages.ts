@@ -315,7 +315,30 @@ export const SERVICES: ServicePage[] = [
       heading: "Clean the filters regularly",
       body: "Empty the fluff filter after every load and clean the condenser unit (on condenser dryers) every month. Blocked filters make the dryer overheat, which is the most common cause of heater and thermal fuse failures.",
     },
+    more: [
+      {
+        heading: "Runs, but clothes stay damp",
+        body: [
+          "Clean the fluff filter and empty the water tank. On a condenser dryer, take out the condenser and rinse it. On a vented one, straighten the hose and check the outside vent isn't blocked. Then try a half load.",
+          "If the drum turns but the air never gets warm, the heater, a thermostat or a cut-out has probably failed. Our guide to [a tumble dryer that isn't heating](/guides/tumble-dryer-not-heating) shows how to tell.",
+        ],
+      },
+      {
+        heading: "Humming, but the drum won't turn",
+        body: [
+          "Open the door and turn the drum by hand. If it spins with no resistance at all, the belt has probably snapped. If it's stiff, something is caught or a roller has seized. Stop using it, because a motor that can't turn gets hot.",
+        ],
+      },
+      {
+        heading: "Repair or replace a tumble dryer?",
+        body: [
+          "Belts, rollers, pumps and thermostats are usually worth replacing. A failed motor or control board on an older dryer may not be, and with a heat pump model it depends which part has gone. We tell you the full price before you decide.",
+        ],
+      },
+    ],
     faqs: [
+      { q: "Is it worth repairing a tumble dryer?", a: "Usually, if it needs a belt, roller, pump or thermostat. Compare the fixed price plus the part with about half the cost of a similar new dryer." },
+      { q: "Why does my dryer stop after a few minutes?", a: "It may be overheating because the filter, condenser or vent hose is blocked, or the sensor may think the clothes are dry. Clean them first, then book a repair if it carries on." },
       { q: "Do you repair heat-pump dryers?", a: "Yes. We repair heat-pump, condenser and vented dryers." },
       { q: "My dryer smells of burning. What should I do?", a: "Switch it off at the wall straight away and don't use it until it has been checked. It is often fluff on the heater or a failing motor." },
       { q: "How much does a tumble dryer repair cost?", a: "Our fixed repair price is £75 for a freestanding dryer and £90 for an integrated one." },
@@ -350,7 +373,29 @@ export const SERVICES: ServicePage[] = [
       heading: "Safety first",
       body: "Never remove a microwave's outer case: the high-voltage capacitor inside can stay charged after the plug is pulled. If it is sparking, smoking or the door is damaged, unplug it and leave it for the engineer.",
     },
+    more: [
+      {
+        heading: "Runs but doesn't heat",
+        body: [
+          "If the light and turntable work but food stays cold, a high-voltage part has usually failed. Don't open the case, even with the plug out: it can hold a dangerous charge. This is one repair never to try yourself.",
+        ],
+      },
+      {
+        heading: "Sparks, burning or a buzzing noise",
+        body: [
+          "Stop and unplug it. First look for metal: foil, a metal rim on a plate or a staple in packaging. If there was none, the small cover plate inside may be burnt or the lining damaged. Don't use it again until it has been checked.",
+        ],
+      },
+      {
+        heading: "When a new microwave makes more sense",
+        body: [
+          "For a basic freestanding microwave, a £75 repair often costs more than a new one, and we'd rather tell you before you book. Built-in and combination models are different: a replacement has to fit the same housing, so a repair is more often worthwhile. Send us the model number and we'll give you our honest view.",
+        ],
+      },
+    ],
     faqs: [
+      { q: "Is a microwave safe to use if the door is damaged?", a: "No. If the door is bent, cracked or doesn't close properly, unplug it and don't use it until it has been checked." },
+      { q: "Do you repair combination microwave ovens?", a: "Yes, for £90 when built in. That includes faults with the grill, the fan and the microwave side." },
       { q: "Is it worth repairing a microwave?", a: "Built-in and combination microwaves usually are, because a replacement often means refitting the housing. For a cheap freestanding microwave, our engineer will tell you honestly if replacing it makes more sense." },
       { q: "How much does a microwave repair cost?", a: "Our fixed repair price is £75 for a freestanding microwave and £90 for a built-in or combination model." },
       { q: "Can you come today?", a: "We aim to, if you call before 9pm. You can also book a 3-hour window for tomorrow." },
@@ -545,6 +590,14 @@ export const AREAS: AreaPage[] = [
     },
     more: [
       {
+        heading: "American-style fridge freezers",
+        body: "They cost £110 to repair, because they take longer to move and test. If one side has stopped cooling, tell us which side, whether there's ice on the back panel and whether the display shows a code. Our guide to [a fridge that isn't cooling](/guides/fridge-not-cooling) covers the safe checks.",
+      },
+      {
+        heading: "Heston, Cranford and Hounslow West",
+        body: "These are on our way between Stanwell and Hayes, so visits there are easy to fit in. We also have a page for [Feltham, Bedfont and Hanworth](/areas/feltham-hounslow) and one for [Isleworth](/areas/isleworth).",
+      },
+      {
         heading: "Washer dryers: washing but not drying?",
         body: [
           "If yours washes properly but leaves clothes damp, try a smaller load first. Most can't dry as much as they can wash, so a full wash often needs drying in two halves.",
@@ -560,7 +613,10 @@ export const AREAS: AreaPage[] = [
       },
     ],
     comboSlug: "feltham-hounslow",
+    guides: HOME_TOWN_GUIDES,
     faqs: [
+      { q: "How much is an appliance repair in Hounslow?", a: "£75 for a freestanding appliance, £90 for an integrated one and £110 for an American-style fridge freezer. Parts are extra, and you agree the price before we fit one." },
+      { q: "Can you come to Hounslow today?", a: "Call before 9pm and we aim to be with you the same day. Hounslow is about 5 miles from our base." },
       { q: "Do you cover all of Hounslow?", a: "Yes. We cover TW3, TW4 and TW5, including Heston, Cranford and Hounslow West." },
       { q: "Can you repair a washing machine in an upstairs flat?", a: "Yes. Tell us the floor and how to get in when you book, so the engineer is ready." },
       { q: "I rent my flat. Who should book?", a: "You can book it yourself, but check with your landlord or agent first if they are paying. We can send them the invoice." },
@@ -585,8 +641,31 @@ export const AREAS: AreaPage[] = [
       heading: "Integrated and freestanding appliances",
       body: "We repair integrated washer dryers, dishwashers and fridges in place, without taking the kitchen apart, for a fixed £90. Freestanding washing machines, cookers and fridge freezers are a fixed £75.",
     },
+    more: [
+      {
+        heading: "A recent job in Hayes",
+        body: "On 22 December 2026 a customer in UB3 sent us a WhatsApp message in the morning about their washing machine and asked for a visit after 7pm. We finished the job the same day.",
+      },
+      {
+        heading: "Washing machine trouble?",
+        body: "It's the repair people in Hayes look for most, so it has its own page: [washing machine repair in Hayes](/washing-machine-repair/hayes) covers washer dryers, water stuck in the drum and what a repair costs.",
+      },
+      {
+        heading: "Fridge warm but the freezer still cold?",
+        body: [
+          "Ice is probably blocking the air between the two. Check that food isn't covering the vents at the back and that the door closes fully, then give it a day.",
+          "If the fridge is still warm, a fan, sensor or defrost part has likely failed. See our page on [fridge freezer repair in Hayes](/fridge-freezer-repair/hayes).",
+        ],
+      },
+      {
+        heading: "Evening visits",
+        body: "If you're at work all day, tell us when you get home. Online you can choose an evening window for tomorrow. For the same evening, call and we'll tell you what is free.",
+      },
+    ],
     guides: HOME_TOWN_GUIDES,
     faqs: [
+      { q: "Can you come to Hayes in the evening?", a: "Often, yes. Call us for today, or book online and choose an evening window tomorrow." },
+      { q: "Which appliances do you repair in Hayes?", a: "Washing machines, washer dryers, fridge freezers, electric ovens, cookers and hobs, dishwashers, tumble dryers and microwaves. We don't work on gas." },
       { q: "How quickly can you get to Hayes?", a: "We're about 20 minutes away in Stanwell. Call before 9pm and we aim to visit the same day. If you'd rather wait, book tomorrow online." },
       { q: "Do you cover Harlington, Yeading and Hayes End?", a: "Yes, all of UB3 and UB4, including Botwell, Wood End, Cranford and Hayes Park." },
       { q: "Can you repair integrated appliances in new-build flats?", a: "Yes. Integrated washing machines, washer dryers, dishwashers and fridges are a fixed £90 repair price, and we work without damaging the kitchen units." },
@@ -614,8 +693,31 @@ export const AREAS: AreaPage[] = [
       heading: "Large washers, range cookers and American fridges",
       body: "We repair large-capacity washing machines, electric range cookers, double ovens and electric hobs, plus American-style fridge freezers with water and ice dispensers for a fixed £110.",
     },
+    more: [
+      {
+        heading: "A recent job in Southall",
+        body: "On 27 December 2026 a customer in UB1 booked online because their Beko washing machine wouldn't spin or drain. We finished the job the same day. Read more about [washing machine repair in Southall](/washing-machine-repair/southall).",
+      },
+      {
+        heading: "Two fridges, or a chest freezer in the garage?",
+        body: "Tell us which one has the fault and where it stands. A freezer in a cold garage can stop working properly without being broken, so check that first with our guide to [a freezer that stops working in the garage](/guides/freezer-not-working-in-garage).",
+      },
+      {
+        heading: "Cooker used every day",
+        body: [
+          "An oven that takes longer to heat than it used to usually has a tired element or a leaking door seal. Heat coming out around the door is the clue for the seal.",
+          "A hob zone that stays on full, or won't come on at all, points to its switch or the zone itself. Our page on [oven and cooker repair in Southall](/oven-cooker-repair/southall) has more.",
+        ],
+      },
+      {
+        heading: "Before the engineer arrives",
+        body: "Clear the worktop above the appliance and the floor in front of it. If parking is difficult on your street, tell us the best place to stop when you book.",
+      },
+    ],
     guides: HOME_TOWN_GUIDES,
     faqs: [
+      { q: "How much is a washing machine repair in Southall?", a: "£75 for a freestanding machine and £90 for an integrated one, for the visit, diagnosis and labour on most repairs. Parts are extra and agreed first." },
+      { q: "Can you come to Southall today?", a: "Call before 9pm and we aim to visit the same day. You can also book online and choose a 3-hour window tomorrow." },
       { q: "Do you cover all of Southall?", a: "Yes, all of UB1 and UB2, including Norwood Green, Dormers Wells, Havelock and Southall Green." },
       { q: "Can you repair range cookers and double ovens?", a: "Yes, electric ones. We repair electric range cookers, double ovens and hobs, including fan, element and thermostat faults. For gas, please use a Gas Safe registered engineer." },
       { q: "Do you repair American-style fridge freezers in Southall?", a: "Yes, for a fixed £110, including ice makers and water dispensers." },
@@ -642,8 +744,28 @@ export const AREAS: AreaPage[] = [
       heading: "Student lets and shared houses",
       body: "We repair washing machines and fridges in shared and rented houses for tenants, landlords and letting agents, and we can invoice the landlord or agent directly.",
     },
+    more: [
+      {
+        heading: "What our Uxbridge customers say",
+        body: "One customer in Uxbridge had an Electrolux oven repaired within an hour, and another had a same-day visit. Both told us so in Google reviews, which you can read on this page.",
+      },
+      {
+        heading: "Washing machine or washer dryer?",
+        body: "Tell us which you have, because they share faults but not all parts. Our page on [washing machine repair in Uxbridge](/washing-machine-repair/uxbridge) explains what to check and what to send us before the visit.",
+      },
+      {
+        heading: "Shared house: who should book?",
+        body: "One person should be the contact. Give us that person's number, tell us who owns the appliance and who is paying, and make sure someone will be in for the 3-hour window. If a part is needed, we'll ask the person who is paying before we fit it.",
+      },
+      {
+        heading: "Oven tripping the power?",
+        body: "Turn it off at the cooker switch and leave it off. If the power then stays on, the fault is likely in the oven. See [oven and cooker repair in Uxbridge](/oven-cooker-repair/uxbridge), which also explains when to call an electrician instead.",
+      },
+    ],
     guides: HOME_TOWN_GUIDES,
     faqs: [
+      { q: "Do you repair fridge freezers in Uxbridge?", a: "Yes, freestanding, integrated and American-style. Keep the doors closed until we arrive, because a closed freezer stays cold for much longer." },
+      { q: "Is there a call-out charge for Uxbridge?", a: "No separate one. The fixed price covers the visit, finding the fault and labour on most repairs." },
       { q: "Do you cover Hillingdon and Ickenham?", a: "Yes, along with Cowley, Hillingdon Heath, Swakeleys and all of UB8 and UB10." },
       { q: "Can a tenant book a repair?", a: "Yes. Tenants can book directly. If your landlord is paying, let us know and we'll invoice them." },
       { q: "How fast can you come to Uxbridge?", a: "Call before 9pm and we aim to visit the same day. For tomorrow, pick a morning, afternoon or evening window online." },
