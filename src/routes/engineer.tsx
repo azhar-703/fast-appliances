@@ -672,14 +672,13 @@ function Report({ kind, active, v, today, reload, box, checks, setCheck }: { kin
   const hasDrum = finish && /washing|dryer/i.test(v.appliance);
   const cools = finish && /fridge|freezer|refrigerat|cooler/i.test(v.appliance);
   const gas = finish && picks.usesgas === "Yes";
-  const [readings, setReadings] = useState<Draft>({ insulation: draft.insulation ?? "", leak: draft.leak ?? "" });
+  const [readings, setReadings] = useState<Draft>({ insulation: draft.insulation ?? "" });
   const typed = (name: string) => ({ name, value: readings[name], onChange: (e: { target: { value: string } }) => setReadings((r) => ({ ...r, [name]: e.target.value })) });
   const value = (name: string) => (readings[name].trim() ? Number(readings[name].replace(/[<>\s]/g, "")) : NaN);
   // The usual limits. Some appliances may differ, so a reading outside them needs a reason and doesn't stop the report.
   const least = cls === "Class II" ? 2 : 1;
   const odd = [
     value("insulation") < least && `Insulation is usually at least ${least} MΩ for ${cls || "Class I"}. Heating appliances can read lower.`,
-    value("leak") > 3.5 && "Protective conductor current is usually no more than 3.5 mA.",
   ].filter(Boolean) as string[];
   const paid = picks.paidnow === "Yes";
   const checked = CHECKS.filter(([k]) => checks[k]).length;
@@ -755,7 +754,7 @@ function Report({ kind, active, v, today, reload, box, checks, setCheck }: { kin
     if (finish && !(number("price") >= 0)) return fail("payment", "Enter the price as a number, for example 75.");
     if (finish && paid && !(number("amount") > 0)) return fail("payment", "Enter how much the customer paid, for example 75.");
     const reading = /^([<>]?\d{1,5}(\.\d{1,3})?)?$/;
-    if (finish && !["earth", "insulation", "loop", "loop2", "leak"].every((k) => reading.test(text(k)))) return fail("safety", "Enter the test readings as numbers, for example 0.08 or >200.");
+    if (finish && !["earth", "insulation", "loop", "loop2"].every((k) => reading.test(text(k)))) return fail("safety", "Enter the test readings as numbers, for example 0.08 or >200.");
     if (finish && result === "Pass" && text("visual") !== "Pass") return fail("safety", "A Pass needs the plug, cable and casing check to pass too.");
     if (finish && result === "Pass" && picks.volt === "Yes") return fail("safety", "Voltage was found on the casing, so this can't be a Pass.");
     if (gas && picks.registered !== "Yes") return fail("safety", "Only a Gas Safe registered engineer can finish this job. Call the office.");
@@ -773,7 +772,7 @@ function Report({ kind, active, v, today, reload, box, checks, setCheck }: { kin
       setBusy("Sending report…");
       const report = { ref: v.ref, make: text("make"), model: text("model"), serial: text("serial"), found: text("found"), work: text("work"), parts: text("parts"), tested: text("tested"), recall: text("recall"), drum: text("drum"), regas: text("regas"), refrigerant: text("refrigerant"), grams: text("grams"), extra: text("extra"), inspection: Object.values(checks).some(Boolean) ? { checks: Object.fromEntries(CHECKS.map(([k]) => [k, checks[k] ?? ""])), note: checks.note ?? "" } : undefined, photos: ids, plate: chosen.filter((p) => p.when === "plate").length, before: chosen.filter((p) => p.when === "before").length };
       await send(finish
-        ? { action: "finish", ...report, price: number("price"), amount: paid ? number("amount") : 0, method: paid ? text("method") : "Cash", date: text("date"), electrical: { result, visual: text("visual"), earth: text("earth"), insulation: text("insulation"), fuse: text("fuse"), volt: text("volt") === "Yes" ? "Voltage found" : text("volt") === "No" ? "No voltage" : "", why: text("why"), cls: text("cls"), socket: text("socket"), loop: text("loop"), loop2: text("loop2"), leak: text("leak"), }, gas: gas ? { licence: text("licence"), flue: text("flue"), air: text("air"), tight: text("tight"), run: text("run"), reading: text("gasreading"), result: text("gasresult"), note: text("gasnote") } : undefined }
+        ? { action: "finish", ...report, price: number("price"), amount: paid ? number("amount") : 0, method: paid ? text("method") : "Cash", date: text("date"), electrical: { result, visual: text("visual"), earth: text("earth"), insulation: text("insulation"), fuse: text("fuse"), volt: text("volt") === "Yes" ? "Voltage found" : text("volt") === "No" ? "No voltage" : "", why: text("why"), cls: text("cls"), socket: text("socket"), loop: text("loop"), loop2: text("loop2"), }, gas: gas ? { licence: text("licence"), flue: text("flue"), air: text("air"), tight: text("tight"), run: text("run"), reading: text("gasreading"), result: text("gasresult"), note: text("gasnote") } : undefined }
         : { action: "part", ...report, part: parts.map((p) => `${Number(p.qty) > 1 ? `${p.qty} x ` : ""}${p.name.trim()}${p.number.trim() ? ` (${p.number.trim()})` : ""}`).join(", ").slice(0, 200), part_due: text("part_due"), special: picks.special === "Yes", quote: parts.map((p) => ({ name: p.name, number: p.number, cost: p.cost.trim() ? Number(p.cost) : null, qty: Number(p.qty) })) });
       clearDrafts(`${v.ref}:`);
       await reload();
@@ -854,8 +853,7 @@ function Report({ kind, active, v, today, reload, box, checks, setCheck }: { kin
                   </div>
                 </fieldset>
               </div>
-              {cls !== "Class II" && <label className={label}>7. Earth leakage (mA), if your tester measures it<input {...typed("leak")} maxLength={10} placeholder="0.50" className={FIELD} /></label>}
-              <Choice {...pick("fuse")} legend="8. Plug fuse" options={["3A", "5A", "13A", "No plug"]} />
+              <Choice {...pick("fuse")} legend="7. Plug fuse" options={["3A", "5A", "13A", "No plug"]} />
               {odd.length > 0 && (
                 <div role="status" className="rounded-lg border border-accent p-3">
                   {odd.map((o) => <p key={o} className="font-medium">{o}</p>)}
