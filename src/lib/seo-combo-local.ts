@@ -869,6 +869,10 @@ export const LOCAL_COMBOS: Record<string, LocalCombo> = {
         ],
       },
     ],
+    job: {
+      heading: "A recent job in Ealing",
+      body: "On 27 December 2026 we repaired an integrated Neff washing machine in W5 with a door that wouldn't open. The customer had booked on our website the day before and chose an afternoon visit.",
+    },
     photos: [J.boschIntegratedWasher, J.amicaWasher],
     guides: ["washing-machine-keeps-stopping", "washing-machine-not-filling"],
     faqs: [

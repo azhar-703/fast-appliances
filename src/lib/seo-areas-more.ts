@@ -24,6 +24,10 @@ export const MORE_AREAS: AreaPage[] = [
     },
     more: [
       {
+        heading: "A recent job in Ealing",
+        body: "On 26 December 2026 a customer in W5 booked on our website because the door on their integrated Neff washing machine wouldn't open. We visited the next afternoon and finished the job that day.",
+      },
+      {
         heading: "Washing machine door won't open?",
         body: [
           "Wait a few minutes after the wash ends, because most door locks release slowly. If there's still water in the drum, the machine keeps the door locked on purpose, and the draining fault has to be fixed first.",
