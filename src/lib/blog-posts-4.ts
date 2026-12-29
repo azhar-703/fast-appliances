@@ -116,9 +116,9 @@ export const BLOG_POSTS_4: BlogPost[] = [
     area: "camberley-farnborough",
     service: S,
     date: D,
-    title: "Cooker Wobbling or Door Not Lining Up? Camberley",
+    title: "Cooker Wobbling or Door Not Lining Up? How to Fix It",
     description:
-      "Freestanding cooker moved for cleaning or a house move and now it wobbles or the door won't close? Levelling, stability brackets and door fixes. Camberley.",
+      "Freestanding cooker wobbling, or the door won't close after it was moved? Levelling, stability brackets and door fixes explained.",
     h1: "Freestanding cooker wobbling or door not lining up",
     lead: "If your freestanding cooker has been pulled out for a move or a deep clean, it may wobble, sit unevenly or have a door that won't close properly afterwards. Here's what to check.",
     safety:
@@ -213,9 +213,9 @@ export const BLOG_POSTS_4: BlogPost[] = [
     area: "henley-on-thames",
     service: S,
     date: D,
-    title: "Foil on the Oven Floor? Why to Stop, Henley",
+    title: "Foil on the Bottom of the Oven: Why to Stop",
     description:
-      "Lining the oven floor with foil to catch Christmas drips? Why makers warn against it, the damage it can do, and what to use instead. Henley-on-Thames.",
+      "Lining the oven floor with foil to catch drips? See why makers warn against it, the damage it can do and what to use instead.",
     h1: "Lining the oven floor with foil: why it can cause problems",
     lead: "A sheet of foil on the oven floor seems a sensible way to catch drips during the Christmas cooking. But it can damage the oven. Here's why it's worth avoiding.",
     sections: [
@@ -310,9 +310,9 @@ export const BLOG_POSTS_4: BlogPost[] = [
     area: "newbury-thatcham",
     service: S,
     date: D,
-    title: "Oven Taking Ages to Preheat? Newbury & Thatcham",
+    title: "Oven Taking Too Long to Preheat? Causes and Checks",
     description:
-      "Oven taking 30 minutes or more to reach temperature? The usual causes, from elements to seals, and how to test yours before Christmas. Newbury and Thatcham",
+      "Most fan ovens reach 180°C in about 10 to 15 minutes. If yours takes twice as long, see the usual causes, from elements to seals, and how to test it.",
     h1: "Oven taking ages to preheat: what's slowing it down",
     lead: "Most fan ovens reach 180°C in about 10 to 15 minutes. If yours now takes twice as long, Christmas dinner timings go out of the window. Newbury, Thatcham, Theale and Burghfield are on our planned M4 visits, so it helps to know the likely cause before we come out.",
     sections: [
@@ -407,9 +407,9 @@ export const BLOG_POSTS_4: BlogPost[] = [
     area: "aylesbury",
     service: S,
     date: D,
-    title: "How to Replace an Oven Light Bulb Safely, Aylesbury",
+    title: "How to Replace an Oven Light Bulb Safely",
     description:
-      "Oven light gone just before Christmas? How to replace the bulb safely, which bulb to buy, and when a dead light means a bigger fault. Aylesbury & Wendover.",
+      "Oven light gone? How to replace the bulb safely, which bulb to buy, and when a dead light means a bigger fault.",
     h1: "Oven light not working? How to replace the bulb safely",
     lead: "Not every oven problem needs an engineer. If your oven light has gone out in the run-up to Christmas, it's usually a bulb you can change yourself in a few minutes. We plan our visits through Aylesbury, Wendover and the Chilterns, so here's the DIY version, and when to call us instead.",
     safety:

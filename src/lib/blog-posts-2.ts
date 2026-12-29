@@ -61,9 +61,9 @@ export const BLOG_POSTS_2: BlogPost[] = [
     area: "richmond",
     service: S,
     date: D,
-    title: "Is Your Oven the Right Temperature? Richmond Test",
+    title: "Is Your Oven the Right Temperature? How to Test It",
     description:
-      "Christmas bakes burning or undercooked? A simple oven thermometer test to check your thermostat, and what a faulty one means. Richmond, Kew and Sheen.",
+      "Food burning or undercooked? Try this simple oven thermometer test to check your thermostat, and see what a faulty one means.",
     h1: "Is your oven really at the temperature it says? A simple test",
     lead: "If your mince pies are burning at the edges or your roast is taking an hour longer than the recipe says, the oven thermostat may be out. It's one of the most common faults in older ovens, and it can be fixed.",
     sections: [
@@ -262,9 +262,9 @@ export const BLOG_POSTS_2: BlogPost[] = [
     area: "harrow",
     service: S,
     date: D,
-    title: "Cooking Christmas for 12? Oven Tips from Harrow",
+    title: "Cooking a Big Meal in a Double Oven: How to Plan It",
     description:
-      "Cooking for a big family this Christmas? How to plan a double oven, avoid overloading it, and spot faults early. Advice for homes across Harrow.",
+      "Cooking for a crowd? How to plan a double oven, avoid overloading it and spot faults early.",
     h1: "Cooking Christmas dinner for a crowd: getting the most from your oven",
     lead: "Cooking for a crowd puts more strain on the oven than any other day of the year, and an overloaded oven can look like a faulty one. Here's how to plan the day, and when to suspect a real fault.",
     sections: [
@@ -419,9 +419,9 @@ export const BLOG_POSTS_2: BlogPost[] = [
     area: "maidenhead",
     service: S,
     date: D,
-    title: "Noisy or Grinding Oven Fan? Maidenhead Advice",
+    title: "Noisy Oven Fan: Is It Dangerous and What Causes It?",
     description:
-      "Oven fan grinding, squealing or rattling? What the noise means, whether it's safe to use over Christmas, and what a fan motor repair costs in Maidenhead.",
+      "Oven fan grinding, squealing or rattling? What the noise means, whether it's safe to keep using and what a fan motor repair costs.",
     h1: "Noisy, grinding or squealing oven fan: what it means",
     lead: "An oven fan that has started making a noise usually gives you some warning before it fails, which makes it a good one to deal with before Christmas.",
     sections: [

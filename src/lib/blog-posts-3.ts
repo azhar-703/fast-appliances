@@ -167,9 +167,9 @@ export const BLOG_POSTS_3: BlogPost[] = [
     area: "wimbledon",
     service: S,
     date: D,
-    title: "Oven Clock Flashing & Won't Turn On? Wimbledon",
+    title: "Oven Clock Flashing and Won't Turn On? Reset It",
     description:
-      "Oven display flashing 0:00 and the oven won't heat? The simple reset that fixes most cases, and when it means a fault. Wimbledon, Raynes Park and Morden.",
+      "Oven display flashing 0:00 and the oven won't heat? See the simple reset that fixes most cases, and how to tell when it means a fault.",
     h1: "Oven clock flashing and the oven won't turn on",
     lead: "If the power to your cooker has been off, for building work or a tripped switch, the oven clock may be flashing and the oven won't heat when it comes back. It's usually a fix you can do yourself for free.",
     sections: [
@@ -264,9 +264,9 @@ export const BLOG_POSTS_3: BlogPost[] = [
     area: "wembley",
     service: S,
     date: D,
-    title: "Oven Too Hot & Burning Food? Wembley Advice",
+    title: "Oven Too Hot and Burning Food? Causes and Checks",
     description:
-      "Christmas food burning even on low settings? Why an oven runs too hot, quick checks, and thermostat repair costs in Wembley, Sudbury and Alperton.",
+      "Food burning even on low settings? See why an oven runs too hot, the quick checks to try first and what a thermostat repair costs.",
     h1: "Oven running too hot and burning everything",
     lead: "If your oven has started burning food even on a low setting, it probably isn't switching its heat off when it should. Here's what causes it.",
     safety:
@@ -409,9 +409,9 @@ export const BLOG_POSTS_3: BlogPost[] = [
     area: "amersham-chesham",
     service: S,
     date: D,
-    title: "Grease Between Oven Door Glass? Amersham Guide",
+    title: "Grease Between the Oven Door Glass? How to Clean It",
     description:
-      "Grease or steam marks between the panes of your oven door? How to take out the inner glass safely and refit it properly. Amersham & Chesham.",
+      "Grease or steam marks between the panes of your oven door? How to take out the inner glass safely and refit it properly.",
     h1: "Grease between the oven door glass: how to clean it safely before Christmas",
     lead: "If you're hosting this Christmas, a grubby oven door is one of the first things guests see. Grease and streaks often get trapped between the door panes, where a normal clean can't reach. Here's how to deal with it safely.",
     safety:
@@ -510,9 +510,9 @@ export const BLOG_POSTS_3: BlogPost[] = [
     area: "princes-risborough-stokenchurch",
     service: S,
     date: D,
-    title: "Oven Not Working After a Power Cut? Risborough",
+    title: "Oven Not Working After a Power Cut? How to Reset It",
     description:
-      "Winter storm power cut and now the oven won't work? Reset steps, surge damage signs and repairs for Princes Risborough, Stokenchurch and nearby villages.",
+      "Oven won't work after a power cut? It's usually something simple. See the reset steps, the signs of surge damage and when to book a repair.",
     h1: "Oven not working after a winter power cut",
     lead: "If your oven won't work after a power cut, it's usually something simple. Occasionally a power surge has damaged it. Here's how to tell.",
     sections: [

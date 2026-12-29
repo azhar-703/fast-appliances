@@ -381,9 +381,9 @@ export const BLOG_POSTS_1: BlogPost[] = [
     area: "egham-windsor-slough",
     service: S,
     date: D,
-    title: "Oven Door Won't Close? Egham, Windsor & Slough",
+    title: "Oven Door Won't Close? Hinge and Seal Faults",
     description:
-      "Oven door dropping open or heat pouring out of the top? Hinge and seal faults explained, quick checks, and repair costs in Egham, Windsor and Slough.",
+      "Oven door dropping open or heat pouring out of the top? Hinge and seal faults explained, with quick checks and repair costs.",
     h1: "Oven door not closing properly? Hinges and seals before Christmas",
     lead: "An oven door that won't shut flush is easy to ignore until you need the oven at full heat for hours. Heat escapes, the oven struggles to reach temperature, and the knobs and cupboards above get hot.",
     sections: [
@@ -430,9 +430,9 @@ export const BLOG_POSTS_1: BlogPost[] = [
     area: "isleworth",
     service: S,
     date: D,
-    title: "Electric Hob Ring Not Working? Isleworth Guide",
+    title: "Electric Cooker Ring Not Working or Stuck on Full?",
     description:
-      "One ring on your electric cooker stuck on full or not heating at all? Energy regulators, ring elements and touch hobs explained for Isleworth homes.",
+      "One ring on your electric cooker stuck on full or not heating at all? Energy regulators, ring elements and touch hobs explained.",
     h1: "Electric hob ring not working or stuck on full? A guide for Isleworth homes",
     lead: "On a freestanding cooker the hob does a lot of the Christmas work: gravy, sprouts, custard and the rest. When one ring stops working properly, here's what's usually going on.",
     safety:
@@ -482,9 +482,9 @@ export const BLOG_POSTS_1: BlogPost[] = [
     area: "twickenham",
     service: S,
     date: D,
-    title: "Oven Door Locked After Self-Clean? Twickenham",
+    title: "Oven Door Locked After Self-Clean? What to Do",
     description:
-      "Ran the pyrolytic self-clean before Christmas and now the oven door won't unlock? Why it happens on Neff, Bosch, Siemens and AEG ovens, and what to do.",
+      "Oven door won't unlock after a pyrolytic self-clean? Why it happens on Neff, Bosch, Siemens and AEG ovens, and what to do.",
     h1: "Oven door stuck locked after a pyrolytic self-clean",
     lead: "Running the pyrolytic self-clean before family arrives for Christmas makes sense. But sometimes the oven door won't unlock afterwards. Here's why, and what to do.",
     safety:

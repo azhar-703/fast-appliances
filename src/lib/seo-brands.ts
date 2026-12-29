@@ -869,9 +869,9 @@ export const GUIDES: GuidePage[] = [
   },
   {
     slug: "washing-machine-keeps-stopping",
-    title: "Washing Machine Keeps Stopping or Adding Time? Common Fixes",
+    title: "Washing Machine Keeps Stopping Mid-Cycle? What to Check",
     description:
-      "Washing machine stopping mid-cycle, adding time, or filling and draining over and over? What it means and when to book a repair (from £75).",
+      "Washing machine stopping mid-cycle, adding time, or filling and draining over and over? What each one means and when to book a repair (from £75).",
     h1: "Washing machine keeps stopping mid-cycle",
     lead: "A machine that stops, beeps or keeps adding time is usually telling you it can't finish a step: it can't drain, can't balance the load, or isn't getting enough water. Sorting out that step usually fixes the whole cycle.",
     service: "washing-machine-repair",
