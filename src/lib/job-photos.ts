@@ -14,7 +14,6 @@ export const JOB_PHOTOS = {
   aegIntegratedWasher: photo("aeg-integrated-washing-machine-repair", "AEG integrated washing machine repair"),
   amicaWasher: photo("amica-washing-machine-repair", "Amica washing machine repair"),
   americanFridgeFreezer: photo("american-fridge-freezer-repair", "American-style fridge freezer repair"),
-  fridgeEvaporator: photo("fridge-evaporator-repair", "Fridge evaporator repair"),
   stovesRangeCooker: photo("stoves-electric-range-cooker-repair", "Stoves electric range cooker repair"),
   ceramicHob: photo("ceramic-hob-heating-repair", "Ceramic hob repair"),
   builtInDoubleOven: photo("built-in-double-oven-repair", "Built-in double oven repair"),
@@ -36,10 +35,9 @@ export const SERVICE_HERO: Record<string, JobPhoto> = {
   "microwave-repair": corrected(J.samsungMicrowave),
 };
 
-// Gallery on each service page. Tumble dryers and microwaves have one photo, shown at the top.
+// Gallery on each service page. Fridges, tumble dryers and microwaves have one photo, shown at the top.
 export const SERVICE_GALLERY: Record<string, JobPhoto[]> = {
   "washing-machine-repair": [J.boschIntegratedWasher, J.aegIntegratedWasher, J.amicaWasher],
-  "fridge-freezer-repair": [J.americanFridgeFreezer, J.fridgeEvaporator],
   "oven-cooker-repair": [J.stovesRangeCooker, J.ceramicHob, J.builtInDoubleOven],
   "dishwasher-repair": [J.integratedDishwasher, J.hotpointDishwasher],
 };

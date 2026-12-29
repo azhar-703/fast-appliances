@@ -1,6 +1,7 @@
 import { guideClosing } from "@/lib/closing";
 import { createFileRoute, notFound } from "@tanstack/react-router";
 import { ShieldAlert, CheckCircle2, Gift } from "lucide-react";
+import { OvenSymbols } from "@/components/OvenSymbols";
 import { SeoPageLayout, LinkGrid } from "@/components/SeoPageLayout";
 import { xmasOfferOn, XMAS_DISCOUNT } from "@/components/ChristmasOffer";
 import { BUSINESS_ID, SITE_URL, comboHref, findArea, findService, isComboPage } from "@/lib/seo-pages";
@@ -89,6 +90,8 @@ function BlogPostView() {
           <p><strong>Safety first:</strong> {page.safety}</p>
         </div>
       )}
+
+      {page.slug === "new-oven-settings-symbols-explained-watford" && <OvenSymbols />}
 
       {page.sections.map((s) => (
         <section key={s.heading} className="mt-10">

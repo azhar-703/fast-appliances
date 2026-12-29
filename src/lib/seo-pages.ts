@@ -102,11 +102,42 @@ export const SERVICES: ServicePage[] = [
       heading: "Before you call: three quick checks",
       body: "Check the filter behind the small flap at the bottom front of the machine (put a towel down first), make sure the drain hose isn't kinked behind the machine, and try a different socket to rule out a power fault. If none of that helps, give us a call.",
     },
+    more: [
+      {
+        heading: "Won't drain or won't spin?",
+        body: [
+          "These two often go together. Most machines won't spin while there is water in the drum, so a blocked filter or a failed drain pump can look like a motor fault. If you can see water through the door, start with the filter and the hose. Our guide to [a washing machine that isn't draining](/guides/washing-machine-not-draining) shows how.",
+          "If the drum is empty and it still won't spin, try a smaller, mixed load first. One heavy item, such as a bath mat, can stop the spin. After that, worn carbon brushes, the belt or the motor are more likely. See [washing machine not spinning](/guides/washing-machine-not-spinning).",
+        ],
+      },
+      {
+        heading: "Leaks, noise and shaking",
+        body: [
+          "Turn the machine off at the wall and close its water tap before you look at a leak. Water at the front is often the door seal or the drawer. Water underneath is more likely a hose, the pump or the tub. Our guide to [a washing machine leaking from the bottom](/guides/washing-machine-leaking-from-bottom) helps you narrow it down.",
+          "A rumble that gets louder as the spin speeds up usually means worn drum bearings. A rattle can be a coin in the filter. If the whole machine walks across the floor, check that it's level. On a new machine, check that the transit bolts were taken out. Read more about [a noisy spin](/guides/washing-machine-noisy-when-spinning) and [a machine that shakes](/guides/washing-machine-shaking).",
+        ],
+      },
+      {
+        heading: "Door stuck, beeping or completely dead",
+        body: [
+          "Don't force the door. It stays locked while there is water inside, and for a few minutes after the cycle ends. Our guide to [a door that won't open](/guides/washing-machine-door-wont-open) explains the safe way to release it. If the machine [keeps beeping](/guides/washing-machine-keeps-beeping), note any code or flashing lights before you switch it off.",
+          "If [nothing comes on](/guides/washing-machine-wont-turn-on), try the socket with a lamp and check the fuse box. If you notice [a burning smell](/guides/washing-machine-burning-smell), switch off at the wall and stop using it.",
+        ],
+      },
+      {
+        heading: "Repair or replace a washing machine?",
+        body: [
+          "Pumps, door locks, door seals, brushes and heaters are usually worth replacing. Drum bearings depend on the model: some machines have a sealed tub, so the whole tub has to be changed, and on an older freestanding machine a new one can be better value.",
+          "Integrated machines cost more to buy and to fit, so a repair makes sense more often. The engineer tells you the part price first, and you decide.",
+        ],
+      },
+    ],
     faqs: [
       { q: "Is it worth repairing my washing machine?", a: "If the machine is under about 10 years old and the drum and bearings are in good shape, a repair is usually much cheaper than a new machine. Our engineer will tell you honestly if it isn't worth fixing." },
-      { q: "How much does a washing machine repair cost?", a: "Our fixed repair price is £75 for a freestanding washing machine and £90 for an integrated one." },
+      { q: "How much does a washing machine repair cost?", a: "£75 for a freestanding washing machine and £90 for an integrated one. That covers the visit, finding the fault and labour on most repairs. Parts are extra and agreed with you first." },
       { q: "Can you come today?", a: "Often, yes. Call before 9pm and we aim to visit the same day. If tomorrow is better, choose a 3-hour window online." },
       { q: "Do you repair washer dryers?", a: "Yes. We repair washer dryers as well as standard washing machines, including drying faults." },
+      { q: "What should I have ready when I book?", a: "The make and model number, any error code and what the machine is doing. The model number is usually on a label inside the door or behind the filter flap. A photo of the label on WhatsApp is ideal." },
     ],
   },
   {

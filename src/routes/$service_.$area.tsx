@@ -84,7 +84,7 @@ function ComboPageView() {
         </section>
       )}
 
-      {local && (
+      {local && local.photos.length > 1 && (
         <section className="mt-14 lg:mt-16">
           <h2 className="display text-3xl sm:text-4xl">Photos from our repair jobs</h2>
           <JobPhotoGallery photos={local.photos} className="mt-5" />

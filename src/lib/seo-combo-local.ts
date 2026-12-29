@@ -67,7 +67,7 @@ export const LOCAL_COMBOS: Record<string, LocalCombo> = {
         ],
       },
     ],
-    photos: [J.fridgeEvaporator, J.americanFridgeFreezer],
+    photos: [J.americanFridgeFreezer],
     guides: ["fridge-freezing-everything", "fridge-not-cooling"],
     faqs: [
       { q: "How much is an integrated fridge freezer repair in Staines?", a: "£90, covering the visit, finding the fault and the labour on most repairs. A freestanding model is £75 and an American-style one is £110. Any part is priced and agreed with you first." },
@@ -209,7 +209,7 @@ export const LOCAL_COMBOS: Record<string, LocalCombo> = {
         ],
       },
     ],
-    photos: [J.americanFridgeFreezer, J.fridgeEvaporator],
+    photos: [J.americanFridgeFreezer],
     guides: ["fridge-leaking-water", "fridge-making-noise"],
     faqs: [
       { q: "My freezer has started to thaw. What can I save?", a: "Keep the door shut and check each item before refreezing. The Food Standards Agency website explains what is safe to keep." },
@@ -501,7 +501,7 @@ export const LOCAL_COMBOS: Record<string, LocalCombo> = {
         ],
       },
     ],
-    photos: [J.fridgeEvaporator],
+    photos: [J.americanFridgeFreezer],
     guides: ["fridge-not-cooling", "fridge-making-noise"],
     faqs: [
       { q: "My tenants have no working fridge. Can you treat it as urgent?", a: "Tell us when you call. We put cooling faults first and aim for the same day if you ring before 9pm." },
@@ -638,7 +638,7 @@ export const LOCAL_COMBOS: Record<string, LocalCombo> = {
         ],
       },
     ],
-    photos: [J.fridgeEvaporator, J.americanFridgeFreezer],
+    photos: [J.americanFridgeFreezer],
     guides: ["fridge-leaking-water", "fridge-not-cooling"],
     faqs: [
       { q: "Can a bad seal raise my electricity bill?", a: "Yes. The motor has to run for longer to replace the cold air that escapes." },
@@ -765,7 +765,7 @@ export const LOCAL_COMBOS: Record<string, LocalCombo> = {
         ],
       },
     ],
-    photos: [J.fridgeEvaporator, J.americanFridgeFreezer],
+    photos: [J.americanFridgeFreezer],
     guides: ["fridge-making-noise", "fridge-not-cooling"],
     faqs: [
       { q: "Should I keep switching it off and on?", a: "No. If you turn it off, wait at least ten minutes before trying again, as quick restarts can strain the compressor." },
@@ -954,7 +954,7 @@ export const LOCAL_COMBOS: Record<string, LocalCombo> = {
         ],
       },
     ],
-    photos: [J.fridgeEvaporator, J.americanFridgeFreezer],
+    photos: [J.americanFridgeFreezer],
     guides: ["fridge-freezing-everything", "american-fridge-not-making-ice"],
     faqs: [
       { q: "What temperature should it be?", a: "Aim for 5°C or below in the fridge and about -18°C in the freezer. A cheap fridge thermometer is more reliable than the dial." },
@@ -1083,7 +1083,7 @@ export const LOCAL_COMBOS: Record<string, LocalCombo> = {
         ],
       },
     ],
-    photos: [J.fridgeEvaporator, J.americanFridgeFreezer],
+    photos: [J.americanFridgeFreezer],
     guides: ["fridge-not-cooling", "fridge-making-noise"],
     faqs: [
       { q: "The light has stopped but it's still cold. Is that a fault?", a: "It's probably only the bulb, LED or door switch. You can keep using the fridge." },

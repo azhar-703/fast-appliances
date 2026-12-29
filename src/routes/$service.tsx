@@ -3,6 +3,8 @@ import { createFileRoute, notFound } from "@tanstack/react-router";
 import { SeoPageLayout, LinkGrid, FaultList, PriceTable } from "@/components/SeoPageLayout";
 import { ExplodedWasher } from "@/components/ExplodedWasher";
 import { JobPhotoGallery } from "@/components/JobPhotoGallery";
+import { CustomerReviews } from "@/components/CustomerReviews";
+import { reviewsForService } from "@/lib/reviews";
 import { withLinks } from "@/lib/with-links";
 import { SERVICE_GALLERY, SERVICE_HERO } from "@/lib/job-photos";
 import { BRANDS } from "@/lib/seo-brands";
@@ -88,6 +90,8 @@ function ServicePageView() {
           <JobPhotoGallery photos={SERVICE_GALLERY[page.slug]} className="mt-5" />
         </section>
       )}
+
+      <CustomerReviews reviews={reviewsForService(page.slug, SERVICES.findIndex((s) => s.slug === page.slug))} />
 
       <section className="mt-14 lg:mt-16">
         <h2 className="display text-3xl sm:text-4xl">Brands we repair</h2>

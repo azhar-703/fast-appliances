@@ -1,4 +1,6 @@
-export const REVIEWS = [
+export type Review = { name: string; text: string; tag: string };
+
+export const REVIEWS: Review[] = [
   // Copied word for word from our Google Business Profile reviews (December 2026).
   { name: "Kofi A.", text: "Excellent response and advise. Mohammed privided cogent and important advice that saved a lot of money. I recommend him thoroughly.", tag: "Google review" },
   { name: "Jagroop S.", text: "Fast and reliable service, called and came on the same day in Uxbridge, will use again", tag: "Uxbridge" },
@@ -22,6 +24,17 @@ const GENERAL = [
   { name: "Rozer R.", text: "Mr Mohammed is the best Engineer I have ever seen. He came on 25th when nobody available and fixed my Washing Machine.", tag: "Washing machine" },
   ...REVIEWS.filter((r) => r.tag === "Google review"),
 ];
+// Google reviews about one kind of appliance, shown first on that repair page.
+const SERVICE_REVIEWS: Record<string, Review[]> = {
+  "washing-machine-repair": [GENERAL[0]],
+  "oven-cooker-repair": [...TOWN_REVIEWS["egham-windsor-slough"], ...TOWN_REVIEWS.windsor, TOWN_REVIEWS.uxbridge[1]],
+};
+// Three reviews for a repair page: about that appliance first, then general ones.
+export function reviewsForService(slug: string, index: number) {
+  const own = SERVICE_REVIEWS[slug] ?? [];
+  const general = REVIEWS.filter((r) => r.tag === "Google review");
+  return [...own, ...general.map((_, i) => general[(i + index) % general.length])].slice(0, 3);
+}
 // Three reviews for a town page: its own first, then others in a different order on each page.
 export function reviewsFor(slug: string, index: number) {
   const own = TOWN_REVIEWS[slug] ?? [];

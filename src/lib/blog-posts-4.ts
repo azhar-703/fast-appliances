@@ -16,19 +16,6 @@ export const BLOG_POSTS_4: BlogPost[] = [
     lead: "The symbols on an oven dial show where the heat comes from: lines are heating elements and a fan is a fan. Once you know that, most of them make sense. Some ovens that seem faulty are only on the wrong setting.",
     sections: [
       {
-        heading: "Oven symbols at a glance",
-        body: [
-          "Fan inside a circle: fan oven. Even heat for roasting, baking and more than one shelf.",
-          "Lines at the top and bottom of a square: conventional heat with no fan. Good for cakes and bread on one shelf.",
-          "Fan with lines top and bottom: fan-assisted heat. Faster than conventional heat and good for joints and pies.",
-          "One line at the bottom: base heat, for crisp pastry and pizza bases.",
-          "Zigzag line at the top: grill. A zigzag with a fan is a fan grill, for thicker pieces of meat.",
-          "Fan on its own, or a snowflake or water drop: defrost. The fan runs without heat.",
-          "Light bulb: the oven light only, with no heat.",
-          "Makers draw these slightly differently, so check your manual if one doesn't match.",
-        ],
-      },
-      {
         heading: "Which setting should I use?",
         body: [
           "Roast meat and vegetables: fan oven, or fan-assisted. Cakes: conventional heat on the middle shelf, or fan with the temperature about 20°C lower. Pizza: fan with base heat if you have it, or base heat for the last few minutes. Cheese on toast: grill. If a recipe gives one temperature, it's often for a conventional oven, so reduce it by about 20°C for a fan oven.",
