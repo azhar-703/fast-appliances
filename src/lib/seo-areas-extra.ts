@@ -212,25 +212,55 @@ export const EXTRA_AREAS: AreaPage[] = [
     slug: "high-wycombe",
     name: "High Wycombe & Marlow",
     short: "High Wycombe & Marlow",
-    title: "Appliance Repair High Wycombe & Marlow | Same-Day | £75",
+    title: "Appliance & Oven Repair High Wycombe, Marlow | £75 Fixed",
     description:
-      "Appliance repair in High Wycombe, Marlow, Loudwater and Hazlemere. Washing machine, fridge, oven and dishwasher repairs. £75 fixed price, 60-day parts warranty.",
+      "Electric oven, hob, washing machine, dishwasher and fridge freezer repairs in High Wycombe, Marlow, Hazlemere and Bourne End. From £75, no travel charge.",
     h1: "Appliance repair in High Wycombe and Marlow",
     postcodes: ["HP10", "HP11", "HP12", "HP13", "HP15", "SL7"],
     distance: "about 20 to 22 miles from our Stanwell base, up the M40",
     intro: [
-      "High Wycombe and Marlow are a straight run up the M40 and A404. We cover both towns and the villages between them for appliance repairs, with same-day visits when you call early.",
-      "We repair washing machines, fridge freezers, ovens and cookers, dishwashers and tumble dryers across the HP10 to HP15 postcodes and SL7.",
+      "We repair electric ovens and hobs, washing machines, dishwashers and fridge freezers at home in High Wycombe, Marlow and the villages between them. One fixed price, from £75, and no travel charge.",
+      "Whether your appliance is freestanding or built into the kitchen, you know the price of the visit before you book. If a part is needed, we give you its price before we fit it.",
     ],
     neighbourhoods: ["High Wycombe town centre", "Downley", "Hazlemere", "Totteridge", "Loudwater", "Flackwell Heath", "Marlow", "Bourne End"],
+    callEarly: true,
     local: {
-      heading: "Grouped visits for faster service",
-      body: "We plan High Wycombe and Marlow visits together, so the earlier you call the more likely we can fit you in the same day. Send us the make, model and fault when you book and we'll bring the likely parts.",
+      heading: "One round for both towns",
+      body: "We plan High Wycombe and Marlow visits together, so an early call gives you the best chance of seeing us the same day. Otherwise, choose a 3-hour window for tomorrow.",
     },
+    more: [
+      {
+        heading: "Oven and hob repairs in High Wycombe",
+        body: "An oven that won't heat, a fan that has gone noisy or a ring that stays cold is often down to one worn part. Before you call, check whether the grill, fan and light still work. We repair electric models only. See [oven and cooker repair](/oven-cooker-repair) for the faults we fix.",
+      },
+      {
+        heading: "Washing machine repairs in High Wycombe",
+        body: "Water left in the drum? Switch the machine off and check the filter behind the small flap at the front, with a towel on the floor. If it's clear and the machine still won't drain or spin, it needs a closer look. Our [washing machine repair](/washing-machine-repair) page covers leaks, noise and stuck doors too.",
+      },
+      {
+        heading: "Dishwasher repairs in High Wycombe",
+        body: "Tell us whether it fills, washes and drains, and read us any code on the display. Those answers narrow down the fault before we set off. For a quick check first, see [why a dishwasher won't drain](/guides/dishwasher-not-draining), or read about [dishwasher repair](/dishwasher-repair).",
+      },
+      {
+        heading: "Fridge freezer repairs in High Wycombe",
+        body: "If the freezer is cold but the fridge is warm, ice may be blocking the air between them. Don't chip at it with a knife, because that can pierce the cooling system. Keep the doors closed and look at our [fridge freezer repair](/fridge-freezer-repair) page for what to do next.",
+      },
+      {
+        heading: "Marlow, Bourne End and the villages",
+        body: "Marlow, Bourne End, Flackwell Heath, Loudwater and Hazlemere are part of the same round, at the same price. If your road is hard to find or parking is awkward, tell us when you book so the engineer arrives on time.",
+      },
+      {
+        heading: "Help us fix it in one visit",
+        body: "Send a photo of the sticker with the model number when you book. It lets us check the likely part before we drive up the M40. For ovens, here is [where to find the model number](/blog/find-your-oven-model-number-high-wycombe-marlow).",
+      },
+    ],
+    guides: ["oven-not-heating-grill-works", "oven-keeps-turning-off", "induction-hob-beeping", "washing-machine-not-draining", "dishwasher-not-draining", "fridge-not-cooling"],
     faqs: [
-      { q: "Do you cover Marlow and Bourne End?", a: "Yes, along with High Wycombe, Downley, Hazlemere, Loudwater and Flackwell Heath." },
-      PRICE_FAQ("High Wycombe"),
-      { q: "Can you come the same day?", a: "It's possible if you ring us in the morning. If not, we can come tomorrow, in a 3-hour window you choose." },
+      { q: "How much does an appliance repair cost in High Wycombe?", a: "£75 for a freestanding appliance, £90 for a built-in one and £110 for an American-style fridge freezer. The price covers the visit, diagnosis and labour on most repairs. Parts are extra and agreed with you first." },
+      { q: "Do you cover Marlow and Bourne End?", a: "Yes, along with High Wycombe, Downley, Hazlemere, Totteridge, Loudwater and Flackwell Heath. The price is the same in all of them." },
+      { q: "Do you repair both ovens and hobs?", a: "Yes, if they are electric: built-in single and double ovens, cookers, and ceramic and induction hobs. Gas appliances need a Gas Safe registered engineer." },
+      { q: "Can you come the same day?", a: "It's possible if you ring us in the morning. If we can't make it, we can come tomorrow, in a 3-hour window you choose." },
+      { q: "What if my appliance isn't worth repairing?", a: "The engineer will tell you honestly. If you decide not to go ahead with a part, you only pay the fixed price for the visit." },
     ],
   },
   {

@@ -46,6 +46,8 @@ export type AreaPage = {
   local: { heading: string; body: string };
   // Extra sections, used on the home-town pages closest to the Stanwell base.
   more?: { heading: string; body: string | string[] }[];
+  // Further from our base: ask for an early call instead of promising same-day visits until 9pm.
+  callEarly?: boolean;
   // Fault guide slugs listed under "Quick checks before you book".
   guides?: string[];
   // Wider name and postcodes for the service + town pages, when they cover more than this page does.
@@ -1255,26 +1257,56 @@ export const AREAS: AreaPage[] = [
     slug: "reading",
     name: "Reading",
     short: "Reading",
-    title: "Appliance Repair Reading | Same-Day Engineers | £75 Fixed",
+    title: "Washing Machine & Appliance Repair Reading | £75 Fixed",
     description:
-      "Appliance repair in Reading, Earley, Woodley, Caversham and Tilehurst. Washing machine, fridge, oven and dishwasher repairs. £75 fixed, 60-day parts warranty.",
+      "Washing machine, dishwasher, oven, fridge and microwave repair in Reading, Caversham, Earley, Woodley and Tilehurst. From £75 fixed, no travel charge.",
     h1: "Appliance repair in Reading",
     postcodes: ["RG1", "RG2", "RG4", "RG5", "RG6", "RG30", "RG31"],
     distance: "about 28 miles from our Stanwell base, straight down the M4",
     intro: [
-      "Reading is a straight run down the M4 from our Stanwell base and well inside our 50-mile service area. We cover the town centre and the surrounding suburbs for same-day and next-day appliance repairs.",
-      "We repair washing machines, fridge freezers (including American-style), ovens and cookers, dishwashers and tumble dryers in houses, new-build flats and student lets across Reading, with the price agreed before any work.",
+      "Washing machine, dishwasher, oven or fridge broken down in Reading? We repair it at your home for one fixed price, from £75, with no extra charge for travel.",
+      "We cover the town centre and the suburbs on both sides of the Thames, from Caversham and Emmer Green to Whitley and Lower Earley. Most repairs need one visit. If yours needs a part, we tell you the price first and you decide.",
     ],
     neighbourhoods: ["Reading town centre", "Caversham", "Earley", "Woodley", "Tilehurst", "Whitley", "Southcote", "Lower Earley", "Emmer Green"],
+    callEarly: true,
     local: {
-      heading: "Plan ahead for the fastest slot",
-      body: "Because Reading is further from our base, we group visits by area. Call in the morning and we can usually fit you in the same day; if not, book a 3-hour window for tomorrow. You pay the same fixed price as everywhere else we cover, with no extra travel charge.",
+      heading: "How visits to Reading work",
+      body: "Reading is further from our base than most towns we cover, so we plan visits there together. The earlier you call, the better your chance of a visit the same day. If today is full, you can book a 3-hour window for tomorrow.",
     },
+    more: [
+      {
+        heading: "Washing machine repair in Reading",
+        body: "First note what it does when it stops: water left in the drum, no spin, a loud noise or a code on the display. Then try our checks for a machine that is [not draining](/guides/washing-machine-not-draining) or [not spinning](/guides/washing-machine-not-spinning). Still stuck? See the faults we fix on our [washing machine repair](/washing-machine-repair) page.",
+      },
+      {
+        heading: "Dishwasher repair in Reading",
+        body: "Reading has hard water, so limescale is worth ruling out first. Top up the salt, clean the filter and check the holes in the spray arms. If plates still come out dirty or water stays in the bottom, our [dishwasher repair](/dishwasher-repair) page explains the likely fault.",
+      },
+      {
+        heading: "Oven repair in Reading",
+        body: "We repair electric ovens, cookers and hobs. If the grill works but the oven stays cold, it is often the fan element, a common [oven repair](/oven-cooker-repair). If the oven trips the power, switch it off at the cooker switch and leave it off until it has been checked.",
+      },
+      {
+        heading: "Fridge freezer not cold?",
+        body: "Keep the doors shut and call us as early as you can. Tell us whether the fridge, the freezer or both are warm, and whether you can hear it running. That helps the engineer bring the right part. We also repair American-style [fridge freezers](/fridge-freezer-repair).",
+      },
+      {
+        heading: "Microwave repair in Reading",
+        body: "Built-in and combination microwaves are often worth repairing, because a new one has to fit the same space. A basic freestanding one often isn't, and we'll say so before you book. Never take the cover off yourself. More on [microwave repair](/microwave-repair).",
+      },
+      {
+        heading: "Renting, or letting a home?",
+        body: "Tenants can book directly, including in shared and student houses. Tell us who owns the appliance and who is paying. We can invoice the landlord or letting agent, and we ask whoever is paying before we fit a part.",
+      },
+    ],
+    guides: HOME_TOWN_GUIDES,
     faqs: [
-      { q: "Do you charge extra to come to Reading?", a: "No. Our fixed repair price is the same across our whole area: £75 freestanding, £90 integrated and £110 American-style fridge freezers." },
-      { q: "Do you cover Woodley, Earley and Caversham?", a: "Yes, along with Tilehurst, Whitley, Southcote, Emmer Green and the town centre." },
-      { q: "Can you come the same day?", a: "Call in the morning for the best chance, because we plan the Reading visits together. You can also book for tomorrow online." },
-      { q: "Do you repair appliances in student houses?", a: "Yes, and we can invoice the landlord or letting agent directly." },
+      { q: "How much does an appliance repair cost in Reading?", a: "£75 for a freestanding appliance, £90 for an integrated one and £110 for an American-style fridge freezer. That covers the visit, finding the fault and labour on most repairs. Parts are extra, and you agree the price first." },
+      { q: "Do you charge extra to come to Reading?", a: "No. You pay the same fixed price as customers next door to our base, with no travel charge." },
+      { q: "Can you come to Reading the same day?", a: "Sometimes. We plan Reading visits together, so call as early as you can and we'll tell you honestly whether we can make it. You can also book online for tomorrow." },
+      { q: "Do you cover Woodley, Earley and Caversham?", a: "Yes, along with Tilehurst, Whitley, Southcote, Lower Earley, Emmer Green and the town centre." },
+      { q: "What should I have ready when I call?", a: "The make, the model number, what the appliance is doing and your postcode. The model number is on a sticker, usually inside the door or on its frame. A photo of it by WhatsApp is ideal." },
+      { q: "Do you repair gas ovens or hobs?", a: "No, electric only. For gas, please use a Gas Safe registered engineer." },
     ],
   },
   {

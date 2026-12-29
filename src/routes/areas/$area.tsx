@@ -156,7 +156,7 @@ function AreaPageView() {
           {VISIT_STEPS.map((v, i) => (
             <li key={v.title} className="border-t-2 border-primary pt-5">
               <h3 className="text-lg font-bold">{i + 1}. {v.title}</h3>
-              <p className="mt-1.5 leading-relaxed text-muted-foreground">{v.text}</p>
+              <p className="mt-1.5 leading-relaxed text-muted-foreground">{page.callEarly ? v.text.replace("call before 9pm", "call as early as you can") : v.text}</p>
             </li>
           ))}
         </ol>

@@ -361,11 +361,11 @@ export const BLOG_POSTS_3: BlogPost[] = [
     area: "high-wycombe",
     service: S,
     date: D,
-    title: "Where's My Oven Model Number? High Wycombe Guide",
+    title: "Where Is My Oven's Model Number? How to Find It",
     description:
-      "Finding your oven's model and serial number gets a repair done faster. Where to look on built-in ovens and cookers, from our High Wycombe and Marlow team.",
+      "Finding your oven's model and serial number gets a repair done faster. Where to look on built-in ovens and freestanding cookers, and what to send us.",
     h1: "Where to find your oven's model number (and why it speeds up a repair)",
-    lead: "We group our visits around High Wycombe, Hazlemere, Marlow and Bourne End to get to more people faster. The single most useful thing you can do to get your oven fixed in one visit before Christmas is to send us its model number. Here's where to find it.",
+    lead: "We group our visits around High Wycombe, Hazlemere, Marlow and Bourne End to get to more people faster. The single most useful thing you can do to get your oven fixed in one visit is to send us its model number. Here's where to find it.",
     sections: [
       {
         heading: "Built-in single and double ovens",

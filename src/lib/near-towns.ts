@@ -22,5 +22,7 @@ export const NEAR_TOWNS: Record<string, { photo: JobPhoto; nearby: string[] }> =
   hayes: { photo: corrected(J.aegIntegratedWasher), nearby: ["west-drayton", "southall", "uxbridge", "hounslow", "hanwell-ealing", "stanwell"] },
   southall: { photo: corrected(J.stovesRangeCooker), nearby: ["hayes", "hanwell-ealing", "hounslow", "west-drayton", "uxbridge", "isleworth"] },
   uxbridge: { photo: corrected(J.integratedDishwasher), nearby: ["west-drayton", "hayes", "southall", "gerrards-cross-beaconsfield", "harrow", "stanwell"] },
+  reading: { photo: corrected(J.boschIntegratedWasher), nearby: ["wokingham-bracknell", "maidenhead", "henley-on-thames", "newbury-thatcham", "basingstoke", "ascot-sunningdale"] },
+  "high-wycombe": { photo: corrected(J.ceramicHob), nearby: ["gerrards-cross-beaconsfield", "amersham-chesham", "princes-risborough-stokenchurch", "maidenhead", "henley-on-thames", "slough"] },
   "west-drayton": { photo: corrected(J.americanFridgeFreezer), nearby: ["hayes", "uxbridge", "stanwell", "southall", "hounslow", "staines-upon-thames"] },
 };

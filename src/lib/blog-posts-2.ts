@@ -320,17 +320,17 @@ export const BLOG_POSTS_2: BlogPost[] = [
     area: "reading",
     service: S,
     date: D,
-    title: "Booking an Oven Repair Before Christmas in Reading",
+    title: "Booking an Oven Repair in Reading: What to Expect",
     description:
-      "How to get your oven fixed in time for Christmas in Reading, Caversham, Earley and Woodley: booking tips, what to send us, and realistic timings.",
-    h1: "Getting your oven fixed before Christmas in Reading",
-    lead: "Reading is about 28 miles from our base, straight down the M4, so we plan our Reading visits a little differently from those close to home. If your oven is playing up in the run-up to Christmas, here's how to give yourself the best chance of a repair in time.",
+      "How to get your oven fixed quickly in Reading, Caversham, Earley and Woodley: when to call, what to send us, realistic timings and the price.",
+    h1: "Booking an oven repair in Reading: what to expect",
+    lead: "Reading is about 28 miles from our base, straight down the M4, so we plan our Reading visits a little differently from those close to home. If your oven is playing up, here's how to give yourself the best chance of a quick repair.",
     sections: [
       {
         heading: "Call as soon as you notice a problem",
         body: [
           "Ovens rarely fail out of nowhere. A noisy fan, slower preheating, a door seal coming loose or an occasional trip are all early signs. If you call when you first notice them, we can usually fit you into a planned Reading visit.",
-          "On the days we're already working in Reading, Caversham, Earley or Tilehurst, a same-day slot is possible. Call before 9pm and we'll tell you honestly when we can be there.",
+          "On the days we're already working in Reading, Caversham, Earley or Tilehurst, a same-day slot is possible. Call as early as you can and we'll tell you honestly when we can be there.",
         ],
       },
       {
@@ -343,7 +343,7 @@ export const BLOG_POSTS_2: BlogPost[] = [
       {
         heading: "Parts and bank holidays",
         body: [
-          "We carry the common oven parts. Less common ones have to be ordered, and suppliers close over the Christmas and New Year bank holidays. A fault diagnosed on the 23rd may need a part that can't arrive until after Boxing Day, so the earlier we see it, the better.",
+          "We carry the common oven parts. Less common ones have to be ordered, and suppliers close on bank holidays, so a fault found just before a long weekend can take a few days longer to put right. The earlier we see it, the better.",
         ],
       },
       {
