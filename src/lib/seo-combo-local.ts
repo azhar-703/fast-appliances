@@ -740,6 +740,10 @@ export const LOCAL_COMBOS: Record<string, LocalCombo> = {
         ],
       },
     ],
+    job: {
+      heading: "A recent job in Hounslow",
+      body: "On 28 December 2026 a freestanding Bosch washing machine in TW5 was leaking from the back. The filter was blocked. We cleared it, the leak stopped and the machine needed no new parts.",
+    },
     photos: [J.aegIntegratedWasher, J.amicaWasher],
     guides: ["washing-machine-door-wont-open", "washing-machine-keeps-beeping"],
     faqs: [
@@ -765,6 +769,10 @@ export const LOCAL_COMBOS: Record<string, LocalCombo> = {
         ],
       },
     ],
+    job: {
+      heading: "A recent job in Hounslow",
+      body: "In December 2026 the freezer stopped working on a Samsung American-style fridge freezer in TW5. Our engineer brought a new defrost sensor and finished the job on 28 December.",
+    },
     photos: [J.americanFridgeFreezer],
     guides: ["fridge-making-noise", "fridge-not-cooling"],
     faqs: [

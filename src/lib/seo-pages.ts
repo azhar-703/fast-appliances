@@ -181,6 +181,32 @@ export const SERVICES: ServicePage[] = [
         ]
       },
       {
+        heading: "Ice where it shouldn't be",
+        body: [
+          "Ice round the door usually means warm air is getting in through a worn or dirty seal. Ice across the back wall of a frost-free freezer points to the defrost system: a heater, a sensor or a control. Our guide to [a freezer that ices up](/guides/freezer-icing-up) shows how to tell them apart.",
+          "Never chip ice off with a knife. It can pierce the cooling system, and that often costs more to fix than the fridge is worth. If food in the fridge is freezing instead, see [a fridge that freezes everything](/guides/fridge-freezing-everything).",
+        ],
+      },
+      {
+        heading: "Water inside or on the floor",
+        body: [
+          "Water under the salad drawers is often a blocked drain hole at the back of the fridge, and you may be able to clear it yourself. Water on the floor can come from the drip tray or, on an American-style model, the water pipe or filter. Start with our guide to [a fridge that's leaking water](/guides/fridge-leaking-water).",
+        ],
+      },
+      {
+        heading: "Noisy, clicking or beeping",
+        body: [
+          "A hum and the odd crack are normal. Grinding or ticking often means ice is touching a fan. A click every few minutes while the fridge gets warmer means the compressor may not be starting, so call us soon. Compare the sounds in our guide to [a fridge making a noise](/guides/fridge-making-noise).",
+          "Beeping is an alarm: the door is open or the freezer has become too warm. See [fridge freezer beeping](/guides/fridge-freezer-beeping).",
+        ],
+      },
+      {
+        heading: "American-style: no ice or water",
+        body: [
+          "Check that the ice maker is switched on, the water tap is open and the filter isn't overdue. If it still makes no ice, the water pipe may have frozen or the ice maker may have failed. Our guide to [an American fridge not making ice](/guides/american-fridge-not-making-ice) covers the checks.",
+        ],
+      },
+      {
         heading: "Repair or replace a fridge freezer?",
         body: [
           "Fans, thermostats, door seals, relays and defrost parts are usually worth replacing. A gas leak or a failed compressor is a bigger job, and on an older freestanding fridge a new one is often better value.",
@@ -200,6 +226,7 @@ export const SERVICES: ServicePage[] = [
       { q: "Do you repair American-style fridge freezers?", a: "Yes. American-style fridge freezers are a fixed £110 repair price, including side-by-side and French-door models with ice makers." },
       { q: "Can you re-gas a fridge?", a: "Our engineer will diagnose whether there is a sealed-system (gas) fault. If there is, we'll explain the options and cost honestly before any work." },
       { q: "How quickly can you come?", a: "Cooling faults are a priority. Call before 9pm and we aim to visit the same day, or tomorrow if that suits you better." },
+      { q: "What should I have ready when I book?", a: "The make and model number, whether the fridge, the freezer or both are warm, and any code on the display. The model number is usually on a label inside the fridge, on the side wall. A photo of it on WhatsApp is ideal." },
       { q: "Should I switch it off?", a: "If it is making a burning smell or tripping the electrics, switch it off at the wall. Otherwise leave it running with the doors closed until we arrive." },
     ],
   },
@@ -298,18 +325,45 @@ export const SERVICES: ServicePage[] = [
         ]
       },
       {
+        heading: "Not filling, or stopping part-way",
+        body: [
+          "Check that the tap under the sink is fully open and the inlet hose isn't bent. If you hear the machine start and then only a hum, it may not be getting enough water, so it stops to protect itself.",
+          "Some hoses have a safety valve that shuts for good once it senses a leak, and then the hose has to be replaced. Our guide to [a dishwasher that won't fill or is leaking](/guides/dishwasher-not-filling-or-leaking) helps you tell which it is.",
+        ],
+      },
+      {
+        heading: "Water on the kitchen floor",
+        body: [
+          "Switch the dishwasher off at the wall and close its water tap. Look along the bottom of the door first: food stuck to the seal, or a tall pan pushing the door, can let water out. Washing-up liquid is another cause, because it foams and overflows.",
+          "If the floor still gets wet, a hose, the pump or the base is more likely. Don't run it again until it has been checked, especially in a flat.",
+        ],
+      },
+      {
         heading: "White film or gritty plates",
         body: [
           "We work in a hard water area, so limescale is a common cause of cloudy glasses. Fill the salt, set the hardness level from the manual and run an empty hot wash with a dishwasher cleaner.",
-          "Grit or food on the plates is different: that points to blocked spray arms, a tired wash pump or water that isn't getting hot. See our guide to [a dishwasher that isn't cleaning](/guides/dishwasher-not-cleaning)."
+          "Grit or food on the plates is different: that points to blocked spray arms, a tired wash pump or water that isn't getting hot. See our guides to [a dishwasher that isn't cleaning](/guides/dishwasher-not-cleaning) and [white residue on dishes](/guides/dishwasher-leaving-white-residue)."
         ]
+      },
+      {
+        heading: "Dishes still wet at the end",
+        body: [
+          "Plastic nearly always comes out damp, and eco programmes dry less well than hot ones. Fill the rinse aid and open the door a little when the cycle ends. If plates and glasses are wet and cold, the heater may have failed. Read more about [a dishwasher that isn't drying](/guides/dishwasher-not-drying).",
+        ],
       },
       {
         heading: "Error codes",
         body: [
           "A code tells the engineer where to start, but it rarely names the exact part. On many Bosch, Siemens and Neff models, E24 and E25 point to draining. Our guide to [Bosch E24 and E25 codes](/guides/bosch-dishwasher-e24-e25) explains what to check. Write the code down before you switch the machine off."
         ]
-      }
+      },
+      {
+        heading: "Repair or replace a dishwasher?",
+        body: [
+          "Pumps, inlet valves, door seals and heaters are usually worth replacing. If the base has rusted through, or several parts have failed on an old freestanding machine, a new one is often better value.",
+          "An integrated dishwasher also has to match your kitchen door and be fitted, so a repair makes sense more often. You hear the part price first, and you decide.",
+        ],
+      },
     ],
     faqs: [
       { q: "How much does a dishwasher repair cost?", a: "£75 for a freestanding dishwasher and £90 for an integrated one, covering the visit, diagnosis and labour on most repairs. Parts are extra and agreed with you first." },
@@ -317,6 +371,7 @@ export const SERVICES: ServicePage[] = [
       { q: "My Bosch dishwasher shows E15. What does it mean?", a: "E15 means water has been detected in the base, so the leak protection has switched on. We find and fix the leak, then reset the system." },
       { q: "Do you repair integrated dishwashers?", a: "Yes. Integrated dishwashers have a £90 fixed repair price because the unit has to be carefully slid out of the kitchen run." },
       { q: "Is it worth repairing a dishwasher?", a: "Pumps, valves and heaters are usually far cheaper than a new dishwasher plus fitting. We'll tell you if it isn't worth it." },
+      { q: "What should I have ready when I book?", a: "The make and model number, any code on the display and whether the machine fills, washes and drains. The model number is usually on a label on the edge of the door. A photo of it on WhatsApp is ideal." },
       { q: "Can you come today?", a: "Call before 9pm and we aim to be with you the same day." },
     ],
   },
@@ -642,6 +697,13 @@ export const AREAS: AreaPage[] = [
       body: "A little information before the visit saves time. Tell us the floor, the entry code or buzzer number, and whether there is a lift. Let us know if parking needs a permit. If the appliance sits behind a kitchen door, say so when you book, because integrated repairs are £90 rather than £75.",
     },
     more: [
+      {
+        heading: "Two recent jobs in Hounslow",
+        body: [
+          "Both were in TW5 on 28 December 2026. A Bosch washing machine was leaking from the back. The cause was a blocked filter: we cleared it and the leak stopped, with no new part needed.",
+          "The other was a Samsung American-style fridge freezer with a freezer that had stopped working. The engineer brought a new defrost sensor and finished the job on that visit.",
+        ],
+      },
       {
         heading: "American-style fridge freezers",
         body: "They cost £110 to repair, because they take longer to move and test. If one side has stopped cooling, tell us which side, whether there's ice on the back panel and whether the display shows a code. Our guide to [a fridge that isn't cooling](/guides/fridge-not-cooling) covers the safe checks.",

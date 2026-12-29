@@ -967,40 +967,63 @@ export const GUIDES: GuidePage[] = [
   },
   {
     slug: "fridge-making-noise",
-    title: "Fridge Making a Buzzing, Clicking or Knocking Noise?",
+    title: "Fridge Making a Loud Noise? What Each Sound Means",
     description:
-      "Fridge suddenly noisy? Which sounds are normal, which mean a fault, what to check, and when to book a fridge repair (from £75).",
-    h1: "Fridge making a loud noise",
-    lead: "Fridges hum, gurgle and click quietly as they work, and that's normal. A new loud buzz, rattle, grinding or repeated clicking usually points to a fan, the compressor, or the fridge not standing properly.",
+      "Fridge suddenly buzzing, humming, clicking, rattling or knocking? See what each noise means, which are normal, what to check and when to book a repair.",
+    h1: "Fridge making a loud noise: what each sound means",
+    lead: "Fridges hum, gurgle and click quietly as they work, and that's normal. A loud noise that starts all of a sudden usually comes from a fan, the compressor, or something touching the fridge. Find your sound below.",
     service: "fridge-freezer-repair",
     safety: "Switch the fridge off at the wall before moving it or cleaning behind it.",
     sections: [
       {
-        heading: "1. Sounds that are normal",
+        heading: "Sounds that are normal",
         body: [
-          "A steady low hum from the compressor, gurgling or bubbling as the refrigerant flows, cracks and pops as the plastic warms and cools, and a single click when the thermostat switches on or off are all normal. They often seem louder at night when the house is quiet.",
+          "A steady low hum from the compressor, gurgling or bubbling as the refrigerant flows, and a single click when the thermostat switches on or off are all normal. So are loud cracks and pops, as the plastic warms and cools.",
+          "They often seem louder at night, when the house is quiet. A new fridge can also sound different from your old one, because many modern compressors run for longer at a lower speed.",
         ],
       },
       {
-        heading: "2. Rattling or vibrating: check it stands level and clear",
+        heading: "Rattling or vibrating: check it stands level and clear",
         body: [
           "Make sure the fridge isn't touching the wall or the units beside it, and that nothing on top is vibrating. Check the drip tray at the back is seated properly. Adjust the feet so it stands firmly on an uneven floor.",
+          "Look inside too. Bottles and jars that touch each other can rattle each time the compressor starts.",
         ],
       },
       {
-        heading: "3. Buzzing, whirring or grinding: the fans",
+        heading: "Buzzing, whirring or grinding: the fans",
         body: [
-          "Frost-free fridge freezers have a fan inside the freezer, and many have another at the back. If ice builds up and touches a fan blade, or a fan motor wears out, you'll hear buzzing, ticking or grinding. If the noise stops when you open the freezer door, the inside fan is the likely cause.",
+          "Frost-free fridge freezers have a fan inside the freezer, and many have another at the back. If ice builds up and touches a fan blade, or a fan motor wears out, you'll hear buzzing, ticking or grinding.",
+          "Open the freezer door and listen. On many models the inside fan stops when the door opens. If the noise stops with it, that fan or the ice around it is the likely cause. Our guide to [a freezer icing up](/guides/freezer-icing-up) explains why the ice forms.",
         ],
       },
       {
-        heading: "4. Repeated clicking, and the fridge getting warm",
+        heading: "Loud humming or a high-pitched noise",
         body: [
-          "A click every few minutes, with the fridge getting warmer, usually means the compressor is trying to start and failing. The start relay is a common cause. Book a repair soon, before food spoils.",
+          "If the hum has become louder, first check that the fridge has space around it and the back is free of dust. A compressor that can't lose its heat has to work harder and runs for longer.",
+          "A faint high-pitched hum can be normal on newer models. A whine or squeal that is new, or getting louder, more often means a fan motor is wearing out.",
         ],
       },
       {
-        heading: "5. Clean the back",
+        heading: "Knocking when it starts or stops",
+        body: [
+          "One knock as the motor starts or stops usually means the compressor is moving on its rubber mounts, or a pipe at the back is touching the cabinet or the wall. Pull the fridge forward a little and listen again. Don't bend the pipes yourself, because they can crack.",
+          "If the knocking is loud and getting worse, have it checked.",
+        ],
+      },
+      {
+        heading: "Clicking every few minutes, and getting warm",
+        body: [
+          "A click every few minutes, with the fridge getting warmer, usually means the compressor is trying to start and failing. The start relay is a common cause. Book a repair soon, before food spoils, and see our guide to [a fridge that isn't cooling](/guides/fridge-not-cooling).",
+        ],
+      },
+      {
+        heading: "Beeping",
+        body: [
+          "That's an alarm, not a worn part. A door is open or the freezer has become too warm. See [how to stop a fridge freezer beeping](/guides/fridge-freezer-beeping).",
+        ],
+      },
+      {
+        heading: "Clean the back",
         body: [
           "With the power off, gently vacuum the coils and grille at the back or underneath. Dust makes the fridge run longer and louder.",
         ],
@@ -1008,13 +1031,16 @@ export const GUIDES: GuidePage[] = [
       {
         heading: "When to call an engineer",
         body: [
-          "Book a repair if it clicks and isn't cooling, if you hear grinding or screeching, or if it runs loudly all the time. Fan motors and start relays are usually fixed in a single visit.",
+          "Book a repair if it clicks and isn't cooling, if you hear grinding or screeching, or if it runs loudly all the time. Fan motors and start relays are usually fixed in a single visit. A short video of the noise on WhatsApp helps us bring the right part.",
           "Our fixed repair price is £75 for a freestanding fridge freezer, £90 for an integrated one and £110 for an American-style fridge freezer. Call before 9pm for a same-day visit.",
         ],
       },
     ],
     faqs: [
+      { q: "Why is my fridge making a loud noise all of a sudden?", a: "Most often a fan is catching on ice, or something is touching the fridge and vibrating. Check it stands clear of the wall, then open the freezer door: if the noise stops, the fan inside is the likely cause." },
       { q: "Why is my fridge making a clicking noise and not cooling?", a: "Usually the compressor's start relay is trying and failing to start it. It's a common repair, but book soon, before your food spoils." },
+      { q: "Is a noisy fridge dangerous?", a: "Usually not. It is more often a sign that a part is wearing out. If you smell burning, see sparks or it trips the electrics, switch it off at the wall and don't use it until it has been checked." },
+      { q: "Should you hear your fridge running all the time?", a: "Not all the time on older models, which switch on and off. Many newer ones run quietly for most of the day. If yours has started running loudly without a break, check the door seal and clean the back." },
       { q: "Is it normal for a fridge to make noise at night?", a: "A gentle hum and the odd crack are normal, and seem louder when the house is quiet. A new rattle, buzz or grinding isn't." },
     ],
   },
