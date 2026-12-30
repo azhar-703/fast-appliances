@@ -1028,6 +1028,10 @@ export const AREAS: AreaPage[] = [
         ],
       },
       {
+        heading: "A recent job in Slough",
+        body: "On 28 December 2026 we finished a washing machine repair for a customer in SL2, who came to us through Checkatrade. If your washing machine has stopped working, tell us the make, the model and what it does when it stops.",
+      },
+      {
         heading: "When one machine washes for the whole house",
         body: "Don't pack the drum tight, as overloading strains the bearings and suspension. Clean the filter regularly, since coins, hair grips and fluff often cause poor draining. Stop using the machine if it starts to bang or grind, because one worn part can damage others.",
       },
