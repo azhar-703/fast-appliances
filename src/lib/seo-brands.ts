@@ -366,11 +366,20 @@ export const GUIDES: GuidePage[] = [
     title: "Fridge Not Cooling But Freezer Works? Causes & Fixes",
     description:
       "Fridge warm but the freezer still cold? Safe checks you can do yourself, the usual causes, and when to book a fridge freezer repair (from £75).",
-    h1: "Fridge not cooling but the freezer works",
-    lead: "When the freezer stays cold but the fridge goes warm, the cold air usually isn't reaching the fridge. Often that's ice blocking the vent or a fan that has stopped, and some causes you can check yourself.",
+    h1: "Fridge not cooling: causes and what to check",
+    lead: "When the freezer stays cold but the fridge goes warm, the cold air usually isn't reaching the fridge. Often that's ice blocking the vent or a fan that has stopped, and some causes you can check yourself. If both sides are warm, the cause is different: see below.",
     service: "fridge-freezer-repair",
     safety: "Move food you want to keep into a cool box or another fridge before you start. Unplug the appliance before touching anything at the back.",
     sections: [
+      {
+        heading: "Start here: which part is warm?",
+        body: [
+          "Fridge warm, freezer cold: cold air isn't getting through. Suspect ice, the fan or a blocked vent, and follow steps 1 to 3.",
+          "Fridge and freezer both warm, light on: the cooling itself has stopped. Go to \"Both sides are warm\".",
+          "No light and no sound: it has no power. Try the socket with a lamp, then check the plug fuse and the fuse box.",
+          "Just switched on, moved or filled with shopping: give it time. A new fridge can take up to a day to get cold.",
+        ],
+      },
       {
         heading: "1. Check the temperature setting and door seal",
         body: [
@@ -393,6 +402,28 @@ export const GUIDES: GuidePage[] = [
         ],
       },
       {
+        heading: "Both sides are warm but the light works",
+        body: [
+          "First check that it isn't in demo or showroom mode. Some models light up but don't cool in this mode, and the manual says how to turn it off.",
+          "Feel for air space next. A fridge pushed hard against the wall, or with thick dust on the coils at the back, can't lose its heat. Switch it off at the wall, pull it forward and vacuum the dust gently.",
+          "If you hear a click every few minutes but no steady hum, the compressor is trying to start and failing. The start relay is a common cause. If it hums all day and never gets cold, it may have lost its gas, which is a bigger repair.",
+        ],
+      },
+      {
+        heading: "Fridge with one door and no freezer",
+        body: [
+          "Many larder fridges cool through the back wall inside. Drops of water or a little frost there are normal, and they clear by themselves. A thick layer of ice isn't normal: check the door seal and the thermostat setting.",
+          "If the back wall is dry and warm hours after you turned the dial up, the thermostat or the compressor may have failed.",
+        ],
+      },
+      {
+        heading: "What not to do",
+        body: [
+          "Don't chip ice off with a knife or screwdriver, and don't use a hairdryer or heat gun inside. You can pierce the cooling pipes or melt the lining. Let the ice melt with the door open.",
+          "Don't keep turning the dial colder. If a vent is blocked, it won't help, and it can make more ice. If you see ice coming back, read our guide to [a freezer icing up](/guides/freezer-icing-up).",
+        ],
+      },
+      {
         heading: "When to call an engineer",
         body: [
           "Book a repair if the fridge stays warm after these checks, if ice keeps building up after a defrost, or if the compressor clicks on and off without cooling.",
@@ -403,6 +434,9 @@ export const GUIDES: GuidePage[] = [
     faqs: [
       { q: "Why is my fridge warm but the freezer cold?", a: "Most often a blocked air vent from iced-up defrost parts, or a failed evaporator fan. Both stop cold air reaching the fridge." },
       { q: "Is the food safe?", a: "If the fridge has been above 8°C for more than a few hours, throw away high-risk foods such as meat, fish, dairy and cooked leftovers." },
+      { q: "Why is my fridge not cooling but the light is on?", a: "The light only shows that it has power. If the fridge is warm, the fan, thermostat, start relay or compressor may have failed, or ice may be blocking the cold air." },
+      { q: "How long should a fridge take to get cold?", a: "Often several hours, and up to a day for a new or freshly defrosted fridge. Keep the door shut and check it with a fridge thermometer." },
+      { q: "Is it worth repairing a fridge that isn't cooling?", a: "Usually yes if it's a fan, thermostat, relay or defrost part. If the compressor has failed or gas has leaked on an older freestanding fridge, a new one may be better value. We tell you before you agree to any part." },
     ],
   },
   {
@@ -460,6 +494,15 @@ export const GUIDES: GuidePage[] = [
     safety: "Switch off and unplug before checking the filter or moving the machine.",
     sections: [
       {
+        heading: "Start here: what does it do?",
+        body: [
+          "Water left in the drum: it hasn't drained, so go to step 2.",
+          "Drum empty, clothes soaking, and it turns slowly but never speeds up: check the load and the programme, steps 1 and 3.",
+          "Motor hums or runs but the drum stays still: the belt may have broken or come off.",
+          "Nothing turns at all, in the wash or the spin: this is more likely the motor, its brushes or the electronics.",
+        ],
+      },
+      {
         heading: "1. Check the load",
         body: [
           "One heavy item, like a bath mat or a duvet, can stop the machine spinning because it can't balance the drum. Add a couple of towels or spread the load out and run a spin again.",
@@ -469,13 +512,38 @@ export const GUIDES: GuidePage[] = [
       {
         heading: "2. Make sure it has drained",
         body: [
-          "Machines won't spin while water is still in the drum. If water is left in the bottom, clean the pump filter and check the drain hose, as in our guide to a washing machine not draining.",
+          "Machines won't spin while water is still in the drum. If water is left in the bottom, clean the pump filter and check the drain hose, as in our guide to [a washing machine not draining](/guides/washing-machine-not-draining).",
         ],
       },
       {
         heading: "3. Check the programme",
         body: [
           "Some settings (wool, hand wash, rinse hold) use very low spin or none. Check the spin speed hasn't been set to 0 or 'no spin'.",
+        ],
+      },
+      {
+        heading: "4. Try a spin on its own",
+        body: [
+          "Take everything out, choose a drain and spin programme and watch. If the empty drum spins fast, the machine works and the load was the problem. If it doesn't, write down any code and where the programme stops.",
+        ],
+      },
+      {
+        heading: "5. Check it stands level",
+        body: [
+          "A machine that rocks may slow the spin or give up. Press on each top corner in turn. If it moves, adjust the feet and tighten their locking nuts. Our guide to [a washing machine that shakes](/guides/washing-machine-shaking) covers this.",
+        ],
+      },
+      {
+        heading: "6. Look for a code",
+        body: [
+          "On many LG machines UE means the load is unbalanced, and many Samsung machines show UE or UB for the same thing. Spread the load out and try again. Other codes depend on the make, so look yours up in the manual before you switch the machine off.",
+        ],
+      },
+      {
+        heading: "Turn the drum by hand",
+        body: [
+          "With the machine unplugged and empty, turn the drum gently. It should move smoothly with a little resistance. If it spins very freely and silently, the belt may be off. If it grates or feels rough, the bearings may be worn. If it won't move, something may be caught between the drum and the tub.",
+          "Leave the back panel on. The belt, brushes and motor are a job for an engineer. If you hear a rumble in the spin, compare it with our guide to [a noisy spin](/guides/washing-machine-noisy-when-spinning).",
         ],
       },
       {
@@ -489,6 +557,9 @@ export const GUIDES: GuidePage[] = [
     faqs: [
       { q: "Why are my clothes soaking wet at the end?", a: "Either the load was unbalanced, the water didn't drain, or the motor, brushes or belt have a fault." },
       { q: "Is it worth repairing?", a: "Usually, for machines under about 10 years old. Brushes and belts are among the cheaper repairs." },
+      { q: "Why does my washing machine drain but not spin?", a: "Usually the load is unbalanced or the programme has a low spin. If an empty spin fails too, the brushes, the belt, the motor or a speed sensor may be at fault." },
+      { q: "Why won't my washing machine spin with clothes in it, but it spins when empty?", a: "The load is probably out of balance or too heavy. Take half out, mix large and small items, and run the spin again. If it only happens with normal loads, worn suspension can be the cause." },
+      { q: "Can I keep using it?", a: "Not if you smell burning, hear grinding or it trips the electrics: switch it off at the wall. Otherwise it's safest to stop until you know the cause, because a slipping belt or worn part can do more damage." },
     ],
   },
   {
@@ -927,6 +998,15 @@ export const GUIDES: GuidePage[] = [
     safety: "Switch the fridge off at the wall before pulling it out or reaching behind it. If there is water near the plug, switch off first and dry the floor.",
     sections: [
       {
+        heading: "Start here: where is the water?",
+        body: [
+          "Inside, under the salad drawers: a blocked drain hole is most likely. Go to step 1.",
+          "On the floor behind or under the fridge: check the drip tray, step 2.",
+          "On the floor by an American-style fridge: check the water pipe and filter, step 3.",
+          "At the front, or drops all over the shelves: look at the door seal, step 4.",
+        ],
+      },
+      {
         heading: "1. Water under the salad drawers: clear the drain hole",
         body: [
           "Look at the back wall of the fridge, just above the salad drawers, for a small channel and drain hole. Bits of food often block it, so melted frost has nowhere to go.",
@@ -953,6 +1033,25 @@ export const GUIDES: GuidePage[] = [
         ],
       },
       {
+        heading: "5. Drops on the back wall or shelves",
+        body: [
+          "Drops on the back wall of a larder fridge are normal. They run down to the drain hole as the fridge cools. Drops on the shelves and food usually mean damp air: hot food put in too soon, uncovered liquids or a door left open.",
+          "Keep food a little away from the back wall. A packet touching it can send the water onto the shelf instead of down to the drain.",
+        ],
+      },
+      {
+        heading: "After a power cut or a defrost",
+        body: [
+          "Melting ice can leave a surprising amount of water, and that isn't a fault. Dry it up, switch the fridge back on and watch it for a day. If the water comes back, start again at step 1.",
+        ],
+      },
+      {
+        heading: "If the drain keeps blocking",
+        body: [
+          "When the drain hole blocks again within days, ice is probably forming inside the pipe. On frost-free models this points to the defrost system, and clearing the hole only helps for a while. Our guide to [a freezer icing up](/guides/freezer-icing-up) explains the signs. If the fridge is also getting warm, see [a fridge that isn't cooling](/guides/fridge-not-cooling).",
+        ],
+      },
+      {
         heading: "When to call an engineer",
         body: [
           "Book a repair if it keeps leaking after you clear the drain, if ice builds up on the back wall inside, or if water comes from under the fridge itself. These usually point to a defrost fault, a split drain pipe or, on American fridges, a faulty water valve.",
@@ -963,6 +1062,9 @@ export const GUIDES: GuidePage[] = [
     faqs: [
       { q: "Why is there water in the bottom of my fridge?", a: "Almost always a blocked defrost drain hole at the back of the fridge. Clearing it usually stops the leak." },
       { q: "Is a leaking fridge dangerous?", a: "Water on the floor near the plug is a slip and electrical risk. Switch the fridge off at the wall, dry the floor, then find the cause." },
+      { q: "Why is my fridge leaking water onto the floor?", a: "Often the drain is blocked, or the drip tray at the back is cracked or out of place. On American-style fridges, also check the water pipe and the filter." },
+      { q: "Why is my freezer leaking water?", a: "Usually ice is melting: the door wasn't shut, the power was off or the defrost drain has frozen. If the food is soft too, the freezer isn't cooling properly and needs checking soon." },
+      { q: "Can I still use a fridge that is leaking?", a: "If it stays cold and the water is only inside, usually yes while you clear the drain. If water is reaching the plug or socket, switch it off and don't use it until the leak is fixed." },
     ],
   },
   {

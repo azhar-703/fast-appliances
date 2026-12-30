@@ -267,6 +267,41 @@ export const SERVICES: ServicePage[] = [
         ]
       },
       {
+        heading: "Slow to heat, or too hot",
+        body: [
+          "An oven that takes much longer than it used to may have lost one of its elements, or the door may be letting heat out. Check that the door closes fully and the seal isn't torn. Our article on [an oven that's slow to preheat](/blog/oven-slow-to-preheat-newbury-thatcham) lists the checks.",
+          "If food burns at the usual setting, test the oven with a cheap oven thermometer before you book. This guide to [checking the oven temperature](/blog/check-oven-temperature-accurate-richmond) shows how. A big difference usually points to the thermostat or the temperature sensor.",
+        ],
+      },
+      {
+        heading: "Switching itself off, or a flashing clock",
+        body: [
+          "Many ovens won't heat until the clock is set, so a flashing display after a power cut may not be a fault at all. See [how to reset an oven clock](/blog/oven-clock-flashing-wont-turn-on-wimbledon).",
+          "If the oven heats and then cuts out, it may be overheating. Let it cool and check that nothing covers the vents. Our guide to [an oven that keeps turning off](/guides/oven-keeps-turning-off) explains what to look for.",
+        ],
+      },
+      {
+        heading: "Noisy fan or smoke",
+        body: [
+          "Scraping or grinding from the back of the oven often means the fan is loose or its motor is wearing out. Stop using it if the noise is getting worse. Read more about [a noisy oven fan](/blog/noisy-grinding-oven-fan-maidenhead).",
+          "A little smoke is often old grease burning off. Smoke with a smell of plastic or burning wire is different: switch the oven off at the cooker switch and leave it off. Our guide to [a smoking oven](/guides/oven-smoking) helps you tell them apart.",
+        ],
+      },
+      {
+        heading: "Door won't close, or won't open",
+        body: [
+          "A door that drops or leaves a gap usually needs new hinges or a new seal. See [oven door hinge and seal faults](/blog/oven-door-not-closing-heat-escaping-egham-windsor-slough). Don't slam it or prop it shut, because the glass can break.",
+          "After a self-clean programme the door stays locked until the oven has cooled. Don't force it. Here is [what to do when the door stays locked](/blog/oven-door-locked-after-pyrolytic-clean-twickenham).",
+        ],
+      },
+      {
+        heading: "Electric hobs: rings, ceramic and induction",
+        body: [
+          "If one ring is cold or stuck on full, the ring itself or the switch behind its knob has usually failed. See [cooker rings not working](/blog/cooker-hob-rings-not-working-isleworth). If the whole hob is dead, check the cooker switch and the fuse box first.",
+          "On an induction hob, beeping often means a spill on the controls or a pan it can't detect. Try our guide to [an induction hob that keeps beeping](/guides/induction-hob-beeping). If the glass is cracked, switch the hob off at the wall and don't use it.",
+        ],
+      },
+      {
         heading: "Appliance engineer or electrician?",
         body: [
           "If the oven trips the electrics only when you switch it on, the fault is probably inside the oven, and that's our job. If the whole kitchen loses power, or the cooker switch is hot or scorched, call a registered electrician first and leave the cooker off."
@@ -285,6 +320,7 @@ export const SERVICES: ServicePage[] = [
       { q: "Do you repair gas cookers?", a: "No. We repair electric ovens, cookers and hobs only. For gas appliances, please use a Gas Safe registered engineer." },
       { q: "How much is an oven repair?", a: "Our fixed repair price is £75 for a freestanding cooker and £90 for a built-in oven." },
       { q: "Can you replace an oven element or fan the same day?", a: "We carry common elements and fan motors in the van, so many repairs are finished on the first visit." },
+      { q: "What should I have ready when I book?", a: "The make and model number, whether the oven is built-in or freestanding, and which parts still work: the grill, the fan, the light and the hob. The model number is usually on a label on the frame, seen when you open the door. A photo of it on WhatsApp is ideal." },
       { q: "Do you repair double ovens?", a: "Yes, both built-in double ovens and freestanding cookers with two cavities." },
     ],
   },
