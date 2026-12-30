@@ -1028,8 +1028,11 @@ export const AREAS: AreaPage[] = [
         ],
       },
       {
-        heading: "A recent job in Slough",
-        body: "On 28 December 2026 we finished a Hotpoint washing machine repair for a customer in SL2, who came to us through Checkatrade. If your washing machine has stopped working, tell us the make, the model and what it does when it stops.",
+        heading: "Two recent jobs in Slough",
+        body: [
+          "On 30 December 2026 we repaired the Hotpoint washing machine in this photo, for a customer in SL2. We already had the part it needed, and tested the machine after fitting it.",
+          "Two days earlier we finished another washing machine repair in SL2, for a customer who came to us through Checkatrade. If yours has stopped working, tell us the make, the model and what it does when it stops.",
+        ],
         photo: JOB_PHOTOS.hotpointWasher,
       },
       {
