@@ -3,7 +3,7 @@
 // not a copy of the homepage with a different town name.
 import { EXTRA_AREAS } from "./seo-areas-extra";
 import { MORE_AREAS } from "./seo-areas-more";
-import { SERVICE_HERO } from "./job-photos";
+import { JOB_PHOTOS, SERVICE_HERO, type JobPhoto } from "./job-photos";
 
 export const SITE_URL = "https://www.fastappliancesrepair.co.uk";
 export const PHONE_DISPLAY = "07827 045534";
@@ -45,7 +45,7 @@ export type AreaPage = {
   neighbourhoods: string[];
   local: { heading: string; body: string };
   // Extra sections, used on the home-town pages closest to the Stanwell base.
-  more?: { heading: string; body: string | string[] }[];
+  more?: { heading: string; body: string | string[]; photo?: JobPhoto }[];
   // Further from our base: ask for an early call instead of promising same-day visits until 9pm.
   callEarly?: boolean;
   // Fault guide slugs listed under "Quick checks before you book".
@@ -1029,7 +1029,8 @@ export const AREAS: AreaPage[] = [
       },
       {
         heading: "A recent job in Slough",
-        body: "On 28 December 2026 we finished a washing machine repair for a customer in SL2, who came to us through Checkatrade. If your washing machine has stopped working, tell us the make, the model and what it does when it stops.",
+        body: "On 28 December 2026 we finished a Hotpoint washing machine repair for a customer in SL2, who came to us through Checkatrade. If your washing machine has stopped working, tell us the make, the model and what it does when it stops.",
+        photo: JOB_PHOTOS.hotpointWasher,
       },
       {
         heading: "When one machine washes for the whole house",

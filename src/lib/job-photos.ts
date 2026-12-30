@@ -13,6 +13,7 @@ export const JOB_PHOTOS = {
   boschIntegratedWasher: photo("bosch-integrated-washing-machine-repair", "Bosch integrated washing machine repair"),
   aegIntegratedWasher: photo("aeg-integrated-washing-machine-repair", "AEG integrated washing machine repair"),
   amicaWasher: photo("amica-washing-machine-repair", "Amica washing machine repair"),
+  hotpointWasher: photo("hotpoint-washing-machine-repair", "Hotpoint washing machine repair"),
   americanFridgeFreezer: photo("american-fridge-freezer-repair", "American-style fridge freezer repair"),
   stovesRangeCooker: photo("stoves-electric-range-cooker-repair", "Stoves electric range cooker repair"),
   ceramicHob: photo("ceramic-hob-heating-repair", "Ceramic hob repair"),

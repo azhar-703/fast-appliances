@@ -172,6 +172,17 @@ function AreaPageView() {
                 {[s.body].flat().map((p) => (
                   <p key={p} className={`leading-relaxed text-muted-foreground ${page.more?.length ? "mt-2" : "mt-2 sm:mt-0"}`}>{withLinks(p)}</p>
                 ))}
+                {"photo" in s && s.photo && (
+                  <img
+                    src={s.photo.src}
+                    alt={`${s.photo.alt}, photo from one of our jobs in ${page.short}`}
+                    width={640}
+                    height={640}
+                    loading="lazy"
+                    decoding="async"
+                    className="mt-4 aspect-square w-full max-w-xs rounded-lg object-cover"
+                  />
+                )}
               </div>
             </div>
           ))}
