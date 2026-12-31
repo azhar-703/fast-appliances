@@ -6,6 +6,8 @@ import { AREAS, CORE_AREA_SLUGS, PROVIDER_REF, SERVICES, SITE_URL, SERVICE_IMAGE
 import { buildCombo } from "@/lib/seo-combo";
 import { SERVICE_HERO } from "@/lib/job-photos";
 import { JobPhotoGallery } from "@/components/JobPhotoGallery";
+import { CustomerReviews } from "@/components/CustomerReviews";
+import { reviewsFor } from "@/lib/reviews";
 import { GUIDES } from "@/lib/seo-brands";
 import { withLinks } from "@/lib/with-links";
 
@@ -123,6 +125,8 @@ function ComboPageView() {
         )}
       </section>
 
+      <CustomerReviews reviews={reviewsFor(area.slug, AREAS.findIndex((a) => a.slug === area.slug))} />
+
       {local ? (
         <LinkGrid
           title="Fault guides that may help"
@@ -168,7 +172,8 @@ function ComboPageView() {
       <LinkGrid
         title={`${service.name} repair nearby`}
         links={[
-          ...CORE_AREA_SLUGS.filter((a) => a !== area.slug).map((a) => {
+          // Ealing and Isleworth have their own washing machine page but are not core towns.
+          ...[...CORE_AREA_SLUGS, ...["ealing", "isleworth"].filter((a) => !CORE_AREA_SLUGS.includes(a) && isComboPage(service.slug, a))].filter((a) => a !== area.slug).map((a) => {
             const other = AREAS.find((x) => x.slug === a)!;
             return { href: comboHref(service.slug, a), label: `${service.name} repair ${other.combo?.short ?? other.short}` };
           }),

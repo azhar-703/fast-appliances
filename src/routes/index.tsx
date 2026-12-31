@@ -1,4 +1,4 @@
-import { AREAS as AREA_PAGES } from "@/lib/seo-pages";
+import { AREAS as AREA_PAGES, WHATSAPP_URL } from "@/lib/seo-pages";
 import { ChristmasOffer, OfferPrice, xmasOfferOn, XMAS_DISCOUNT } from "@/components/ChristmasOffer";
 import { createFileRoute } from "@tanstack/react-router";
 import { useState, useEffect, type FormEvent } from "react";
@@ -602,7 +602,7 @@ function Index() {
               <a href={PHONE_TEL} className="inline-flex items-center gap-2.5 rounded-lg bg-primary px-6 py-4 text-base font-bold text-white hover:bg-black">
                 <Phone className="h-5 w-5" /> Call {PHONE_DISPLAY}
               </a>
-              <a href="https://wa.me/447827045534" target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-lg border-2 border-primary px-5 py-4 text-base font-bold hover:bg-primary hover:text-white">
+              <a href={WHATSAPP_URL} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-lg border-2 border-primary px-5 py-4 text-base font-bold hover:bg-primary hover:text-white">
                 <WhatsAppIcon className="h-5 w-5" /> WhatsApp
               </a>
               <a href="sms:+447827045534" className="inline-flex items-center gap-2 rounded-lg border-2 border-primary px-5 py-4 text-base font-bold hover:bg-primary hover:text-white">
@@ -1100,6 +1100,7 @@ function BookingDialog({
                     <input
                       autoFocus
                       type="text"
+                      autoComplete="name"
                       value={data.name}
                       onChange={(e) => update("name", e.target.value)}
                       className={inputCls}
@@ -1108,6 +1109,7 @@ function BookingDialog({
                   <Field label="Phone number">
                     <input
                       type="tel"
+                      autoComplete="tel"
                       placeholder="07…"
                       value={data.phone}
                       onChange={(e) => update("phone", e.target.value)}
@@ -1117,6 +1119,7 @@ function BookingDialog({
                   <Field label="Email address">
                     <input
                       type="email"
+                      autoComplete="email"
                       value={data.email}
                       onChange={(e) => update("email", e.target.value)}
                       className={inputCls}

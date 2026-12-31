@@ -3,7 +3,30 @@ export const XMAS_DISCOUNT = 15;
 const OFFER_END = new Date("2027-01-07T00:00:00Z");
 export const xmasOfferOn = (d: Date = new Date()) => d < OFFER_END;
 
+// New Year greeting above the offer: shows by itself from midnight on 1 January to the end of 3 January 2027.
+const NEW_YEAR_START = new Date("2027-01-01T00:00:00Z");
+const NEW_YEAR_END = new Date("2027-01-04T00:00:00Z");
+export const newYearOn = (d: Date = new Date()) => d >= NEW_YEAR_START && d < NEW_YEAR_END;
+
+function NewYearGreeting() {
+  if (!newYearOn()) return null;
+  return (
+    <p className="bg-accent px-4 py-2.5 text-center text-base font-semibold text-black">
+      Happy New Year! Thank you for trusting us with your repairs in 2026. We wish you a healthy, happy 2027.
+    </p>
+  );
+}
+
 export function ChristmasOffer() {
+  return (
+    <>
+      <NewYearGreeting />
+      <OfferStrip />
+    </>
+  );
+}
+
+function OfferStrip() {
   if (!xmasOfferOn()) return null;
   return (
     <a

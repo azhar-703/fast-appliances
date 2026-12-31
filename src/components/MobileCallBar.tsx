@@ -1,4 +1,5 @@
 import { CalendarCheck, MessageCircle, Phone } from "lucide-react";
+import { WHATSAPP_URL } from "@/lib/seo-pages";
 
 // Fixed bar at the bottom of small screens: the three ways customers book.
 export function MobileCallBar({ bookHref = "/#services" }: { bookHref?: string }) {
@@ -12,7 +13,7 @@ export function MobileCallBar({ bookHref = "/#services" }: { bookHref?: string }
           <Phone className="h-4 w-4" /> Call now
         </a>
         <a
-          href="https://wa.me/447827045534"
+          href={WHATSAPP_URL}
           target="_blank"
           rel="noreferrer"
           className="flex items-center justify-center gap-1.5 rounded-lg bg-white/10 py-3 text-sm font-semibold text-white"

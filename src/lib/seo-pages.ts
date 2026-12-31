@@ -8,7 +8,8 @@ import { JOB_PHOTOS, SERVICE_HERO, type JobPhoto } from "./job-photos";
 export const SITE_URL = "https://www.fastappliancesrepair.co.uk";
 export const PHONE_DISPLAY = "07827 045534";
 export const PHONE_TEL = "tel:+447827045534";
-export const WHATSAPP_URL = "https://wa.me/447827045534";
+// Opens WhatsApp with the details we need already laid out for the customer to fill in.
+export const WHATSAPP_URL = `https://wa.me/447827045534?text=${encodeURIComponent("Hello, I need a repair.\nAppliance and make: \nFault: \nPostcode: ")}`;
 
 export type Faq = { q: string; a: string };
 
