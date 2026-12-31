@@ -1,32 +1,51 @@
 import * as React from "react";
+import { watchBack } from "./popup-back";
 
-type DialogContextValue = { open: boolean; onOpenChange?: (open: boolean) => void };
+type DialogContextValue = { open: boolean; onOpenChange?: (open: boolean) => void; titleId?: string; opener?: React.RefObject<HTMLElement | null> };
 const DialogContext = React.createContext<DialogContextValue>({ open: false });
 
 export function Dialog({
   open,
   onOpenChange,
+  onBack,
   children,
 }: {
   open: boolean;
   onOpenChange?: (open: boolean) => void;
+  // Called when the phone's Back button is pressed. Return true if it was used, for example to go back a step.
+  onBack?: () => boolean;
   children: React.ReactNode;
 }) {
+  const titleId = React.useId();
+  // What was pressed to open the pop-up, noted before anything inside takes the keyboard.
+  const opener = React.useRef<HTMLElement | null>(null);
+  const wasOpen = React.useRef(false);
+  if (open && !wasOpen.current && typeof document !== "undefined") opener.current = document.activeElement as HTMLElement | null;
+  wasOpen.current = open;
+  // The latest handler, so typing in a form inside the pop-up doesn't restart the effect below.
+  const change = React.useRef(onOpenChange);
+  const goBack = React.useRef(onBack);
+  React.useEffect(() => {
+    change.current = onOpenChange;
+    goBack.current = onBack;
+  });
   React.useEffect(() => {
     if (!open) return;
     const previous = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") onOpenChange?.(false);
+      if (event.key === "Escape") change.current?.(false);
     };
     window.addEventListener("keydown", onKey);
+    const stopWatching = watchBack({ back: () => goBack.current?.() ?? false, close: () => change.current?.(false) });
     return () => {
+      stopWatching();
       document.body.style.overflow = previous;
       window.removeEventListener("keydown", onKey);
     };
-  }, [open, onOpenChange]);
+  }, [open]);
 
-  return <DialogContext.Provider value={{ open, onOpenChange }}>{children}</DialogContext.Provider>;
+  return <DialogContext.Provider value={{ open, onOpenChange, titleId, opener }}>{children}</DialogContext.Provider>;
 }
 
 export function DialogContent({
@@ -36,28 +55,54 @@ export function DialogContent({
   children: React.ReactNode;
   className?: string;
 }) {
-  const { open, onOpenChange } = React.useContext(DialogContext);
+  const { open, onOpenChange, titleId, opener } = React.useContext(DialogContext);
+  const box = React.useRef<HTMLDivElement>(null);
+  // Move the keyboard into the pop-up when it opens, and back to where it was when it closes.
+  React.useEffect(() => {
+    if (!open) return;
+    if (!box.current?.contains(document.activeElement)) box.current?.focus({ preventScroll: true });
+    return () => {
+      if (opener?.current?.isConnected) opener.current.focus({ preventScroll: true });
+    };
+  }, [open, opener]);
+  // Tab goes round inside the pop-up instead of into the page behind it.
+  const keepInside = (event: React.KeyboardEvent) => {
+    if (event.key !== "Tab" || !box.current) return;
+    const items = [...box.current.querySelectorAll<HTMLElement>("a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled])")].filter((el) => el.offsetParent !== null);
+    if (items.length === 0) return;
+    const first = items[0];
+    const last = items[items.length - 1];
+    const at = document.activeElement;
+    if (event.shiftKey && (at === first || at === box.current)) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && at === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  };
   if (!open) return null;
 
   return (
     <div
       className="fixed inset-0 z-[100] flex items-center justify-center bg-black/60 p-4"
       role="presentation"
-      onMouseDown={(event) => {
-        if (event.target === event.currentTarget) onOpenChange?.(false);
-      }}
     >
+      {/* A tap outside does not close it: people lost a half-filled booking that way. */}
       <div
+        ref={box}
         role="dialog"
         aria-modal="true"
-        className={`relative w-full overflow-hidden rounded-xl border border-border bg-background p-6 text-foreground shadow-2xl ${className}`}
-        onMouseDown={(event) => event.stopPropagation()}
+        aria-labelledby={titleId}
+        tabIndex={-1}
+        onKeyDown={keepInside}
+        className={`relative w-full overflow-hidden rounded-xl border border-border bg-background p-6 text-foreground shadow-2xl outline-none ${className}`}
       >
         <button
           type="button"
           aria-label="Close dialog"
           onClick={() => onOpenChange?.(false)}
-          className="absolute right-4 top-4 z-10 grid h-9 w-9 place-items-center rounded-full border border-border bg-background/80 text-lg text-muted-foreground hover:bg-muted"
+          className="absolute right-4 top-4 z-10 grid h-11 w-11 place-items-center rounded-full border border-border bg-background/80 text-lg text-muted-foreground hover:bg-muted"
         >
           ×
         </button>
@@ -78,7 +123,8 @@ export function DialogTitle({
   children: React.ReactNode;
   className?: string;
 }) {
-  return <h2 className={className}>{children}</h2>;
+  const { titleId } = React.useContext(DialogContext);
+  return <h2 id={titleId} className={className}>{children}</h2>;
 }
 
 export function DialogDescription({

@@ -3,13 +3,13 @@ import { z } from "zod";
 export const createBooking = createServerFn({ method: "POST" })
   .inputValidator(
     z.object({
-      serviceTitle: z.string().min(1),
-      manufacturer: z.string().min(1),
+      serviceTitle: z.string().min(1).max(100),
+      manufacturer: z.string().min(1).max(100),
       installType: z.enum(["Freestanding", "Integrated", "American style"]),
-      postcode: z.string().min(1),
-      customerName: z.string().min(1),
-      phone: z.string().min(1),
-      email: z.string().email(),
+      postcode: z.string().min(1).max(10),
+      customerName: z.string().min(1).max(100),
+      phone: z.string().min(1).max(30),
+      email: z.string().email().max(200),
       bookingDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
       bookingTime: z.string().regex(/^\d{1,2}:\d{2}(:\d{2})?$/),
       model: z.string().max(100).optional(),
@@ -22,6 +22,8 @@ export const createBooking = createServerFn({ method: "POST" })
     }),
   )
   .handler(async ({ data }) => {
+    const { limited } = await import("./limit.server");
+    if (limited("booking")) return { ok: false as const, error: "too_many" as const, ref: "", confirmationSent: false };
     const bookingTime = data.bookingTime.length === 5
       ? `${data.bookingTime}:00`
       : data.bookingTime;
@@ -43,7 +45,7 @@ export const createBooking = createServerFn({ method: "POST" })
       .single();
     if (insertError || !inserted) console.error("Booking insert failed:", insertError);
     // Job reference (appliance letter code + six numbers), then email the customer their
-    // confirmation. Both happen whether or not the database save worked.
+    // confirmation. The confirmation only goes out when the booking really was saved.
     const { makeJobRef, sendCustomerConfirmation } = await import("./customer-email.server");
     let ref = makeJobRef(data.refPrefix);
     if (inserted) {
@@ -69,7 +71,7 @@ export const createBooking = createServerFn({ method: "POST" })
         break;
       }
     }
-    const confirmationSent = await sendCustomerConfirmation({
+    const confirmationSent = !inserted ? false : await sendCustomerConfirmation({
       ref,
       customerName: data.customerName,
       email: data.email,
@@ -104,10 +106,12 @@ export const emailBookingBackup = createServerFn({ method: "POST" })
       subject: z.string().min(1).max(200),
       message: z.string().min(1).max(4000),
       name: z.string().max(200),
-      replyTo: z.string().email(),
+      replyTo: z.string().email().max(200),
     }),
   )
   .handler(async ({ data }) => {
+    const { limited } = await import("./limit.server");
+    if (limited("backup")) return { ok: false as const };
     const pass = process.env.GMAIL_APP_PASSWORD?.replace(/\s+/g, "");
     if (!pass) return { ok: false as const };
     const user = process.env.GMAIL_USER?.trim() || "fastappliancesrepair4u@gmail.com";

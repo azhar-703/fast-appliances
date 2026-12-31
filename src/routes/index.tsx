@@ -1,7 +1,7 @@
 import { AREAS as AREA_PAGES, WHATSAPP_URL } from "@/lib/seo-pages";
 import { ChristmasOffer, OfferPrice, xmasOfferOn, XMAS_DISCOUNT } from "@/components/ChristmasOffer";
 import { createFileRoute } from "@tanstack/react-router";
-import { useState, useEffect, type FormEvent } from "react";
+import { useState, useEffect, useRef, type FormEvent } from "react";
 import { createBooking, emailBookingBackup, getBookingEmailKey } from "@/lib/api/checkout.functions";
 import { VISIT_WINDOWS, arrivalWindow } from "@/lib/visit-window";
 import {
@@ -259,16 +259,20 @@ const steps = [
 ];
 function Index() {
   const [activeService, setActiveService] = useState<Service | null>(null);
+  const [choosing, setChoosing] = useState(false);
   const [status, setStatus] = useState<{ open: boolean; text: string } | null>(null);
   // Other pages link to /?book=<page-slug> to open the booking form directly.
   useEffect(() => {
     setStatus(sameDayStatus());
-    const slug = new URLSearchParams(window.location.search).get("book");
+    const query = new URLSearchParams(window.location.search);
+    const slug = query.get("book");
     if (!slug) return;
     const title = BOOK_SLUG_TO_SERVICE[slug];
     const match = title ? services.find((s) => s.title === title) : undefined;
     if (match) setActiveService(match);
-    else document.getElementById("services")?.scrollIntoView({ behavior: "smooth" });
+    // From our own pages, ask which appliance it is. From Google or a post, show the page first.
+    else if (query.has("utm_source")) document.getElementById("services")?.scrollIntoView({ behavior: "smooth" });
+    else setChoosing(true);
   }, []);
   return (
     <div className="min-h-screen bg-background pb-20 text-foreground antialiased lg:pb-0">
@@ -636,6 +640,31 @@ function Index() {
       />
       <SiteFooter />
       <MobileCallBar bookHref="#services" />
+      <Dialog open={choosing} onOpenChange={setChoosing}>
+        <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-lg">
+          <DialogHeader>
+            <DialogTitle className="pr-12 text-2xl font-bold tracking-tight">What needs repairing?</DialogTitle>
+          </DialogHeader>
+          <div className="mt-5 grid grid-cols-2 gap-2.5">
+            {services.map((s) => (
+              <button
+                key={s.title}
+                type="button"
+                onClick={() => {
+                  setChoosing(false);
+                  setActiveService(s);
+                }}
+                className="flex min-h-24 flex-col items-center justify-center gap-2 rounded-xl border border-border bg-card p-3 text-center font-semibold hover:border-accent hover:bg-accent/10"
+              >
+                <s.icon aria-hidden className="h-7 w-7" /> {shown(s.title)}
+              </button>
+            ))}
+          </div>
+          <p className="mt-5 text-center text-sm text-muted-foreground">
+            Not sure? Call <a href={PHONE_TEL} className="font-semibold text-foreground underline underline-offset-4">{PHONE_DISPLAY}</a>
+          </p>
+        </DialogContent>
+      </Dialog>
       <BookingDialog
         service={activeService}
         onClose={() => setActiveService(null)}
@@ -735,7 +764,7 @@ function BookingDialog({
   service: Service | null;
   onClose: () => void;
 }) {
-  const [step, setStep] = useState(0);
+  const [step, setStep] = useState(1);
   const [data, setData] = useState<BookingData>(EMPTY);
   const [done, setDone] = useState(false);
   const [submitting, setSubmitting] = useState(false);
@@ -774,7 +803,7 @@ function BookingDialog({
   const selectedDate =
     data.day === "today" ? todayStr : data.day === "tomorrow" ? tomorrowStr : "";
   const reset = () => {
-    setStep(0);
+    setStep(1);
     setData(EMPTY);
     setDone(false);
     setEmailed(false);
@@ -786,10 +815,17 @@ function BookingDialog({
     setTriedStep(0);
     setUnknownPostcode("");
   };
+  // Closing keeps the answers, so opening it again carries on. A sent booking or a different appliance starts fresh.
   const close = () => {
     onClose();
-    setTimeout(reset, 200);
+    if (done) setTimeout(reset, 200);
   };
+  const lastTitle = useRef("");
+  useEffect(() => {
+    if (!service) return;
+    if (lastTitle.current && lastTitle.current !== service.title) reset();
+    lastTitle.current = service.title;
+  }, [service]);
   const update = <K extends keyof BookingData>(k: K, v: BookingData[K]) =>
     setData((d) => ({ ...d, [k]: v, ...(k === "day" ? { time: "" } : {}) }));
   const choices = service ? APPLIANCE_CHOICES[service.title] ?? [] : [];
@@ -828,6 +864,13 @@ function BookingDialog({
     e.preventDefault();
     if (!canNext) {
       setTriedStep(step);
+      if (step === 2) setTouched((t) => ({ ...t, postcode: true, address: true, town: true }));
+      return;
+    }
+    // Continue, or Enter on the keyboard, goes to the next step. Only the last step sends the booking.
+    if (step < 4) {
+      if (step === 2 && !(await checkPostcode())) return;
+      setStep(step + 1);
       return;
     }
     if (!service || submitting) return;
@@ -930,12 +973,14 @@ function BookingDialog({
       onOpenChange={(open) => {
         if (!open) close();
       }}
+      onBack={() => {
+        if (done || step === 1 || submitting) return submitting;
+        setStep(step - 1);
+        return true;
+      }}
     >
       <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-2xl">
-        {service && !done && step === 0 && (
-          <DetailsView service={service} onBook={() => setStep(1)} />
-        )}
-        {service && !done && step > 0 && (
+        {service && !done && (
           <>
             <DialogHeader>
               <div className="mb-3 flex items-center gap-3">
@@ -944,10 +989,10 @@ function BookingDialog({
                 </div>
                 <div>
                   <DialogTitle className="text-xl tracking-tight">
-                    Book {shown(service.title)}
+                    Book a repair
                   </DialogTitle>
-                  <DialogDescription className="text-xs">
-                    Step {step} of 4
+                  <DialogDescription className="text-sm text-muted-foreground">
+                    {shown(service.title)}, step {step} of 4
                   </DialogDescription>
                 </div>
               </div>
@@ -976,7 +1021,7 @@ function BookingDialog({
                             onClick={() => update("appliance", c.label)}
                             className={`rounded-xl border px-3 py-3 text-sm font-medium transition-colors ${
                               data.appliance === c.label
-                                ? "border-accent bg-accent/10 text-foreground"
+                                ? "border-accent-ink bg-accent/10 text-foreground ring-1 ring-accent-ink"
                                 : "border-border bg-card text-muted-foreground hover:bg-muted"
                             }`}
                           >
@@ -1015,7 +1060,7 @@ function BookingDialog({
                       />
                     </Field>
                   )}
-                  <Field group label="Installation type">
+                  <Field group label={service.installOptions.length === 3 ? "What type is it?" : "Is it freestanding or built-in?"}>
                     <div className={`grid gap-2 ${service.installOptions.length === 3 ? "grid-cols-3" : "grid-cols-2"}`}>
                       {service.installOptions.map((opt) => (
                         <button
@@ -1025,22 +1070,26 @@ function BookingDialog({
                             onClick={() => update("installType", opt)}
                           className={`rounded-xl border px-3 py-3 text-sm font-medium transition-colors ${
                             data.installType === opt
-                              ? "border-accent bg-accent/10 text-foreground"
+                              ? "border-accent-ink bg-accent/10 text-foreground ring-1 ring-accent-ink"
                               : "border-border bg-card text-muted-foreground hover:bg-muted"
                           }`}
                         >
-                          <span className="block">{opt}</span>
+                          <span className="block">{opt === "Integrated" ? "Built-in" : opt}</span>
                           <span className="mt-1 block text-xs font-semibold text-accent-ink">
                             <OfferPrice price={Number(service.pricing[opt])} />
                           </span>
                         </button>
                       ))}
                     </div>
+                    <p className="mt-2 text-sm text-muted-foreground">
+                      Covers the visit, diagnosis and labour on most repairs. Parts are extra, and only fitted if you say yes. 60-day parts warranty.
+                    </p>
                   </Field>
                   <Field label="Model number (optional)">
                     <input
                       type="text"
                       placeholder="Usually on a label inside the door"
+                      maxLength={100}
                       value={data.model}
                       onChange={(e) => update("model", e.target.value)}
                       className={inputCls}
@@ -1050,6 +1099,7 @@ function BookingDialog({
                     <textarea
                       rows={3}
                       placeholder="e.g. Not draining, error code E21, noisy when spinning"
+                      maxLength={1000}
                       value={data.fault}
                       onChange={(e) => update("fault", e.target.value)}
                       className={inputCls}
@@ -1121,6 +1171,7 @@ function BookingDialog({
                       autoFocus
                       type="text"
                       autoComplete="name"
+                      maxLength={100}
                       value={data.name}
                       onChange={(e) => update("name", e.target.value)}
                       className={inputCls}
@@ -1131,15 +1182,17 @@ function BookingDialog({
                       type="tel"
                       autoComplete="tel"
                       placeholder="07…"
+                      maxLength={30}
                       value={data.phone}
                       onChange={(e) => update("phone", e.target.value)}
                       className={inputCls}
                     />
                   </Field>
-                  <Field label="Email address">
+                  <Field label="Email address (for your booking confirmation)">
                     <input
                       type="email"
                       autoComplete="email"
+                      maxLength={200}
                       value={data.email}
                       onChange={(e) => update("email", e.target.value)}
                       className={inputCls}
@@ -1163,7 +1216,7 @@ function BookingDialog({
                             onClick={() => update("day", opt.key)}
                           className={`rounded-lg border px-3 py-3 text-sm font-medium transition-colors ${
                             data.day === opt.key
-                              ? "border-accent bg-accent/10 text-foreground"
+                              ? "border-accent-ink bg-accent/10 text-foreground ring-1 ring-accent-ink"
                               : "border-border bg-card text-muted-foreground hover:bg-muted"
                           } disabled:cursor-not-allowed disabled:opacity-40`}
                         >
@@ -1190,7 +1243,7 @@ function BookingDialog({
                             onClick={() => update("time", slot.value)}
                               className={`rounded-lg border px-3 py-3 text-sm font-medium transition-colors ${
                                 data.time === slot.value
-                                  ? "border-accent bg-accent/10 text-foreground"
+                                  ? "border-accent-ink bg-accent/10 text-foreground ring-1 ring-accent-ink"
                                   : "border-border bg-card text-muted-foreground hover:bg-muted"
                               } disabled:cursor-not-allowed disabled:line-through disabled:opacity-40`}
                               title={closed ? "Too late for this time today" : ""}
@@ -1232,15 +1285,15 @@ function BookingDialog({
                   We only use your details to arrange and carry out your repair. <a href="/privacy" target="_blank" rel="noopener" className="underline underline-offset-2 hover:text-foreground">Privacy notice</a>
                 </p>
               )}
-              <p role="alert" className={triedStep === step && missing.length > 0 ? "rounded-lg bg-destructive/10 px-4 py-3 text-sm font-medium text-destructive" : "sr-only"}>
+              <p role="alert" className={triedStep === step && missing.length > 0 ? "rounded-lg border border-destructive bg-white px-4 py-3 text-sm font-medium text-destructive" : "sr-only"}>
                 {triedStep === step && missing.length > 0 ? `Please add ${missing.length > 1 ? `${missing.slice(0, -1).join(", ")} and ${missing[missing.length - 1]}` : missing[0]}.` : ""}
               </p>
               <div className="flex items-center justify-between gap-2 pt-2">
-                {step >= 1 ? (
+                {step > 1 ? (
                   <button
                     type="button"
                     onClick={() => setStep((s) => s - 1)}
-                    className="inline-flex items-center gap-1 rounded-lg border border-border bg-card px-4 py-2.5 text-sm font-medium text-foreground hover:bg-muted"
+                    className="inline-flex min-h-11 items-center gap-1 rounded-lg border border-border bg-card px-4 py-2.5 text-base font-medium text-foreground hover:bg-muted"
                   >
                     <ChevronLeft className="h-4 w-4" /> Back
                   </button>
@@ -1249,27 +1302,20 @@ function BookingDialog({
                 )}
                 {step < 4 ? (
                   <button
-                    type="button"
-                    onClick={async () => {
-                      if (!canNext) {
-                        setTriedStep(step);
-                        if (step === 2) setTouched((t) => ({ ...t, postcode: true, address: true, town: true }));
-                        return;
-                      }
-                      if (step === 2 && !(await checkPostcode())) return;
-                      setStep(step + 1);
-                    }}
-                    className="inline-flex items-center gap-1 rounded-lg bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground disabled:cursor-not-allowed disabled:opacity-40"
+                    key="next"
+                    type="submit"
+                    className="inline-flex min-h-12 items-center gap-1.5 rounded-lg bg-primary px-6 py-2.5 text-base font-semibold text-primary-foreground disabled:cursor-not-allowed disabled:opacity-40"
                   >
                     Continue <ArrowRight className="h-4 w-4" />
                   </button>
                 ) : (
                   <button
+                    key="send"
                     type="submit"
                     disabled={submitting}
-                    className="inline-flex items-center gap-1 rounded-lg bg-accent px-5 py-2.5 text-sm font-medium text-accent-foreground disabled:cursor-not-allowed disabled:opacity-40 "
+                    className="inline-flex min-h-12 items-center gap-1.5 rounded-lg bg-accent px-6 py-2.5 text-base font-semibold text-accent-foreground disabled:cursor-not-allowed disabled:opacity-40 "
                   >
-                    {submitting ? "Preparing…" : "Continue to send booking"}
+                    {submitting ? "Sending…" : "Send booking"}
                   </button>
                 )}
               </div>
@@ -1278,11 +1324,13 @@ function BookingDialog({
         )}
         {service && done && (
           <div className="py-4 text-center">
-            <div className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-accent/15 text-accent">
-              <CheckCircle2 className="h-7 w-7" />
-            </div>
+            {emailed && (
+              <div className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-accent/15 text-accent-ink">
+                <CheckCircle2 className="h-7 w-7" />
+              </div>
+            )}
             <DialogTitle className="mt-5 text-2xl tracking-tight">
-              {emailed ? "Booking received" : "Last step: send us your booking"}
+              {emailed ? "Booking received" : "Not sent yet: one more tap"}
             </DialogTitle>
             <DialogDescription className="mt-2">
               {emailed ? (
@@ -1320,7 +1368,7 @@ function BookingDialog({
                 href={whatsappHref}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-2 rounded-lg bg-[#25D366] px-6 py-3 text-sm font-semibold text-white"
+                className="inline-flex items-center gap-2 rounded-lg bg-[#25D366] px-6 py-3 text-sm font-semibold text-[#15171b]"
               >
                 <WhatsAppIcon className="h-4 w-4" /> Send on WhatsApp
               </a>
@@ -1346,7 +1394,7 @@ function BookingDialog({
             </p>
             <button
               onClick={close}
-              className="mt-4 text-xs font-medium text-muted-foreground underline hover:text-foreground"
+              className="mt-4 min-h-11 px-4 text-sm font-medium text-muted-foreground underline hover:text-foreground"
             >
               Close
             </button>
@@ -1357,7 +1405,7 @@ function BookingDialog({
   );
 }
 const inputCls =
-  "w-full rounded-xl border border-border bg-card px-4 py-3 text-base text-foreground outline-none sm:text-sm transition-colors placeholder:text-muted-foreground/60 focus:border-accent focus:ring-2 focus:ring-accent/20";
+  "w-full rounded-xl border border-[#80858e] bg-card px-4 py-3 text-base text-foreground outline-none sm:text-sm transition-colors placeholder:text-muted-foreground focus:border-accent-ink focus:ring-2 focus:ring-accent-ink/30";
 // "group" is for a set of buttons: a label there would press the first button when tapped.
 function Field({ label, error = "", group = false, children }: { label: string; error?: string; group?: boolean; children: React.ReactNode }) {
   if (group)
@@ -1375,77 +1423,6 @@ function Field({ label, error = "", group = false, children }: { label: string; 
       {children}
       <span role="alert" className={error ? "mt-1.5 block text-sm font-medium text-destructive" : "sr-only"}>{error}</span>
     </label>
-  );
-}
-function DetailsView({ service, onBook }: { service: Service; onBook: () => void }) {
-  const Icon = service.icon;
-  return (
-    <div className="py-2">
-      <DialogHeader>
-        <div className="flex items-center gap-4">
-          <div className="grid h-16 w-16 place-items-center rounded-xl bg-primary text-primary-foreground">
-            <Icon className="h-8 w-8" />
-          </div>
-          <div className="text-left">
-            <DialogTitle className="text-3xl font-semibold tracking-tight">
-              {shown(service.title)}
-            </DialogTitle>
-            <DialogDescription className="mt-1 text-sm">
-              {service.desc}
-            </DialogDescription>
-          </div>
-        </div>
-      </DialogHeader>
-      <div className="mt-8">
-        <p className="text-sm font-medium text-accent-ink">
-          Repair pricing
-        </p>
-        <div className={`mt-4 grid gap-3 ${service.installOptions.length === 3 ? "sm:grid-cols-3" : "sm:grid-cols-2"}`}>
-          {service.installOptions.map((opt) => (
-            <div
-              key={opt}
-              className="rounded-xl border border-border bg-card p-5"
-            >
-              <p className="text-sm font-medium text-muted-foreground">{opt}</p>
-              <p className="mt-2 text-4xl font-semibold tracking-tight">
-                <OfferPrice price={Number(service.pricing[opt])} />
-              </p>
-              <p className="mt-2 text-xs text-muted-foreground">
-                Diagnosis + labour on most repairs
-              </p>
-            </div>
-          ))}
-        </div>
-        <ul className="mt-6 space-y-2 text-sm">
-          {[
-            "No hidden extras",
-            "Parts priced separately, only fitted if you say yes",
-            "60-day parts warranty",
-            "Same day if you book before 9pm, or next day",
-          ].map((p) => (
-            <li key={p} className="flex items-start gap-2 text-muted-foreground">
-              <CheckCircle2 className="mt-0.5 h-4 w-4 text-accent" />
-              <span>{p}</span>
-            </li>
-          ))}
-        </ul>
-      </div>
-      <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-border pt-6">
-        <a
-          href={PHONE_TEL}
-          className="inline-flex items-center gap-2 rounded-lg border border-border bg-card px-5 py-3 text-sm font-medium text-foreground hover:bg-muted"
-        >
-          <Phone className="h-4 w-4" /> {PHONE_DISPLAY}
-        </a>
-        <button
-          type="button"
-          onClick={onBook}
-          className="inline-flex items-center gap-2 rounded-lg bg-accent px-6 py-3 text-sm font-medium text-accent-foreground"
-        >
-          Book this repair <ArrowRight className="h-4 w-4" />
-        </button>
-      </div>
-    </div>
   );
 }
 function WhatsAppIcon({ className }: { className?: string }) {
