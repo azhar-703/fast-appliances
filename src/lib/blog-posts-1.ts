@@ -170,7 +170,7 @@ export const BLOG_POSTS_1: BlogPost[] = [
       },
       {
         q: "Do you charge extra for the Christmas callout?",
-        a: "No. It's the same fixed price as the rest of the year: £75 for a freestanding cooker or £90 for a built-in oven, with parts agreed separately.",
+        a: "No. It's £75 for a freestanding cooker or £90 for a built-in oven, with £15 off until 6 January 2027. Parts are extra and agreed first.",
       },
     ],
   },
@@ -233,7 +233,7 @@ export const BLOG_POSTS_1: BlogPost[] = [
     date: D,
     title: "Double Oven: One Side Not Working? Hayes & Southall",
     description:
-      "Main oven dead but the top oven works, or the other way round? Why one cavity fails, cooking meanwhile, and repair costs Hayes & Southall.",
+      "Main oven dead but the top oven works, or the other way round? Why one cavity fails, cooking meanwhile, and repair costs in Hayes and Southall.",
     h1: "Double oven or range cooker with one side not working",
     lead: "If one side of your double oven or range cooker stops working, you can usually keep cooking with the other. Here's why it happens and what to do.",
     sections: [
@@ -298,7 +298,7 @@ export const BLOG_POSTS_1: BlogPost[] = [
         heading: "Report it properly, and early",
         body: [
           "Email or message your landlord or agent as soon as the oven fails, with photos and a short description: what isn't working, when it started, and the make and model. A written report gives them a clear record and gets the repair moving before the holidays.",
-          "Many agents close between Christmas and New Year, so reporting it now matters.",
+          "Many agents close between Christmas and New Year, so report faults before any holiday.",
         ],
       },
       {

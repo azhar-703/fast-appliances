@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { XMAS_DISCOUNT, xmasOfferOn } from "@/components/ChristmasOffer";
 import { SeoPageLayout, LinkGrid } from "@/components/SeoPageLayout";
 import { SERVICES, SITE_URL, PHONE_DISPLAY } from "@/lib/seo-pages";
 
@@ -29,7 +30,7 @@ function PricingPage() {
       crumbs={[{ name: "Prices", href: "/pricing" }]}
       faqs={[
         { q: "When do I pay?", a: "The fixed price is paid to the engineer at the start of the visit, by cash or card. Any replacement part is paid for in advance, once you have agreed its price, before it is ordered or fitted." },
-        { q: "What if I change my mind about a part?", a: "If you cancel before the part has been ordered or fitted, we will refund the part payment in full. This does not affect your statutory rights, including your right to cancel additional work within 14 days." },
+        { q: "What if I change my mind about a part?", a: "If you cancel before the part has been ordered or fitted, we will refund the part payment in full. If you have a legal right to cancel after that, we will refund what the law requires. This does not affect your statutory rights, including your right to cancel additional work within 14 days." },
         { q: "Do prices change by area?", a: "No. The price is the same in Staines, Ashford, Hayes, Windsor and everywhere else we cover." },
         { q: "What's covered after the repair?", a: "The parts we fit, for 60 days. If one fails in that time, the replacement part is free and you pay our usual fixed price for the return visit. This does not affect your statutory rights." },
       ]}
@@ -40,6 +41,11 @@ function PricingPage() {
         <p className="mt-4 leading-relaxed text-muted-foreground">
           £75 for a freestanding appliance, £90 for an integrated one and £110 for an American-style fridge freezer. One payment covers:
         </p>
+        {xmasOfferOn() && (
+          <p className="mt-3 font-semibold leading-relaxed">
+            Christmas offer: £{XMAS_DISCOUNT} off until 6 January, so you pay £{75 - XMAS_DISCOUNT}, £{90 - XMAS_DISCOUNT} or £{110 - XMAS_DISCOUNT}.
+          </p>
+        )}
         <ul className="mt-4 list-disc space-y-2 pl-5 leading-relaxed text-muted-foreground">
           <li>The engineer's visit to your home, with no call-out fee on top</li>
           <li>Testing the appliance to find the fault</li>

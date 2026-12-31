@@ -1,5 +1,5 @@
 import { LogoBadge } from "@/components/LogoBadge";
-import { ChristmasOffer } from "@/components/ChristmasOffer";
+import { ChristmasOffer, OfferPrice, xmasOfferOn, XMAS_DISCOUNT } from "@/components/ChristmasOffer";
 import type { ReactNode } from "react";
 import { CalendarCheck, Phone, ShieldCheck, Clock, PoundSterling, ChevronDown, MessageCircle, MapPin } from "lucide-react";
 import logo from "@/assets/logo.png";
@@ -99,7 +99,7 @@ export function SeoPageLayout({
             </div>
             <ul className="mt-8 grid gap-3 text-sm font-semibold sm:grid-cols-3 lg:max-w-[35rem] xl:max-w-[38rem]">
               <li className="flex items-center gap-2"><Clock className="h-4 w-4" /> Same-day visits available</li>
-              <li className="flex items-center gap-2"><PoundSterling className="h-4 w-4" /> From £75 fixed repair price</li>
+              <li className="flex items-center gap-2"><PoundSterling className="h-4 w-4" /> From £{xmasOfferOn() ? 75 - XMAS_DISCOUNT : 75} fixed repair price</li>
               <li className="flex items-center gap-2"><ShieldCheck className="h-4 w-4" /> 60-day parts warranty</li>
             </ul>
           </div>
@@ -185,7 +185,7 @@ export function PriceTable({ prices }: { prices: { label: string; price: number 
       {prices.map((p) => (
         <div key={p.label} className="flex flex-row-reverse items-center justify-between gap-4 px-5 py-4 sm:flex-col-reverse sm:items-start sm:justify-end sm:gap-1 sm:p-6">
           <dt className="mr-auto text-[15px] text-white/75 sm:mr-0">{p.label}</dt>
-          <dd className="display order-first text-3xl sm:order-none sm:text-4xl">£{p.price}</dd>
+          <dd className="display order-first text-3xl sm:order-none sm:text-4xl"><OfferPrice price={p.price} /></dd>
         </div>
       ))}
     </dl>

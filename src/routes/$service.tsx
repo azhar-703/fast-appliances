@@ -96,7 +96,7 @@ function ServicePageView() {
       <section className="mt-14 lg:mt-16">
         <h2 className="display text-3xl sm:text-4xl">Brands we repair</h2>
         <p className="mt-3 leading-relaxed text-muted-foreground">
-          We repair {page.name.toLowerCase()}s from all major brands, including {page.brands.join(", ")}.
+          We repair {page.slug === "oven-cooker-repair" ? "ovens and cookers" : `${page.name.toLowerCase()}s`} from all major brands, including {page.brands.join(", ")}.
         </p>
       </section>
 

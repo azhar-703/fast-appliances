@@ -327,7 +327,7 @@ export const LOCAL_COMBOS: Record<string, LocalCombo> = {
     guides: ["washing-machine-not-draining", "washing-machine-keeps-stopping"],
     faqs: [
       { q: "How much is a washer dryer repair in Hayes?", a: "The same as a washing machine: £75 freestanding or £90 integrated for the visit, diagnosis and labour on most repairs. Parts are extra and agreed first." },
-      { q: "Do you cover Yeading and Harlington?", a: "Yes, along with Hayes Town, Botwell, Hayes End, Wood End, Cranford and Hayes Park." },
+      { q: "Do you cover Yeading and Harlington?", a: "Yes, along with Hayes Town, Botwell, Hayes End, Wood End and Hayes Park." },
     ],
   },
   "fridge-freezer-repair/hayes": {
@@ -412,7 +412,7 @@ export const LOCAL_COMBOS: Record<string, LocalCombo> = {
     ],
   },
   "tumble-dryer-repair/hayes": {
-    lead: "Tumble dryer squeaking, thumping or refusing to start? Repairs in Hayes, Botwell, Cranford and Harlington.",
+    lead: "Tumble dryer squeaking, thumping or refusing to start? Repairs in Hayes, Botwell and Harlington.",
     intro:
       "A dryer has fewer parts than a washing machine, so it's often a good candidate for repair. The sound it makes, or doesn't make, says a lot about which part has worn out.",
     sections: [
@@ -698,7 +698,7 @@ export const LOCAL_COMBOS: Record<string, LocalCombo> = {
   "tumble-dryer-repair/stanwell": {
     lead: "Heat pump dryer slow or not drying? Stanwell-based engineers check filters, sensors and fans across TW19. From £75 fixed price.",
     intro:
-      "Heat pump dryers cost less to run, but they work differently from older machines. If yours has slowed down, our Stanwell engineers can check it, along with homes in Stanwell Moor and Wraysbury.",
+      "Heat pump dryers cost less to run, but they work differently from older machines. If yours has slowed down, our Stanwell engineers can check it. We also visit Stanwell Moor and Wraysbury.",
     sections: [
       {
         heading: "Know what's normal",

@@ -155,7 +155,7 @@ export const LOCAL_EXTRAS: Record<string, LocalExtra> = {
       {
         heading: "Repair or replace a fridge freezer?",
         body: [
-          "Fans, thermostats, door seals, defrost heaters and start relays are normally worth replacing. A gas leak or a failed compressor is a bigger job, and on an older fridge a new one may be better value. The engineer will tell you which it is before you spend money on parts.",
+          "Fans, thermostats, door seals, defrost heaters and start relays are normally worth replacing. A gas leak is a repair we don't carry out, and a failed compressor is a bigger job, and on an older fridge a new one may be better value. The engineer will tell you which it is before you spend money on parts.",
           "As a rule of thumb, compare the full repair cost with half the price of a similar new fridge. Integrated and American-style models cost more to replace, so they are more often worth repairing.",
         ],
       },

@@ -24,7 +24,7 @@ export const BLOG_POSTS_4: BlogPost[] = [
       {
         heading: "The settings that cause the most confusion",
         body: [
-          "Fan only (a fan symbol with no lines): on many ovens, this is the defrost setting. The fan runs but the heat is off, so the oven stays cold. It's the single most common 'fault' we're called about.",
+          "Fan only (a fan symbol with no lines): on many ovens, this is the defrost setting. The fan runs but the heat is off, so the oven stays cold. It's easily mistaken for a fault.",
           "Fan with a circle around it: true fan cooking, using the element round the fan. This is the one to use for most roasting and baking.",
           "A line at the top and bottom: conventional cooking, top and bottom elements, no fan. Hotter at the top.",
           "A line at the bottom only: base heat, for crisping pastry bases. Food cooked on this alone will stay pale on top.",

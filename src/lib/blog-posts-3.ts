@@ -15,7 +15,7 @@ export const BLOG_POSTS_3: BlogPost[] = [
     h1: "Oven smoking and setting off the smoke alarm",
     lead: "In an open-plan kitchen a smoky oven sets the smoke alarm off fast. Before Christmas, a few minutes of cleaning can save a lot of hassle. Here's how to tell normal smoke from a sign of a fault.",
     safety:
-      "If you see flames, sparks or smoke coming from the controls or the back of the oven rather than the food, switch it off at the wall, keep the door shut and call for help if needed.",
+      "If you see flames, sparks or smoke coming from the controls or the back of the oven rather than the food, switch it off at the wall, keep the door shut and call us. If there are flames, keep the door shut, leave the room and call 999. Only switch off at the wall if you can reach it safely.",
     sections: [
       {
         heading: "Smoke from built-up grease",
@@ -304,7 +304,7 @@ export const BLOG_POSTS_3: BlogPost[] = [
       },
       {
         q: "Can I keep using an oven that runs hot?",
-        a: "Only for short cooks with care. A thermostat stuck on can let the oven overheat, so get it checked soon.",
+        a: "No. Switch it off at the wall until it's checked. A thermostat stuck on can let the oven overheat, so get it checked soon.",
       },
     ],
   },

@@ -32,7 +32,7 @@ const METHODS = [
 const READY = [
   { title: "The appliance", text: "The make, and the model number if you can find it. A photo of the label on WhatsApp is easiest." },
   { title: "What it's doing", text: "For example: won't drain, not heating, leaking, or the code on the display." },
-  { title: "Built in or freestanding", text: "A built-in appliance sits behind a kitchen door or inside a unit. The price is £90 rather than £75." },
+  { title: "Built in or freestanding", text: "A built-in appliance sits behind a kitchen door or inside a unit. Its fixed price is a little higher." },
   { title: "Your postcode and best time", text: "Tell us about parking, stairs or a door code too, so the engineer can get straight to work." },
 ];
 

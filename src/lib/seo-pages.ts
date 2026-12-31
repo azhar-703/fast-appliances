@@ -210,7 +210,7 @@ export const SERVICES: ServicePage[] = [
       {
         heading: "Repair or replace a fridge freezer?",
         body: [
-          "Fans, thermostats, door seals, relays and defrost parts are usually worth replacing. A gas leak or a failed compressor is a bigger job, and on an older freestanding fridge a new one is often better value.",
+          "Fans, thermostats, door seals, relays and defrost parts are usually worth replacing. A gas leak is a repair we don't carry out, and a failed compressor is a bigger job, and on an older freestanding fridge a new one is often better value.",
           "Built-in and American-style models cost much more to replace, so a repair makes sense more often. The engineer tells you which it is before you agree to any part."
         ]
       },
@@ -225,7 +225,7 @@ export const SERVICES: ServicePage[] = [
       { q: "How much does a fridge freezer repair cost?", a: "£75 for a freestanding fridge or freezer, £90 for an integrated one and £110 for an American-style model. That covers the visit, finding the fault and labour on most repairs. Parts are extra and agreed with you first." },
       { q: "Is it worth repairing a fridge?", a: "Often, if the fault is a fan, thermostat, seal or defrost part. If the compressor has failed or gas has leaked on an older fridge, a new one may be better value, and we'll tell you." },
       { q: "Do you repair American-style fridge freezers?", a: "Yes. American-style fridge freezers are a fixed £110 repair price, including side-by-side and French-door models with ice makers." },
-      { q: "Can you re-gas a fridge?", a: "Our engineer will diagnose whether there is a sealed-system (gas) fault. If there is, we'll explain the options and cost honestly before any work." },
+      { q: "Can you re-gas a fridge?", a: "No, we don't re-gas fridges or repair the sealed cooling system. We can tell you if that's the fault, and whether a new fridge would be better value." },
       { q: "How quickly can you come?", a: "Cooling faults are a priority. Call before 9pm and we aim to visit the same day, or tomorrow if that suits you better." },
       { q: "What should I have ready when I book?", a: "The make and model number, whether the fridge, the freezer or both are warm, and any code on the display. The model number is usually on a label inside the fridge, on the side wall. A photo of it on WhatsApp is ideal." },
       { q: "Should I switch it off?", a: "If it is making a burning smell or tripping the electrics, switch it off at the wall. Otherwise leave it running with the doors closed until we arrive." },
@@ -788,7 +788,7 @@ export const AREAS: AreaPage[] = [
       "Hayes is about six miles from our Stanwell base. Call before 9pm and we aim to visit Hayes Town, Harlington or Yeading the same day.",
       "We repair freestanding and built-in appliances in houses and flats across UB3 and UB4, at one fixed price with a 60-day warranty on the parts we fit.",
     ],
-    neighbourhoods: ["Hayes Town", "Botwell", "Harlington", "Hayes End", "Yeading", "Wood End", "Cranford", "Hayes Park"],
+    neighbourhoods: ["Hayes Town", "Botwell", "Harlington", "Hayes End", "Yeading", "Wood End", "Hayes Park"],
     local: {
       heading: "Integrated and freestanding appliances",
       body: "We repair integrated washer dryers, dishwashers and fridges in place, without taking the kitchen apart, for a fixed £90. Freestanding washing machines, cookers and fridge freezers are a fixed £75.",
@@ -823,7 +823,7 @@ export const AREAS: AreaPage[] = [
       { q: "Can you come to Hayes in the evening?", a: "Often, yes. Call us for today, or book online and choose an evening window tomorrow." },
       { q: "Which appliances do you repair in Hayes?", a: "Washing machines, washer dryers, fridge freezers, electric ovens, cookers and hobs, dishwashers, tumble dryers and microwaves. We don't work on gas." },
       { q: "How quickly can you get to Hayes?", a: "We're about 20 minutes away in Stanwell. Call before 9pm and we aim to visit the same day. If you'd rather wait, book tomorrow online." },
-      { q: "Do you cover Harlington, Yeading and Hayes End?", a: "Yes, all of UB3 and UB4, including Botwell, Wood End, Cranford and Hayes Park." },
+      { q: "Do you cover Harlington, Yeading and Hayes End?", a: "Yes, all of UB3 and UB4, including Botwell, Wood End and Hayes Park." },
       { q: "Can you repair integrated appliances in new-build flats?", a: "Yes. Integrated washing machines, washer dryers, dishwashers and fridges are a fixed £90 repair price, and we work without damaging the kitchen units." },
       { q: "Do you work for landlords in Hayes?", a: "Yes. Tenants can book directly, and we can send the invoice to the landlord or letting agent." },
       { q: "How much is an appliance repair in Hayes?", a: "£75 for a freestanding appliance, £90 for an integrated one and £110 for an American-style fridge freezer. That covers the visit, diagnosis and labour on most repairs. Any part is priced and agreed with you first." },
@@ -1003,15 +1003,15 @@ export const AREAS: AreaPage[] = [
     slug: "egham-windsor-slough",
     name: "Egham & Virginia Water",
     short: "Egham",
-    title: "Appliance Repair Egham & Virginia Water (TW20) | £75 Fixed",
+    title: "Appliance Repair Egham & Virginia Water (TW20, GU25) | £75",
     description:
       "Appliance repair in Egham, Englefield Green, Thorpe and Virginia Water. Washers, fridges, ovens and dishwashers from £75 fixed. Student lets welcome.",
     h1: "Appliance repair in Egham and Virginia Water",
-    postcodes: ["TW20"],
+    postcodes: ["TW20", "GU25"],
     distance: "about 4 miles from our Stanwell base",
     intro: [
       "Egham is just across the river from Staines, about four miles from our Stanwell base. Call before 9pm and we aim to visit the same day.",
-      "We repair washing machines, fridge freezers, electric ovens, dishwashers and tumble dryers across TW20, including Englefield Green, Thorpe and Virginia Water.",
+      "We repair washing machines, fridge freezers, electric ovens, dishwashers and tumble dryers across TW20 and GU25, including Englefield Green, Thorpe and Virginia Water.",
       "Tell us the make, model and fault when you book, so the engineer can bring the parts that fault usually needs.",
     ],
     neighbourhoods: ["Egham", "Englefield Green", "Thorpe", "Virginia Water"],
@@ -1095,7 +1095,7 @@ export const AREAS: AreaPage[] = [
     description:
       "Oven, dishwasher, washing machine and fridge repair in Windsor, Old Windsor and Eton. Built-in appliances £90, freestanding £75. Call 07827 045534.",
     h1: "Appliance repair in Windsor",
-    postcodes: ["SL4"],
+    postcodes: ["SL4", "SL3"],
     distance: "about 6 miles from our Stanwell base",
     intro: [
       "We repair ovens, dishwashers, washing machines, fridges and dryers in Windsor homes, including appliances built into fitted kitchens. We cover Windsor, Old Windsor and Eton, and nearby Datchet.",
@@ -1214,9 +1214,9 @@ export const AREAS: AreaPage[] = [
     short: "Teddington",
     title: "Appliance Repair Teddington (TW11) | Same-Day | £75 Fixed",
     description:
-      "Same-day appliance repair in Teddington and Hampton Wick (TW11). Washers, fridge freezers, ovens, dishwashers and dryers. £75 fixed, 60-day parts warranty.",
+      "Same-day appliance repair in Teddington (TW11) and Hampton Wick (KT1). Washers, fridge freezers, ovens, dishwashers and dryers. £75 fixed, 60-day parts warranty.",
     h1: "Appliance repair in Teddington",
-    postcodes: ["TW11", "TW12"],
+    postcodes: ["TW11", "TW12", "KT1"],
     distance: "about 8 miles from our Stanwell base",
     intro: [
       "Teddington, Hampton and Hampton Wick are reached quickly via Sunbury and the A316, so our engineers can often fit in a same-day visit when you call before 9pm.",
@@ -1428,7 +1428,7 @@ export const AREAS: AreaPage[] = [
     description:
       "Appliance repair in Wokingham, Bracknell, Crowthorne, Binfield and Finchampstead. Washers, fridges, ovens and dishwashers. £75 fixed, 60-day parts warranty.",
     h1: "Appliance repair in Wokingham and Bracknell",
-    postcodes: ["RG40", "RG41", "RG12", "RG42", "RG45"],
+    postcodes: ["RG40", "RG41", "RG12", "RG42", "RG45", "GU47"],
     distance: "about 18 to 22 miles from our Stanwell base",
     intro: [
       "Wokingham and Bracknell are reached quickly via the M4 or through Windsor and Ascot. We cover both towns and the villages around them for same-day and next-day appliance repairs.",
@@ -1474,7 +1474,7 @@ export const AREAS: AreaPage[] = [
     slug: "harlow",
     name: "Harlow",
     short: "Harlow",
-    title: "Appliance Repair Harlow (CM17-CM20) | Same-Day | £75",
+    title: "Appliance Repair Harlow (CM17-CM20) | £75 Fixed",
     description:
       "Appliance repair in Harlow, Old Harlow, Church Langley and Potter Street. Washers, fridge freezers, ovens and dishwashers. £75 fixed, 60-day parts warranty.",
     h1: "Appliance repair in Harlow",
@@ -1482,12 +1482,12 @@ export const AREAS: AreaPage[] = [
     distance: "at the far edge of our area, reached round the M25 and M11",
     intro: [
       "We cover Harlow and its neighbourhoods for washing machine, fridge freezer, oven, dishwasher and tumble dryer repairs. Harlow is at the far edge of our service area, so we plan Harlow visits in advance and group them together.",
-      "Call or WhatsApp us with the appliance and the fault, and we'll book you the earliest slot. You pay the same fixed repair price as everywhere else we cover, and the work has a 60-day parts warranty.",
+      "Call or WhatsApp us with the appliance and the fault, and we'll book you the earliest slot. You pay the same fixed repair price as everywhere else we cover, and any part we fit has a 60-day warranty.",
     ],
     neighbourhoods: ["Harlow town centre", "Old Harlow", "Church Langley", "Newhall", "Potter Street", "Great Parndon", "Harlow Mill", "The Stow"],
     local: {
       heading: "Booking a repair in Harlow",
-      body: "Because Harlow is further from our Stanwell base, same-day visits aren't always possible. Most Harlow repairs are booked for the next day or a set day in the week. Send us the make, model and fault when you book, and the engineer can bring the likely parts so the repair is finished in one visit.",
+      body: "Because Harlow is further from our Stanwell base, same-day visits aren't always possible. Most Harlow repairs are booked for the next day or a set day in the week. Send us the make, model and fault when you book, and the engineer can bring the likely parts so the repair can often be finished in one visit.",
     },
     faqs: [
       { q: "Do you really cover Harlow?", a: "Yes. Harlow is at the edge of our area, so we schedule visits in advance rather than promising same-day. Call 07827 045534 to book." },

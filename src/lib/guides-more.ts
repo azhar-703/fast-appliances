@@ -413,7 +413,7 @@ export const MORE_GUIDES: GuidePage[] = [
     published,
     sections: [
       { heading: "1. Check for a safety recall", body: [
-        "Some dryers sold in the UK have been recalled because of a fire risk. Look up your make and model on the maker's website before you use the dryer again. The model number is usually inside the door.",
+        "Some dryers sold in the UK have been recalled because of a fire risk. Look up your make and model on the maker's website. If it is recalled, leave it unplugged, don't use it, and contact the maker. The model number is usually inside the door.",
       ] },
       { heading: "2. Clean out the fluff", body: [
         "Once it is cool and unplugged, empty the fluff filter and wipe around its slot. On a condenser dryer, clean the condenser too. On a vented dryer, check the hose isn't squashed or full of fluff and that the outside vent is clear.",

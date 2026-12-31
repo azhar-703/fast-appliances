@@ -37,7 +37,7 @@ export const BRANDS: BrandPage[] = [
       { name: "Dishwasher E24 or E25", detail: "Water isn't draining away. Usually a blocked filter, a kinked drain hose or debris in the drain pump." },
       { name: "Dishwasher E15", detail: "The leak protection has triggered because water has collected in the base. We find and fix the leak." },
       { name: "Washing machine E18 / F18", detail: "A drainage fault: blocked pump filter, blocked hose or a failed drain pump." },
-      { name: "Oven fan not working", detail: "Worn fan motor or a failed fan element, which leaves the oven heating unevenly or not at all." },
+      { name: "Oven fan not working", detail: "Usually a worn fan motor, which leaves the oven heating unevenly or not at all." },
     ],
     faqs: [
       { q: "How much does a Bosch repair cost?", a: PRICE_ANSWER },
@@ -53,7 +53,7 @@ export const BRANDS: BrandPage[] = [
       "Hotpoint washer, dryer, oven, dishwasher and fridge freezer repair in Staines, Ashford, Hayes & West London. From £75, 60-day parts warranty.",
     intro: [
       "Hotpoint is one of the most common brands we repair, from washing machines and tumble dryers to built-in ovens and fridge freezers. Our local engineers carry common Hotpoint parts, so many repairs are finished in one visit.",
-      "Call before 9pm for a same-day visit in Staines, Ashford, Stanwell, Feltham, Hayes and nearby towns. The price is fixed and agreed before we start.",
+      "Call before 9pm and we'll aim to visit the same day in Staines, Ashford, Stanwell, Feltham, Hayes and nearby towns. The price is fixed and agreed before we start.",
     ],
     appliances: [
       { service: "washing-machine-repair", label: "Hotpoint washing machine repair", note: "Freestanding, integrated and washer dryers." },
@@ -108,7 +108,7 @@ export const BRANDS: BrandPage[] = [
       "Beko washing machine, fridge freezer, cooker and dishwasher repair in Staines, Ashford, Hayes and West London. Fixed price from £75, 60-day parts warranty.",
     intro: [
       "Beko appliances are popular in rented homes and new builds across Staines, Ashford and Hayes. Our engineers repair Beko washing machines, fridge freezers, cookers, dishwashers and tumble dryers.",
-      "We work with landlords and letting agents too, and can invoice them directly. Call before 9pm for a same-day visit.",
+      "We work with landlords and letting agents too, and can invoice them directly. Call before 9pm and we'll aim to visit the same day.",
     ],
     appliances: [
       { service: "washing-machine-repair", label: "Beko washing machine repair", note: "Freestanding and integrated." },
@@ -162,7 +162,7 @@ export const BRANDS: BrandPage[] = [
       "Indesit washing machine, tumble dryer, oven and fridge freezer repair in Staines, Ashford, Hayes and West London. Fixed price from £75, 60-day parts warranty.",
     intro: [
       "Indesit appliances are in many homes and rentals across West London. Our engineers repair Indesit washing machines, tumble dryers, ovens, cookers and fridge freezers, usually in one visit.",
-      "Call before 9pm for a same-day visit. The repair price is fixed and agreed before we start, and every part we fit has a 60-day warranty.",
+      "Call before 9pm and we'll aim to visit the same day. The repair price is fixed and agreed before we start, and every part we fit has a 60-day warranty.",
     ],
     appliances: [
       { service: "washing-machine-repair", label: "Indesit washing machine repair", note: "Freestanding and integrated." },
@@ -346,7 +346,7 @@ export const GUIDES: GuidePage[] = [
           "Fan oven not heating but the fan turns: usually a failed fan element (the circular element behind the back panel).",
           "Fan not turning either: a failed fan motor or a fault on the selector switch.",
           "Heats slowly or not to temperature: a faulty thermostat or temperature sensor.",
-          "Oven cuts out after a while: a failing thermal cut-out.",
+          "Oven cuts out after a while: often a failed cooling fan making the safety cut-out trip, or a faulty cut-out.",
         ],
       },
       {
@@ -599,7 +599,7 @@ export const GUIDES: GuidePage[] = [
       {
         heading: "5. Feel whether it heats",
         body: [
-          "Open the door carefully mid-wash. If the dishes and water are cold, the heater or its control has probably failed and needs a repair.",
+          "Pause the programme mid-wash, wait a minute for the spray to stop, then open the door slowly and stand back from the steam. If the dishes and water are cold, the heater or its control has probably failed and needs a repair.",
           "Our fixed repair price is £75 for a freestanding dishwasher and £90 for an integrated one.",
         ],
       },
@@ -636,7 +636,7 @@ export const GUIDES: GuidePage[] = [
       {
         heading: "3. Grinding or roaring that gets louder with speed: the bearings",
         body: [
-          "With the machine empty and unplugged, turn the drum slowly by hand. If it feels rough or rumbles, or the drum moves up and down noticeably, the drum bearings are probably worn.",
+          "With the machine empty and unplugged, turn the drum slowly by hand. If it feels rough or rumbles, or the metal drum lifts separately from the outer tub, the drum bearings are probably worn.",
           "Worn bearings get worse quickly and can let water leak onto the motor, so stop using the machine and book a repair.",
         ],
       },
@@ -649,8 +649,8 @@ export const GUIDES: GuidePage[] = [
       {
         heading: "When to call an engineer",
         body: [
-          "Book a repair if you hear grinding, if the drum moves up and down, if you smell burning, or if the noise is still there after the checks above. We find the cause and tell you the price of any part before we fit it.",
-          "Our fixed repair price is £75 for a freestanding machine and £90 for an integrated one. Call before 9pm for a same-day visit.",
+          "Book a repair if you hear grinding, if the metal drum lifts separately from the outer tub, if you smell burning, or if the noise is still there after the checks above. We find the cause and tell you the price of any part before we fit it.",
+          "Our fixed repair price is £75 for a freestanding machine and £90 for an integrated one. Call before 9pm and we'll aim to visit the same day.",
         ],
       },
     ],
@@ -700,7 +700,7 @@ export const GUIDES: GuidePage[] = [
         heading: "When to call an engineer",
         body: [
           "If the filter, hoses and seal all look fine but water still appears underneath, the leak is inside the machine: usually the pump, an internal hose or the drum seal. Stop using it and book a repair, because water inside can damage the motor and electrics.",
-          "Our fixed repair price is £75 for a freestanding machine and £90 for an integrated one. Call before 9pm for a same-day visit.",
+          "Our fixed repair price is £75 for a freestanding machine and £90 for an integrated one. Call before 9pm and we'll aim to visit the same day.",
         ],
       },
     ],
@@ -722,7 +722,7 @@ export const GUIDES: GuidePage[] = [
       {
         heading: "1. Check it really is the appliance",
         body: [
-          "Unplug the appliance, or switch it off at the cooker switch, and reset the fuse box. If it trips again with the appliance disconnected, the fault is in the house wiring and you need an electrician.",
+          "Unplug the appliance, or switch it off at the cooker switch, and reset the fuse box. If it trips again with the appliance disconnected, the fault is in another appliance or the house wiring. Unplug everything else on that circuit. If it still trips, call an electrician.",
           "If everything stays on until you switch the appliance back on, the fault is in the appliance.",
         ],
       },
@@ -737,14 +737,14 @@ export const GUIDES: GuidePage[] = [
         heading: "3. Simple, safe checks",
         body: [
           "Plug the washing machine or dryer straight into a wall socket, not an extension lead. Look for water under the machine, which points to a leak reaching the electrics.",
-          "If an appliance has been in a flood or a big leak, leave it unplugged to dry out for a day before trying it again.",
+          "If an appliance has been in a flood or a big leak, leave it unplugged and don't use it until an engineer has checked it. It can look dry and still be dangerous inside.",
         ],
       },
       {
         heading: "When to call an engineer",
         body: [
           "If an appliance keeps tripping, leave it off and book a repair. A heating element is one of the most common single-visit repairs, and we test the wiring before we leave. We repair electric appliances only, not gas.",
-          "Our fixed repair price is £75 for a freestanding appliance and £90 for an integrated one. Call before 9pm for a same-day visit.",
+          "Our fixed repair price is £75 for a freestanding appliance and £90 for an integrated one. Call before 9pm and we'll aim to visit the same day.",
         ],
       },
     ],
@@ -791,7 +791,7 @@ export const GUIDES: GuidePage[] = [
         heading: "When to call an engineer",
         body: [
           "Book a repair if the door stays locked after these checks, if the handle has broken, or if the machine won't start because the door won't lock. A door lock is a common single-visit repair, and we tell you the part price before fitting it.",
-          "Our fixed repair price is £75 for a freestanding machine and £90 for an integrated one. Call before 9pm for a same-day visit.",
+          "Our fixed repair price is £75 for a freestanding machine and £90 for an integrated one. Call before 9pm and we'll aim to visit the same day.",
         ],
       },
     ],
@@ -839,7 +839,7 @@ export const GUIDES: GuidePage[] = [
         heading: "When to call an engineer",
         body: [
           "Book a repair if it still shakes with a balanced load and level feet, if you hear the drum knocking against the cabinet, or if the drum feels loose. Shock absorbers and springs are usually replaced in a single visit.",
-          "Our fixed repair price is £75 for a freestanding machine and £90 for an integrated one. Call before 9pm for a same-day visit.",
+          "Our fixed repair price is £75 for a freestanding machine and £90 for an integrated one. Call before 9pm and we'll aim to visit the same day.",
         ],
       },
     ],
@@ -925,7 +925,7 @@ export const GUIDES: GuidePage[] = [
       {
         heading: "Areas we cover",
         body: [
-          "We repair washing machines in Staines, Ashford, Stanwell, Feltham, Hounslow, Hayes, Southall, West Drayton, Uxbridge, Ealing, Hanwell and Slough. Call before 9pm for a same-day visit.",
+          "We repair washing machines in Staines, Ashford, Stanwell, Feltham, Hounslow, Hayes, Southall, West Drayton, Uxbridge, Ealing, Hanwell and Slough. Call before 9pm and we'll aim to visit the same day.",
           "Call or WhatsApp 07827 045534 with the make, model number and any code on the display. You can also read more about our [washing machine repair service](/washing-machine-repair).",
         ],
       },
@@ -978,7 +978,7 @@ export const GUIDES: GuidePage[] = [
         heading: "When to call an engineer",
         body: [
           "Book a repair if the same error code keeps coming back, if it keeps siphoning with the hose set up correctly, or if it still stops after these checks. Tell us the error code when you book, because it helps us bring the right part.",
-          "Our fixed repair price is £75 for a freestanding machine and £90 for an integrated one. Call before 9pm for a same-day visit.",
+          "Our fixed repair price is £75 for a freestanding machine and £90 for an integrated one. Call before 9pm and we'll aim to visit the same day.",
         ],
       },
     ],
@@ -995,7 +995,7 @@ export const GUIDES: GuidePage[] = [
     h1: "Fridge leaking water",
     lead: "Most fridge leaks come from the defrost drain: a small hole at the back of the fridge that carries melted frost to a tray above the compressor. When it blocks, water pools under the salad drawers or runs onto the floor.",
     service: "fridge-freezer-repair",
-    safety: "Switch the fridge off at the wall before pulling it out or reaching behind it. If there is water near the plug, switch off first and dry the floor.",
+    safety: "Switch the fridge off at the wall before pulling it out or reaching behind it. If water is near the plug or socket, don't touch them. Switch the power off at the fuse box first, then dry the floor.",
     sections: [
       {
         heading: "Start here: where is the water?",
@@ -1055,7 +1055,7 @@ export const GUIDES: GuidePage[] = [
         heading: "When to call an engineer",
         body: [
           "Book a repair if it keeps leaking after you clear the drain, if ice builds up on the back wall inside, or if water comes from under the fridge itself. These usually point to a defrost fault, a split drain pipe or, on American fridges, a faulty water valve.",
-          "Our fixed repair price is £75 for a freestanding fridge freezer, £90 for an integrated one and £110 for an American-style fridge freezer. Call before 9pm for a same-day visit.",
+          "Our fixed repair price is £75 for a freestanding fridge freezer, £90 for an integrated one and £110 for an American-style fridge freezer. Call before 9pm and we'll aim to visit the same day.",
         ],
       },
     ],
@@ -1134,7 +1134,7 @@ export const GUIDES: GuidePage[] = [
         heading: "When to call an engineer",
         body: [
           "Book a repair if it clicks and isn't cooling, if you hear grinding or screeching, or if it runs loudly all the time. Fan motors and start relays are usually fixed in a single visit. A short video of the noise on WhatsApp helps us bring the right part.",
-          "Our fixed repair price is £75 for a freestanding fridge freezer, £90 for an integrated one and £110 for an American-style fridge freezer. Call before 9pm for a same-day visit.",
+          "Our fixed repair price is £75 for a freestanding fridge freezer, £90 for an integrated one and £110 for an American-style fridge freezer. Call before 9pm and we'll aim to visit the same day.",
         ],
       },
     ],
@@ -1186,7 +1186,7 @@ export const GUIDES: GuidePage[] = [
         heading: "When to call an engineer",
         body: [
           "Book a repair if the settings are right but the temperature is still wrong after 24 hours, if ice is building up on the back panel of a frost-free freezer, or if frozen food is starting to thaw. Thermostats, sensors, fans and defrost heaters are common repairs.",
-          "Our fixed repair price is £75 for a freestanding fridge freezer, £90 for an integrated one and £110 for an American-style fridge freezer. Call before 9pm for a same-day visit.",
+          "Our fixed repair price is £75 for a freestanding fridge freezer, £90 for an integrated one and £110 for an American-style fridge freezer. Call before 9pm and we'll aim to visit the same day.",
         ],
       },
     ],
@@ -1223,7 +1223,7 @@ export const GUIDES: GuidePage[] = [
         heading: "3. Change the water filter",
         body: [
           "A clogged filter slows the water down until the ice maker barely fills. Most need changing about every six months.",
-          "After fitting a new filter, run two or three litres through the dispenser to clear the air out of the pipes.",
+          "After fitting a new filter, run the amount your manual gives, often 4 to 10 litres, through the dispenser to clear the air out of the pipes.",
         ],
       },
       {
@@ -1243,7 +1243,7 @@ export const GUIDES: GuidePage[] = [
         heading: "When to call an engineer",
         body: [
           "Book a repair if the water supply is fine but neither water nor ice comes out, if the ice maker never fills, or if there is a leak. A faulty water inlet valve or ice maker is the usual cause.",
-          "Our fixed repair price for an American-style fridge freezer is £110. Call before 9pm for a same-day visit.",
+          "Our fixed repair price for an American-style fridge freezer is £110. Call before 9pm and we'll aim to visit the same day.",
         ],
       },
     ],
@@ -1296,7 +1296,7 @@ export const GUIDES: GuidePage[] = [
         heading: "When to call an engineer",
         body: [
           "Book a repair if the oven keeps switching off, stays well below the set temperature, or cooks unevenly after these checks. Thermostats, sensors, cooling fans, cut-outs and door seals are common single-visit repairs.",
-          "Our fixed repair price is £75 for a freestanding oven or cooker and £90 for a built-in one. Call before 9pm for a same-day visit.",
+          "Our fixed repair price is £75 for a freestanding oven or cooker and £90 for a built-in one. Call before 9pm and we'll aim to visit the same day.",
         ],
       },
     ],
@@ -1343,14 +1343,14 @@ export const GUIDES: GuidePage[] = [
       {
         heading: "5. Signs of an electrical fault",
         body: [
-          "Smoke from the vents above the door or around the controls, sparks from an element, a burning plastic smell, or an element that looks blistered or split all point to a fault. Stop using the oven and book a repair.",
+          "Smoke from behind the controls, or from the vents when the oven is clean, sparks from an element, a burning plastic smell, or an element that looks blistered or split all point to a fault. Stop using the oven and book a repair.",
         ],
       },
       {
         heading: "When to call an engineer",
         body: [
           "Book a repair for any of the electrical signs above, or if the oven still smokes after a thorough clean. Element replacements are common single-visit repairs.",
-          "Our fixed repair price is £75 for a freestanding oven or cooker and £90 for a built-in one. Call before 9pm for a same-day visit.",
+          "Our fixed repair price is £75 for a freestanding oven or cooker and £90 for a built-in one. Call before 9pm and we'll aim to visit the same day.",
         ],
       },
     ],
@@ -1399,7 +1399,7 @@ export const GUIDES: GuidePage[] = [
         heading: "When to call an engineer",
         body: [
           "Book a repair if the dishes come out cold, the salt or rinse aid never seems to go down, or the film stays after these fixes. The heater, the water softener unit or the rinse aid dispenser may be faulty.",
-          "Our fixed repair price is £75 for a freestanding dishwasher and £90 for an integrated one. Call before 9pm for a same-day visit.",
+          "Our fixed repair price is £75 for a freestanding dishwasher and £90 for an integrated one. Call before 9pm and we'll aim to visit the same day.",
         ],
       },
     ],
@@ -1435,7 +1435,7 @@ export const GUIDES: GuidePage[] = [
       {
         heading: "3. It leaks from the bottom",
         body: [
-          "Washing-up liquid instead of dishwasher detergent makes so much foam that it pours out of the door. If you've done that, run a short cycle with a cup of vegetable oil in the bottom to break up the foam.",
+          "Washing-up liquid instead of dishwasher detergent makes so much foam that it pours out of the door. If you've done that, scoop out the foam, then run cold rinses until it has gone.",
           "Check the door seal for splits or food stuck in it, make sure the filter is fitted firmly, and check the dishwasher is level so water doesn't run to the front. Look at the inlet and drain hose connections behind the machine for drips.",
         ],
       },
@@ -1449,7 +1449,7 @@ export const GUIDES: GuidePage[] = [
         heading: "When to call an engineer",
         body: [
           "Book a repair if it still won't fill with the tap open, if water comes from underneath the machine itself, or if it won't start with the door shut. Inlet valves, pumps, door switches and seals are common single-visit repairs.",
-          "Our fixed repair price is £75 for a freestanding dishwasher and £90 for an integrated one. Call before 9pm for a same-day visit.",
+          "Our fixed repair price is £75 for a freestanding dishwasher and £90 for an integrated one. Call before 9pm and we'll aim to visit the same day.",
         ],
       },
     ],
@@ -1497,7 +1497,7 @@ export const GUIDES: GuidePage[] = [
         heading: "When to call an engineer",
         body: [
           "Book a repair if it still takes hours after cleaning, if the clothes come out cold, if the tank warning light stays on when the tank is empty, or if you smell burning. A faulty pump, sensor, thermostat or heater is the usual cause.",
-          "Our fixed repair price is £75 for a freestanding dryer and £90 for an integrated one. Call before 9pm for a same-day visit.",
+          "Our fixed repair price is £75 for a freestanding dryer and £90 for an integrated one. Call before 9pm and we'll aim to visit the same day.",
         ],
       },
     ],

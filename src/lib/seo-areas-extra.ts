@@ -66,7 +66,7 @@ export const EXTRA_AREAS: AreaPage[] = [
     description:
       "Appliance repair in Guildford, Merrow, Burpham and Stoughton. Washing machine, fridge freezer, oven and dishwasher repairs. £75 fixed, 60-day parts warranty.",
     h1: "Appliance repair in Guildford",
-    postcodes: ["GU1", "GU2", "GU4"],
+    postcodes: ["GU1", "GU2", "GU4", "GU23"],
     distance: "about 20 miles from our Stanwell base, down the A3",
     intro: [
       "Guildford is a straight run down the A3 from the M25. We cover the town, the university area and the villages around it for appliance repairs, with same-day visits when you call early.",
@@ -91,7 +91,7 @@ export const EXTRA_AREAS: AreaPage[] = [
     description:
       "Appliance repair in Epsom, Ewell, Leatherhead, Ashtead and Cobham. Washing machines, fridges, ovens, dishwashers and dryers. £75 fixed, 60-day parts warranty.",
     h1: "Appliance repair in Epsom and Leatherhead",
-    postcodes: ["KT17", "KT18", "KT19", "KT21", "KT22", "KT11"],
+    postcodes: ["KT17", "KT18", "KT19", "KT21", "KT22", "KT23", "KT11"],
     distance: "about 13 to 16 miles from our Stanwell base",
     intro: [
       "Epsom, Ewell, Ashtead and Leatherhead are reached via the M25 or through Kingston. We cover them for same-day and next-day repairs of all major household appliances.",
@@ -141,7 +141,7 @@ export const EXTRA_AREAS: AreaPage[] = [
     description:
       "Appliance repair in Croydon, Sutton, Cheam, Carshalton and Purley. Washing machines, fridge freezers, ovens and dishwashers. £75 fixed, 60-day parts warranty.",
     h1: "Appliance repair in Croydon and Sutton",
-    postcodes: ["CR0", "CR2", "CR8", "SM1", "SM2", "SM3", "SM5"],
+    postcodes: ["CR0", "CR2", "CR8", "SM1", "SM2", "SM3", "SM5", "SM6"],
     distance: "about 14 to 18 miles from our Stanwell base",
     intro: [
       "We cover Sutton, Cheam, Carshalton, Croydon and Purley for appliance repairs, reached via Kingston and the A232. Call early for the best chance of a same-day visit.",
@@ -200,7 +200,7 @@ export const EXTRA_AREAS: AreaPage[] = [
     neighbourhoods: ["Iver", "Iver Heath", "Denham", "Gerrards Cross", "Chalfont St Peter", "Beaconsfield", "Seer Green"],
     local: {
       heading: "Premium appliances and range cookers",
-      body: "We repair premium built-in appliances and electric range cookers carefully in place, using genuine or manufacturer-approved parts.",
+      body: "We repair premium built-in appliances and electric range cookers carefully in place, using genuine or manufacturer-approved parts wherever possible.",
     },
     faqs: [
       { q: "Do you cover Iver and Denham?", a: "Yes, along with Iver Heath, Gerrards Cross, Chalfont St Peter, Beaconsfield and Seer Green." },
@@ -216,7 +216,7 @@ export const EXTRA_AREAS: AreaPage[] = [
     description:
       "Electric oven, hob, washing machine, dishwasher and fridge freezer repairs in High Wycombe, Marlow, Hazlemere and Bourne End. From £75, no travel charge.",
     h1: "Appliance repair in High Wycombe and Marlow",
-    postcodes: ["HP10", "HP11", "HP12", "HP13", "HP15", "SL7"],
+    postcodes: ["HP10", "HP11", "HP12", "HP13", "HP15", "SL7", "SL8"],
     distance: "about 20 to 22 miles from our Stanwell base, up the M40",
     intro: [
       "We repair electric ovens and hobs, washing machines, dishwashers and fridge freezers at home in High Wycombe, Marlow and the villages between them. One fixed price, from £75, and no travel charge.",
@@ -396,7 +396,7 @@ export const EXTRA_AREAS: AreaPage[] = [
     description:
       "Appliance repair in Camberley, Farnborough, Bagshot, Frimley, Lightwater and Aldershot. Washing machines, fridges, ovens and dishwashers. 60-day parts warranty.",
     h1: "Appliance repair in Camberley and Farnborough",
-    postcodes: ["GU14", "GU15", "GU16", "GU17", "GU18", "GU19", "GU11"],
+    postcodes: ["GU14", "GU15", "GU16", "GU17", "GU18", "GU19", "GU20", "GU46", "GU11"],
     distance: "about 15 to 22 miles from our Stanwell base, down the M3",
     intro: [
       "Bagshot, Lightwater, Camberley, Frimley and Farnborough are a straight run down the M3. We cover them, along with Aldershot, for same-day and next-day appliance repairs.",
@@ -430,7 +430,7 @@ export const EXTRA_AREAS: AreaPage[] = [
     neighbourhoods: ["Ascot", "Sunninghill", "Sunningdale", "Virginia Water", "Chertsey", "Ottershaw", "Englefield Green borders"],
     local: {
       heading: "High-end appliances, handled with care",
-      body: "We repair premium built-in appliances and American-style fridge freezers in place with genuine or manufacturer-approved parts, and protect floors and units while we work.",
+      body: "We repair premium built-in appliances and American-style fridge freezers in place with genuine or manufacturer-approved parts wherever possible, and protect floors and units while we work.",
     },
     more: [
       {
@@ -501,7 +501,7 @@ export const EXTRA_AREAS: AreaPage[] = [
     neighbourhoods: ["Basingstoke town centre", "Chineham", "Hatch Warren", "Brighton Hill", "Kempshott", "Popley", "Lychpit", "Hook"],
     local: {
       heading: "Booking a repair in Basingstoke",
-      body: "Most Basingstoke repairs are booked for the next day or a set day in the week. Send us the make, model and fault when you book, and the engineer can bring the likely parts so the repair is finished in one visit.",
+      body: "Most Basingstoke repairs are booked for the next day or a set day in the week. Send us the make, model and fault when you book, and the engineer can bring the likely parts so the repair can often be finished in one visit.",
     },
     faqs: [
       { q: "Do you cover Chineham and Hook?", a: "Yes, along with Hatch Warren, Brighton Hill, Kempshott, Popley and Lychpit." },
@@ -526,7 +526,7 @@ export const EXTRA_AREAS: AreaPage[] = [
     neighbourhoods: ["Newbury town centre", "Speen", "Wash Common", "Greenham", "Thatcham", "Theale", "Burghfield"],
     local: {
       heading: "Planned visits along the M4",
-      body: "Because Newbury is further out, we book visits ahead rather than promising same-day. Tell us the make, model and fault when you book and the engineer will bring the likely parts so it's fixed in one trip.",
+      body: "Because Newbury is further out, we book visits ahead rather than promising same-day. Tell us the make, model and fault when you book and the engineer will bring the likely parts so it can often be fixed in one trip.",
     },
     faqs: [
       { q: "Do you really cover Newbury?", a: "Yes. It's near the edge of our 50-mile area, so we schedule visits in advance. Call 07827 045534 to book." },

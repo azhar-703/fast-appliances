@@ -164,3 +164,10 @@
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
+
+/* Visible on white, orange and dark sections when moving with the keyboard. */
+:is(a, button, summary):focus-visible {
+  outline: 2px solid #16181d;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 6px #fff;
+}

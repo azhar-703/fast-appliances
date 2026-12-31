@@ -148,7 +148,7 @@ export const MORE_AREAS: AreaPage[] = [
     distance: "about 9 miles from our Stanwell base",
     intro: [
       "We repair washing machines, washer dryers, dishwashers, electric ovens and fridge freezers in Brentford, in flats and houses across TW8.",
-      "Brentford is next to Isleworth and Ealing, which we also cover. Call before 9pm for a same-day visit, or choose a 3-hour window tomorrow.",
+      "Brentford is next to Isleworth and Ealing, which we also cover. Call before 9pm and we'll aim to visit the same day, or choose a 3-hour window tomorrow.",
     ],
     neighbourhoods: ["Brentford town centre", "Kew Bridge", "Brentford End", "Brentford Dock", "St Paul's"],
     local: {

@@ -279,7 +279,7 @@ export const BLOG_POSTS_2: BlogPost[] = [
         heading: "Why overloading makes an oven seem faulty",
         body: [
           "A big frozen or cold joint, three trays of vegetables and a full roasting tin all absorb heat at once. The oven temperature drops sharply when you load it and can take a long time to recover. Food cooks unevenly and slowly.",
-          "Bring large items closer to room temperature before they go in (following food safety guidance), stagger trays rather than adding them all at once, and avoid opening the door more than you need to.",
+          "Defrost meat fully in the fridge and follow the pack instructions, stagger trays rather than adding them all at once, and avoid opening the door more than you need to.",
         ],
       },
       {

@@ -36,7 +36,7 @@ function PostGrid({ title, posts }: { title: string; posts: BlogPost[] }) {
           >
             <span className="font-semibold leading-snug">{p.h1}</span>
             <span className="mt-2 line-clamp-2 text-sm text-muted-foreground">{p.description}</span>
-            <span className="mt-3 flex items-center gap-1 text-sm font-medium text-accent">
+            <span className="mt-3 flex items-center gap-1 text-sm font-medium text-accent-ink">
               Read <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
             </span>
           </a>

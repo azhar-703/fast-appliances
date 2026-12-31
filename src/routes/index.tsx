@@ -330,7 +330,7 @@ function Index() {
 
       <section aria-label="Our fixed prices" className="bg-accent text-accent-foreground">
         <div className="mx-auto max-w-6xl px-5 py-8 sm:px-6 lg:flex lg:items-center lg:justify-between lg:gap-10">
-          <p className="text-lg font-bold leading-snug lg:max-w-52">One fixed price. Labour included on most repairs.</p>
+          <p className="text-lg font-bold leading-snug lg:max-w-52">One fixed price for the visit, diagnosis and labour on most repairs. Parts are extra.</p>
           <dl className="mt-5 grid grid-cols-1 divide-y divide-primary/25 sm:grid-cols-3 sm:divide-x sm:divide-y-0 lg:mt-0">
             {FIXED_PRICES.map(({ label, price }) => (
               <div key={label} className="flex items-center justify-between gap-4 py-3 sm:flex-col-reverse sm:items-start sm:justify-end sm:gap-1 sm:px-6 sm:py-0 sm:first:pl-0 lg:first:pl-6">
@@ -348,7 +348,7 @@ function Index() {
         <ul className="mt-8 grid gap-x-10 border-t-2 border-primary text-[17px] sm:grid-cols-2 lg:grid-cols-3">
           {[
             { icon: Award, t: "20+ years' experience", d: "repairing home appliances" },
-            { icon: PoundSterling, t: "One fixed price", d: "labour included on most repairs" },
+            { icon: PoundSterling, t: "One fixed price", d: "labour on most repairs, parts extra" },
             { icon: ShieldCheck, t: "60-day parts warranty", d: "on every part we fit" },
             { icon: Umbrella, t: "Fully insured", d: "public liability cover" },
             { icon: Clock, t: "Same-day visits", d: "when you call before 9pm" },
@@ -745,6 +745,7 @@ function BookingDialog({
   const [error, setError] = useState<string | null>(null);
   const [otherMake, setOtherMake] = useState(false);
   const [touched, setTouched] = useState<Record<string, boolean>>({});
+  const [triedStep, setTriedStep] = useState(0);
   // The postcode the lookup service says doesn't exist. If the service is down, we don't block the booking.
   const [unknownPostcode, setUnknownPostcode] = useState("");
   const touch = (k: string) => setTouched((t) => ({ ...t, [k]: true }));
@@ -782,6 +783,7 @@ function BookingDialog({
     setError(null);
     setOtherMake(false);
     setTouched({});
+    setTriedStep(0);
     setUnknownPostcode("");
   };
   const close = () => {
@@ -810,9 +812,25 @@ function BookingDialog({
       /^[0-9+\s()-]{7,}$/.test(data.phone.trim()) &&
       /^\S+@\S+\.\S+$/.test(data.email.trim())) ||
     (step === 4 && data.day && data.time);
+  // What is still needed on this step, in plain words, shown when Continue is pressed too early.
+  const missing = (
+    step === 1
+      ? [choices.length > 1 && !chosen && "the appliance", !data.manufacturer.trim() && "the make", !data.installType && "freestanding or built-in", data.fault.trim().length < 3 && "what is wrong"]
+      : step === 2
+        ? [(!fullPostcode(data.postcode) || fullPostcode(data.postcode) === unknownPostcode) && "a full, correct postcode", !fullAddress(data.address) && "the house number and street", data.town.trim().length < 2 && "the town"]
+        : step === 3
+          ? [!data.name.trim() && "your name", !/^[0-9+\s()-]{7,}$/.test(data.phone.trim()) && "a phone number", !/^\S+@\S+\.\S+$/.test(data.email.trim()) && "an email address"]
+          : step === 4
+            ? [!data.day && "a day", !data.time && "a time"]
+            : []
+  ).filter((m): m is string => !!m);
   const submit = async (e: FormEvent) => {
     e.preventDefault();
-    if (!canNext || !service || submitting) return;
+    if (!canNext) {
+      setTriedStep(step);
+      return;
+    }
+    if (!service || submitting) return;
     setSubmitting(true);
     setError(null);
     // Also try to record the booking in the database, but never let a
@@ -948,12 +966,13 @@ function BookingDialog({
               {step === 1 && (
                 <div className="space-y-4">
                   {choices.length > 1 && (
-                    <Field label="Which appliance?">
+                    <Field group label="Which appliance?">
                       <div className="grid grid-cols-2 gap-2">
                         {choices.map((c) => (
                           <button
                             key={c.code}
                             type="button"
+                            aria-pressed={data.appliance === c.label}
                             onClick={() => update("appliance", c.label)}
                             className={`rounded-xl border px-3 py-3 text-sm font-medium transition-colors ${
                               data.appliance === c.label
@@ -996,13 +1015,14 @@ function BookingDialog({
                       />
                     </Field>
                   )}
-                  <Field label="Installation type">
+                  <Field group label="Installation type">
                     <div className={`grid gap-2 ${service.installOptions.length === 3 ? "grid-cols-3" : "grid-cols-2"}`}>
                       {service.installOptions.map((opt) => (
                         <button
                           key={opt}
                           type="button"
-                          onClick={() => update("installType", opt)}
+                          aria-pressed={data.installType === opt}
+                            onClick={() => update("installType", opt)}
                           className={`rounded-xl border px-3 py-3 text-sm font-medium transition-colors ${
                             data.installType === opt
                               ? "border-accent bg-accent/10 text-foreground"
@@ -1129,7 +1149,7 @@ function BookingDialog({
               )}
               {step === 4 && (
                 <div className="space-y-4">
-                  <Field label="Visit day">
+                  <Field group label="Visit day">
                     <div className="grid grid-cols-2 gap-2">
                       {([
                         { key: "today", label: "Today", disabled: sameDayCutoff },
@@ -1139,7 +1159,8 @@ function BookingDialog({
                           key={opt.key}
                           type="button"
                           disabled={opt.disabled}
-                          onClick={() => update("day", opt.key)}
+                          aria-pressed={data.day === opt.key}
+                            onClick={() => update("day", opt.key)}
                           className={`rounded-lg border px-3 py-3 text-sm font-medium transition-colors ${
                             data.day === opt.key
                               ? "border-accent bg-accent/10 text-foreground"
@@ -1155,7 +1176,7 @@ function BookingDialog({
                     </div>
                   </Field>
                   {data.day && (
-                    <Field label="When suits you?">
+                    <Field group label="When suits you?">
                       <div className="grid grid-cols-2 gap-2">
                         {VISIT_WINDOWS.map((slot) => {
                           // Today, a window closes an hour before it ends.
@@ -1165,7 +1186,8 @@ function BookingDialog({
                               key={slot.value}
                               type="button"
                               disabled={closed}
-                              onClick={() => update("time", slot.value)}
+                              aria-pressed={data.time === slot.value}
+                            onClick={() => update("time", slot.value)}
                               className={`rounded-lg border px-3 py-3 text-sm font-medium transition-colors ${
                                 data.time === slot.value
                                   ? "border-accent bg-accent/10 text-foreground"
@@ -1210,6 +1232,9 @@ function BookingDialog({
                   We only use your details to arrange and carry out your repair. <a href="/privacy" target="_blank" rel="noopener" className="underline underline-offset-2 hover:text-foreground">Privacy notice</a>
                 </p>
               )}
+              <p role="alert" className={triedStep === step && missing.length > 0 ? "rounded-lg bg-destructive/10 px-4 py-3 text-sm font-medium text-destructive" : "sr-only"}>
+                {triedStep === step && missing.length > 0 ? `Please add ${missing.length > 1 ? `${missing.slice(0, -1).join(", ")} and ${missing[missing.length - 1]}` : missing[0]}.` : ""}
+              </p>
               <div className="flex items-center justify-between gap-2 pt-2">
                 {step >= 1 ? (
                   <button
@@ -1225,8 +1250,12 @@ function BookingDialog({
                 {step < 4 ? (
                   <button
                     type="button"
-                    disabled={!canNext}
                     onClick={async () => {
+                      if (!canNext) {
+                        setTriedStep(step);
+                        if (step === 2) setTouched((t) => ({ ...t, postcode: true, address: true, town: true }));
+                        return;
+                      }
                       if (step === 2 && !(await checkPostcode())) return;
                       setStep(step + 1);
                     }}
@@ -1237,7 +1266,7 @@ function BookingDialog({
                 ) : (
                   <button
                     type="submit"
-                    disabled={!canNext || submitting}
+                    disabled={submitting}
                     className="inline-flex items-center gap-1 rounded-lg bg-accent px-5 py-2.5 text-sm font-medium text-accent-foreground disabled:cursor-not-allowed disabled:opacity-40 "
                   >
                     {submitting ? "Preparing…" : "Continue to send booking"}
@@ -1328,8 +1357,16 @@ function BookingDialog({
   );
 }
 const inputCls =
-  "w-full rounded-xl border border-border bg-card px-4 py-3 text-sm text-foreground outline-none transition-colors placeholder:text-muted-foreground/60 focus:border-accent focus:ring-2 focus:ring-accent/20";
-function Field({ label, error = "", children }: { label: string; error?: string; children: React.ReactNode }) {
+  "w-full rounded-xl border border-border bg-card px-4 py-3 text-base text-foreground outline-none sm:text-sm transition-colors placeholder:text-muted-foreground/60 focus:border-accent focus:ring-2 focus:ring-accent/20";
+// "group" is for a set of buttons: a label there would press the first button when tapped.
+function Field({ label, error = "", group = false, children }: { label: string; error?: string; group?: boolean; children: React.ReactNode }) {
+  if (group)
+    return (
+      <fieldset className="min-w-0">
+        <legend className="mb-1.5 block text-sm font-medium text-muted-foreground">{label}</legend>
+        {children}
+      </fieldset>
+    );
   return (
     <label className="block">
       <span className="mb-1.5 block text-sm font-medium text-muted-foreground">

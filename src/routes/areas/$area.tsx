@@ -44,9 +44,11 @@ const APPLIANCES: Record<string, { photo: { src: string }; text: string }> = {
   "microwave-repair": { photo: JOB_PHOTOS.samsungMicrowave, text: "Not heating, sparking or not turning. Built-in or freestanding." },
 };
 
-const VISIT_STEPS = [
+// Towns a long way from Stanwell: a same-day visit needs an early call.
+const FAR_TOWNS = new Set(["wokingham-bracknell", "harlow", "guildford", "epsom-leatherhead", "croydon-sutton", "gerrards-cross-beaconsfield", "watford", "st-albans-hemel-hempstead", "camberley-farnborough", "henley-on-thames", "basingstoke", "newbury-thatcham", "crawley-reigate", "aylesbury", "luton-dunstable", "amersham-chesham", "berkhamsted-tring", "princes-risborough-stokenchurch"]);
+const visitSteps = (far: boolean) => [
   { title: "Tell us the problem", text: "Call, WhatsApp or book online with the make, model and fault." },
-  { title: "Choose a 3-hour window", text: "Pick a window today or tomorrow, and the engineer arrives within it. For a visit today, call before 9pm." },
+  { title: "Choose a 3-hour window", text: "Pick a window today or tomorrow, and the engineer arrives within it. For a visit today, " + (far ? "call as early as you can." : "call before 9pm.") },
   { title: "Agree the price", text: "The engineer finds the fault. If it needs a part, you hear the price first and decide." },
 ];
 
@@ -153,7 +155,7 @@ function AreaPageView() {
       <section className="mt-16 lg:mt-20">
         <h2 className="display text-3xl sm:text-4xl">How a visit works</h2>
         <ol className="mt-6 grid gap-x-10 gap-y-6 sm:grid-cols-3">
-          {VISIT_STEPS.map((v, i) => (
+          {visitSteps(FAR_TOWNS.has(page.slug)).map((v, i) => (
             <li key={v.title} className="border-t-2 border-primary pt-5">
               <h3 className="text-lg font-bold">{i + 1}. {v.title}</h3>
               <p className="mt-1.5 leading-relaxed text-muted-foreground">{page.callEarly ? v.text.replace("call before 9pm", "call as early as you can") : v.text}</p>
