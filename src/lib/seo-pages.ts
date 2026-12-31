@@ -794,8 +794,12 @@ export const AREAS: AreaPage[] = [
     },
     more: [
       {
-        heading: "A recent job in Hayes",
-        body: "On 22 December 2026 a customer in UB3 sent us a WhatsApp message in the morning about their washing machine and asked for a visit after 7pm. We finished the job the same day.",
+        heading: "Two recent jobs in Hayes",
+        body: [
+          "On 31 December 2026 we repaired the Hoover H-Wash 500 washing machine in this photo, for a customer in UB3.",
+          "On 22 December another customer in UB3 sent us a WhatsApp message in the morning about their washing machine and asked for a visit after 7pm. We finished the job the same day.",
+        ],
+        photo: JOB_PHOTOS.hooverWasherHayes,
       },
       {
         heading: "Washing machine trouble?",
