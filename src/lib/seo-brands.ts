@@ -925,7 +925,7 @@ export const GUIDES: GuidePage[] = [
       {
         heading: "Areas we cover",
         body: [
-          "We repair washing machines in Staines, Ashford, Stanwell, Feltham, Hounslow, Hayes, Southall, West Drayton, Uxbridge, Ealing, Hanwell and Slough. Call before 9pm and we'll aim to visit the same day.",
+          "We repair washing machines in Staines, Ashford, Stanwell, Feltham, Hounslow, Hayes, Southall, West Drayton, Uxbridge, Ealing, Hanwell and Slough. Call before 9pm and we'll aim to visit the same day. See [washing machine repair in Southall](/washing-machine-repair/southall), [Hayes](/washing-machine-repair/hayes), [Staines](/washing-machine-repair/staines-upon-thames) or [Uxbridge](/washing-machine-repair/uxbridge).",
           "Call or WhatsApp 07827 045534 with the make, model number and any code on the display. You can also read more about our [washing machine repair service](/washing-machine-repair).",
         ],
       },

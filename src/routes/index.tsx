@@ -234,6 +234,7 @@ const POPULAR_REPAIRS = [
   ["washing-machine", "Washing machine", "hayes", "Hayes"],
   ["oven-cooker", "Oven and cooker", "hayes", "Hayes"],
   ["fridge-freezer", "Fridge freezer", "southall", "Southall"],
+  ["washing-machine", "Washing machine", "southall", "Southall"],
   ["washing-machine", "Washing machine", "uxbridge", "Uxbridge"],
   ["dishwasher", "Dishwasher", "uxbridge", "Uxbridge"],
   ["tumble-dryer", "Tumble dryer", "west-drayton", "West Drayton"],
