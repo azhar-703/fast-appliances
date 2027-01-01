@@ -1061,7 +1061,7 @@ export const GUIDES: GuidePage[] = [
     ],
     faqs: [
       { q: "Why is there water in the bottom of my fridge?", a: "Almost always a blocked defrost drain hole at the back of the fridge. Clearing it usually stops the leak." },
-      { q: "Is a leaking fridge dangerous?", a: "Water on the floor near the plug is a slip and electrical risk. Switch the fridge off at the wall, dry the floor, then find the cause." },
+      { q: "Is a leaking fridge dangerous?", a: "It can be. Water on the floor is a slip risk, and water near electrics can give a shock. If water is near the plug or socket, don't touch them. Turn the power off at the fuse box if you can reach it without standing in water, then call us. If the plug and socket are dry, switch the fridge off at the wall, dry the floor, then find the cause." },
       { q: "Why is my fridge leaking water onto the floor?", a: "Often the drain is blocked, or the drip tray at the back is cracked or out of place. On American-style fridges, also check the water pipe and the filter." },
       { q: "Why is my freezer leaking water?", a: "Usually ice is melting: the door wasn't shut, the power was off or the defrost drain has frozen. If the food is soft too, the freezer isn't cooling properly and needs checking soon." },
       { q: "Can I still use a fridge that is leaking?", a: "If it stays cold and the water is only inside, usually yes while you clear the drain. If water is reaching the plug or socket, switch it off and don't use it until the leak is fixed." },
